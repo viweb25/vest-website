@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import Image from "next/image";
 import {
   motion,
   useScroll,
@@ -20,69 +21,94 @@ import {
   Wrench,
   LayoutDashboard,
   Lightbulb,
+  Cpu,
+  Radio,
+  Thermometer,
+  Gauge,
+  Scale,
+  Clock,
+  ArrowUpRight,
 } from "lucide-react";
 
 const capabilitiesData = [
   {
-    title: "LOREM IPSUM DOLOR",
+    title: "Multifunction Modular I/O",
+    category: "C-Series Modular DAQ",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-    icon: Network,
+      "All-in-one modular hardware combining high-precision analog inputs, analog outputs, digital channels, and counter/timers for automated test benches.",
+    image: "/NI Modular DAQ Hardware Showcase.png",
+    icon: Cpu,
+    link: "https://www.ni.com/en/shop/hardware-portfolio/daq-sensor-io/multifunction-i-o.html",
   },
   {
-    title: "CONSECTETUR ADIPISCING",
+    title: "PXIe & High-Speed USB DAQ",
+    category: "High-Throughput Bus",
     description:
-      "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-    icon: Rocket,
-  },
-  {
-    title: "SED DO EIUSMOD",
-    description:
-      "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
-    icon: Shield,
-  },
-  {
-    title: "TEMPOR INCIDIDUNT",
-    description:
-      "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-    icon: Car,
-  },
-  {
-    title: "LABORE ET DOLORE",
-    description:
-      "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.",
+      "High-bandwidth data acquisition systems delivering multi-channel streaming, sub-nanosecond bus synchronization, and rapid validation.",
+    image: "/NI PXIe and USB DAQ Hardware Showcase.png",
     icon: Zap,
+    link: "https://www.ni.com/en/shop/hardware-portfolio/daq-sensor-io/voltage.html",
   },
   {
-    title: "MAGNA ALIQUA UT ENIM",
+    title: "Data Acquisition Cards & PCIe",
+    category: "Direct PC Interfacing",
     description:
-      "Eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
+      "Precision PCIe and PCI multifunction DAQ boards engineered for ultra-low latency signal acquisition and automated benchtop test execution.",
+    image: "/National Instruments Data Acquisition Cards.png",
     icon: Activity,
+    link: "https://www.ni.com/en/shop/hardware-portfolio/daq-sensor-io/digital-i-o.html",
   },
   {
-    title: "AD MINIM VENIAM",
+    title: "DAQ Suite & SystemLink Explorer",
+    category: "Software & Telemetry",
     description:
-      "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur.",
-    icon: Wrench,
+      "Unified measurement software environment integrating LabVIEW DAQmx drivers with SystemLink for centralized hardware health and data streaming.",
+    image: "/NI Data Acquisition Suite with SystemLink Explorer.png",
+    icon: Radio,
+    link: "https://www.ni.com/en/shop/hardware-portfolio/daq-sensor-io/sound-vibration.html",
   },
   {
-    title: "QUIS NOSTRUD EXERCITATION",
+    title: "Industrial Signal Modules",
+    category: "Sensors & Signal Conditioning",
     description:
-      "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.",
-    icon: LayoutDashboard,
+      "Rugged C-Series conditioned modules for thermocouples, RTDs, strain gauges, IEPE accelerometer signals, and 4–20 mA industrial current loops.",
+    image: "/NI Industrial Signal Modules Collection.png",
+    icon: Thermometer,
+    link: "https://www.ni.com/en/shop/hardware-portfolio/daq-sensor-io/temperature.html",
   },
   {
-    title: "ULLAMCO LABORIS NISI",
+    title: "PXIe Modular Chassis Infrastructure",
+    category: "Automated Test Chassis",
     description:
-      "Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid.",
-    icon: Lightbulb,
+      "High-performance modular chassis providing integrated timing, power, and high-speed PCI Express backplane for complex multi-instrument ATE systems.",
+    image: "/NI PXIe Modular Chassis Front View.png",
+    icon: Gauge,
+    link: "https://www.ni.com/en/shop/hardware-portfolio/daq-sensor-io/current.html",
+  },
+  {
+    title: "DI-DAQ LabVIEW Measurement Setup",
+    category: "Real-Time Test Station",
+    description:
+      "Complete real-time DAQ station seamlessly integrated with LabVIEW graphical programming for automated sensor acquisition, analysis, and custom reporting.",
+    image: "/DI_DAQ LabVIEW Measurement Setup.png",
+    icon: Scale,
+    link: "https://www.ni.com/en/shop/hardware-portfolio/daq-sensor-io/strain-pressure-force.html",
+  },
+  {
+    title: "FieldDAQ Rugged Modular DAQ",
+    category: "Extreme Environment",
+    description:
+      "Dust and water-resistant IP67 modular DAQ devices designed for test cells, outdoor field measurements, and harsh industrial environments.",
+    image: "/NI FieldDAQ Modular Data Acquisition System.png",
+    icon: Shield,
+    link: "https://www.ni.com/en/shop/hardware-portfolio/daq-sensor-io.html",
   },
 ];
 
 export default function CoreCapabilities() {
-  const firstRow = capabilitiesData.slice(0, 3);
-  const secondRow = capabilitiesData.slice(3, 6);
-  const thirdRow = capabilitiesData.slice(6, 9);
+  const firstRow = [capabilitiesData[0], capabilitiesData[1], capabilitiesData[2]];
+  const secondRow = [capabilitiesData[3], capabilitiesData[4], capabilitiesData[5]];
+  const thirdRow = [capabilitiesData[6], capabilitiesData[7], capabilitiesData[0]];
 
   const ref = React.useRef(null);
   const { scrollYProgress } = useScroll({
@@ -120,9 +146,20 @@ export default function CoreCapabilities() {
   return (
     <div
       ref={ref}
-      className="h-[300vh] pt-40 pb-40 overflow-hidden antialiased relative flex flex-col self-auto bg-white"
+      className="h-auto py-12 sm:py-20 md:h-[300vh] md:pt-40 md:pb-40 overflow-hidden antialiased relative flex flex-col self-auto bg-white"
     >
       <Header />
+
+      {/* ── MOBILE VIEW (< 768px): Clean 2-Cards-Per-Row Grid with NO 3D Effect ── */}
+      <div className="block md:hidden w-full px-3.5 sm:px-6">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 max-w-lg mx-auto">
+          {capabilitiesData.map((cap, i) => (
+            <MobileCapabilityCard capability={cap} key={`mobile-cap-${i}`} />
+          ))}
+        </div>
+      </div>
+
+      {/* ── DESKTOP VIEW (>= 768px): Original 3D Perspective Parallax Scroll ── */}
       <motion.div
         style={{
           rotateX,
@@ -130,7 +167,7 @@ export default function CoreCapabilities() {
           translateY,
           opacity,
         }}
-        className="[perspective:1000px]"
+        className="hidden md:block [perspective:1000px]"
       >
         <motion.div
           className="flex flex-row-reverse space-x-reverse space-x-20 mb-[88px]"
@@ -180,27 +217,76 @@ export default function CoreCapabilities() {
 export const Header = () => {
   return (
     <div
-      className="max-w-7xl relative mx-auto py-20 md:py-40 px-4 w-full left-0 top-0"
-      style={{ paddingTop: "1vh", paddingLeft: "15vh", marginBottom: "55px" }}
+      className="max-w-7xl relative mx-auto py-10 md:py-40 px-4 sm:px-6 md:pl-[15vh] w-full left-0 top-0 mb-6 md:mb-[55px]"
+      style={{ paddingTop: "1vh" }}
     >
       <SectionHeader
-        eyebrow="Core Features"
-        title={<>LOREM IPSUM<br />DOLOR SIT</>}
-        description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+        title={<>NI MEASUREMENT<br />& DAQ MODULES</>}
+        description="Explore National Instruments C-Series modular hardware for precision voltage, temperature, sound, vibration, current, strain, and digital I/O."
       />
 
       {/* Meta row */}
       <div
-        className="flex items-center text-[11px] uppercase text-slate-400 font-bold"
-        style={{ gap: "18px", marginTop: "40px", letterSpacing: "0.28em" }}
+        className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] sm:text-[11px] uppercase text-slate-400 font-bold tracking-[0.2em] sm:tracking-[0.28em] mt-6 sm:mt-10"
       >
-        <span>Feature One</span>
-        <span aria-hidden style={{ width: "4px", height: "4px", borderRadius: "9999px", background: "#f97316" }} />
-        <span>Feature Two</span>
-        <span aria-hidden style={{ width: "4px", height: "4px", borderRadius: "9999px", background: "#f97316" }} />
-        <span>Feature Three</span>
+        <span className="flex items-center gap-2">
+          <span>C-SERIES I/O</span>
+          <span aria-hidden className="w-1 h-1 rounded-full bg-[#f97316]" />
+        </span>
+        <span className="flex items-center gap-2">
+          <span>SENSOR CONDITIONING</span>
+          <span aria-hidden className="hidden sm:inline-block w-1 h-1 rounded-full bg-[#f97316]" />
+        </span>
+        <span className="flex items-center gap-2">
+          <span>LABVIEW & DAQMX</span>
+        </span>
       </div>
     </div>
+  );
+};
+
+export const MobileCapabilityCard = ({
+  capability,
+}: {
+  capability: {
+    title: string;
+    category?: string;
+    description: string;
+    image: string;
+    icon: React.ElementType;
+    link?: string;
+  };
+}) => {
+  return (
+    <a
+      href={capability.link || "https://www.ni.com/en/shop/hardware-portfolio/daq-sensor-io.html"}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group/product h-[225px] sm:h-[250px] relative w-full overflow-hidden rounded-[18px] bg-[#07172A] border border-slate-700/60 p-3 sm:p-4 flex flex-col justify-end block text-left shadow-md active:scale-[0.98] transition-transform"
+    >
+      {/* Background Hardware Image with Dark Overlay */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        <Image
+          src={capability.image}
+          alt={capability.title}
+          fill
+          sizes="(max-width: 768px) 50vw, 384px"
+          className="object-cover"
+        />
+        {/* Deep multi-stage gradient overlay for high contrast */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#07172A] via-[#0B2340]/85 via-50% to-black/35" />
+      </div>
+
+      {/* Bottom Content Area */}
+      <div className="relative z-10">
+        <h3 className="text-[13px] sm:text-[14.5px] font-black text-white leading-snug mb-1 line-clamp-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+          {capability.title}
+        </h3>
+        <p className="text-[10px] sm:text-[11px] font-medium text-slate-200/90 leading-tight line-clamp-2 drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
+          {capability.description}
+        </p>
+      </div>
+    </a>
   );
 };
 
@@ -210,12 +296,15 @@ export const CapabilityCard = ({
 }: {
   capability: {
     title: string;
+    category?: string;
     description: string;
+    image: string;
     icon: React.ElementType;
+    link?: string;
   };
   translate: MotionValue<number>;
 }) => {
-  const containerRef = React.useRef<HTMLDivElement>(null);
+  const containerRef = React.useRef<HTMLAnchorElement>(null);
   const [isHovered, setIsHovered] = React.useState(false);
 
   const mouseX = useMotionValue(0);
@@ -234,7 +323,10 @@ export const CapabilityCard = ({
   };
 
   return (
-    <motion.div
+    <motion.a
+      href={capability.link || "https://www.ni.com/en/shop/hardware-portfolio/daq-sensor-io.html"}
+      target="_blank"
+      rel="noopener noreferrer"
       ref={containerRef}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -242,43 +334,43 @@ export const CapabilityCard = ({
       style={{
         x: translate,
         boxShadow:
-          "0 30px 80px -30px rgba(0,0,0,0.15), 0 0 0 1px rgba(249,115,22,0.15), inset 0 1px 0 rgba(255,255,255,0.6)",
+          "0 30px 80px -30px rgba(0,0,0,0.3), 0 0 0 1px rgba(231,101,26,0.25), inset 0 1px 0 rgba(255,255,255,0.3)",
       }}
       whileHover={{
-        y: -20,
+        y: -16,
       }}
-      className="group/product h-80 w-[22rem] relative flex-shrink-0 overflow-hidden rounded-[24px] bg-slate-50 border border-slate-200 p-8 flex flex-col justify-between cursor-none"
+      className="group/product h-80 w-[22rem] sm:h-[22rem] sm:w-[23rem] relative flex-shrink-0 overflow-hidden rounded-[24px] bg-[#07172A] border border-slate-700/60 p-7 flex flex-col justify-end cursor-none block text-left"
     >
-      {/* Background watermark icon */}
-      <div className="absolute right-[-10%] bottom-[-10%] text-slate-200 transform -rotate-12 transition-transform duration-500 group-hover:rotate-0 group-hover:scale-110 pointer-events-none">
-        <capability.icon strokeWidth={1} size={200} />
+      {/* Background Hardware Image with Dark Overlay */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        <Image
+          src={capability.image}
+          alt={capability.title}
+          fill
+          sizes="(max-width: 768px) 100vw, 384px"
+          className="object-cover transition-transform duration-700 ease-out group-hover/product:scale-108"
+        />
+        {/* Dynamic gradient overlay that deepens on hover to provide contrast for details */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#07172A]/90 via-[#0B2340]/40 via-40% to-transparent group-hover/product:from-[#07172A] group-hover/product:via-[#0B2340]/85 group-hover/product:to-black/30 transition-all duration-500" />
+        {/* Subtle orange accent glow on hover */}
+        <div className="absolute inset-0 bg-gradient-to-tr from-[#E7651A]/25 via-transparent to-transparent opacity-0 group-hover/product:opacity-100 transition-opacity duration-300 pointer-events-none" />
       </div>
 
-      <div className="relative z-10 flex flex-col h-full justify-between">
-        <div>
-          <div className="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center text-orange-500 mb-6 shadow-sm border border-orange-200 group-hover/product:scale-110 transition-transform duration-300">
-            <capability.icon size={24} strokeWidth={2.5} />
-          </div>
-          <h2 className="text-xl font-bold text-slate-900 leading-snug mb-3">
-            {capability.title}
-          </h2>
+      {/* Bottom Content Area: Title anchored at bottom, details slide up on hover */}
+      <div className="relative z-10 transition-transform duration-500 ease-out translate-y-[68px] group-hover/product:translate-y-0">
+        <h2 className="text-xl sm:text-[22px] font-black text-white leading-tight mb-2 group-hover/product:text-[#FFA066] transition-colors drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
+          {capability.title}
+        </h2>
+        <div className="h-[68px] opacity-0 group-hover/product:opacity-100 transition-opacity duration-500 ease-out delay-75">
+          <p className="text-xs sm:text-[13px] font-medium text-slate-200/95 leading-relaxed line-clamp-3 drop-shadow-[0_1px_6px_rgba(0,0,0,0.7)]">
+            {capability.description}
+          </p>
         </div>
-        <p className="text-sm font-medium text-slate-600 leading-relaxed line-clamp-4">
-          {capability.description}
-        </p>
       </div>
 
-      {/* Subtle hover gradient */}
-      <div
-        className="absolute inset-0 h-full w-full opacity-0 group-hover/product:opacity-100 pointer-events-none transition-opacity duration-300"
-        style={{
-          background: "linear-gradient(to top right, rgba(249,115,22,0.05), transparent)",
-        }}
-      />
-
-      {/* Custom Floating Cursor */}
+      {/* Custom Floating Cursor: View only */}
       <motion.div
-        className="pointer-events-none absolute left-0 top-0 z-50 flex h-10 px-4 items-center justify-center gap-1.5 rounded-full bg-orange-500 text-white shadow-xl whitespace-nowrap"
+        className="pointer-events-none absolute left-0 top-0 z-50 flex h-9 px-4 items-center justify-center rounded-full bg-[#E7651A] text-white shadow-2xl whitespace-nowrap"
         style={{
           x: cursorX,
           y: cursorY,
@@ -293,10 +385,7 @@ export const CapabilityCard = ({
         <span className="font-bold text-[11px] uppercase tracking-wider">
           View
         </span>
-        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M7 17l9.2-9.2M17 17V7H7" />
-        </svg>
       </motion.div>
-    </motion.div>
+    </motion.a>
   );
 };

@@ -31,7 +31,7 @@ const getProductData = (id: string) => {
       secondaryCta: { label: "Schedule Technical Consultation", href: "/contact" },
       imageSubtitle: "MODULAR DATA ACQUISITION PLATFORM",
       imageMock: (
-        <img src="/CompactDAQ Modular Data Acquisition.png" alt="CompactDAQ" className="w-full h-full object-cover" />
+        <img src="/NI CompactDAQ and LabVIEW Studio Setup.png" alt="CompactDAQ" className="w-full h-full object-cover" />
       )
     },
     {
@@ -56,7 +56,7 @@ const getProductData = (id: string) => {
       secondaryCta: { label: "Schedule Technical Consultation", href: "/contact" },
       imageSubtitle: "DISTRIBUTED MEASUREMENT & CONTROL",
       imageMock: (
-        <img src="/Industrial LabVIEW CompactRIO Dashboard.png" alt="CompactRIO" className="w-full h-full object-cover" />
+        <img src="/NI CompactRIO LabVIEW Control System.png" alt="CompactRIO" className="w-full h-full object-cover" />
       )
     },
     {
@@ -81,7 +81,7 @@ const getProductData = (id: string) => {
       secondaryCta: { label: "Schedule Technical Consultation", href: "/contact" },
       imageSubtitle: "HIGH-PERFORMANCE TEST ARCHITECTURE",
       imageMock: (
-        <img src="/PXI Instrument on Reflective Metallic Table.png" alt="PXI" className="w-full h-full object-cover" />
+        <img src="/PXI Test System with LabVIEW Dashboard.png" alt="PXI" className="w-full h-full object-cover" />
       )
     },
     {

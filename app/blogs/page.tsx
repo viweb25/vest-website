@@ -79,15 +79,15 @@ export default function BlogListingPage() {
                 </div>
 
                 {/* RIGHT: Article Content */}
-                <div className="lg:col-span-8 bg-zinc-50/50 p-6 md:p-10 rounded-2xl border border-zinc-100">
-                  <div className="prose prose-zinc prose-base md:prose-lg max-w-none">
+                <div className="lg:col-span-8 bg-zinc-50/50 p-4 sm:p-6 md:p-10 rounded-2xl border border-zinc-100">
+                  <div className="prose prose-zinc prose-base md:prose-lg max-w-none text-left">
                     {/* Excerpt */}
-                    <p className="text-lg md:text-xl font-medium text-zinc-600 italic mb-8 border-l-4 border-orange-600 pl-6 leading-relaxed">
+                    <p className="text-[14.5px] sm:text-base md:text-xl font-medium text-zinc-600 italic mb-8 border-l-4 border-orange-600 pl-3.5 sm:pl-4 md:pl-6 leading-[1.7] md:leading-relaxed text-left">
                       {post.excerpt}
                     </p>
 
                     {/* Content Body */}
-                    <div className="text-zinc-800 leading-[1.8] space-y-6 text-sm md:text-base">
+                    <div className="text-zinc-800 leading-[1.7] md:leading-[1.8] space-y-6 text-sm md:text-base text-left">
                       {(() => {
                         const lines = post.content.split('\n');
                         const elements: React.ReactNode[] = [];
@@ -96,19 +96,38 @@ export default function BlogListingPage() {
                         const flushList = () => {
                           if (currentList.length > 0) {
                             elements.push(
-                              <ul key={`ul-${elements.length}`} className="list-none pl-0 mb-6 space-y-4 bg-white p-6 rounded-[12px] border border-zinc-200/80 shadow-[0_2px_10px_-4px_rgba(0,0,0,0.05)]">
-                                {currentList.map((li, idx) => (
-                                  <li key={idx} className="flex items-start gap-4 md:gap-5 ml-2 md:ml-4 text-zinc-600 text-sm md:text-base leading-[1.7]">
-                                    <div className="mt-2.5 w-1.5 h-1.5 rounded-full bg-[#E7651A] flex-shrink-0" />
-                                    <span className="font-normal">
-                                      {li.split(/(\*\*.*?\*\*)/g).map((part, pIdx) => 
-                                        part.startsWith('**') && part.endsWith('**') 
-                                          ? <strong key={pIdx} className="font-bold text-black">{part.slice(2, -2)}</strong> 
-                                          : part
-                                      )}
-                                    </span>
-                                  </li>
-                                ))}
+                              <ul key={`ul-${elements.length}`} className="list-none pl-0 mb-6 space-y-4 bg-white p-4 sm:p-6 rounded-[12px] border border-zinc-200/80 shadow-[0_2px_10px_-4px_rgba(0,0,0,0.05)]">
+                                {currentList.map((li, idx) => {
+                                  const match = li.match(/^(\*\*.*?\*\*[:]?)\s*(.*)/);
+                                  if (match) {
+                                    const boldPart = match[1].replace(/\*\*/g, '');
+                                    const rest = match[2];
+                                    return (
+                                      <li key={idx} className="flex items-start gap-3 md:gap-5 ml-0 sm:ml-2 md:ml-4 text-zinc-600 text-sm md:text-base leading-[1.7]">
+                                        <div className="mt-2 w-1.5 h-1.5 rounded-full bg-[#E7651A] flex-shrink-0" />
+                                        <div className="flex-1 min-w-0">
+                                          <strong className="font-bold text-black block md:inline md:mr-1.5 text-left">{boldPart}</strong>
+                                          <span className="text-zinc-600 text-left block md:inline">
+                                            {rest}
+                                          </span>
+                                        </div>
+                                      </li>
+                                    );
+                                  }
+
+                                  return (
+                                    <li key={idx} className="flex items-start gap-3 md:gap-5 ml-0 sm:ml-2 md:ml-4 text-zinc-600 text-sm md:text-base leading-[1.7] text-left">
+                                      <div className="mt-2 w-1.5 h-1.5 rounded-full bg-[#E7651A] flex-shrink-0" />
+                                      <span className="font-normal flex-1 min-w-0">
+                                        {li.split(/(\*\*.*?\*\*)/g).map((part, pIdx) => 
+                                          part.startsWith('**') && part.endsWith('**') 
+                                            ? <strong key={pIdx} className="font-bold text-black text-left">{part.slice(2, -2)}</strong> 
+                                            : part
+                                        )}
+                                      </span>
+                                    </li>
+                                  );
+                                })}
                               </ul>
                             );
                             currentList = [];
@@ -151,14 +170,14 @@ export default function BlogListingPage() {
                           if (trimmed.startsWith("## ")) {
                             flushList();
                             elements.push(
-                              <h3 key={`h2-${i}`} className="text-xl md:text-2xl font-black text-black uppercase pt-6 mb-2">
+                              <h3 key={`h2-${i}`} className="text-xl md:text-2xl font-black text-black uppercase pt-6 mb-2 text-left">
                                 {renderFormatted(trimmed.replace("## ", ""))}
                               </h3>
                             );
                           } else if (trimmed.startsWith("### ")) {
                             flushList();
                             elements.push(
-                              <h4 key={`h3-${i}`} className="text-lg md:text-xl font-bold text-black pt-4 mb-2">
+                              <h4 key={`h3-${i}`} className="text-lg md:text-xl font-bold text-black pt-4 mb-2 text-left">
                                 {renderFormatted(trimmed.replace("### ", ""))}
                               </h4>
                             );
@@ -167,15 +186,15 @@ export default function BlogListingPage() {
                           } else if (/^\d+\.\s/.test(trimmed)) {
                             flushList();
                             elements.push(
-                              <div key={`p-${i}`} className="flex items-start gap-3 mb-4 text-zinc-700 text-sm md:text-base leading-relaxed">
+                              <div key={`p-${i}`} className="flex items-start gap-3 mb-4 text-zinc-700 text-sm md:text-base leading-relaxed text-left">
                                 <span className="font-bold text-black flex-shrink-0 mt-0.5">{trimmed.match(/^\d+\./)?.[0]}</span>
-                                <span>{renderFormatted(trimmed.replace(/^\d+\.\s/, ""))}</span>
+                                <span className="text-left">{renderFormatted(trimmed.replace(/^\d+\.\s/, ""))}</span>
                               </div>
                             );
                           } else {
                             flushList();
                             elements.push(
-                              <p key={`p-${i}`} className="mb-4 text-zinc-700 text-sm md:text-base leading-relaxed">
+                              <p key={`p-${i}`} className="mb-4 text-zinc-700 text-sm md:text-base leading-relaxed text-left">
                                 {renderFormatted(trimmed)}
                               </p>
                             );

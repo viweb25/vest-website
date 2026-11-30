@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState, useEffect, useCallback } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, useScroll, useMotionValueEvent, AnimatePresence } from 'framer-motion';
 
 const STEPS = [
@@ -36,42 +36,7 @@ export default function Process() {
     offset: ["start start", "end end"]
   });
 
-  // Calculate active stage from scroll position
-  const updateStageFromScroll = useCallback(() => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const totalScrollable = rect.height - window.innerHeight;
-    if (totalScrollable <= 0) return;
-
-    // Progress within the pinned section: 0 to 1
-    const currentScroll = -rect.top;
-    const progress = Math.max(0, Math.min(1, currentScroll / totalScrollable));
-
-    let index = 0;
-    if (progress < 0.25) {
-      index = 0;
-    } else if (progress < 0.5) {
-      index = 1;
-    } else if (progress < 0.75) {
-      index = 2;
-    } else {
-      index = 3;
-    }
-    setActiveIndex(index);
-  }, []);
-
-  // Sync with native/Lenis scroll events for instantaneous frame-level accuracy
-  useEffect(() => {
-    updateStageFromScroll();
-    window.addEventListener('scroll', updateStageFromScroll, { passive: true });
-    window.addEventListener('resize', updateStageFromScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', updateStageFromScroll);
-      window.removeEventListener('resize', updateStageFromScroll);
-    };
-  }, [updateStageFromScroll]);
-
-  // Also bind to Framer Motion's reactive hook
+  // Pure Framer Motion reactive hook for silky smooth stage updates
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     if (latest < 0.25) {
       setActiveIndex(0);
@@ -90,6 +55,7 @@ export default function Process() {
     const rect = containerRef.current.getBoundingClientRect();
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
     const totalScrollable = rect.height - window.innerHeight;
+    if (totalScrollable <= 0) return;
     const targetScroll = scrollTop + rect.top + (index / 3) * totalScrollable;
     window.scrollTo({ top: targetScroll, behavior: 'smooth' });
   };
@@ -100,7 +66,7 @@ export default function Process() {
     return {
       color: isActive ? '#FF4D15' : 'transparent',
       WebkitTextStroke: isActive ? '0px transparent' : '1.5px rgba(255, 77, 21, 0.4)',
-      transition: 'color 0.4s cubic-bezier(0.16, 1, 0.3, 1), -webkit-text-stroke 0.4s cubic-bezier(0.16, 1, 0.3, 1)'
+      transition: 'color 0.3s cubic-bezier(0.16, 1, 0.3, 1), -webkit-text-stroke 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
     };
   };
 
@@ -108,32 +74,32 @@ export default function Process() {
     <section
       id="process"
       ref={containerRef}
-      className="relative bg-white w-full h-[400vh] selection:bg-[#FF4D15] selection:text-white"
+      className="relative bg-white w-full h-[300vh] lg:h-[400vh] selection:bg-[#FF4D15] selection:text-white"
     >
-      {/* Sticky Viewport Container - Pins for 4 full viewport scrolls */}
+      {/* Sticky Viewport Container - Pins smoothly for the full scroll duration */}
       <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden z-10 px-6 sm:px-12 lg:px-20 xl:px-28">
-        <div className="max-w-[1400px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        <div className="max-w-[1400px] w-full mx-auto flex flex-col items-center justify-center text-center">
 
-          {/* Left Column: Context Eyebrow & Dynamic Narrative Paragraph */}
-          <div className="lg:col-span-5 flex flex-col justify-center z-20">
+          {/* Context Eyebrow & Dynamic Narrative Paragraph */}
+          <div className="flex flex-col justify-center items-center text-center z-20 max-w-2xl mx-auto mb-4 sm:mb-6 lg:mb-8">
             {/* Eyebrow badge */}
-            <div className="inline-flex items-center gap-2 mb-6">
+            <div className="inline-flex items-center gap-2 mb-2 sm:mb-3">
               <span className="text-xs sm:text-sm font-bold tracking-[0.2em] text-[#E7651A] uppercase font-mono">
                 From Vision to Reality
               </span>
             </div>
 
-            {/* Dynamic Description with Cross-Fade */}
-            <div className="min-h-[140px] sm:min-h-[160px] flex items-center">
+            {/* Dynamic Description with Snappy Fade */}
+            <div className="min-h-[56px] sm:min-h-[64px] lg:min-h-[72px] flex items-center justify-center">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeIndex}
-                  initial={{ opacity: 0, y: 15 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -15 }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.2, ease: "easeOut" }}
                 >
-                  <p className="text-lg sm:text-xl md:text-2xl text-slate-800 font-normal leading-relaxed max-w-lg">
+                  <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-slate-800 font-normal leading-relaxed max-w-xl mx-auto text-center">
                     {STEPS[activeIndex].text}
                   </p>
                 </motion.div>
@@ -141,14 +107,14 @@ export default function Process() {
             </div>
           </div>
 
-          {/* Right Column: Giant Kinetic Typography Stack (Left-aligned as in reference) */}
-          <div className="lg:col-span-7 flex flex-col items-start justify-center select-none pt-4 lg:pt-0">
-            <div className="flex flex-col items-start tracking-tight leading-[0.92] uppercase font-black font-sans">
+          {/* Giant Kinetic Typography Stack (Centered on Desktop and Mobile) */}
+          <div className="flex flex-col items-center justify-center select-none w-full text-center">
+            <div className="flex flex-col items-center tracking-tight leading-[0.92] uppercase font-black font-sans text-center w-full">
 
               {/* 1. DISCOVER. */}
               <div
                 onClick={() => scrollToStage(0)}
-                className="cursor-pointer py-0.5 sm:py-1 text-5xl sm:text-7xl md:text-8xl lg:text-[96px] xl:text-[115px] 2xl:text-[124px]"
+                className="cursor-pointer py-0.5 sm:py-1 text-5xl sm:text-7xl md:text-8xl lg:text-[96px] xl:text-[115px] 2xl:text-[124px] text-center w-full"
                 style={getTextStyle(0)}
               >
                 DISCOVER.
@@ -157,7 +123,7 @@ export default function Process() {
               {/* 2. DESIGN. */}
               <div
                 onClick={() => scrollToStage(1)}
-                className="cursor-pointer py-0.5 sm:py-1 text-5xl sm:text-7xl md:text-8xl lg:text-[96px] xl:text-[115px] 2xl:text-[124px]"
+                className="cursor-pointer py-0.5 sm:py-1 text-5xl sm:text-7xl md:text-8xl lg:text-[96px] xl:text-[115px] 2xl:text-[124px] text-center w-full"
                 style={getTextStyle(1)}
               >
                 DESIGN.
@@ -166,7 +132,7 @@ export default function Process() {
               {/* 3. DEVELOP. */}
               <div
                 onClick={() => scrollToStage(2)}
-                className="cursor-pointer py-0.5 sm:py-1 text-5xl sm:text-7xl md:text-8xl lg:text-[96px] xl:text-[115px] 2xl:text-[124px]"
+                className="cursor-pointer py-0.5 sm:py-1 text-5xl sm:text-7xl md:text-8xl lg:text-[96px] xl:text-[115px] 2xl:text-[124px] text-center w-full"
                 style={getTextStyle(2)}
               >
                 DEVELOP.
@@ -175,7 +141,7 @@ export default function Process() {
               {/* 4. DEPLOY. */}
               <div
                 onClick={() => scrollToStage(3)}
-                className="cursor-pointer py-0.5 sm:py-1 text-5xl sm:text-7xl md:text-8xl lg:text-[96px] xl:text-[115px] 2xl:text-[124px]"
+                className="cursor-pointer py-0.5 sm:py-1 text-5xl sm:text-7xl md:text-8xl lg:text-[96px] xl:text-[115px] 2xl:text-[124px] text-center w-full"
                 style={getTextStyle(3)}
               >
                 DEPLOY.
@@ -183,8 +149,8 @@ export default function Process() {
 
             </div>
 
-            {/* Vertical Accent Line (As in Frinks AI reference) */}
-            <div className="w-full flex justify-start pl-4 sm:pl-8 lg:pl-12 mt-6 sm:mt-10">
+            {/* Vertical Accent Line (Centered across Desktop and Mobile) */}
+            <div className="w-full flex justify-center mt-4 sm:mt-6 lg:mt-8">
               <motion.div
                 animate={{
                   opacity: activeIndex === 3 ? 1 : 0.2,

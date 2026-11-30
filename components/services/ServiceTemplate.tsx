@@ -149,7 +149,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
       </svg>
 
       {/* 2. Hero Section - Exact Reference Image UI: Authentic Europe & Africa Map, Big Serif Headline, Dark Pill Button, Floating Accent Dots */}
-      <section id="top" className="relative pt-16 sm:pt-24 lg:pt-32 pb-8 sm:pb-14 lg:pb-20 bg-white overflow-hidden">
+      <section id="top" className="relative pt-28 sm:pt-32 lg:pt-36 pb-8 sm:pb-14 lg:pb-20 bg-white overflow-hidden">
         {/* Europe Continent Vector Silhouette in Soft Warm Sand Beige (#efebe4) - Sits in background spanning center-left behind headline */}
 
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -163,37 +163,62 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
               className="lg:col-span-6 xl:col-span-6 flex flex-col justify-center relative z-10"
             >
               {hero.eyebrow && (
-                <div className="inline-flex items-center gap-2 mb-3">
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.1 }}
+                  className="inline-flex items-center gap-2 mb-3"
+                >
                   <span className="text-xs sm:text-sm font-bold uppercase tracking-widest text-amber-500">
                     {hero.eyebrow}
                   </span>
-                </div>
+                </motion.div>
               )}
 
-              <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] font-black text-[var(--ink)] leading-[1.05] tracking-[-0.03em] mb-6">
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] font-black text-[var(--ink)] leading-[1.05] tracking-[-0.03em] mb-6"
+              >
                 {hero.title}
                 {hero.titleAccent && (
                   <span className="block text-[var(--ink)] font-display font-black mt-1">
                     {hero.titleAccent}
                   </span>
                 )}
-              </h1>
+              </motion.h1>
 
-              <div className="w-16 h-[2px] bg-[var(--ink)] opacity-20 mb-6" />
+              <motion.div
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.6, delay: 0.35, ease: "easeOut" }}
+                className="w-16 h-[2px] bg-[var(--ink)] opacity-20 mb-6 origin-left"
+              />
 
-              <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl mb-8 font-normal">
+              <motion.p
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.4 }}
+                className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl mb-8 font-normal"
+              >
                 {hero.description}
-              </p>
+              </motion.p>
 
-              <div className="flex flex-wrap items-center gap-4 sm:gap-5">
+              <motion.div
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.5 }}
+                className="flex flex-wrap items-center gap-4 sm:gap-5"
+              >
                 <Link
                   href={`/book?service=${slug}`}
-                  className="btn-box !rounded-none"
+                  className="btn-box !rounded-none whitespace-nowrap hover:scale-105 transition-transform"
                 >
                   <span>{hero.primaryCta?.text || "Discuss Your LabVIEW Project"}</span>
-                  <ArrowUpRight className="w-4 h-4 text-inherit transition-transform duration-300" />
+                  <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-inherit transition-transform duration-300" />
                 </Link>
-              </div>
+              </motion.div>
             </motion.div>
 
             {/* Right Column: Hero Hardware / Software Cutout Showcase (Slides in from Right) */}
@@ -221,8 +246,11 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
         </div>
       </section>
 
-      {/* 3. In-Page Tab Navigation (Static, Pure White, Centered, No Scrollbar) */}
-      <nav
+      {/* 3. In-Page Tab Navigation (Smooth Entrance, Pure White, Centered, No Scrollbar) */}
+      <motion.nav
+        initial={{ opacity: 0, y: 15 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.35, ease: "easeOut" }}
         aria-label="In-page section tabs"
         className="relative bg-white border-b border-slate-200 transition-all z-20"
       >
@@ -283,7 +311,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
             </a>
           </div>
         </div>
-      </nav>
+      </motion.nav>
 
       {/* 4. Capabilities / What We Offer - Matches "Make a Difference" UI with Asymmetric Scoop Bottom-Left Cards */}
       <section id="offer" className="py-10 sm:py-16 md:py-20 lg:py-24 bg-white border-b border-slate-100">
@@ -321,11 +349,11 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.6, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                  className="bg-white rounded-2xl rounded-bl-[48px] sm:rounded-bl-[56px] p-7 sm:p-8 border border-slate-100 shadow-lg shadow-slate-200/50 hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group"
+                  className="bg-white rounded-2xl rounded-bl-[48px] sm:rounded-bl-[56px] p-7 sm:p-8 border border-slate-100 hover:border-amber-200/80 shadow-lg shadow-slate-200/50 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between group"
                 >
                   <div>
                     {/* Dual-tone Icon at Top Center */}
-                    <div className="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 mx-auto mb-5 group-hover:scale-110 transition-transform">
+                    <div className="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 mx-auto mb-5 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
                       <IconComp className="w-7 h-7" />
                     </div>
 
@@ -341,7 +369,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                   {/* Feature Bullets List */}
                   <ul className="space-y-2 border-t border-slate-100 pt-4 text-xs font-medium text-slate-700">
                     {card.bullets.map((b, bIdx) => (
-                      <li key={bIdx} className="flex items-start gap-2">
+                      <li key={bIdx} className="flex items-start gap-2 hover:translate-x-1 transition-transform duration-200">
                         <span className="text-amber-500 font-bold shrink-0">✓</span>
                         <span className="leading-snug">{b}</span>
                       </li>
@@ -368,7 +396,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
               transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-6 relative flex items-center justify-center"
             >
-              <div className="relative w-full aspect-[3/2] flex items-center justify-center">
+              <div className="relative w-full aspect-[3/2] flex items-center justify-center transition-transform duration-500 hover:scale-[1.03] hover:drop-shadow-xl">
                 <Image
                   src="/LabVIEW Electronics Workstation Cutout.png"
                   alt={`${intro.heading} - VEST Solutions`}
@@ -407,10 +435,10 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
               <div className="flex flex-wrap items-center gap-6">
                 <Link
                   href={`/book?service=${slug}`}
-                  className="btn-box !rounded-none"
+                  className="btn-box !rounded-none whitespace-nowrap"
                 >
                   <span>{hero.primaryCta?.text || "Book Consultation"}</span>
-                  <ArrowUpRight className="w-4 h-4 text-inherit transition-transform duration-300" />
+                  <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-inherit transition-transform duration-300" />
                 </Link>
 
                 <a
@@ -462,13 +490,13 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.6, delay: aIdx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="bg-white p-7 rounded-2xl border border-slate-200 hover:border-[#E7651A] shadow-xs transition-colors"
+                className="bg-white p-7 rounded-2xl border border-slate-200 hover:border-[#E7651A] hover:-translate-y-2 hover:shadow-xl transition-all duration-300 group cursor-default"
               >
-                <div className="inline-flex items-center gap-2 text-xs font-bold text-[#E7651A] uppercase tracking-wider mb-2">
-                  <Layers className="w-4 h-4" />
+                <div className="inline-flex items-center gap-2 text-xs font-bold text-[#E7651A] uppercase tracking-wider mb-2 group-hover:translate-x-1 transition-transform">
+                  <Layers className="w-4 h-4 group-hover:rotate-12 transition-transform duration-300" />
                   Pattern 0{aIdx + 1}
                 </div>
-                <h3 className="text-xl font-bold text-black mb-2">{arch.title}</h3>
+                <h3 className="text-xl font-bold text-black mb-2 group-hover:text-[#E7651A] transition-colors">{arch.title}</h3>
                 <p className="text-slate-600 text-sm leading-relaxed">{arch.description}</p>
               </motion.div>
             ))}
@@ -555,9 +583,9 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                 whileInView={{ opacity: 1, scale: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, delay: mIdx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="bg-white border border-slate-200 p-5 rounded-2xl text-center shadow-xs"
+                className="bg-white border border-slate-200 hover:border-[#E7651A] p-5 rounded-2xl text-center shadow-xs hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 group cursor-default"
               >
-                <div className="text-2xl font-black text-[#E7651A] tracking-tight">{m.value}</div>
+                <div className="text-2xl font-black text-[#E7651A] tracking-tight group-hover:scale-110 transition-transform duration-300">{m.value}</div>
                 <div className="text-xs font-medium text-slate-600 mt-1">{m.label}</div>
               </motion.div>
             ))}
@@ -570,12 +598,12 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="bg-white p-7 rounded-2xl border border-slate-200 shadow-xs"
+              className="bg-white p-7 rounded-2xl border border-slate-200 hover:border-slate-300 hover:shadow-md transition-all duration-300 shadow-xs"
             >
               <h3 className="font-bold text-black mb-3 text-base">{performance.leftTitle}</h3>
               <ul className="space-y-2 text-sm text-slate-700">
                 {performance.leftBullets.map((b, bIdx) => (
-                  <li key={bIdx} className="flex items-start gap-2">
+                  <li key={bIdx} className="flex items-start gap-2 hover:translate-x-1 transition-transform duration-200">
                     <CheckCircle2 className="w-4 h-4 text-[#E7651A] mt-0.5 shrink-0" />
                     <span>{b}</span>
                   </li>
@@ -588,12 +616,12 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="bg-white p-7 rounded-2xl border border-slate-200 shadow-xs"
+              className="bg-white p-7 rounded-2xl border border-slate-200 hover:border-slate-300 hover:shadow-md transition-all duration-300 shadow-xs"
             >
               <h3 className="font-bold text-black mb-3 text-base">{performance.rightTitle}</h3>
               <ul className="space-y-2 text-sm text-slate-700">
                 {performance.rightBullets.map((b, bIdx) => (
-                  <li key={bIdx} className="flex items-start gap-2">
+                  <li key={bIdx} className="flex items-start gap-2 hover:translate-x-1 transition-transform duration-200">
                     <CheckCircle2 className="w-4 h-4 text-[#E7651A] mt-0.5 shrink-0" />
                     <span>{b}</span>
                   </li>
@@ -843,7 +871,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                 whileInView={{ opacity: 1, x: 0, scale: 1 }}
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-                className="relative w-full max-w-[620px] h-[300px] sm:h-[350px] lg:h-[390px] xl:h-[430px] mt-4 lg:mt-6"
+                className="relative w-full max-w-[620px] h-[300px] sm:h-[350px] lg:h-[390px] xl:h-[430px] mt-4 lg:mt-6 transition-transform duration-500 hover:scale-[1.02]"
               >
                 <Image
                   src="/NI Instrumentation and LabVIEW Showcase.png"
@@ -903,8 +931,11 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                   return (
                     <motion.div
                       key={idx}
-                      variants={fadeInUp}
-                      className="flex items-center gap-3.5 group relative"
+                      initial={{ opacity: 0, x: 30 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true, amount: 0.1 }}
+                      transition={{ duration: 0.45, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                      className="flex items-center gap-3.5 group relative hover:translate-x-1.5 transition-transform duration-200"
                     >
                       {/* Connecting Line to Dashed Circle */}
                       <div className="hidden lg:block absolute right-full top-1/2 -translate-y-1/2 w-[160px] h-[50px] overflow-visible pointer-events-none">
@@ -931,7 +962,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                       </div>
 
                       {/* Numbered Circular Badge (01 to 12) */}
-                      <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white flex items-center justify-center shrink-0 shadow-[0_2px_8px_rgba(0,0,0,0.06)] border border-slate-200/90 relative z-20 text-[#0B2340] font-mono font-bold text-xs group-hover:bg-[#E7651A] group-hover:text-white group-hover:border-[#E7651A] transition-all duration-300">
+                      <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white flex items-center justify-center shrink-0 shadow-[0_2px_8px_rgba(0,0,0,0.06)] border border-slate-200/90 relative z-20 text-[#0B2340] font-mono font-bold text-xs group-hover:bg-[#E7651A] group-hover:text-white group-hover:border-[#E7651A] group-hover:scale-110 transition-all duration-300">
                         {num}
                       </div>
 
@@ -991,11 +1022,11 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.65, delay: aIdx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="group flex flex-col justify-between pt-6 sm:pt-8 pb-0 border-b md:border-b-0 md:border-r border-slate-200/80 last:border-r-0 hover:bg-slate-50/30 transition-colors"
+                className="group flex flex-col justify-between pt-6 sm:pt-8 pb-0 border-b md:border-b-0 md:border-r border-slate-200/80 last:border-r-0 hover:bg-slate-50/70 transition-colors duration-300"
               >
                 {/* Text Content with Generous Padding */}
                 <div className="px-6 sm:px-8 lg:px-10 xl:px-12">
-                  <h3 className="text-xl sm:text-2xl font-bold text-black mb-3 leading-snug group-hover:text-[#E7651A] transition-colors">
+                  <h3 className="text-xl sm:text-2xl font-bold text-black mb-3 leading-snug group-hover:text-[#E7651A] group-hover:translate-x-1 transition-all duration-200">
                     {app.title}
                   </h3>
                   <p className="text-sm sm:text-base text-slate-500 leading-relaxed min-h-[56px]">
@@ -1010,7 +1041,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                     alt={app.title}
                     width={900}
                     height={386}
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-700 ease-out"
                   />
                 </div>
               </motion.div>
@@ -1065,16 +1096,16 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                           delay: idx * 0.12,
                           ease: [0.16, 1, 0.3, 1],
                         }}
-                        className="group flex flex-col-reverse sm:flex-row items-start sm:items-center justify-end gap-4 sm:gap-5 text-left sm:text-right"
+                        className="group flex items-start sm:items-center justify-start lg:justify-end lg:flex-row-reverse gap-4 sm:gap-5 text-left lg:text-right hover:translate-x-1.5 transition-transform duration-200"
                       >
-                        <p className="text-sm sm:text-base font-semibold text-slate-800 leading-snug max-w-[280px] group-hover:text-[#E7651A] transition-colors">
-                          {item}
-                        </p>
-                        <div className="shrink-0 p-1.5 rounded-full border-2 border-dotted border-[#E7651A] group-hover:rotate-45 transition-transform duration-500">
+                        <div className="shrink-0 p-1.5 rounded-full border-2 border-dotted border-[#E7651A] group-hover:rotate-45 group-hover:scale-110 transition-all duration-500">
                           <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#E7651A] text-white flex items-center justify-center shadow-md group-hover:shadow-lg group-hover:scale-105 transition-all">
                             <IconComp className="w-6 h-6 sm:w-7 sm:h-7" />
                           </div>
                         </div>
+                        <p className="text-sm sm:text-base font-semibold text-slate-800 leading-snug max-w-[280px] group-hover:text-[#E7651A] transition-colors">
+                          {item}
+                        </p>
                       </motion.div>
                     );
                   })}
@@ -1095,7 +1126,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                   <div className="relative flex flex-col items-center">
                     {/* Subtle concentric decorative rings behind logo */}
                     <div className="absolute -inset-10 sm:-inset-14 rounded-full border border-slate-100 -z-10 pointer-events-none"></div>
-                    <div className="absolute -inset-20 sm:-inset-28 rounded-full border border-dashed border-slate-200/80 -z-10 pointer-events-none"></div>
+                    <div className="absolute -inset-20 sm:-inset-28 rounded-full border border-dashed border-slate-300/80 -z-10 pointer-events-none animate-[spin_60s_linear_infinite]"></div>
 
                     <Image
                       src="/images/vest-emblem.png"
@@ -1132,9 +1163,9 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                           delay: idx * 0.12,
                           ease: [0.16, 1, 0.3, 1],
                         }}
-                        className="group flex items-start sm:items-center justify-start gap-4 sm:gap-5 text-left"
+                        className="group flex items-start sm:items-center justify-start gap-4 sm:gap-5 text-left hover:translate-x-1.5 transition-transform duration-200"
                       >
-                        <div className="shrink-0 p-1.5 rounded-full border-2 border-dotted border-[#E7651A] group-hover:-rotate-45 transition-transform duration-500">
+                        <div className="shrink-0 p-1.5 rounded-full border-2 border-dotted border-[#E7651A] group-hover:-rotate-45 group-hover:scale-110 transition-all duration-500">
                           <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#E7651A] text-white flex items-center justify-center shadow-md group-hover:shadow-lg group-hover:scale-105 transition-all">
                             <IconComp className="w-6 h-6 sm:w-7 sm:h-7" />
                           </div>
@@ -1225,7 +1256,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                       alt={perspective.leftTitle || 'Perspective Visual'}
                       width={560}
                       height={315}
-                      className="w-full max-w-[480px] h-auto object-contain select-none"
+                      className="w-full max-w-[480px] h-auto object-contain select-none transition-transform duration-500 hover:scale-[1.03] hover:drop-shadow-lg"
                       priority
                     />
                   </motion.div>
@@ -1243,7 +1274,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                     </h3>
                     <ul className="space-y-3.5 text-sm sm:text-base text-slate-700">
                       {perspective.leftBullets.map((b, bIdx) => (
-                        <li key={bIdx} className="flex items-start gap-3">
+                        <li key={bIdx} className="flex items-start gap-3 hover:translate-x-1.5 transition-transform duration-200 cursor-default">
                           <Check className="w-5 h-5 text-[#E7651A] shrink-0 mt-0.5" strokeWidth={2.5} />
                           <span className="leading-relaxed font-normal text-slate-700">{b}</span>
                         </li>
@@ -1267,7 +1298,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                     </h3>
                     <ul className="space-y-3.5 text-sm sm:text-base text-slate-700">
                       {perspective.rightBullets.map((b, bIdx) => (
-                        <li key={bIdx} className="flex items-start gap-3">
+                        <li key={bIdx} className="flex items-start gap-3 hover:translate-x-1.5 transition-transform duration-200 cursor-default">
                           <Check className="w-5 h-5 text-[#E7651A] shrink-0 mt-0.5" strokeWidth={2.5} />
                           <span className="leading-relaxed font-normal text-slate-700">{b}</span>
                         </li>
@@ -1288,7 +1319,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                       alt={perspective.rightTitle || 'Perspective Visual'}
                       width={560}
                       height={315}
-                      className="w-full max-w-[480px] h-auto object-contain select-none mb-6"
+                      className="w-full max-w-[480px] h-auto object-contain select-none mb-6 transition-transform duration-500 hover:scale-[1.03] hover:drop-shadow-lg"
                     />
                   </motion.div>
                 </div>
@@ -1328,12 +1359,12 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.6, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="bg-white p-6 rounded-2xl border border-slate-200 hover:border-slate-300 shadow-xs transition-colors"
+                className="bg-white p-6 rounded-2xl border border-slate-200 hover:border-red-300 hover:-translate-y-2 hover:shadow-xl transition-all duration-300 group cursor-default shadow-xs"
               >
-                <div className="w-8 h-8 rounded-lg bg-red-100 text-red-700 font-bold text-xs flex items-center justify-center mb-4">
+                <div className="w-8 h-8 rounded-lg bg-red-100 text-red-700 font-bold text-xs flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-red-200 group-hover:rotate-6 transition-all duration-300">
                   !
                 </div>
-                <h3 className="text-base font-bold text-[#0B2340] mb-2 leading-snug">
+                <h3 className="text-base font-bold text-[#0B2340] mb-2 leading-snug group-hover:text-red-700 transition-colors">
                   {card.title}
                 </h3>
                 <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-normal">
@@ -1374,19 +1405,19 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="border-t border-slate-200"
+            className="border-t border-slate-200 space-y-1"
           >
             {faq.items.map((item, fIdx) => (
               <details
                 key={fIdx}
-                className="group border-b border-slate-200 transition-colors cursor-pointer"
+                className="group border-b border-slate-200 transition-all cursor-pointer hover:bg-slate-50/60 px-3 sm:px-4 rounded-xl"
               >
                 <summary className="py-6 sm:py-7 list-none [&::-webkit-details-marker]:hidden flex items-center justify-between gap-6 select-none">
-                  <span className="text-lg sm:text-xl lg:text-2xl font-normal text-black tracking-tight group-hover:text-[#E7651A] transition-colors">
+                  <span className="text-lg sm:text-xl lg:text-2xl font-normal text-black tracking-tight group-hover:text-[#E7651A] group-hover:translate-x-1 transition-all duration-200">
                     {item.question}
                   </span>
                   {/* Distinct Solid Right-Triangle Indicator (Exact Reference Icon) */}
-                  <span className="shrink-0 transition-transform duration-300 group-open:rotate-90">
+                  <span className="shrink-0 transition-transform duration-300 group-open:rotate-90 group-hover:scale-125">
                     <svg
                       className="w-2.5 h-2.5 fill-black group-hover:fill-[#E7651A] transition-colors"
                       viewBox="0 0 10 10"

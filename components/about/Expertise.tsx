@@ -61,7 +61,7 @@ export default function Expertise() {
   };
 
   return (
-    <section className="py-24 relative z-10 bg-white">
+    <section className="pt-12 sm:pt-16 lg:pt-24 pb-4 sm:pb-8 lg:pb-24 relative z-10 bg-white">
       <div className="container mx-auto px-6">
         <div className="max-w-6xl mx-auto">
           <SectionHeader 
@@ -75,7 +75,7 @@ export default function Expertise() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16"
+            className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mt-8 sm:mt-12 lg:mt-16"
           >
             {expertiseData.map((item, i) => (
               <motion.div 
@@ -87,7 +87,7 @@ export default function Expertise() {
                 <div className="absolute inset-0 bg-gradient-to-br from-[#2563EB] to-[#7C3AED] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 
                 {/* Card Content Background */}
-                <div className="relative h-full bg-white rounded-[23px] p-8 flex flex-col items-start transition-transform duration-500 group-hover:-translate-y-1">
+                <div className="relative h-full bg-white rounded-[23px] p-6 sm:p-8 flex flex-col items-start transition-transform duration-500 group-hover:-translate-y-1">
                   <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-700 mb-6 group-hover:text-[#2563EB] group-hover:scale-110 transition-all duration-500">
                     <item.icon className="w-6 h-6" />
                   </div>

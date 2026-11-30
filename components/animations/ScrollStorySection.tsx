@@ -210,6 +210,7 @@ const PHASES = [
     href: '/services/engineering'
   }
 ];
+
 // const PHASES = [
 //   { 
 //     id: '01', 
@@ -401,7 +402,7 @@ export default function ScrollStorySection() {
     <section
       ref={sectionRef}
       className="relative w-full"
-      style={{ height: '400vh' }} // High height to allow plenty of scroll scrubbing
+      style={{ height: '400vh' }}
     >
       {/* Pinned Container */}
       <div
@@ -412,11 +413,11 @@ export default function ScrollStorySection() {
         <div
           ref={bgRef}
           className="absolute inset-0 w-full h-full bg-white text-[var(--ink)]"
-          style={{ transition: 'none' }} // GSAP will control this
+          style={{ transition: 'none' }}
         />
 
         {/* --- EDGE PROGRESS INDICATOR --- */}
-        <div className="absolute right-4 sm:right-10 top-1/2 -translate-y-1/2 flex flex-col items-center gap-4 z-50">
+        <div className="hidden sm:flex absolute right-4 sm:right-10 top-1/2 -translate-y-1/2 flex-col items-center gap-4 z-50">
           <div className="w-[1px] h-24 bg-current opacity-20 relative">
             <div
               ref={progressBarRef}
@@ -441,16 +442,16 @@ export default function ScrollStorySection() {
             ref={introRef}
             className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center"
           >
-            <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#E7651A] mb-6">
+            <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#E7651A] mb-3 sm:mb-6">
               [ OUR EXPERTISE ]
             </p>
-            <h2 className="display text-[clamp(3.5rem,8vw,8rem)] font-bold tracking-[-0.03em] leading-[0.95] mb-8 text-[#0B2340]">
+            <h2 className="display text-[clamp(2.5rem,7vw,8rem)] font-bold tracking-[-0.03em] leading-[0.95] mb-4 sm:mb-8 text-[#0B2340]">
               Core Services<span className="text-[#E7651A]">.</span>
             </h2>
-            <p className="text-[clamp(1.1rem,1.8vw,1.45rem)] font-medium max-w-2xl opacity-80 text-balance leading-relaxed text-[#536578]">
+            <p className="text-[clamp(0.95rem,1.8vw,1.45rem)] font-medium max-w-2xl opacity-80 text-balance leading-relaxed text-[#536578]">
               We deliver precision engineering documentation, industrial automation, test & measurement systems, and enterprise technology platforms.
             </p>
-            <p className="mt-12 text-[11px] font-bold tracking-[0.25em] uppercase text-[#0B2340]/80 font-mono">
+            <p className="mt-6 sm:mt-12 text-[10px] sm:text-[11px] font-bold tracking-[0.2em] sm:tracking-[0.25em] uppercase text-[#0B2340]/80 font-mono">
               INDUSTRIAL SYSTEMS · INTELLIGENT AUTOMATION · TECHNOLOGY · ENGINEERING
             </p>
           </div>
@@ -460,25 +461,68 @@ export default function ScrollStorySection() {
             <div
               key={phase.id}
               ref={(el) => { panelRefs.current[i] = el; }}
-              className="absolute inset-0 flex flex-col items-start justify-center opacity-0"
+              className="absolute inset-0 flex flex-col items-center justify-center opacity-0 overflow-hidden select-none"
             >
-              {/* Background Blueprint Sketch Illustration */}
-              <div className="absolute inset-y-0 right-0 w-full md:w-3/5 lg:w-1/2 flex items-center justify-end pr-6 sm:pr-14 lg:pr-24 pointer-events-none -z-10 overflow-hidden select-none">
-                {phase.watermark && (
-                  <div className="w-full h-full flex items-center justify-center lg:justify-end pr-0 lg:pr-6 pointer-events-none">
-                    <img
-                      src={phase.watermark}
-                      alt={`${phase.title} Showcase`}
-                      className="w-[90%] max-w-[680px] lg:max-w-[800px] max-h-[78vh] object-contain opacity-[0.92] mix-blend-multiply select-none pointer-events-none [mask-image:radial-gradient(ellipse_at_center,black_75%,transparent_100%)] transition-opacity duration-500"
-                      loading="lazy"
-                    />
-                  </div>
-                )}
+              {/* ── DESKTOP VIEW (>= 768px): Original Layout with Blueprint Watermark ── */}
+              <div className="hidden md:flex w-full h-full relative items-center justify-between">
+                {/* Background Blueprint Sketch Illustration */}
+                <div className="absolute inset-y-0 right-0 w-full md:w-3/5 lg:w-1/2 flex items-center justify-end pr-6 sm:pr-14 lg:pr-24 pointer-events-none -z-10 overflow-hidden select-none">
+                  {phase.watermark && (
+                    <div className="w-full h-full flex items-center justify-center lg:justify-end pr-0 lg:pr-6 pointer-events-none">
+                      <img
+                        src={phase.watermark}
+                        alt={`${phase.title} Showcase`}
+                        className="w-[90%] max-w-[680px] lg:max-w-[800px] max-h-[78vh] object-contain opacity-[0.92] mix-blend-multiply select-none pointer-events-none [mask-image:radial-gradient(ellipse_at_center,black_75%,transparent_100%)] transition-opacity duration-500"
+                        loading="lazy"
+                      />
+                    </div>
+                  )}
+                </div>
+
+                {/* Foreground Content */}
+                <div className="max-w-4xl w-full px-8 sm:px-16 lg:px-32 flex flex-col items-start text-left pt-16 sm:pt-10">
+                  <h3 className="display text-[clamp(2.5rem,6vw,5.5rem)] font-extrabold tracking-[-0.03em] leading-[0.9] text-[#0B2340]">
+                    {phase.title.endsWith('.') ? (
+                      <>
+                        {phase.title.slice(0, -1)}
+                        <span className="text-[#E7651A]">.</span>
+                      </>
+                    ) : (
+                      phase.title
+                    )}
+                  </h3>
+
+                  <div className="w-16 h-1 bg-[#E7651A] rounded-full my-6 sm:my-8" />
+
+                  <p className="font-sans text-[clamp(1rem,1.4vw,1.2rem)] font-medium leading-relaxed max-w-2xl mb-8 text-balance text-[#0B2340]">
+                    {phase.text}
+                  </p>
+
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-5 font-sans text-[clamp(0.95rem,1.2vw,1.05rem)] font-semibold mb-10 w-full text-[#0B2340]">
+                    {phase.features.map((feat, idx) => (
+                      <li key={idx} className="flex items-center gap-3.5">
+                        <div className="shrink-0 text-[#E7651A]">{feat.icon}</div>
+                        <span className="text-[#0B2340] font-bold tracking-tight">{feat.text}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {phase.link && (
+                    <Link 
+                      href={phase.href || '/services/systems'}
+                      className="mt-4 pointer-events-auto rounded-none bg-transparent hover:bg-transparent border-1.5 border-[#0B2340] hover:border-[#E7651A] px-7 py-3.5 font-sans text-[clamp(0.8rem,1vw,0.95rem)] font-extrabold uppercase tracking-[0.12em] text-[#0B2340] hover:text-[#E7651A] hover:scale-[1.01] transition-all duration-300 inline-flex items-center gap-3 group shadow-none"
+                    >
+                      <span>{phase.link}</span>
+                      <ArrowUpRight className="w-5 h-5 text-[#0B2340] group-hover:text-[#E7651A] transform translate-y-0 translate-x-0 group-hover:-translate-y-1 group-hover:translate-x-1 transition-all duration-300" />
+                    </Link>
+                  )}
+                </div>
               </div>
 
-              {/* Foreground Content */}
-              <div className="max-w-4xl w-full px-8 sm:px-16 lg:px-32 flex flex-col items-start text-left pt-16 sm:pt-10">
-                <h3 className="display text-[clamp(2.5rem,6vw,5.5rem)] font-extrabold tracking-[-0.03em] leading-[0.9] text-[#0B2340]">
+              {/* ── MOBILE VIEW (< 768px): Balanced Full-Height Layout with Bold Typography & Grand Visual ── */}
+              <div className="flex md:hidden flex-col items-start justify-center w-full max-w-xl px-6 sm:px-8 py-5 sm:py-7 pointer-events-auto select-none my-auto">
+                {/* Title with Orange Dot (Large 44px font-black) */}
+                <h3 className="text-[44px] sm:text-[50px] font-black tracking-[-0.035em] leading-[0.98] text-[#0B2340]">
                   {phase.title.endsWith('.') ? (
                     <>
                       {phase.title.slice(0, -1)}
@@ -489,28 +533,47 @@ export default function ScrollStorySection() {
                   )}
                 </h3>
 
-                <div className="w-16 h-1 bg-[#E7651A] rounded-full my-6 sm:my-8" />
-
-                <p className="font-sans text-[clamp(1rem,1.4vw,1.2rem)] font-medium leading-relaxed max-w-2xl mb-8 text-balance text-[#0B2340]">
+                {/* Subtitle / Description (Clear 15.5px-16.5px Typography) */}
+                <p className="text-[15.5px] sm:text-[16.5px] text-[#475569] font-medium leading-relaxed mt-3 mb-3 max-w-md">
                   {phase.text}
                 </p>
 
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-5 font-sans text-[clamp(0.95rem,1.2vw,1.05rem)] font-semibold mb-10 w-full text-[#0B2340]">
-                  {phase.features.map((feat, idx) => (
-                    <li key={idx} className="flex items-center gap-3.5">
-                      <div className="shrink-0 text-[#E7651A]">{feat.icon}</div>
-                      <span className="text-[#0B2340] font-bold tracking-tight">{feat.text}</span>
-                    </li>
-                  ))}
-                </ul>
+                {/* Seamless Blended Image (Increased to 225px-260px to fill vertical space comfortably) */}
+                <div className="relative w-full max-w-[390px] sm:max-w-[440px] h-[225px] sm:h-[260px] mx-auto flex items-center justify-center my-3 sm:my-4">
+                  {/* Subtle Warm Engineering Glow */}
+                  <div className="absolute inset-0 bg-gradient-to-tr from-[#E7651A]/20 via-orange-400/10 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
 
+                  {/* Main Phase Image - Seamlessly Blended */}
+                  <img
+                    src={phase.watermark}
+                    alt={phase.title}
+                    className="relative z-10 w-full h-full object-contain mix-blend-multiply opacity-[0.98] [mask-image:radial-gradient(ellipse_at_center,black_85%,transparent_100%)] select-none pointer-events-none transition-opacity duration-300"
+                    loading="eager"
+                  />
+                </div>
+
+                {/* ALL Text with their specific icons (Large 14.5px-16px font-black & 24px icons) */}
+                <div className="grid grid-cols-2 gap-x-6 gap-y-3.5 sm:gap-y-4 w-full my-3 sm:my-4">
+                  {phase.features.map((feat, idx) => (
+                    <div key={idx} className="flex items-center gap-2.5 py-0.5">
+                      <div className="w-6 h-6 text-[#E7651A] shrink-0 flex items-center justify-center [&>svg]:w-6 [&>svg]:h-6">
+                        {feat.icon}
+                      </div>
+                      <span className="text-[14.5px] sm:text-[16px] font-black text-[#0B2340] leading-snug">
+                        {feat.text}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Old UI Style Button (Proportionally Spaced & Sized) */}
                 {phase.link && (
                   <Link 
                     href={phase.href || '/services/systems'}
-                    className="mt-4 pointer-events-auto rounded-none bg-transparent hover:bg-transparent border-1.5 border-[#0B2340] hover:border-[#E7651A] px-7 py-3.5 font-sans text-[clamp(0.8rem,1vw,0.95rem)] font-extrabold uppercase tracking-[0.12em] text-[#0B2340] hover:text-[#E7651A] hover:scale-[1.01] transition-all duration-300 inline-flex items-center gap-3 group shadow-none"
+                    className="mt-4 pointer-events-auto rounded-none bg-transparent hover:bg-transparent border-1.5 border-[#0B2340] hover:border-[#E7651A] px-6 py-3 font-sans text-xs sm:text-[13px] font-extrabold uppercase tracking-[0.14em] text-[#0B2340] hover:text-[#E7651A] hover:scale-[1.01] transition-all duration-300 inline-flex items-center gap-2 group shadow-none"
                   >
                     <span>{phase.link}</span>
-                    <ArrowUpRight className="w-5 h-5 text-[#0B2340] group-hover:text-[#E7651A] transform translate-y-0 translate-x-0 group-hover:-translate-y-1 group-hover:translate-x-1 transition-all duration-300" />
+                    <ArrowUpRight className="w-4 h-4 text-[#0B2340] group-hover:text-[#E7651A] transform translate-y-0 translate-x-0 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all duration-300" />
                   </Link>
                 )}
               </div>

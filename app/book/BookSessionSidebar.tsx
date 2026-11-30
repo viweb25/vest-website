@@ -80,11 +80,16 @@ export default function BookSessionSidebar() {
               <Phone className="w-4 h-4 text-white" />
             </div>
             <div>
-              <div className="font-bold text-sm">+91-704-308-4455</div>
+              <div className="font-bold text-sm">+91-88867-11810</div>
               <div className="text-xs text-zinc-400">Mon–Sat, 9am–6pm IST</div>
             </div>
           </div>
-          <div className="flex items-center gap-3">
+          <a
+            href="https://wa.me/918886711810"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-3 hover:opacity-80 transition-opacity"
+          >
             <div className="w-10 h-10 rounded-full bg-[#25D366]/20 flex items-center justify-center shrink-0">
               <FontAwesomeIcon icon={faWhatsapp} className="w-4 h-4 text-[#25D366]" />
             </div>
@@ -92,7 +97,7 @@ export default function BookSessionSidebar() {
               <div className="font-bold text-sm">WhatsApp Us</div>
               <div className="text-xs text-zinc-400">Quick technical response</div>
             </div>
-          </div>
+          </a>
         </div>
       </div>
     </div>

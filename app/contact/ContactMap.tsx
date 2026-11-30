@@ -26,28 +26,42 @@ export default function ContactMap() {
               <div className="w-12 h-12 bg-[#E8F3FA] rounded-full flex items-center justify-center mb-6">
                 <MapPin className="w-6 h-6 text-[#1D79C5]" />
               </div>
-              <h3 className="text-xl font-black tracking-tight mb-2 uppercase text-[#0B2540]">COMPANY HQ</h3>
-              <p className="text-slate-600 font-medium mb-8 leading-relaxed">
-                123 Engineering Park, Tech Zone<br />
-                Bengaluru, Karnataka 560001<br />
-                India
-              </p>
+              
+              {/* India Office */}
+              <div className="mb-6">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#E7651A] mb-1">1. INDIA OFFICE (HQ)</h3>
+                <p className="text-slate-700 font-medium text-sm leading-relaxed">
+                  Fortune House, Srinivasa Nagar,<br />
+                  New Perungalathur, Tambaram,<br />
+                  Tamil Nadu - 600063, India.
+                </p>
+              </div>
 
-              <div className="space-y-6">
+              {/* Mexico Office */}
+              <div className="mb-6">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#E7651A] mb-1">2. MEXICO OFFICE</h3>
+                <p className="text-slate-700 font-medium text-sm leading-relaxed">
+                  Arroz #6734, Granjero,<br />
+                  Ciudad Juárez, Chihuahua 32690,<br />
+                  Mexico.
+                </p>
+              </div>
+
+              <div className="space-y-4 pt-4 border-t border-zinc-100">
                 <div className="flex items-center gap-4">
                   <Phone className="w-5 h-5 text-[#1D79C5]" />
-                  <span className="font-bold tracking-wide text-[#0B2540]">+91 704 308 4455</span>
+                  <a href="tel:+918886711810" className="font-bold tracking-wide text-[#0B2540] hover:text-[#E7651A] transition-colors">+91 88867 11810</a>
                 </div>
                 <div className="flex items-center gap-4">
                   <Mail className="w-5 h-5 text-[#1D79C5]" />
-                  <span className="font-bold tracking-wide text-[#0B2540]">info@company.com</span>
+                  <a href="mailto:admin@viwebsync.com" className="font-bold tracking-wide text-[#0B2540] hover:text-[#E7651A] transition-colors">admin@viwebsync.com</a>
                 </div>
               </div>
             </div>
 
-            <div className="mt-12">
+            <div className="mt-8">
               <a 
-                href="https://maps.google.com/?q=Bengaluru" 
+                href="https://maps.google.com/?q=Tambaram,+Chennai,+Tamil+Nadu" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3 bg-zinc-100 hover:bg-zinc-200 transition-colors rounded-full text-sm font-bold tracking-wider text-[#0B2540]"
@@ -61,7 +75,7 @@ export default function ContactMap() {
           <div className="lg:w-2/3 h-[400px] lg:h-auto bg-zinc-100 relative">
             <iframe
               title="Google Maps"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.001696423075!2d77.5912997153383!3d12.971598690855848!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1682522123456!5m2!1sen!2sin"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31112.55395250438!2d80.0886!3d12.9142!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525f0391d14695%3A0xb697b0a701df92bf!2sTambaram%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
               width="100%"
               height="100%"
               style={{ border: 0 }}

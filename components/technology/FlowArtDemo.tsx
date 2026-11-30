@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { FlowArt, FlowSection } from '@/components/ui/story-scroll';
 import { TestimonialsSection } from './TestimonialsSection';
 import {
@@ -12,15 +13,28 @@ import {
 export function FlowArtDemo() {
   return (
     <FlowArt aria-label="Présentation Flow Art">
-      <FlowSection aria-label="Qui nous sommes" style={{ backgroundColor: '#ffffffff', color: '#000' }}>
-        <p className="text-xs font-bold uppercase tracking-[0.2em]">Who we are</p>
+      <FlowSection aria-label="Who we are" style={{ backgroundColor: '#ffffffff', color: '#000' }}>
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#E7651A]">Who we are</p>
         <div>
-          <h1 className="text-[clamp(2.5rem,7vw,8rem)] font-bold leading-[0.9] uppercase tracking-tight w-full">
-            Engineering Excellence
+          <h1 className="text-[clamp(2.5rem,6.5vw,7.5rem)] font-extrabold leading-[0.95] uppercase tracking-tight w-full text-[#0B2340]">
+            Engineering & Technology Excellence
           </h1>
         </div>
-        <p className="mt-auto max-w-[50ch] text-[clamp(1rem,2.5vw,2rem)] font-normal leading-relaxed">
-          We bridge the gap between complex engineering and intuitive technology. Delivering industrial solutions built for modern enterprises.
+        {/* Mobile-Only Visual Image (Not shown on desktop) */}
+        <div className="block md:hidden my-1 sm:my-2 w-full">
+          <div className="relative w-full aspect-[3/2] max-w-[440px] mx-auto overflow-hidden">
+            <Image
+              src="/AI-Powered Digital Development Hub.png"
+              alt="AI-Powered Digital Development Hub"
+              fill
+              className="object-contain"
+              sizes="(max-width: 768px) 100vw, 440px"
+              priority
+            />
+          </div>
+        </div>
+        <p className="mt-1 sm:mt-2 md:mt-auto max-w-[65ch] text-[clamp(1rem,1.75vw,1.4rem)] font-normal leading-relaxed text-slate-700">
+          We are a technology and engineering solutions company helping businesses transform ideas into reliable, scalable and innovative solutions. From software development and digital experiences to industrial engineering, automation, cloud and AI, we combine technical expertise with practical innovation to build solutions that drive business growth and digital transformation.
         </p>
       </FlowSection>
 

@@ -75,11 +75,11 @@ export default function ContactCards() {
             <div className="flex-1">
               <div className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">Phone</div>
               <div className="text-[#0B2540] font-black text-lg mb-3 flex items-center gap-2">
-                +91 704 308 4455
-                <CopyButton text="+917043084455" label="phone number" />
+                +91 88867 11810
+                <CopyButton text="+918886711810" label="phone number" />
               </div>
               <div className="flex items-center gap-4">
-                <a href="tel:+917043084455" className="text-xs font-bold text-slate-500 hover:text-[#0B2540] transition-colors">CALL US →</a>
+                <a href="tel:+918886711810" className="text-xs font-bold text-slate-500 hover:text-[#0B2540] transition-colors">CALL US →</a>
               </div>
             </div>
           </div>
@@ -94,11 +94,11 @@ export default function ContactCards() {
             <div className="flex-1">
               <div className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">Email</div>
               <div className="text-[#0B2540] font-black text-lg mb-3 break-all flex items-center gap-2">
-                info@company.com
-                <CopyButton text="info@company.com" label="email address" />
+                admin@viwebsync.com
+                <CopyButton text="admin@viwebsync.com" label="email address" />
               </div>
               <div className="flex items-center gap-4">
-                <a href="mailto:info@company.com" className="text-xs font-bold text-slate-500 hover:text-[#0B2540] transition-colors">SEND EMAIL →</a>
+                <a href="mailto:admin@viwebsync.com" className="text-xs font-bold text-slate-500 hover:text-[#0B2540] transition-colors">SEND EMAIL →</a>
               </div>
             </div>
           </div>
@@ -116,10 +116,10 @@ export default function ContactCards() {
               <div className="text-[#0B2540] font-black text-lg mb-1">Chat with us instantly</div>
               <p className="text-xs text-slate-500 mb-4">Quick technical response</p>
               <a 
-                href="https://wa.me/917043084455" 
+                href="https://wa.me/918886711810" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-xs font-bold text-[#25D366] hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 text-xs font-bold text-[#25D366] hover:text-[#1eb857] transition-colors"
               >
                 CHAT ON WHATSAPP →
               </a>
@@ -133,14 +133,26 @@ export default function ContactCards() {
             <div className="w-12 h-12 rounded-full bg-[#FFF0E5] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
               <MapPin className="w-5 h-5 text-[#E7651A]" />
             </div>
-            <div className="flex-1">
-              <div className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">Location</div>
-              <div className="text-[#0B2540] font-black text-lg mb-2 flex items-center justify-between gap-2">
-                Company HQ
-                <CopyButton text="123 Engineering Park, Tech Zone, Bengaluru, Karnataka 560001, India" label="address" />
+            <div className="flex-1 space-y-4">
+              <div>
+                <div className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">1. India Office (HQ)</div>
+                <div className="text-[#0B2540] font-black text-base mb-1 flex items-center justify-between gap-2">
+                  Tambaram, Tamil Nadu
+                  <CopyButton text="Fortune House, Srinivasa Nagar, New Perungalathur, Tambaram, Tamil Nadu - 600063, India." label="India address" />
+                </div>
+                <p className="text-sm text-slate-500 font-medium">Fortune House, Srinivasa Nagar, New Perungalathur, Tambaram, Tamil Nadu - 600063, India.</p>
               </div>
-              <p className="text-sm text-slate-500 font-medium mb-3">123 Engineering Park, Tech Zone<br/>Bengaluru, Karnataka 560001, India</p>
-              <div className="flex items-center gap-4">
+
+              <div className="pt-3 border-t border-zinc-100">
+                <div className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">2. Mexico Office</div>
+                <div className="text-[#0B2540] font-black text-base mb-1 flex items-center justify-between gap-2">
+                  Ciudad Juárez, Mexico
+                  <CopyButton text="Arroz #6734, Granjero, Ciudad Juárez, Chihuahua 32690, Mexico." label="Mexico address" />
+                </div>
+                <p className="text-sm text-slate-500 font-medium">Arroz #6734, Granjero, Ciudad Juárez, Chihuahua 32690, Mexico.</p>
+              </div>
+
+              <div className="flex items-center gap-4 pt-1">
                 <span className="text-xs font-bold text-[#E7651A] group-hover:text-[#d9590b] transition-colors">VIEW ON MAP →</span>
               </div>
             </div>

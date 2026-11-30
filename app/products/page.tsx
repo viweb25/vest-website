@@ -1,10 +1,12 @@
 "use client"
 
 import React from 'react'
-import { Search, ChevronDown, X, Bookmark } from 'lucide-react'
+import { Search, ChevronDown, X, Bookmark, Plus, Cpu, Code } from 'lucide-react'
 import Link from 'next/link'
 import Navbar from '@/components/site/Navbar'
 import Footer from '@/components/site/Footer'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { cn } from '@/lib/utils'
 
 const productsData = [
   {
@@ -17,7 +19,7 @@ const productsData = [
     liveLink: "/products/compactdaq",
     tags: ["Hardware", "Modular DAQ", "LabVIEW"],
     imageMock: (
-      <img src="/CompactDAQ Modular Data Acquisition.png" alt="CompactDAQ" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+      <img src="/NI CompactDAQ and LabVIEW Studio Setup.png" alt="CompactDAQ" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
     )
   },
   {
@@ -30,7 +32,7 @@ const productsData = [
     liveLink: "/products/compactrio",
     tags: ["Hardware", "Embedded RT & FPGA", "LabVIEW"],
     imageMock: (
-      <img src="/Industrial LabVIEW CompactRIO Dashboard.png" alt="CompactRIO" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+      <img src="/NI CompactRIO LabVIEW Control System.png" alt="CompactRIO" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
     )
   },
   {
@@ -43,7 +45,7 @@ const productsData = [
     liveLink: "/products/pxi",
     tags: ["Hardware", "High-Speed Test", "LabVIEW"],
     imageMock: (
-      <img src="/PXI Instrument on Reflective Metallic Table.png" alt="PXI" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+      <img src="/PXI Test System with LabVIEW Dashboard.png" alt="PXI" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
     )
   },
   {
@@ -67,7 +69,7 @@ const productsData = [
     makerAvatar: "/images/logo.png", // Or a default avatar
     featured: true,
     liveLink: "#",
-    tags: ["Enterprise", "SaaS"],
+    tags: ["Software", "Enterprise", "SaaS"],
     imageMock: (
       <img src="/erp.png" alt="VEST ERP" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
     )
@@ -79,7 +81,7 @@ const productsData = [
     makerAvatar: "/images/logo.png",
     featured: true,
     liveLink: "#",
-    tags: ["Mobile", "Management"],
+    tags: ["Software", "Mobile", "Management"],
     imageMock: (
       <img src="/repair.png" alt="RepairSync" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
     )
@@ -91,7 +93,7 @@ const productsData = [
     makerAvatar: "/images/logo.png",
     featured: false,
     liveLink: "#",
-    tags: ["Social Media", "Automation"],
+    tags: ["Software", "Social Media", "Automation"],
     imageMock: (
       <img src="/n8n.png" alt="N*N Auto Posting" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
     )
@@ -112,23 +114,60 @@ const productsData = [
 
 export default function ProductsPage() {
   const [search, setSearch] = React.useState("");
-  const [activeTag, setActiveTag] = React.useState<string | null>(null);
-  const [isTagsOpen, setIsTagsOpen] = React.useState(false);
+  const [selectedCategory, setSelectedCategory] = React.useState<'All' | 'Hardware' | 'Software'>('All');
+  const [filterOpen, setFilterOpen] = React.useState(false);
   const [bookmarks, setBookmarks] = React.useState<Set<string>>(new Set());
 
-  const allTags = React.useMemo(() => Array.from(new Set(productsData.flatMap(p => p.tags))), []);
+  // Deep link support from query param (e.g. /products?filter=hardware)
+  React.useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const filter = params.get('filter');
+      if (filter) {
+        const lower = filter.toLowerCase();
+        if (lower === 'hardware') setSelectedCategory('Hardware');
+        else if (lower === 'software') setSelectedCategory('Software');
+      }
+    }
+  }, []);
+
+  const hardwareCount = React.useMemo(
+    () => productsData.filter((p) => p.tags.includes('Hardware')).length,
+    []
+  );
+  const softwareCount = React.useMemo(
+    () => productsData.filter((p) => p.tags.includes('Software')).length,
+    []
+  );
 
   const filteredProducts = React.useMemo(() => {
-    return productsData.filter(p => {
-      const matchesSearch = p.title.toLowerCase().includes(search.toLowerCase()) || p.maker.toLowerCase().includes(search.toLowerCase());
-      const matchesTag = activeTag ? p.tags.includes(activeTag) : true;
-      return matchesSearch && matchesTag;
+    return productsData.filter((p) => {
+      // 1. Search text match
+      const q = search.toLowerCase().trim();
+      const matchesSearch =
+        !q ||
+        p.title.toLowerCase().includes(q) ||
+        p.maker.toLowerCase().includes(q) ||
+        ('subtitle' in p && typeof p.subtitle === 'string' && p.subtitle.toLowerCase().includes(q)) ||
+        p.tags.some((t) => t.toLowerCase().includes(q));
+
+      if (!matchesSearch) return false;
+
+      // 2. Hardware / Software filter match
+      if (selectedCategory === 'Hardware') {
+        return p.tags.includes('Hardware');
+      }
+      if (selectedCategory === 'Software') {
+        return p.tags.includes('Software');
+      }
+
+      return true;
     });
-  }, [search, activeTag]);
+  }, [search, selectedCategory]);
 
   const toggleBookmark = (e: React.MouseEvent, id: string) => {
     e.stopPropagation();
-    setBookmarks(prev => {
+    setBookmarks((prev) => {
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
       else next.add(id);
@@ -138,7 +177,7 @@ export default function ProductsPage() {
 
   const resetFilters = () => {
     setSearch("");
-    setActiveTag(null);
+    setSelectedCategory('All');
   };
 
   return (
@@ -147,38 +186,154 @@ export default function ProductsPage() {
 
       <main className="container mx-auto px-6 py-24 md:py-32">
         {/* Header */}
-        <h1 className="text-5xl md:text-7xl font-semibold tracking-tight mb-12">
+        <h1 className="text-5xl md:text-7xl font-semibold tracking-tight mb-8 sm:mb-10">
           Browse all products
         </h1>
 
-        {/* Filters Row */}
-        <div className="flex flex-col md:flex-row md:items-center gap-4 mb-12 flex-wrap">
-          {/* Search */}
-          <div className="relative group">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-slate-900 transition-colors duration-300" />
+        {/* Unified Search & Filter Pill (Matching Reference Image) */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-12">
+          {/* Pill Container with Search Icon on Left and + Button on Right */}
+          <div className="relative flex items-center w-full max-w-[420px] h-12 bg-[#f1f3f5] rounded-full pl-4 pr-1.5 border border-slate-200/50 shadow-sm transition-all focus-within:ring-2 focus-within:ring-[#0B2340]/15 focus-within:bg-white focus-within:border-slate-300">
+            {/* Search Icon */}
+            <Search className="w-4 h-4 text-slate-700 shrink-0 mr-2" strokeWidth={2.4} />
+
+            {/* Input Field */}
             <input
               type="text"
               placeholder="Search products..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white w-full md:w-64 focus:md:w-72 transition-all duration-150 ease-out shadow-sm hover:shadow-md"
+              className="w-full bg-transparent border-none outline-none text-sm text-slate-900 placeholder:text-slate-400 font-normal pr-2"
             />
+
+            {/* Active Category Badge Inside Input (If Filtered) */}
+            {selectedCategory !== 'All' && (
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white text-xs font-bold text-[#0B2340] border border-slate-200 shadow-xs shrink-0 mr-1.5 animate-in fade-in zoom-in-95">
+                {selectedCategory === 'Hardware' ? (
+                  <Cpu className="size-3.5 text-amber-500 shrink-0" />
+                ) : (
+                  <Code className="size-3.5 text-emerald-500 shrink-0" />
+                )}
+                <span>{selectedCategory}</span>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedCategory('All');
+                  }}
+                  className="w-4 h-4 rounded-full flex items-center justify-center hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition-colors ml-0.5"
+                  aria-label="Clear category filter"
+                >
+                  <X className="size-3" />
+                </button>
+              </div>
+            )}
+
+            {/* Right + Button with Dropdown (Only Hardware & Software) */}
+            <Popover open={filterOpen} onOpenChange={setFilterOpen}>
+              <PopoverTrigger asChild>
+                <button
+                  type="button"
+                  aria-label="Filter products"
+                  className={cn(
+                    "w-9 h-9 rounded-full bg-white hover:bg-slate-50 text-slate-900 flex items-center justify-center shadow-sm border border-slate-200/80 transition-all hover:scale-105 active:scale-95 shrink-0",
+                    selectedCategory !== 'All' && "ring-2 ring-[#0B2340] bg-slate-50"
+                  )}
+                >
+                  <Plus className={cn("w-4 h-4 text-slate-800 transition-transform duration-200 stroke-[2.4]", filterOpen && "rotate-45")} />
+                </button>
+              </PopoverTrigger>
+              <PopoverContent align="end" sideOffset={8} className="w-[190px] p-2 bg-white rounded-2xl shadow-xl border border-slate-200">
+                <div className="flex flex-col gap-1.5">
+                  <div className="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    Filter by
+                  </div>
+
+                  {/* Hardware Option */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedCategory((prev) => (prev === 'Hardware' ? 'All' : 'Hardware'));
+                      setFilterOpen(false);
+                    }}
+                    className={cn(
+                      "w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer",
+                      selectedCategory === 'Hardware'
+                        ? "bg-[#0B2340] text-white shadow-sm font-bold"
+                        : "text-slate-700 hover:bg-slate-100 hover:text-slate-900"
+                    )}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <Cpu className={cn("size-4", selectedCategory === 'Hardware' ? "text-amber-400" : "text-amber-500")} />
+                      <span>Hardware</span>
+                    </div>
+                    <span className={cn("text-[11px] font-bold", selectedCategory === 'Hardware' ? "text-white/80" : "text-slate-400")}>
+                      ({hardwareCount})
+                    </span>
+                  </button>
+
+                  {/* Software Option */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedCategory((prev) => (prev === 'Software' ? 'All' : 'Software'));
+                      setFilterOpen(false);
+                    }}
+                    className={cn(
+                      "w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer",
+                      selectedCategory === 'Software'
+                        ? "bg-[#0B2340] text-white shadow-sm font-bold"
+                        : "text-slate-700 hover:bg-slate-100 hover:text-slate-900"
+                    )}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <Code className={cn("size-4", selectedCategory === 'Software' ? "text-emerald-400" : "text-emerald-500")} />
+                      <span>Software</span>
+                    </div>
+                    <span className={cn("text-[11px] font-bold", selectedCategory === 'Software' ? "text-white/80" : "text-slate-400")}>
+                      ({softwareCount})
+                    </span>
+                  </button>
+
+                  {/* Show All / Reset if filtered */}
+                  {selectedCategory !== 'All' && (
+                    <>
+                      <div className="h-px bg-slate-100 my-0.5" />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedCategory('All');
+                          setFilterOpen(false);
+                        }}
+                        className="w-full flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-rose-600 hover:bg-rose-50 transition-colors"
+                      >
+                        <X className="size-3" />
+                        <span>Show all</span>
+                      </button>
+                    </>
+                  )}
+                </div>
+              </PopoverContent>
+            </Popover>
           </div>
 
+          {/* Results Count & Reset Button */}
+          <div className="flex items-center gap-3">
+            <span className="text-xs text-slate-500 font-medium">
+              Showing <strong className="text-slate-900 font-bold">{filteredProducts.length}</strong> of {productsData.length} products
+            </span>
 
-
-          <div className="flex-1"></div>
-
-          {/* Reset Filters */}
-          {(search || activeTag) && (
-            <button
-              onClick={resetFilters}
-              className="flex items-center gap-2 px-4 py-2 bg-rose-50 border border-rose-100 rounded-full text-sm font-medium hover:bg-rose-100 hover:-translate-y-0.5 hover:shadow-md active:scale-95 transition-all duration-300 ease-out text-rose-500 hover:text-rose-600 animate-in fade-in zoom-in duration-200"
-            >
-              <X className="w-4 h-4" />
-              Reset filters
-            </button>
-          )}
+            {(search || selectedCategory !== 'All') && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-rose-50 border border-rose-200/80 rounded-full text-xs font-semibold hover:bg-rose-100 transition-all text-rose-600 shadow-2xs"
+              >
+                <X className="w-3.5 h-3.5" />
+                <span>Reset</span>
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Products Grid */}
@@ -197,17 +352,15 @@ export default function ProductsPage() {
                   <div className="absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-[#168a9f] z-10 opacity-30 group-hover:opacity-100 transition-opacity" />
                   <div className="absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-[#168a9f] z-10 opacity-30 group-hover:opacity-100 transition-opacity" />
 
+                  {/* Category Badge on Card */}
+                  <div className="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase text-[#0B2340] shadow-sm z-20 border border-slate-200/70">
+                    {product.tags.includes('Hardware') ? 'Hardware' : 'Software'}
+                  </div>
+
                   {/* Render the custom CSS mock instead of an image */}
                   <div className="absolute inset-0">
                     {product.imageMock}
                   </div>
-
-                  {/* Featured Badge */}
-                  {/* {product.featured && (
-                    <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-full text-xs font-semibold tracking-wide text-slate-900 shadow-sm z-20">
-                      Featured
-                    </div>
-                  )} */}
 
                   {/* Bookmark Icon */}
                   <button

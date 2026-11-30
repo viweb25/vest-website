@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState, useRef } from 'react';
-import { Menu, X, Globe, Code, Smartphone, Cpu, TrendingUp, ChevronDown, HardHat, Layers, FileText, Database, User, ArrowUpRight } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { Menu, X, Globe, Code, Smartphone, Cpu, TrendingUp, ChevronDown, HardHat, Layers, FileText, Database, User, ArrowUpRight, Phone, Mail } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
@@ -12,7 +13,7 @@ import { UserProfileDropdown } from '@/components/site/UserProfileDropdown';
 import { useAuth } from '@/providers/AuthProvider';
 
 const LINKS = [
-  { id: 'engineering', label: 'Engineering', href: '/services/engineering' },
+  // { id: 'engineering', label: 'Engineering', href: '/services/engineering' },
   { id: 'systems', label: 'Systems', href: '/services/systems' },
   { id: 'technology', label: 'Technology', href: '/services/technology' },
   { id: 'products', label: 'Products', href: '/products' },
@@ -80,14 +81,28 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('home');
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [mobileProfileOpen, setMobileProfileOpen] = useState(false);
+  const [expandedMobileMenu, setExpandedMobileMenu] = useState<string | null>(null);
   const isHoveredRef = useRef(false);
   const isOpenRef = useRef(open);
   const { user, isAuthenticated, logout } = useAuth();
 
   useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
     isOpenRef.current = open;
+    if (open) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, [open]);
 
   useEffect(() => {
@@ -137,26 +152,86 @@ export default function Navbar() {
         window.dispatchEvent(new Event('scroll'));
       }}
       className={cn(
-        'fixed top-0 inset-x-0 z-50 transition-all duration-500',
-        scrolled ? 'py-1' : 'py-2',
+        'fixed top-0 inset-x-0 z-50 transition-all duration-300',
         !isVisible && !open ? '-translate-y-full opacity-0' : 'translate-y-0 opacity-100'
       )}
     >
-      <nav
+      {/* Top Utility Bar (Desktop Only) */}
+      <div
         className={cn(
-          'mx-auto flex items-center justify-between px-4 sm:px-6 transition-all duration-200 rounded-full',
-          scrolled
-            ? 'max-w-[1300px] glass-strong py-1.5 border border-black/5 dark:border-white/5'
-            : 'max-w-[1300px] bg-transparent py-1'
+          'hidden md:block w-full bg-[#071727] text-slate-300 border-b border-white/10 transition-all duration-300 overflow-hidden',
+          scrolled ? 'max-h-0 opacity-0 py-0 border-transparent pointer-events-none' : 'max-h-10 opacity-100 py-1.5'
         )}
       >
+        <div className="mx-auto max-w-[1300px] px-6 sm:px-8 flex items-center justify-between text-[11.5px] font-medium tracking-wide">
+          {/* Left: Contact Info */}
+          <div className="flex items-center gap-6">
+            <a
+              href="tel:+918886711810"
+              className="flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors group"
+            >
+              <Phone className="size-3 text-[#E7651A] group-hover:scale-110 transition-transform" />
+              <span>+91-88867-11810</span>
+            </a>
+            <span className="w-px h-3 bg-white/20" />
+            <a
+              href="mailto:admin@viwebsync.com"
+              className="flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors group"
+            >
+              <Mail className="size-3 text-[#E7651A] group-hover:scale-110 transition-transform" />
+              <span>admin@viwebsync.com</span>
+            </a>
+          </div>
+
+          {/* Right: Operational Status & Track Repair */}
+          <div className="flex items-center gap-5">
+            <div className="flex items-center gap-2 text-slate-300">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span className="text-emerald-400 font-semibold">Open</span>
+              <span className="text-slate-400 font-normal">• 2h 54m left</span>
+            </div>
+            <span className="w-px h-3 bg-white/20" />
+            <Link
+              href="/contact"
+              prefetch={true}
+              className="text-[#38BDF8] hover:text-[#7dd3fc] transition-colors font-semibold flex items-center gap-1 group"
+            >
+              <span>Track Repair</span>
+              <span className="transition-transform group-hover:translate-x-0.5">→</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      <div className={cn('w-full transition-all duration-300', scrolled ? 'py-1' : 'py-2')}>
+        <nav
+          className={cn(
+            'mx-2.5 sm:mx-6 md:mx-auto flex items-center justify-between px-3.5 sm:px-6 transition-all duration-300',
+            scrolled
+              ? 'max-w-[1300px] glass-strong py-2 md:py-1.5 border border-slate-200/80 rounded-2xl md:rounded-full shadow-md'
+              : 'max-w-[1300px] bg-white/98 md:bg-transparent backdrop-blur-xl md:backdrop-blur-none border border-slate-200/90 md:border-transparent py-2.5 md:py-1 rounded-2xl md:rounded-full shadow-sm md:shadow-none'
+          )}
+        >
         {/* Brand Logo */}
         <Link
           href="/"
           prefetch={true}
-          className="flex items-center gap-2 transition-opacity hover:opacity-85"
+          className="flex items-center gap-2.5 sm:gap-3 transition-opacity hover:opacity-85 select-none shrink-0"
         >
-          <Image src="/images/logo.png" alt="Logo" width={120} height={40} className="h-8 sm:h-9 lg:h-10 w-auto object-contain" priority />
+          <Image
+            src="/images/logo.png"
+            alt="VEST Logo"
+            width={44}
+            height={44}
+            className="h-8.5 w-8.5 sm:h-9 sm:w-9 lg:h-10 lg:w-10 object-contain rounded-lg shadow-sm"
+            priority
+          />
+          <span className="font-black text-[21px] sm:text-2xl tracking-tight text-[#0B2340]">
+            vest
+          </span>
         </Link>
 
         {/* Desktop Navigation Links */}
@@ -243,7 +318,7 @@ export default function Navbar() {
         </ul>
 
         {/* Desktop Actions */}
-        <div className="hidden md:flex items-center gap-3 ml-2 lg:ml-4">
+        <div className="hidden lg:flex items-center gap-3 ml-2 lg:ml-4">
           <Link
             href="/pricing"
             prefetch={true}
@@ -270,137 +345,342 @@ export default function Navbar() {
           )}
         </div>
 
-        {/* Mobile Hamburger Toggle */}
-        <button
-          className="md:hidden text-[var(--ink)] p-2"
-          onClick={() => setOpen((o) => !o)}
-          aria-label="Toggle menu"
-        >
-          {open ? <X size={26} strokeWidth={2.5} /> : <Menu size={26} strokeWidth={2.5} />}
-        </button>
-      </nav>
+        {/* Mobile Right Actions: Profile + Bold Orange Hamburger Button */}
+        <div className="flex items-center gap-2 lg:hidden">
+          {isAuthenticated && user && (
+            <button
+              type="button"
+              onClick={() => setMobileProfileOpen(true)}
+              className="w-9 h-9 rounded-xl bg-[#0B2340] text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-sm"
+              title="Profile"
+            >
+              {(user.name || user.email).slice(0, 2).toUpperCase()}
+            </button>
+          )}
 
-      {/* Mobile Menu Dropdown */}
-      {open && (
-        <div className="md:hidden mx-4 mt-2 glass-strong rounded-2xl p-4 animate-in fade-in slide-in-from-top-4 duration-200">
-          <ul className="flex flex-col gap-1.5">
-            {LINKS.map((l) => (
-              <li key={l.id} className="w-full">
-                {l.id === 'technology' || l.id === 'systems' ? (
-                  <div className="flex flex-col">
-                    <Link
-                      href={l.href!}
-                      prefetch={true}
-                      onClick={() => setOpen(false)}
-                      className={cn(
-                        'block w-full text-left py-3 px-4 rounded-xl text-base font-semibold text-[var(--ink-soft)] hover:bg-[var(--accent-soft)] hover:text-[var(--ink)] transition-colors',
-                        active === l.id && 'bg-[var(--accent-soft)] text-[var(--ink)] font-bold'
-                      )}
-                    >
-                      {l.label}
-                    </Link>
-                    <div className="pl-4 mt-1 flex flex-col gap-1 border-l-2 border-black/5 dark:border-white/5 ml-6">
-                      {(l.id === 'technology' ? TECH_ITEMS : SYSTEMS_ITEMS).map((item, idx) => (
+          <button
+            className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#E7651A] hover:bg-[#d45511] active:scale-95 text-white flex items-center justify-center transition-all shadow-md shadow-[#E7651A]/25"
+            onClick={() => setOpen((o) => !o)}
+            aria-label="Toggle menu"
+          >
+            {open ? (
+              <X size={22} strokeWidth={2.8} className="text-white" />
+            ) : (
+              <Menu size={22} strokeWidth={2.8} className="text-white" />
+            )}
+          </button>
+        </div>
+      </nav>
+      </div>
+
+      {/* Mobile Drawer Overlay & Slide-in Panel (Portaled to document.body so it escapes header transforms) */}
+      {mounted && open && typeof document !== 'undefined'
+        ? createPortal(
+            <div className="fixed inset-0 z-[99999] lg:hidden">
+              {/* Backdrop */}
+              <div
+                className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300 animate-in fade-in"
+                onClick={() => setOpen(false)}
+                aria-hidden="true"
+              />
+
+              {/* Drawer Panel */}
+              <div className="fixed top-0 right-0 bottom-0 w-[85%] max-w-[340px] bg-white z-[100000] shadow-2xl overflow-y-auto animate-in slide-in-from-right duration-300">
+                <div className="min-h-full p-6 sm:p-7 flex flex-col justify-between">
+                  {/* Top Area: Logo + Close button */}
+                  <div>
+                    <div className="flex items-center justify-between pb-6 mb-2">
+                      <Link
+                        href="/"
+                        prefetch={true}
+                        onClick={() => setOpen(false)}
+                        className="flex items-center gap-2 select-none"
+                      >
+                        <Image
+                          src="/images/logo.png"
+                          alt="VEST Logo"
+                          width={32}
+                          height={32}
+                          className="h-7 w-7 object-contain rounded"
+                        />
+                        <span className="font-black text-xl tracking-tight text-[#0B2340]">
+                          vest
+                        </span>
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => setOpen(false)}
+                        className="p-1.5 -mr-1.5 text-neutral-800 hover:text-black transition-colors rounded-lg active:scale-95"
+                        aria-label="Close menu"
+                      >
+                        <X size={26} strokeWidth={1.8} />
+                      </button>
+                    </div>
+
+                    {/* Main Nav Links (Matching screenshot design) */}
+                    <nav className="flex flex-col space-y-4 pt-2">
+                      {/* Home */}
+                      <div>
                         <Link
-                          key={idx}
-                          href={item.href}
+                          href="/"
                           prefetch={true}
                           onClick={() => setOpen(false)}
-                          className="py-2 text-sm font-medium text-[var(--ink-soft)] hover:text-[var(--ink)]"
+                          className={cn(
+                            "block text-[16px] font-extrabold uppercase tracking-tight transition-colors",
+                            active === 'home' ? "text-[#E7651A]" : "text-neutral-900 hover:text-[#E7651A]"
+                          )}
                         >
-                          {item.title}
+                          HOME
                         </Link>
-                      ))}
+                      </div>
+
+                      {/* Dynamic Links */}
+                      {LINKS.map((l) => {
+                        const hasDropdown = l.id === 'technology' || l.id === 'systems';
+                        const dropdownItems = l.id === 'technology' ? TECH_ITEMS : SYSTEMS_ITEMS;
+                        const isExpanded = expandedMobileMenu === l.id;
+
+                        if (hasDropdown) {
+                          return (
+                            <div key={l.id} className="flex flex-col">
+                              <div className="flex items-center justify-between w-full">
+                                <Link
+                                  href={l.href || '#'}
+                                  prefetch={true}
+                                  onClick={() => setOpen(false)}
+                                  className={cn(
+                                    "text-[16px] font-extrabold uppercase tracking-tight transition-colors",
+                                    active === l.id ? "text-[#E7651A]" : "text-neutral-900 hover:text-[#E7651A]"
+                                  )}
+                                >
+                                  {l.label}
+                                </Link>
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setExpandedMobileMenu(isExpanded ? null : l.id);
+                                  }}
+                                  className="p-2 -mr-2 text-neutral-900 hover:text-[#E7651A] transition-colors flex items-center justify-center"
+                                  aria-label={`Toggle ${l.label} submenu`}
+                                >
+                                  <svg
+                                    className={cn(
+                                      "w-2.5 h-2.5 transition-transform duration-200 fill-current",
+                                      isExpanded ? "rotate-90 text-[#E7651A]" : "text-neutral-900"
+                                    )}
+                                    viewBox="0 0 24 24"
+                                  >
+                                    <path d="M8 5v14l11-7z" />
+                                  </svg>
+                                </button>
+                              </div>
+
+                              {/* Accordion Submenu */}
+                              {isExpanded && (
+                                <div className="pl-3 py-1 flex flex-col gap-2 border-l-2 border-[#E7651A]/40 my-1.5 animate-in fade-in slide-in-from-top-1 duration-150">
+                                  {dropdownItems.map((item, idx) => (
+                                    <Link
+                                      key={idx}
+                                      href={item.href}
+                                      prefetch={true}
+                                      onClick={() => setOpen(false)}
+                                      className="text-[13.5px] font-semibold text-neutral-600 hover:text-[#E7651A] transition-colors py-1 flex items-center gap-2"
+                                    >
+                                      <span className="w-1.5 h-1.5 rounded-full bg-neutral-300 shrink-0" />
+                                      <span>{item.title}</span>
+                                    </Link>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          );
+                        }
+
+                        return (
+                          <div key={l.id}>
+                            {l.href ? (
+                              <Link
+                                href={l.href}
+                                prefetch={true}
+                                onClick={() => setOpen(false)}
+                                className={cn(
+                                  "block text-[16px] font-extrabold uppercase tracking-tight transition-colors",
+                                  active === l.id ? "text-[#E7651A]" : "text-neutral-900 hover:text-[#E7651A]"
+                                )}
+                              >
+                                {l.label}
+                              </Link>
+                            ) : (
+                              <button
+                                onClick={() => go(l.id)}
+                                className={cn(
+                                  "block text-left text-[16px] font-extrabold uppercase tracking-tight transition-colors",
+                                  active === l.id ? "text-[#E7651A]" : "text-neutral-900 hover:text-[#E7651A]"
+                                )}
+                              >
+                                {l.label}
+                              </button>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </nav>
+
+                    {/* Thin Divider Line */}
+                    <div className="w-full h-px bg-neutral-200 my-6" />
+
+                    {/* CONTACTS Section */}
+                    <div>
+                      <p className="text-[11px] font-bold text-neutral-400 uppercase tracking-widest mb-2">
+                        CONTACTS
+                      </p>
+                      <a
+                        href="tel:+918886711810"
+                        className="block text-[16px] font-bold text-neutral-900 hover:text-[#E7651A] transition-colors mb-1.5"
+                      >
+                        +91 88867 11810
+                      </a>
+                      <a
+                        href="mailto:admin@viwebsync.com"
+                        className="inline-block text-[14px] font-medium text-neutral-900 underline underline-offset-4 hover:text-[#E7651A] transition-colors mb-6"
+                      >
+                        admin@viwebsync.com
+                      </a>
+                    </div>
+
+                    {/* FOLLOW US Section */}
+                    <div>
+                      <p className="text-[11px] font-bold text-neutral-400 uppercase tracking-widest mb-3">
+                        FOLLOW US:
+                      </p>
+                      <div className="flex items-center gap-5 text-neutral-900">
+                        {/* LinkedIn */}
+                        <a
+                          href="https://linkedin.com"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="LinkedIn"
+                          className="text-neutral-900 hover:text-[#E7651A] transition-colors"
+                        >
+                          <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                          </svg>
+                        </a>
+                        {/* Instagram */}
+                        <a
+                          href="https://instagram.com"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Instagram"
+                          className="text-neutral-900 hover:text-[#E7651A] transition-colors"
+                        >
+                          <svg
+                            className="w-5 h-5 fill-none stroke-current stroke-2"
+                            viewBox="0 0 24 24"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                          </svg>
+                        </a>
+                        {/* Facebook */}
+                        <a
+                          href="https://facebook.com"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Facebook"
+                          className="text-neutral-900 hover:text-[#E7651A] transition-colors"
+                        >
+                          <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                            <path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.688 5H18V0h-3.808C10.597 0 9 1.583 9 4.615V8z" />
+                          </svg>
+                        </a>
+                        {/* X (Twitter) */}
+                        <a
+                          href="https://x.com"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="X (Twitter)"
+                          className="text-neutral-900 hover:text-[#E7651A] transition-colors"
+                        >
+                          <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                          </svg>
+                        </a>
+                        {/* YouTube */}
+                        <a
+                          href="https://youtube.com"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="YouTube"
+                          className="text-neutral-900 hover:text-[#E7651A] transition-colors"
+                        >
+                          <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                          </svg>
+                        </a>
+                      </div>
                     </div>
                   </div>
-                ) : l.href ? (
-                  <Link
-                    href={l.href}
-                    prefetch={true}
-                    onClick={() => setOpen(false)}
-                    className={cn(
-                      'block w-full text-left py-3 px-4 rounded-xl text-base font-semibold text-[var(--ink-soft)] hover:bg-[var(--accent-soft)] hover:text-[var(--ink)] transition-colors',
-                      active === l.id && 'bg-[var(--accent-soft)] text-[var(--ink)] font-bold'
-                    )}
-                  >
-                    {l.label}
-                  </Link>
-                ) : (
-                  <button
-                    onClick={() => go(l.id)}
-                    className={cn(
-                      'w-full text-left py-3 px-4 rounded-xl text-base font-semibold text-[var(--ink-soft)] hover:bg-[var(--accent-soft)] hover:text-[var(--ink)] transition-colors',
-                      active === l.id && 'bg-[var(--accent-soft)] text-[var(--ink)] font-bold'
-                    )}
-                  >
-                    {l.label}
-                  </button>
-                )}
-              </li>
-            ))}
-            <li>
-              <div className="mt-2 flex items-center justify-between px-4 py-2">
-              </div>
-            </li>
-            <li>
-              {isAuthenticated && user ? (
-                <div className="p-3 bg-white/70 dark:bg-zinc-900/70 rounded-2xl border border-black/5 dark:border-white/10 mb-3 shadow-sm">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-zinc-800 dark:bg-zinc-700 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
-                      {(user.name || user.email).slice(0, 2).toUpperCase()}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="font-bold text-sm text-[var(--ink)] truncate">
-                        {user.name || user.email.split('@')[0]}
+
+                  {/* Bottom Actions: User Account + CTA Button */}
+                  <div className="pt-6">
+                    {isAuthenticated && user ? (
+                      <div className="p-3 bg-neutral-50 rounded-2xl border border-neutral-200/80 mb-3 flex items-center justify-between">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <div className="w-8 h-8 rounded-full bg-[#0B2340] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-sm">
+                            {(user.name || user.email).slice(0, 2).toUpperCase()}
+                          </div>
+                          <div className="min-w-0">
+                            <p className="font-bold text-xs text-neutral-900 truncate">
+                              {user.name || user.email.split('@')[0]}
+                            </p>
+                            <p className="text-[11px] text-neutral-500 truncate">{user.email}</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setMobileProfileOpen(true);
+                              setOpen(false);
+                            }}
+                            className="px-2.5 py-1 text-xs font-semibold text-[#0B2340] hover:bg-neutral-200/60 rounded-md transition-colors"
+                          >
+                            Profile
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              logout();
+                              setOpen(false);
+                            }}
+                            className="px-2 py-1 text-xs font-bold text-red-500 hover:text-red-700 transition-colors"
+                          >
+                            Logout
+                          </button>
+                        </div>
                       </div>
-                      <div className="text-xs text-[var(--ink-soft)] truncate">
-                        {user.email}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2 mt-3 pt-2 border-t border-black/5 dark:border-white/5">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMobileProfileOpen(true);
-                        setOpen(false);
-                      }}
-                      className="py-2 px-3 rounded-xl bg-black/5 dark:bg-white/10 text-xs font-bold text-[var(--ink)] text-center hover:bg-black/10 transition-colors"
+                    ) : null}
+
+                    <Link
+                      href="/pricing"
+                      prefetch={true}
+                      onClick={() => setOpen(false)}
+                      className="w-full py-4 rounded-full bg-[#2A2A2A] hover:bg-[#151515] active:scale-98 text-white font-bold text-[15px] text-center block transition-all shadow-lg"
                     >
-                      Profile Details
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        logout();
-                        setOpen(false);
-                      }}
-                      className="py-2 px-3 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 text-xs font-bold text-center hover:bg-red-500/20 transition-colors"
-                    >
-                      Logout
-                    </button>
+                      Get a Quote
+                    </Link>
                   </div>
                 </div>
-              ) : (
-                <LoginModal>
-                  <button className="block w-full text-center rounded-none border border-[#0B2340] bg-white px-4 py-3 text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-[#0B2340] transition-colors mb-2">
-                    Login / Sign In
-                  </button>
-                </LoginModal>
-              )}
-              <Link
-                href="/pricing"
-                prefetch={true}
-                onClick={() => setOpen(false)}
-                className="mt-1 w-full flex items-center justify-center gap-2 text-center rounded-none border-1.5 border-[#0B2340] hover:border-[#E7651A] bg-transparent hover:bg-transparent px-4 py-3 text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-[#0B2340] hover:text-[#E7651A] transition-all group"
-              >
-                <span>Book a Demo</span>
-                <ArrowUpRight className="size-4 text-[#0B2340] group-hover:text-[#E7651A] transition-colors" strokeWidth={2.5} />
-              </Link>
-            </li>
-          </ul>
-        </div>
-      )}
+              </div>
+            </div>,
+            document.body
+          )
+        : null}
 
       {/* Profile Details Modal */}
       <ProfileModal open={mobileProfileOpen} onOpenChange={setMobileProfileOpen} />

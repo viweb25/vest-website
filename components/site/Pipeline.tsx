@@ -5,7 +5,7 @@ import HowItWorksSlider from '@/components/services/HowItWorksSlider';
 
 const PIPELINE_DATA = {
   id: 'process-intro',
-  eyebrow: 'The Process',
+  eyebrow: '',
   heading: 'From steel to decision,',
   headingAccent: 'one connected flow',
   lead: 'Scroll to move through the stages of an engineered, automated and data-driven system.',
@@ -38,19 +38,6 @@ const PIPELINE_DATA = {
     },
     {
       step: 3,
-      tag: 'Engineer',
-      title: 'Machine',
-      description: 'Industrial machinery and robotic automation bring engineered designs into motion.',
-      highlights: [
-        'Industrial machinery',
-        'Robotic automation',
-        'Engineered machine systems',
-      ],
-      image: '/how-it-works/step-1.png',
-      href: '/services/automated-test-systems'
-    },
-    {
-      step: 4,
       tag: 'Measure',
       title: 'Sensors & DAQ',
       description: 'Sensors and data acquisition hardware capture the signals that describe real machine behaviour.',
@@ -63,7 +50,7 @@ const PIPELINE_DATA = {
       href: '/services/hardware-instrument-integration'
     },
     {
-      step: 5,
+      step: 4,
       tag: 'Analyze',
       title: 'AI Model',
       description: 'Models detect anomalies, estimate condition and surface patterns in machine and test data.',
@@ -76,7 +63,7 @@ const PIPELINE_DATA = {
       href: '/services/ai-vision-inspection'
     },
     {
-      step: 6,
+      step: 5,
       tag: 'Connect',
       title: 'Cloud',
       description: 'Databases, APIs and cloud platforms connect plants, labs and teams across regions.',
@@ -89,7 +76,7 @@ const PIPELINE_DATA = {
       href: '/services/automated-test-systems'
     },
     {
-      step: 7,
+      step: 6,
       tag: 'Decide',
       title: 'Mobile Dashboard',
       description: 'Dashboards turn data into decisions, from the plant floor to the management review.',
@@ -100,6 +87,19 @@ const PIPELINE_DATA = {
       ],
       image: '/Modern Mobile Analytics Dashboard Trio.png',
       href: '/services/labview-engineering'
+    },
+    {
+      step: 7,
+      tag: 'Engineer',
+      title: 'Machine',
+      description: 'Industrial machinery and robotic automation bring engineered designs into motion.',
+      highlights: [
+        'Industrial machinery',
+        'Robotic automation',
+        'Engineered machine systems',
+      ],
+      image: '/how-it-works/step-1.png',
+      href: '/services/automated-test-systems'
     }
   ]
 };

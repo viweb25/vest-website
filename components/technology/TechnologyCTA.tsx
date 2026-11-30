@@ -63,8 +63,8 @@ export default function TechnologyCTA() {
                 <div className="flex flex-col">
                   <span className="text-[10px] font-bold tracking-widest uppercase text-slate-500 mb-1">HQ & Operations</span>
                   <span className="text-[13px] font-bold text-white leading-relaxed">
-                    Tharangambadi,<br />
-                    Tamil Nadu, India
+                    Fortune House, Tambaram,<br />
+                    Tamil Nadu - 600063, India
                   </span>
                 </div>
               </div>
