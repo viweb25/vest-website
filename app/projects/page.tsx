@@ -72,8 +72,8 @@ export default function ProjectsPage() {
         </div>
 
         {/* Bottom Right Text block */}
-        <div className="absolute bottom-[20%] right-[5vw] max-w-[200px]">
-          <p className="text-[10px] font-semibold leading-[1.6] tracking-wider uppercase mb-8">
+        <div className="absolute bottom-6 sm:bottom-8 md:bottom-[10%] lg:bottom-[14%] right-[5vw] max-w-[210px] md:max-w-[240px] pointer-events-auto">
+          <p className="text-[10px] font-semibold leading-[1.6] tracking-wider uppercase mb-4 sm:mb-6">
             We are Labview, your trusted partner for professional technology solutions. We provide fast, reliable, and high-quality services that balance efficiency and performance.
           </p>
           <p className="text-[10px] font-semibold leading-[1.6] tracking-wider uppercase">

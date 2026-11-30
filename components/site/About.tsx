@@ -81,8 +81,13 @@ export default function AboutAlpha() {
               dark
               smallTitle
               className="mb-6"
-              titleClassName="!text-[clamp(1.5rem,2.5vw,2.5rem)] !mb-5"
-              title={<>ENGINEERING INTELLIGENT FUTURES<br />TECHNOLOGY.</>}
+              titleClassName="!text-[clamp(1.5rem,2.5vw,2.5rem)] !leading-[1.14] !mb-5"
+              title={
+                <span className="flex flex-col gap-1.5 sm:gap-2">
+                  <span>ENGINEERING INTELLIGENT FUTURES</span>
+                  <span>TECHNOLOGY.</span>
+                </span>
+              }
               description="VEST Solutions delivers advanced engineering, industrial automation, software, AI, cloud, and digital solutions designed to improve productivity, reliability, quality, and operational efficiency."
             />
 

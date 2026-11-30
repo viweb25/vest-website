@@ -1,10 +1,9 @@
 "use client";
 
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { SectionHeader } from '@/components/ui/section-header';
 import { Play, Pause, Volume2, VolumeX, Maximize } from 'lucide-react';
-import Image from 'next/image';
 
 const text = "We believe in challenging the status quo. We don't just write code; we architect solutions that scale, perform, and inspire. Our philosophy is rooted in the constant pursuit of excellence, where every pixel and every function serves a precise purpose.";
 
@@ -44,8 +43,21 @@ function ScrollRevealText() {
 
 function ManufacturingVideoShowcase() {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
+
+  // Autoplay muted on mount
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.muted = true;
+      videoRef.current.play().then(() => {
+        setIsPlaying(true);
+      }).catch(() => {
+        // Autoplay may be restricted before interaction
+        setIsPlaying(false);
+      });
+    }
+  }, []);
 
   const togglePlay = () => {
     if (!videoRef.current) return;
@@ -53,8 +65,11 @@ function ManufacturingVideoShowcase() {
       videoRef.current.pause();
       setIsPlaying(false);
     } else {
-      videoRef.current.play();
-      setIsPlaying(true);
+      videoRef.current.play().then(() => {
+        setIsPlaying(true);
+      }).catch((err) => {
+        console.error("Video play failed:", err);
+      });
     }
   };
 
@@ -86,30 +101,19 @@ function ManufacturingVideoShowcase() {
         {/* Video Element */}
         <video
           ref={videoRef}
-          src="/Video Project 1.mp4"
-          poster="/images/about/manufacturing-video-poster.jpg"
+          autoPlay
           loop
           muted={isMuted}
           playsInline
+          preload="auto"
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
           className="w-full h-full object-cover"
-        />
-
-        {/* Video Poster Overlay when not playing */}
-        {!isPlaying && (
-          <div className="absolute inset-0 z-10">
-            <Image
-              src="/images/about/manufacturing-video-poster.jpg"
-              alt="Autonomous Industrial Manufacturing & Inspection Line"
-              fill
-              className="object-cover"
-              priority
-            />
-            {/* Subtle dark film */}
-            <div className="absolute inset-0 bg-slate-950/20 group-hover:bg-slate-950/10 transition-colors duration-300" />
-          </div>
-        )}
+        >
+          <source src="/video-project-1.mp4" type="video/mp4" />
+          <source src="/Video%20Project%201.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
 
         {/* Central Play / Pause Button */}
         <div className="absolute inset-0 z-20 flex items-center justify-center pointer-events-none">

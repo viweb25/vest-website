@@ -29,7 +29,9 @@ interface AuthContextType {
   isAuthenticated: boolean;
   isLoading: boolean;
   login: (data: { email: string; password: string }) => Promise<void>;
-  register: (data: { email: string; password: string; confirmPassword?: string }) => Promise<void>;
+  register: (data: { email: string; password: string; confirmPassword?: string }) => Promise<any>;
+  resendVerification: (email: string) => Promise<any>;
+  changeEmail: (newEmail: string, password?: string) => Promise<any>;
   logout: () => Promise<void>;
   updateProfile: (data: Partial<UserProfile>) => Promise<void>;
   refreshUser: () => Promise<void>;
@@ -49,14 +51,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const u = res.data.user;
         setUser({
           id: u.id,
-          name: u.name || u.profile?.name || (u.email ? u.email.split('@')[0] : 'User'),
+          name: u.name || (u.email ? u.email.split('@')[0] : 'User'),
           email: u.email,
           emailVerified: !!u.emailVerified,
           role: u.role || 'USER',
         });
         if (u.profile) {
-          setProfile(u.profile);
+          setProfile({
+            name: u.name,
+            ...u.profile,
+          });
         }
+        try {
+          const profileRes = await api.get('/profile/me');
+          if (profileRes.data?.success && profileRes.data.data?.profile) {
+            setProfile(profileRes.data.data.profile);
+            const pName = profileRes.data.data.profile.name || profileRes.data.data.profile.fullName;
+            if (pName) {
+              setUser((prev) => prev ? { ...prev, name: pName } : null);
+            }
+          }
+        } catch {}
       } else {
         setUser(null);
         setProfile(null);
@@ -127,13 +142,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         confirmPassword: data.confirmPassword || data.password,
       });
 
-      if (res.data?.success) {
-        // Automatically login with registered credentials
-        await login({ email: data.email, password: data.password });
-      }
+      return res.data;
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const resendVerification = async (email: string) => {
+    const res = await api.post('/auth/resend-verification', { email });
+    return res.data;
+  };
+
+  const changeEmail = async (newEmail: string, password?: string) => {
+    const res = await api.post('/auth/change-email', { newEmail, password });
+    return res.data;
   };
 
   const logout = async () => {
@@ -154,15 +176,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       const res = await api.put('/profile/me', data);
       if (res.data?.success && res.data.data?.profile) {
-        setProfile(res.data.data.profile);
-        if (res.data.data.profile.name) {
-          setUser((prev) => prev ? { ...prev, name: res.data.data.profile.name } : null);
+        const returnedProfile = res.data.data.profile;
+        setProfile(returnedProfile);
+        const newName = returnedProfile.name || returnedProfile.fullName || data.name;
+        if (newName) {
+          setUser((prev) => prev ? { ...prev, name: newName } : null);
         }
       } else {
         setProfile((prev) => ({ ...(prev || {}), ...data }));
+        if (data.name) {
+          setUser((prev) => prev ? { ...prev, name: data.name! } : null);
+        }
       }
     } catch {
       setProfile((prev) => ({ ...(prev || {}), ...data }));
+      if (data.name) {
+        setUser((prev) => prev ? { ...prev, name: data.name! } : null);
+      }
     }
   };
 
@@ -175,6 +205,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         isLoading,
         login,
         register,
+        resendVerification,
+        changeEmail,
         logout,
         updateProfile,
         refreshUser: fetchMe,

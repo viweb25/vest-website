@@ -1051,7 +1051,7 @@ export function ObservabilityDashboard() {
 	}, [])
 
 	return (
-		<section className={`w-full bg-white py-20 px-4 ${PALETTE}`}>
+		<section id="industries" className={`w-full bg-white py-20 px-4 ${PALETTE}`}>
 			<div className="max-w-7xl mx-auto">
 				<SectionHeader
 					eyebrow=""

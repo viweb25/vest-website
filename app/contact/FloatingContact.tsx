@@ -41,7 +41,7 @@ export default function FloatingContact() {
                 exit={{ opacity: 0, y: 10, scale: 0.9 }}
                 className="flex flex-col gap-3 mb-2 origin-bottom"
               >
-                <a href="https://wa.me/917043084455" target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3">
+                <a href="https://wa.me/918886711810" target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3">
                   <span className="bg-white px-3 py-1.5 rounded-lg shadow-sm border border-zinc-100 text-xs font-bold text-[#0B2540] opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
                     Chat on WhatsApp
                   </span>
@@ -50,7 +50,7 @@ export default function FloatingContact() {
                   </div>
                 </a>
                 
-                <a href="tel:+917043084455" className="group flex items-center gap-3">
+                <a href="tel:+918886711810" className="group flex items-center gap-3">
                   <span className="bg-white px-3 py-1.5 rounded-lg shadow-sm border border-zinc-100 text-xs font-bold text-[#0B2540] opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
                     Call Us
                   </span>
@@ -59,7 +59,7 @@ export default function FloatingContact() {
                   </div>
                 </a>
 
-                <a href="mailto:info@company.com" className="group flex items-center gap-3">
+                <a href="mailto:admin@viwebsync.com" className="group flex items-center gap-3">
                   <span className="bg-white px-3 py-1.5 rounded-lg shadow-sm border border-zinc-100 text-xs font-bold text-[#0B2540] opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
                     Send Email
                   </span>

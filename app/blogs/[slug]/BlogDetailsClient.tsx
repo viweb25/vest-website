@@ -105,16 +105,32 @@ export default function BlogDetailsClient({ post, nextPost, nextSlug }: any) {
     const flushList = () => {
       if (currentList.length > 0) {
         elements.push(
-          <ul key={`ul-${elements.length}`} className="list-disc pl-5 mb-8 space-y-2 text-slate-700 text-lg">
-            {currentList.map((li, idx) => (
-              <li key={idx}>
-                {li.split(/(\*\*.*?\*\*)/g).map((part, pIdx) => 
-                  part.startsWith('**') && part.endsWith('**') 
-                    ? <strong key={pIdx} className="font-bold text-slate-900">{part.slice(2, -2)}</strong> 
-                    : part
-                )}
-              </li>
-            ))}
+          <ul key={`ul-${elements.length}`} className="list-disc pl-5 mb-8 space-y-3 text-slate-700 text-base md:text-lg">
+            {currentList.map((li, idx) => {
+              const match = li.match(/^(\*\*.*?\*\*[:]?)\s*(.*)/);
+              if (match) {
+                const boldPart = match[1].replace(/\*\*/g, '');
+                const rest = match[2];
+                return (
+                  <li key={idx} className="leading-[1.7] md:leading-relaxed">
+                    <strong className="font-bold text-slate-900 block md:inline md:mr-1.5 text-left">{boldPart}</strong>
+                    <span className="text-slate-700 text-left block md:inline">
+                      {rest}
+                    </span>
+                  </li>
+                );
+              }
+
+              return (
+                <li key={idx} className="text-left leading-[1.7] md:leading-relaxed">
+                  {li.split(/(\*\*.*?\*\*)/g).map((part, pIdx) => 
+                    part.startsWith('**') && part.endsWith('**') 
+                      ? <strong key={pIdx} className="font-bold text-slate-900 text-left">{part.slice(2, -2)}</strong> 
+                      : part
+                  )}
+                </li>
+              );
+            })}
           </ul>
         );
         currentList = [];
@@ -139,14 +155,14 @@ export default function BlogDetailsClient({ post, nextPost, nextSlug }: any) {
       if (trimmed.startsWith("## ")) {
         flushList();
         elements.push(
-          <h2 key={`h2-${i}`} className="text-3xl font-bold text-slate-900 mb-6 mt-8">
+          <h2 key={`h2-${i}`} className="text-3xl font-bold text-slate-900 mb-6 mt-8 text-left">
             {renderFormatted(trimmed.replace("## ", ""))}
           </h2>
         );
       } else if (trimmed.startsWith("### ")) {
         flushList();
         elements.push(
-          <h3 key={`h3-${i}`} className="text-2xl font-bold text-slate-900 mb-4 mt-6">
+          <h3 key={`h3-${i}`} className="text-2xl font-bold text-slate-900 mb-4 mt-6 text-left">
             {renderFormatted(trimmed.replace("### ", ""))}
           </h3>
         );
@@ -155,15 +171,15 @@ export default function BlogDetailsClient({ post, nextPost, nextSlug }: any) {
       } else if (/^\d+\.\s/.test(trimmed)) {
         flushList();
         elements.push(
-          <div key={`p-${i}`} className="flex items-start gap-4 mb-4 text-slate-700 text-lg">
+          <div key={`p-${i}`} className="flex items-start gap-4 mb-4 text-slate-700 text-base md:text-lg text-left">
             <span className="font-bold text-slate-900 flex-shrink-0">{trimmed.match(/^\d+\./)?.[0]}</span>
-            <span>{renderFormatted(trimmed.replace(/^\d+\.\s/, ""))}</span>
+            <span className="text-left">{renderFormatted(trimmed.replace(/^\d+\.\s/, ""))}</span>
           </div>
         );
       } else {
         flushList();
         elements.push(
-          <p key={`p-${i}`} className="text-lg leading-relaxed font-normal text-slate-700 mb-6">
+          <p key={`p-${i}`} className="text-[15px] sm:text-base md:text-lg leading-[1.7] md:leading-relaxed font-normal text-slate-700 mb-6 text-left">
             {renderFormatted(trimmed)}
           </p>
         );
@@ -231,8 +247,8 @@ export default function BlogDetailsClient({ post, nextPost, nextSlug }: any) {
           >
             <div ref={descRef} className="pt-[calc(15vh+4.5rem)] pl-0 pr-10 flex flex-col">
               {/* Blog Content */}
-              <div className="prose prose-slate prose-lg max-w-none">
-                 <p className="text-xl md:text-2xl font-medium italic text-slate-600 border-l-4 border-orange-500 pl-6 mb-12">
+              <div className="prose prose-slate prose-base md:prose-lg max-w-none text-left">
+                 <p className="text-[15px] sm:text-lg md:text-2xl font-medium italic text-slate-600 border-l-4 border-orange-500 pl-3.5 sm:pl-4 md:pl-6 mb-8 md:mb-12 leading-[1.7] md:leading-relaxed text-left">
                    {post.excerpt}
                  </p>
                  {renderContent()}

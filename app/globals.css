@@ -2409,17 +2409,35 @@ body.has-custom-cursor [role="button"] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 13px 28px;
+  gap: 10px;
+  padding: 10px 20px;
   border-radius: 0px !important;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none !important;
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: none !important;
+}
+
+@media (max-width: 640px) {
+  .btn-outline,
+  .btn-box,
+  .btn-secondary,
+  .btn-box-primary,
+  .btn-primary,
+  .btn-box-accent,
+  .btn-box-white,
+  .btn-box-white-outline,
+  .btn-box-teal,
+  .icsa-btn {
+    padding: 8px 16px;
+    font-size: 11px;
+    gap: 8px;
+    letter-spacing: 0.06em;
+  }
 }
 
 /* Outline / Default Box Button */

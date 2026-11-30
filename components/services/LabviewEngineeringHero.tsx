@@ -291,10 +291,10 @@ const BLOCK_CSS = `
 // ─── Shared Isometric Geometry ────────────────────────────────────────────────
 const ISO_X = 0.866;
 const ISO_Y = 0.5;
-const CX = 500;
-const CY = 500;
+const CX = 295;
+const CY = 470;
 const RING_FLATTEN = 0.57;
-const RING_RX = [400, 530] as const;
+const RING_RX = [220, 285] as const;
 
 type SlabType = {
   half: number;
@@ -748,7 +748,7 @@ const STAGES = [
     items: ['NI DAQ', 'cDAQ', 'Real-Time'],
     apps: ['NI DAQ', 'cDAQ', 'RT'],
     icon: 'daq',
-    side: 'left',
+    side: 'right',
   },
   {
     title: 'Instrument Control',
@@ -763,7 +763,7 @@ const STAGES = [
     items: ['DAQ', 'PLC', 'Motion', 'Vision'],
     apps: ['DAQ', 'PLC', 'Motion', 'Vision'],
     icon: 'integration',
-    side: 'left',
+    side: 'right',
   },
   {
     title: 'Test Automation',
@@ -777,20 +777,22 @@ const STAGES = [
 type Stage = (typeof STAGES)[number];
 const isMain = (stage: Stage) => 'main' in stage && stage.main;
 
+const cardY = (index: number) => 135 + index * 160;
+
 const EXPLODE = {
   spring: { stiffness: 105, damping: 25, mass: 1 },
-  gap: 98,
-  aiLift: 12,
-  topPlateY: 220,
+  gap: 160,
+  aiLift: 0,
+  topPlateY: 135,
   stagger: 0.05,
-  scales: [0.63, 0.62, 0.7, 1.07, 1.06],
+  scales: [0.9, 0.93, 0.96, 0.98, 1.0],
 };
 
 const STAGE_CARDS = {
-  left: { edge: -4, width: 35 },
-  right: { edge: 0, width: 35 },
+  left: { edge: 2, width: 47 },
+  right: { edge: 2, width: 48 },
   restInset: 10,
-  outward: 2,
+  outward: 4,
   beadSeconds: 1.6,
 };
 
@@ -1182,33 +1184,32 @@ const AppLogos = ({
  */
 const StageCardBody = ({ index }: { index: number }) => {
   const stage = STAGES[index];
-  const main = isMain(stage);
   const Icon = 'icon' in stage ? STAGE_ICONS[stage.icon as keyof typeof STAGE_ICONS] : null;
 
   return (
-    <div className="grid grid-cols-[1.35em_1fr] items-start gap-x-[0.55em]">
+    <div className="grid grid-cols-[1.3em_1fr] items-start gap-x-[0.55em]">
       {/* Step number: 01, 02, etc. */}
-      <span className="text-[#8e8a82] col-start-1 row-start-1 flex h-[1.64em] items-center text-[0.8em] font-mono font-bold tabular-nums">
+      <span className="text-[#8e8a82] col-start-1 row-start-1 flex h-[1.5em] items-center text-[0.88em] font-mono font-bold tabular-nums">
         {String(index + 1).padStart(2, '0')}
       </span>
 
       {/* Stage title */}
-      <div className="col-start-2 row-start-1 flex items-baseline justify-between gap-x-[0.6em]">
-        <p className="text-[#171717] text-[1.02em] leading-[1.25] font-bold tracking-[-0.015em] whitespace-nowrap">
+      <div className="col-start-2 row-start-1 flex items-baseline justify-between gap-x-[0.4em] min-w-0">
+        <p className="text-[#0B2340] text-[1.12em] leading-[1.2] font-extrabold tracking-[-0.015em] truncate">
           {stage.title}
         </p>
       </div>
 
       {/* Stage icon */}
       {Icon && (
-        <span className="col-start-1 row-start-2 mt-[0.32em] flex h-[1.276em] items-center">
-          <Icon className="text-[#E7651A] size-[1.2em]" strokeWidth={1.8} aria-hidden />
+        <span className="col-start-1 row-start-2 mt-[0.25em] flex h-[1.25em] items-center">
+          <Icon className="text-[#E7651A] size-[1.22em]" strokeWidth={2.2} aria-hidden />
         </span>
       )}
 
       {/* Subtitle / outputs */}
-      <div className="col-start-2 row-start-2 mt-[0.32em] min-w-0">
-        <p className="text-[#74716c] text-[0.82em] leading-[1.35] font-medium whitespace-nowrap overflow-hidden text-ellipsis">
+      <div className="col-start-2 row-start-2 mt-[0.25em] min-w-0">
+        <p className="text-[#536578] text-[0.88em] leading-[1.25] font-semibold truncate">
           {stage.items.join(' · ')}
         </p>
       </div>
@@ -1217,7 +1218,7 @@ const StageCardBody = ({ index }: { index: number }) => {
 };
 
 const pct = (n: number) => `${(n / ARTBOARD) * 100}%`;
-const cardDirection = (index: number) => (STAGES[index].side === 'left' ? -1 : 1);
+const cardDirection = (_index: number) => 1;
 
 const StageCard = ({
   index,
@@ -1232,19 +1233,15 @@ const StageCard = ({
   lit: boolean;
   onHover: (index: number | null) => void;
 }) => {
-  const opacity = useTransform(progress, [0.35, 0.9], [0, 1]);
-  const x = useTransform(
-    progress,
-    [0, 1],
-    [-cardDirection(index) * STAGE_CARDS.restInset, cardDirection(index) * STAGE_CARDS.outward]
-  );
+  const opacity = useTransform(progress, [0.15, 0.65], [0, 1]);
+  const x = useTransform(progress, [0, 1], [-STAGE_CARDS.restInset, STAGE_CARDS.outward]);
   const stage = STAGES[index];
   const { edge, width } = STAGE_CARDS[stage.side];
-  const left = stage.side === 'left' ? edge : 100 - edge - width;
+  const left = 100 - edge - width;
 
   return (
     <li
-      style={{ top: pct(cornerY(index)), left: `${left}%`, width: `${width}%` }}
+      style={{ top: pct(cardY(index)), left: `${left}%`, width: `${width}%` }}
       className="absolute -translate-y-1/2"
     >
       <m.div
@@ -1253,9 +1250,10 @@ const StageCard = ({
           if (e.pointerType === 'mouse') onHover(index);
         }}
         onPointerLeave={() => onHover(null)}
+        onClick={() => onHover(lit ? null : index)}
         className={cn(
-          'n3-stage-card px-[1.05em] py-[0.85em] overflow-hidden',
-          open && 'pointer-events-auto',
+          'n3-stage-card px-[1.1em] py-[0.8em] overflow-hidden',
+          open ? 'pointer-events-auto cursor-pointer' : 'pointer-events-none',
           lit && 'n3-stage-card-lit'
         )}
       >
@@ -1279,7 +1277,7 @@ const StageCards = ({
   <ul
     aria-label="How LabVIEW Architecture Operates"
     aria-hidden={!open}
-    className="pointer-events-none absolute inset-0 m-0 hidden list-none p-0 text-[clamp(10px,1.55cqw,14px)] md:block"
+    className="pointer-events-none absolute inset-0 m-0 list-none p-0 text-[clamp(11px,2.9cqw,16px)]"
   >
     {STAGES.map((stage, i) => (
       <StageCard key={stage.title} index={i} progress={progress} open={open} lit={hovered === i} onHover={onHover} />
@@ -1315,7 +1313,7 @@ const SyntraStageConnector = ({
   active: boolean;
   progress: MotionValue<number>;
 }) => {
-  const show = useTransform(progress, [0.55, 0.9], [0, 1]);
+  const show = useTransform(progress, [0.2, 0.7], [0, 1]);
   const t = useMotionValue(0);
   const beadX = useTransform(t, k => {
     const ends = lineEnds(plate, card, side);
@@ -1378,17 +1376,19 @@ const StageConnectors = ({
   active: boolean;
   hovered: number | null;
 }) => (
-  <div className="pointer-events-none absolute inset-0 hidden md:block">
+  <div className="pointer-events-none absolute inset-0">
     {STAGES.map((stage, i) => {
-      const { edge, width } = STAGE_CARDS[stage.side];
-      const cardEdge = stage.side === 'left' ? (edge + width) * 10 : (100 - edge - width) * 10;
+      const plateIndex = 4 - i;
+      const { edge, width } = STAGE_CARDS.right;
+      const cardEdge = (100 - edge - width) * 10;
+      const y = cardY(i);
       return (
         <SyntraStageConnector
           key={stage.title}
-          plate={tipX(i, stage.side)}
+          plate={tipX(plateIndex, 'right')}
           card={cardEdge}
-          y={cornerY(i)}
-          side={stage.side}
+          y={y}
+          side="right"
           index={i}
           main={isMain(stage)}
           lit={hovered === i}
@@ -1401,21 +1401,7 @@ const StageConnectors = ({
   </div>
 );
 
-const StageList = ({ reduce }: { reduce: boolean }) => (
-  <m.ul
-    initial={reduce ? false : { opacity: 0, y: 12 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.9, delay: 0.5, ease: EASE }}
-    aria-label="How LabVIEW Architecture Operates"
-    className="m-0 grid list-none grid-cols-1 gap-2.5 p-0 text-[13px] sm:grid-cols-2 md:hidden mt-6"
-  >
-    {STAGES.map((stage, i) => (
-      <li key={stage.title} className="n3-stage-card px-[1.05em] py-[0.95em]">
-        <StageCardBody index={i} />
-      </li>
-    ))}
-  </m.ul>
-);
+const StageList = ({ reduce }: { reduce: boolean }) => null;
 
 const ParallaxLayer = ({
   x,
@@ -1523,7 +1509,7 @@ const CoreVisual = () => {
           ref={visualRef}
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
-          className="n3-enter @container relative -my-[6%] -ml-[10%] aspect-square w-[120%] max-w-none md:mx-auto md:my-0 md:w-full md:max-w-[840px] lg:mx-0 lg:w-[102%] lg:max-w-none"
+          className="n3-enter @container relative mx-auto my-0 aspect-square w-full max-w-[540px] md:max-w-[700px] lg:max-w-[800px]"
         >
           <div className="absolute inset-0">
             <div aria-hidden className="n3-halo pointer-events-none absolute inset-[6%]" />
@@ -1581,7 +1567,7 @@ const CoreVisual = () => {
           <m.p
             aria-hidden
             style={{ opacity: hintOpacity }}
-            className="text-[#74716c] pointer-events-none absolute top-[84%] left-1/2 m-0 flex -translate-x-1/2 items-center gap-1.5 text-[12.5px] whitespace-nowrap"
+            className="text-[#74716c] pointer-events-none absolute top-[86%] left-[30%] m-0 flex -translate-x-1/2 items-center gap-1.5 text-[11px] sm:text-[12.5px] whitespace-nowrap"
           >
             <MousePointer2 className="text-[#E7651A] size-3.5" strokeWidth={1.8} />
             <span className="[@media(hover:none)]:hidden">Hover to inspect modular stack</span>
@@ -1602,10 +1588,9 @@ const CoreVisual = () => {
               if (e.detail === 0 || pointerType.current !== 'mouse') setOpen(v => !v);
             }}
             onBlur={() => setOpen(false)}
-            className="focus-visible:outline-[#E7651A] absolute top-[30%] left-[22%] h-[44%] w-[56%] cursor-pointer rounded-[3rem] focus-visible:outline-2 focus-visible:outline-offset-4"
+            className="focus-visible:outline-[#E7651A] absolute top-[20%] left-[5%] h-[60%] w-[46%] cursor-pointer rounded-[3rem] focus-visible:outline-2 focus-visible:outline-offset-4"
           />
         </div>
-        <StageList reduce={reduce} />
       </>
     </LazyMotion>
   );
@@ -1717,7 +1702,7 @@ export default function LabviewEngineeringHero() {
   return (
     <div style={motionVars} className="n3-root n3-bg w-full relative overflow-hidden" suppressHydrationWarning>
       <style dangerouslySetInnerHTML={{ __html: BLOCK_CSS }} />
-      <section id="top" aria-labelledby="n3-title" className="n3-hero relative isolate overflow-x-clip py-8 lg:py-14">
+      <section id="top" aria-labelledby="n3-title" className="n3-hero relative isolate overflow-x-clip pt-28 sm:pt-32 lg:pt-32 pb-10 lg:pb-16">
         <HeroFloor />
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 grid items-center gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-12 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] xl:gap-16">
 

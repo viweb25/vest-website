@@ -62,19 +62,13 @@ export default function FAQ() {
   };
 
   return (
-    <section id="faq" className="relative py-20 md:py-32 bg-white overflow-hidden border-t border-slate-200/80">
+    <section id="faq" className="relative pt-4 sm:pt-6 md:pt-14 pb-16 md:pb-28 bg-white overflow-hidden">
       <div className="mx-auto max-w-7xl px-6 md:px-12 lg:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-12 lg:gap-20 items-start">
           
           {/* Left Column: Heading, Subtitle & Pattern */}
           <div className="relative flex flex-col justify-between h-full pt-2">
             <div>
-              {/* Eyebrow */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4F6F8] border border-slate-200 text-xs font-bold tracking-[0.2em] text-[#0B2340] uppercase mb-6">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#E7651A]" />
-                Frequently Asked Questions
-              </div>
-
               {/* Main Heading */}
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#0B2340] leading-[1.1] tracking-tight mb-6">
                 Everything You Need to Know.

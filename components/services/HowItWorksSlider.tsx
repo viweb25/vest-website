@@ -130,9 +130,11 @@ export default function HowItWorksSlider({ data }: HowItWorksSliderProps) {
           className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-8 sm:mb-12 md:mb-16"
         >
           <div className="max-w-3xl">
-            <div className="font-mono text-xs font-bold tracking-[0.2em] uppercase text-[#E7651A] mb-3">
-              {data.eyebrow || 'HOW IT WORKS'}
-            </div>
+            {data.eyebrow ? (
+              <div className="font-mono text-xs font-bold tracking-[0.2em] uppercase text-[#E7651A] mb-3">
+                {data.eyebrow}
+              </div>
+            ) : null}
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[var(--ink)] tracking-[-0.03em] leading-tight">
               {data.heading} <span className="text-[var(--ink)]">{data.headingAccent}</span>
             </h2>
@@ -179,7 +181,7 @@ export default function HowItWorksSlider({ data }: HowItWorksSliderProps) {
           transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           ref={scrollContainerRef}
           onScroll={checkScroll}
-          className="flex gap-6 sm:gap-7 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-8 pt-2 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10 no-scrollbar"
+          className="flex gap-6 sm:gap-7 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-8 pt-2 -mx-4 pl-[6px] pr-4 sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10 scroll-pl-[6px] sm:scroll-pl-6 no-scrollbar"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
           {data.steps.map((st, i) => {

@@ -1,16 +1,66 @@
 'use client';
 
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 
+const FEATURED_PRODUCTS = [
+  {
+    id: 'compactdaq',
+    title: 'CompactDAQ',
+    category: 'Modular Data Acquisition',
+    image: '/NI CompactDAQ and LabVIEW Studio Setup.png',
+    description:
+      'CompactDAQ systems collect and deliver data validation to meet test requirements at any distance, in any environment. Portable, modular solutions that synchronize measurements across networks to digitize data closer to sensors.',
+    href: '/products/compactdaq',
+  },
+  {
+    id: 'compactrio',
+    title: 'CompactRIO',
+    category: 'Distributed Measurement and Control',
+    image: '/NI CompactRIO LabVIEW Control System.png',
+    description:
+      'CompactRIO systems combine high-performance real-time processing, FPGA hardware logic, and conditioned I/O modules, making them ideal for Industrial IoT, autonomous field data logging, and closed-loop control.',
+    href: '/products/compactrio',
+  },
+  {
+    id: 'pxi',
+    title: 'PXI',
+    category: 'High-Performance Test',
+    image: '/PXI Test System with LabVIEW Dashboard.png',
+    description:
+      'PXI is an open, modular test and measurement platform combining multi-channel instrumentation and sub-nanosecond synchronization to build high-throughput automated validation and production test systems.',
+    href: '/products/pxi',
+  },
+];
+
 export default function Hero() {
+  const productSliderRef = useRef<HTMLDivElement>(null);
+  const [activeProductIdx, setActiveProductIdx] = useState(0);
+
+  const handleProductScroll = () => {
+    const el = productSliderRef.current;
+    if (!el) return;
+    const card = el.querySelector(':scope > a') as HTMLElement | null;
+    const cardWidth = card ? card.offsetWidth + 20 : 300;
+    const idx = Math.round(el.scrollLeft / cardWidth);
+    setActiveProductIdx(Math.min(Math.max(idx, 0), FEATURED_PRODUCTS.length - 1));
+  };
+
+  const scrollToProduct = (idx: number) => {
+    const el = productSliderRef.current;
+    if (!el) return;
+    const card = el.querySelector(':scope > a') as HTMLElement | null;
+    const cardWidth = card ? card.offsetWidth + 20 : 300;
+    el.scrollTo({ left: idx * cardWidth, behavior: 'smooth' });
+    setActiveProductIdx(idx);
+  };
   return (
     <section
       id="home"
-      className="relative w-full bg-white text-slate-900 overflow-hidden pt-28 sm:pt-32 lg:pt-28 pb-8 lg:pb-12 min-h-[90vh] lg:min-h-[calc(100vh-16px)] flex items-center"
+      className="relative w-full bg-white text-slate-900 overflow-hidden pt-28 sm:pt-32 lg:pt-32 pb-8 lg:pb-12 min-h-[90vh] lg:min-h-[calc(100vh-16px)] flex items-center"
     >
       {/* Background Soft Glow & Curved Technological Waves (Matching Reference Image) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden -z-0">
@@ -102,20 +152,20 @@ export default function Hero() {
             initial={{ opacity: 0, scale: 0.96, x: 20 }}
             animate={{ opacity: 1, scale: 1, x: 0 }}
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-            className="lg:col-span-7 xl:col-span-7 relative flex items-center justify-center lg:justify-end my-5 lg:my-0 z-10 overflow-visible"
+            className="lg:col-span-7 xl:col-span-7 relative flex items-center justify-center lg:justify-end my-4 sm:my-6 lg:my-0 z-10 overflow-visible w-full"
           >
             {/* Glowing Floor Pedestal Reflection under platforms (Shifted right with graphic) */}
-            <div className="absolute -bottom-7 sm:-bottom-11 left-1/2 lg:left-[58%] -translate-x-1/2 w-72 sm:w-[460px] lg:w-[580px] h-24 bg-[#E7651A]/20 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-4 sm:-bottom-11 left-1/2 lg:left-[58%] -translate-x-1/2 w-80 sm:w-[460px] lg:w-[580px] h-24 sm:h-28 bg-[#E7651A]/20 rounded-full blur-2xl sm:blur-3xl pointer-events-none" />
 
-            <div className="relative w-full lg:w-[108%] xl:w-[112%] 2xl:w-[116%] lg:-mr-4 xl:-mr-8 2xl:-mr-12 lg:translate-x-3 xl:translate-x-6 2xl:translate-x-8 flex items-center justify-center lg:justify-end">
-              <div className="relative w-full flex items-center justify-center lg:justify-end -translate-x-[2px]">
+            <div className="relative w-[104%] sm:w-full mx-auto sm:mx-0 lg:w-[108%] xl:w-[112%] 2xl:w-[116%] lg:-mr-4 xl:-mr-8 2xl:-mr-12 lg:translate-x-3 xl:translate-x-6 2xl:translate-x-8 flex items-center justify-center lg:justify-end">
+              <div className="relative w-full max-w-[440px] sm:max-w-none flex items-center justify-center lg:justify-end -translate-x-[2px]">
                 <Image
                   src="/Industrial Technology Automation Ecosystem.png"
                   alt="Isometric IIoT Factory Ecosystem - VEST Solutions"
                   width={1536}
                   height={1024}
                   priority
-                  className="w-full h-auto max-h-[460px] sm:max-h-[520px] lg:max-h-[580px] xl:max-h-[640px] 2xl:max-h-[690px] object-contain lg:object-right select-none pointer-events-none drop-shadow-[0_20px_40px_rgba(11,35,64,0.1)] scale-95 sm:scale-100 lg:scale-[1.0] xl:scale-[1.02] origin-center lg:origin-right"
+                  className="w-full h-auto max-h-[400px] sm:max-h-[520px] lg:max-h-[580px] xl:max-h-[640px] 2xl:max-h-[690px] object-contain lg:object-right select-none pointer-events-none drop-shadow-[0_20px_40px_rgba(11,35,64,0.1)] scale-100 lg:scale-[1.0] xl:scale-[1.02] origin-center lg:origin-right"
                 />
               </div>
             </div>
@@ -130,40 +180,18 @@ export default function Hero() {
           transition={{ duration: 0.75, delay: 0.3 }}
           className="mt-16 sm:mt-20 lg:mt-24 pt-4"
         >
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 max-w-[1240px] mx-auto">
-            {[
-              {
-                id: 'compactdaq',
-                title: 'CompactDAQ',
-                category: 'Modular Data Acquisition',
-                image: '/CompactDAQ Modular Data Acquisition.png',
-                description:
-                  'CompactDAQ systems collect and deliver data validation to meet test requirements at any distance, in any environment. Portable, modular solutions that synchronize measurements across networks to digitize data closer to sensors.',
-                href: '/products/compactdaq',
-              },
-              {
-                id: 'compactrio',
-                title: 'CompactRIO',
-                category: 'Distributed Measurement and Control',
-                image: '/Industrial LabVIEW CompactRIO Dashboard.png',
-                description:
-                  'CompactRIO systems combine high-performance real-time processing, FPGA hardware logic, and conditioned I/O modules, making them ideal for Industrial IoT, autonomous field data logging, and closed-loop control.',
-                href: '/products/compactrio',
-              },
-              {
-                id: 'pxi',
-                title: 'PXI',
-                category: 'High-Performance Test',
-                image: '/PXI Instrument on Reflective Metallic Table.png',
-                description:
-                  'PXI is an open, modular test and measurement platform combining multi-channel instrumentation and sub-nanosecond synchronization to build high-throughput automated validation and production test systems.',
-                href: '/products/pxi',
-              },
-            ].map((prod) => (
+          {/* Products Container: Horizontal Slide Carousel on Mobile, 3-Col Grid on Desktop */}
+          <div
+            ref={productSliderRef}
+            onScroll={handleProductScroll}
+            className="flex md:grid md:grid-cols-3 gap-5 sm:gap-6 md:gap-8 max-w-[1240px] mx-auto overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-smooth -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-auto md:px-0 no-scrollbar pb-3 pt-1"
+            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+          >
+            {FEATURED_PRODUCTS.map((prod) => (
               <Link
                 key={prod.id}
                 href={prod.href}
-                className="group flex flex-col items-center cursor-pointer select-none"
+                className="group flex flex-col items-center cursor-pointer select-none w-[82vw] max-w-[340px] md:w-auto shrink-0 snap-center md:snap-align-none"
               >
                 {/* White Rounded Card Box with Hover Description Overlay */}
                 <div className="relative w-full aspect-[16/11] sm:aspect-[16/10] bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-[0_4px_20px_-4px_rgba(11,35,64,0.06)] group-hover:border-slate-300 group-hover:shadow-[0_16px_36px_-6px_rgba(11,35,64,0.14)] group-hover:-translate-y-1.5 transition-all duration-300 overflow-hidden">
@@ -174,13 +202,13 @@ export default function Hero() {
                         src={prod.image}
                         alt={prod.title}
                         fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
+                        sizes="(max-width: 768px) 85vw, 33vw"
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
                   </div>
 
-                  {/* Hover Overlay: Dark Card with Faint Background & Description Text (Matching Reference Style) */}
+                  {/* Hover Overlay: Dark Card with Faint Background & Description Text */}
                   <div className="absolute inset-0 bg-[#2f353b]/95 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 sm:p-6 flex flex-col justify-between z-20">
                     {/* Faint product background watermark */}
                     <div className="absolute inset-0 opacity-20 pointer-events-none">
@@ -219,11 +247,21 @@ export default function Hero() {
             ))}
           </div>
 
-          {/* Slider Pagination Bars */}
-          <div className="flex items-center justify-center gap-2 mt-8 sm:mt-10">
-            <span className="w-8 h-1 bg-[#0B2340] rounded-full inline-block cursor-pointer transition-all" />
-            <span className="w-8 h-1 bg-[#f59e0b] rounded-full inline-block cursor-pointer opacity-80 hover:opacity-100 transition-all" />
-            <span className="w-8 h-1 bg-[#f59e0b] rounded-full inline-block cursor-pointer opacity-80 hover:opacity-100 transition-all" />
+          {/* Slider Pagination Bars (Interactive on Mobile) */}
+          <div className="flex items-center justify-center gap-2 mt-6 sm:mt-10">
+            {FEATURED_PRODUCTS.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => scrollToProduct(idx)}
+                aria-label={`Go to slide ${idx + 1}`}
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  activeProductIdx === idx
+                    ? 'w-10 bg-[#E7651A]'
+                    : 'w-7 bg-slate-300 hover:bg-slate-400'
+                }`}
+              />
+            ))}
           </div>
         </motion.div>
       </div>
