@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
+import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
 import Navbar from '@/components/site/Navbar';
 import Footer from '@/components/site/Footer';
 import { ServicePageData } from '@/data/servicesData';
@@ -12,6 +13,8 @@ import SplashMediaGrid from './SplashMediaGrid';
 import HardwareOrbitCarousel from '@/components/site/HardwareOrbitCarousel';
 import HowItWorksSlider from './HowItWorksSlider';
 import HowItWorksRoadmap from './HowItWorksRoadmap';
+import DimensionalWorkflowHero from './DimensionalWorkflowHero';
+import { LABVIEW_APP_DEV_HERO_CONTENT, LABVIEW_APP_HERO_STYLE } from '@/data/labviewAppHeroContent';
 import { HARDWARE_MODULES, getHardwareModulesForService } from '@/lib/hardware-modules';
 import {
   CheckCircle2,
@@ -39,7 +42,11 @@ import {
   LineChart,
   FlaskConical,
   Thermometer,
-  Box
+  Box,
+  Gauge,
+  Play,
+  X,
+  Network
 } from 'lucide-react';
 
 const fadeInUp: any = {
@@ -69,7 +76,7 @@ const SERVICE_HERO_IMAGES: Record<string, string> = {
   'ai-vision-inspection': '/AI Machine Vision Inspection System.png',
   'legacy-code-refactoring': '/Legacy to Modern LabVIEW Code Migration (2).png',
   'ev-battery-test-benches': '/Machine.png',
-  'hardware-in-the-loop-hil': '/HMI.png',
+  'hardware-in-the-loop-hil': '/NI CompactRIO LabVIEW Control System - cutout.png',
   'rf-wireless-automated-test': '/Data Logging Pipeline.png',
 };
 
@@ -78,6 +85,7 @@ interface ServiceTemplateProps {
 }
 
 export default function ServiceTemplate({ data }: ServiceTemplateProps) {
+  const { t } = useTranslation();
   const {
     slug,
     meta,
@@ -98,6 +106,21 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
     faq,
     cta
   } = data;
+
+  const [isVideoOpen, setIsVideoOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isVideoOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsVideoOpen(false);
+    };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isVideoOpen]);
 
   const processContainerRef = useRef(null);
   const { scrollYProgress: processScrollProgress } = useScroll({
@@ -148,11 +171,43 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
         </defs>
       </svg>
 
-      {/* 2. Hero Section - Exact Reference Image UI: Authentic Europe & Africa Map, Big Serif Headline, Dark Pill Button, Floating Accent Dots */}
-      <section id="top" className="relative pt-28 sm:pt-32 lg:pt-36 pb-8 sm:pb-14 lg:pb-20 bg-white overflow-hidden">
+      {/* 2. Hero Section */}
+      {slug === 'labview-application-development' ? (
+        <section id="top" className="bg-white">
+          <DimensionalWorkflowHero
+            content={LABVIEW_APP_DEV_HERO_CONTENT}
+            accent="#E7651A"
+            style={LABVIEW_APP_HERO_STYLE}
+            breadcrumbs={[
+              { label: t('common.home'), href: '/' },
+              { label: t('common.systems'), href: '/services/systems' },
+              { label: `${hero.title} ${hero.titleAccent || ''}`.trim() },
+            ]}
+          />
+        </section>
+      ) : (
+        <section id="top" className="relative pt-28 sm:pt-32 lg:pt-36 pb-8 sm:pb-14 lg:pb-20 bg-white overflow-hidden">
         {/* Europe Continent Vector Silhouette in Soft Warm Sand Beige (#efebe4) - Sits in background spanning center-left behind headline */}
 
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          {/* Breadcrumb Navigation */}
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 mb-6 sm:mb-8"
+          >
+            <Link href="/" className="hover:text-[#E7651A] transition-colors">
+              {t('common.home')}
+            </Link>
+            <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+            <Link href="/services/systems" className="hover:text-[#E7651A] transition-colors">
+              {t('common.systems')}
+            </Link>
+            <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+            <span className="text-[#0B2340]">
+              {`${hero.title} ${hero.titleAccent || ''}`.trim()}
+            </span>
+          </nav>
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 xl:gap-12 items-center">
 
             {/* Left Column: Big Serif Headline + Description + Dark Pill Button (Slides in from Left) */}
@@ -179,11 +234,11 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] font-black text-[var(--ink)] leading-[1.05] tracking-[-0.03em] mb-6"
+                className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] font-black !text-[#0B2340] leading-[1.05] tracking-[-0.03em] mb-6"
               >
                 {hero.title}
                 {hero.titleAccent && (
-                  <span className="block text-[var(--ink)] font-display font-black mt-1">
+                  <span className="block !text-[#E7651A] font-display font-black mt-1">
                     {hero.titleAccent}
                   </span>
                 )}
@@ -245,9 +300,12 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
           </div>
         </div>
       </section>
+      )}
 
       {/* 3. In-Page Tab Navigation (Smooth Entrance, Pure White, Centered, No Scrollbar) */}
       <motion.nav
+        id="service-content-tabs"
+        tabIndex={-1}
         initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.35, ease: "easeOut" }}
@@ -263,19 +321,19 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
               href="#top"
               className="text-[#0B2340] border-b-[3px] md:border-b-[4px] border-[#E7651A] pb-2.5 pt-3 md:pb-3 md:pt-3.5 whitespace-nowrap transition-colors tracking-tight font-bold shrink-0"
             >
-              Overview
+              {t('systems.template.tabs.overview')}
             </a>
             <a
               href="#offer"
               className="text-slate-700 hover:text-[#E7651A] border-b-[3px] md:border-b-[4px] border-transparent hover:border-[#E7651A]/40 pb-2.5 pt-3 md:pb-3 md:pt-3.5 whitespace-nowrap transition-colors tracking-tight font-semibold hover:font-bold shrink-0"
             >
-              Capabilities
+              {t('systems.template.tabs.capabilities')}
             </a>
             <a
               href="#about"
               className="text-slate-700 hover:text-[#E7651A] border-b-[3px] md:border-b-[4px] border-transparent hover:border-[#E7651A]/40 pb-2.5 pt-3 md:pb-3 md:pt-3.5 whitespace-nowrap transition-colors tracking-tight font-semibold hover:font-bold shrink-0"
             >
-              About
+              {t('systems.template.tabs.about')}
             </a>
             {/* Hidden: How It Works Section Tab
             <a
@@ -289,25 +347,25 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
               href="#architecture"
               className="text-slate-700 hover:text-[#E7651A] border-b-[3px] md:border-b-[4px] border-transparent hover:border-[#E7651A]/40 pb-2.5 pt-3 md:pb-3 md:pt-3.5 whitespace-nowrap transition-colors tracking-tight font-semibold hover:font-bold shrink-0"
             >
-              Architecture
+              {t('systems.template.tabs.architecture')}
             </a>
             <a
               href="#hardware"
               className="text-slate-700 hover:text-[#E7651A] border-b-[3px] md:border-b-[4px] border-transparent hover:border-[#E7651A]/40 pb-2.5 pt-3 md:pb-3 md:pt-3.5 whitespace-nowrap transition-colors tracking-tight font-semibold hover:font-bold shrink-0"
             >
-              Hardware Support
+              {t('systems.template.tabs.hardware')}
             </a>
             <a
               href="#process"
               className="text-slate-700 hover:text-[#E7651A] border-b-[3px] md:border-b-[4px] border-transparent hover:border-[#E7651A]/40 pb-2.5 pt-3 md:pb-3 md:pt-3.5 whitespace-nowrap transition-colors tracking-tight font-semibold hover:font-bold shrink-0"
             >
-              Process
+              {t('systems.template.tabs.process')}
             </a>
             <a
               href="#faq"
               className="text-slate-700 hover:text-[#E7651A] border-b-[3px] md:border-b-[4px] border-transparent hover:border-[#E7651A]/40 pb-2.5 pt-3 md:pb-3 md:pt-3.5 whitespace-nowrap transition-colors tracking-tight font-semibold hover:font-bold shrink-0"
             >
-              FAQ
+              {t('systems.template.tabs.faq')}
             </a>
           </div>
         </div>
@@ -328,9 +386,9 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
             <div className="text-xs font-bold text-amber-500 uppercase tracking-widest mb-2">
               {capabilities.eyebrow || "WHAT WE OFFER"}
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[var(--ink)] tracking-[-0.03em] mb-3">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black !text-[#0B2340] tracking-[-0.03em] mb-3">
               {capabilities.heading}{' '}
-              <span className="text-black">{capabilities.headingAccent}</span>
+              <span className="!text-[#E7651A]">{capabilities.headingAccent}</span>
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-normal max-w-2xl mx-auto">
               {(capabilities as any).lead || (capabilities as any).description || "High-throughput test and measurement capabilities engineered to eliminate spaghetti code and deliver deterministic factory-floor execution."}
@@ -383,73 +441,134 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
         </div>
       </section>
 
-      {/* 5. About the Service / Intro - Matches "Changing Lives with Knowledge" with Circular Bubble Collage and Split Actions */}
-      <section id="about" className="py-10 sm:py-16 md:py-20 lg:py-24 bg-white border-b border-slate-100 overflow-hidden">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
+      {/* 5. About the Service / Intro - Refined Studio Backdrop, Framed Hardware Visual, 4-Pillar Strip & Preserved Buttons */}
+      <section id="about" className="py-12 sm:py-16 md:py-22 lg:py-26 bg-white border-b border-slate-100 relative overflow-hidden">
+        {/* Refined Studio Background: Soft Diagonal Corner Hatching & Subtle Warm Ambient Accent */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+          <div className="hidden lg:block absolute -top-24 -left-24 w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle_at_center,rgba(231,101,26,0.08)_0%,rgba(255,255,255,0)_70%)] blur-2xl" />
 
-            {/* Left Column: Transparent Cutout Image (Slides in from Left) */}
+          {/* Faint Architectural Diagonal Hatching in Top-Right & Bottom-Right Corners */}
+          <div
+            className="hidden md:block absolute top-0 right-0 w-72 h-56 opacity-[0.18]"
+            style={{
+              backgroundImage: 'repeating-linear-gradient(-45deg, rgba(148,163,184,0.35) 0 1px, transparent 1px 16px)',
+              maskImage: 'radial-gradient(ellipse at top right, black 0%, transparent 72%)',
+              WebkitMaskImage: 'radial-gradient(ellipse at top right, black 0%, transparent 72%)',
+            }}
+          />
+          <div
+            className="hidden md:block absolute bottom-0 right-0 w-80 h-56 opacity-[0.18]"
+            style={{
+              backgroundImage: 'repeating-linear-gradient(-45deg, rgba(148,163,184,0.35) 0 1px, transparent 1px 16px)',
+              maskImage: 'radial-gradient(ellipse at bottom right, black 0%, transparent 72%)',
+              WebkitMaskImage: 'radial-gradient(ellipse at bottom right, black 0%, transparent 72%)',
+            }}
+          />
+        </div>
+
+        <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+            {/* Left Column: Hardware Visual Elevated by Concentric Precision Rings & Soft Studio Glow */}
             <motion.div
-              initial={{ opacity: 0, x: -60, scale: 0.95 }}
+              initial={{ opacity: 0, x: -50, scale: 0.96 }}
               whileInView={{ opacity: 1, x: 0, scale: 1 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-6 relative flex items-center justify-center"
             >
-              <div className="relative w-full aspect-[3/2] flex items-center justify-center transition-transform duration-500 hover:scale-[1.03] hover:drop-shadow-xl">
+              {/* Soft Studio Radial Glow & Precision Concentric Arcs Behind Hardware */}
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
+                <div className="w-[88%] h-[78%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(231,101,26,0.14)_0%,rgba(11,35,64,0.06)_48%,rgba(255,255,255,0)_74%)] blur-2xl" />
+                <svg
+                  className="absolute w-[108%] h-[108%] max-w-[660px] max-h-[660px] opacity-85"
+                  viewBox="0 0 600 600"
+                  fill="none"
+                >
+                  <circle cx="300" cy="300" r="215" stroke="#E7651A" strokeWidth="1.2" strokeOpacity="0.18" strokeDasharray="6 8" />
+                  <circle cx="300" cy="300" r="262" stroke="#0B2340" strokeWidth="1" strokeOpacity="0.09" />
+                  <circle cx="300" cy="300" r="292" stroke="#E7651A" strokeWidth="1" strokeOpacity="0.10" strokeDasharray="3 9" />
+                </svg>
+                {/* Grounding Floor Shadow Below Hardware */}
+                <div className="absolute bottom-3 w-[78%] h-8 rounded-full bg-gradient-to-r from-transparent via-[#0B2340]/12 to-transparent blur-xl" />
+              </div>
+
+              <div
+                className="relative z-10 w-full max-w-[660px] mx-auto aspect-[4/3] flex items-center justify-center transition-transform duration-500 hover:scale-[1.02]"
+                style={{
+                  maskImage: 'radial-gradient(ellipse 96% 94% at 50% 50%, black 82%, transparent 100%)',
+                  WebkitMaskImage: 'radial-gradient(ellipse 96% 94% at 50% 50%, black 82%, transparent 100%)',
+                }}
+              >
                 <Image
-                  src="/LabVIEW Electronics Workstation Cutout.png"
-                  alt={`${intro.heading} - VEST Solutions`}
+                  src="/LabVIEW Hardware Integration Showcase.png"
+                  alt={`${intro.heading} - VEST Innovations`}
                   fill
                   className="object-contain object-center"
                 />
               </div>
             </motion.div>
 
-            {/* Right Column: Eyebrow + Serif Headline + Lead Quote + Body + 2 Actions (Slides in from Right) */}
+            {/* Right Column: Eyebrow with Line + Dual-Tone Heading + Para 1 + 4 Icon Pillars + Para 2 + Original Buttons */}
             <motion.div
-              initial={{ opacity: 0, x: 60 }}
+              initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.85, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-6 flex flex-col justify-center"
             >
-              <div className="text-xs font-bold text-amber-500 uppercase tracking-widest mb-2">
-                {intro.eyebrow || "ABOUT THE SERVICE"}
+              <div className="inline-flex items-center gap-3 text-xs font-bold text-[#E7651A] uppercase tracking-[0.2em] mb-2.5">
+                <span>{intro.eyebrow || "ABOUT THE SERVICE"}</span>
+                <span className="w-16 h-[1px] bg-[#E7651A]/45" />
               </div>
 
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[var(--ink)] tracking-[-0.03em] leading-[1.18] mb-6">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] xl:text-5xl font-black !text-[#0B2340] tracking-[-0.03em] leading-[1.15] mb-5">
                 {intro.heading}{' '}
-                <span className="text-black">{intro.headingAccent}</span>
+                <span className="!text-[#E7651A]">{intro.headingAccent}</span>
               </h2>
 
-              <p className="text-[#0B2340] font-semibold text-base sm:text-lg leading-relaxed mb-4">
+              <p className="text-slate-700 text-sm sm:text-base leading-relaxed font-normal mb-6">
                 {intro.paragraph1}
               </p>
+
+              {/* 4 Engineering Pillar Badges (Reference Style) */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-6">
+                {[
+                  { icon: Layers, label: 'Modular &\nMaintainable' },
+                  { icon: Zap, label: 'Real-time\n& Reliable' },
+                  { icon: ShieldCheck, label: 'Zero-Crash\nExecution' },
+                  { icon: Network, label: 'Scalable\nArchitecture' },
+                ].map((pillar, pIdx) => {
+                  const PillarIcon = pillar.icon;
+                  return (
+                    <div
+                      key={pIdx}
+                      className="group flex flex-col items-center text-center p-2 transition-colors"
+                    >
+                      <div className="flex items-center justify-center text-[#E7651A] mb-2 border-0 bg-transparent shadow-none group-hover:scale-110 transition-transform">
+                        <PillarIcon className="w-7 h-7" strokeWidth={1.75} />
+                      </div>
+                      <span className="text-[11px] sm:text-xs font-bold text-[#0B2340] leading-tight whitespace-pre-line">
+                        {pillar.label}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
 
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-normal mb-8">
                 {intro.paragraph2}
               </p>
 
-              {/* Action Buttons matching reference image */}
+              {/* Original Action Buttons (Style Preserved Unchanged) */}
               <div className="flex flex-wrap items-center gap-6">
                 <Link
                   href={`/book?service=${slug}`}
                   className="btn-box !rounded-none whitespace-nowrap"
                 >
-                  <span>{hero.primaryCta?.text || "Book Consultation"}</span>
+                  <span>{hero.primaryCta?.text || t('systems.template.bookConsultation')}</span>
                   <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-inherit transition-transform duration-300" />
                 </Link>
-
-                <a
-                  href="#architecture"
-                  className="inline-flex items-center gap-3 text-[#0B2340] hover:text-[#E7651A] font-bold text-sm tracking-wide group transition-colors"
-                >
-                  <span className="w-11 h-11 rounded-full bg-[#E7651A] group-hover:bg-[#095961] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-all">
-                    <svg className="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
-                  </span>
-                  <span>Explore Architecture</span>
-                </a>
               </div>
             </motion.div>
 
@@ -460,46 +579,114 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
       {/* 6. Flow / How It Works - Premium Orange Parallax Roadmap (Ascending Curved Architecture) - Currently Hidden */}
       {/* <HowItWorksRoadmap data={howItWorks} /> */}
 
-      {/* 8. LabVIEW / Software Architecture */}
-      <section id="architecture" className="py-10 sm:py-16 md:py-20 bg-white border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-3xl mb-7 sm:mb-12"
-          >
-            <div className="text-xs font-bold text-[#E7651A] uppercase tracking-widest mb-2">
-              {architecture.eyebrow}
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[var(--ink)] tracking-[-0.03em] mb-3">
-              {architecture.heading}{' '}
-              <span className="text-black">{architecture.headingAccent}</span>
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-normal">
-              {(architecture as any).lead || (architecture as any).description || "Industrial-grade design patterns engineered to replace monolithic code with modular, testable, and maintainable LabVIEW frameworks."}
-            </p>
-          </motion.div>
+      {/* 8. LabVIEW / Software Architecture (3-Column Showcase: Copy + Striped Visual + Floating Pattern Cards) */}
+      <section id="architecture" className="py-12 sm:py-16 md:py-22 bg-white border-b border-slate-100 relative overflow-hidden">
+        <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.45fr)_minmax(0,0.95fr)] gap-8 lg:gap-4 items-center">
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {architecture.cards.map((arch, aIdx) => (
-              <motion.div
-                key={aIdx}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.6, delay: aIdx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="bg-white p-7 rounded-2xl border border-slate-200 hover:border-[#E7651A] hover:-translate-y-2 hover:shadow-xl transition-all duration-300 group cursor-default"
-              >
-                <div className="inline-flex items-center gap-2 text-xs font-bold text-[#E7651A] uppercase tracking-wider mb-2 group-hover:translate-x-1 transition-transform">
-                  <Layers className="w-4 h-4 group-hover:rotate-12 transition-transform duration-300" />
-                  Pattern 0{aIdx + 1}
+            {/* Column 1 (Left): Eyebrow + Dual-Tone Heading + Copy + CTAs + 4 Clean Icon Pillars */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              className="relative z-10 flex flex-col justify-center"
+            >
+              {architecture.eyebrow && (
+                <div className="inline-flex items-center gap-3 text-xs font-bold text-[#E7651A] uppercase tracking-[0.2em] mb-2.5">
+                  <span>{architecture.eyebrow}</span>
                 </div>
-                <h3 className="text-xl font-bold text-black mb-2 group-hover:text-[#E7651A] transition-colors">{arch.title}</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">{arch.description}</p>
-              </motion.div>
-            ))}
+              )}
+
+              <h2 className="font-display text-3xl sm:text-4xl xl:text-[2.65rem] font-black !text-[#0B2340] tracking-[-0.03em] leading-[1.1] mb-4">
+                {architecture.heading}{' '}
+                <span className="!text-[#E7651A]">{architecture.headingAccent}</span>
+              </h2> 
+
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-normal mb-6">
+                {(architecture as any).lead || (architecture as any).description || "Industrial-grade design patterns engineered to replace monolithic code with modular, testable, and maintainable LabVIEW frameworks."}
+              </p>
+
+              {/* 4 Compact Pillars (No Icon Borders, No Icon Background Colors) */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-3">
+                {[
+                  { icon: Layers, label: 'Modular\nDesign' },
+                  { icon: ShieldCheck, label: 'High\nReliability' },
+                  { icon: Code2, label: 'Maintainable\nCode' },
+                  { icon: LineChart, label: 'Industrial\nGrade' },
+                ].map((item, idx) => {
+                  const IconComp = item.icon;
+                  return (
+                    <div
+                      key={idx}
+                      className="flex flex-col items-center text-center py-2 px-1.5 group cursor-default"
+                    >
+                      <div className="flex items-center justify-center text-[#E7651A] mb-1.5 border-0 bg-transparent shadow-none group-hover:scale-110 transition-transform">
+                        <IconComp className="w-6 h-6" strokeWidth={1.75} />
+                      </div>
+                      <span className="text-[11px] font-bold text-[#0B2340] leading-tight whitespace-pre-line">
+                        {item.label}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </motion.div>
+
+            {/* Column 2 (Center): Full Clean Striped Bands Artwork (Sized to match side cards height) */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+              className="relative z-0 flex items-center justify-center"
+            >
+              <div className="relative w-full aspect-[4/3] lg:aspect-auto lg:h-[580px] xl:h-[640px] border-0 shadow-none bg-transparent">
+                <Image
+                  src="/LabVIEW Lab Scene in Striped Bands.png"
+                  alt={`${architecture.heading} ${architecture.headingAccent}`}
+                  fill
+                  className="object-contain object-center scale-110 lg:scale-[1.24] xl:scale-[1.30]"
+                />
+              </div>
+            </motion.div>
+
+            {/* Column 3 (Right): 4 Stacked Floating Pattern Cards (Borderless & Background-less Icons) */}
+            <div className="relative z-10 space-y-3.5">
+              {architecture.cards.map((arch, aIdx) => {
+                const PATTERN_ICONS = [Database, Cpu, Wrench, Box];
+                const PatternIcon = PATTERN_ICONS[aIdx % PATTERN_ICONS.length];
+
+                return (
+                  <motion.div
+                    key={aIdx}
+                    initial={{ opacity: 0, x: 24 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.55, delay: aIdx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                    className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-100 shadow-[0_8px_28px_-10px_rgba(11,35,64,0.12)] hover:border-[#E7651A]/40 hover:shadow-md transition-all duration-200 flex items-center gap-4 group cursor-default"
+                  >
+                    {/* Borderless, Transparent-Background Icon */}
+                    <div className="shrink-0 flex items-center justify-center text-[#E7651A] border-0 bg-transparent shadow-none group-hover:scale-110 transition-transform">
+                      <PatternIcon className="w-7 h-7" strokeWidth={1.65} />
+                    </div>
+
+                    <div className="flex-1 min-w-0">
+                      <div className="text-[11px] font-bold text-[#E7651A] uppercase tracking-wider mb-0.5">
+                        Pattern 0{aIdx + 1}
+                      </div>
+                      <h3 className="text-sm sm:text-[15px] font-extrabold !text-[#0B2340] group-hover:!text-[#E7651A] transition-colors leading-snug mb-1">
+                        {arch.title}
+                      </h3>
+                      <p className="text-slate-600 text-xs leading-relaxed">
+                        {arch.description}
+                      </p>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+
           </div>
         </div>
       </section>
@@ -518,8 +705,8 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
             <span className="text-xs font-bold tracking-[0.25em] text-[#E7651A] uppercase block mb-3">
               {hardware.eyebrow}
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[var(--ink)] tracking-[-0.03em] mb-4">
-              {hardware.heading} <span className="text-black">{hardware.headingAccent}</span>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black !text-[#0B2340] tracking-[-0.03em] mb-4">
+              {hardware.heading} <span className="!text-[#E7651A]">{hardware.headingAccent}</span>
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-normal">
               {(hardware as any).lead || (hardware as any).description || "Seamless integration with industry-leading measurement hardware, controllers, sensors, and communication protocols."}
@@ -552,81 +739,233 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
         </motion.div>
       </section>
 
-      {/* 10. Performance & Validation Metrics */}
-      <section className="py-10 sm:py-16 md:py-20 bg-white border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-3xl mb-7 sm:mb-12"
-          >
-            <div className="text-xs font-bold text-[#E7651A] uppercase tracking-widest mb-2">
-              {performance.eyebrow}
+      {/* 10. Performance & Validation Metrics (Architectural Split Hero + Metric Strip + Slanted Cards) */}
+      <section className="bg-[#f3f4f6] border-b border-slate-200/80 overflow-hidden">
+        {/* Band 1: Diagonal Split Architectural Hero */}
+        <div className="relative w-full bg-[#f4f5f7] overflow-hidden lg:min-h-[380px] flex flex-col justify-center">
+          {/* Desktop Diagonal Background Panels */}
+          <div className="hidden lg:block absolute inset-0 pointer-events-none">
+            {/* Left Angled Architectural Image Block (0% -> 18% top / 36% bottom) */}
+            <div
+              className="absolute inset-y-0 left-0 w-[36%] bg-[#181a1f]"
+              style={{ clipPath: 'polygon(0 0, 50% 0, 100% 100%, 0 100%)' }}
+            >
+              <Image
+                src="/VEST Test Automation Workstation.png"
+                alt={performance.heading}
+                fill
+                className="object-cover object-[82%_center]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-br from-black/40 via-transparent to-black/30" />
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[var(--ink)] tracking-[-0.03em] mb-3">
-              {performance.heading}{' '}
-              <span className="text-black">{performance.headingAccent}</span>
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-normal">
-              {performance.lead}
-            </p>
-          </motion.div>
 
-          {/* 5 Metric Summary Badges (Staggered Pop-In) */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-7 sm:mb-12">
-            {performance.metrics.map((m, mIdx) => (
-              <motion.div
-                key={mIdx}
-                initial={{ opacity: 0, scale: 0.88, y: 20 }}
-                whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: mIdx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="bg-white border border-slate-200 hover:border-[#E7651A] p-5 rounded-2xl text-center shadow-xs hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 group cursor-default"
-              >
-                <div className="text-2xl font-black text-[#E7651A] tracking-tight group-hover:scale-110 transition-transform duration-300">{m.value}</div>
-                <div className="text-xs font-medium text-slate-600 mt-1">{m.label}</div>
-              </motion.div>
-            ))}
+            {/* Subtle Center Diagonal Light Shadow Fold (Parallel 18%->36% and 60%->78%) */}
+            <div
+              className="absolute inset-0 bg-gradient-to-br from-white via-[#f4f5f7] to-[#e5e7eb]"
+              style={{ clipPath: 'polygon(18% 0, 60% 0, 78% 100%, 36% 100%)' }}
+            />
+            <div
+              className="absolute inset-0 bg-gradient-to-tr from-slate-200/55 via-transparent to-white/70"
+              style={{ clipPath: 'polygon(26% 0, 48% 0, 44% 100%, 36% 100%)' }}
+            />
+
+            {/* Right Angled VEST Orange Block (60%->100% top, 78%->100% bottom) */}
+            <div
+              className="absolute inset-y-0 right-0 w-[40%] bg-gradient-to-br from-[#ff5a0a] via-[#E7651A] to-[#d94806]"
+              style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 45% 100%)' }}
+            />
           </div>
 
-          {/* Two-Column Optimization Details (Slide in from Left and Right) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* Mobile / Tablet Top Visual Strip */}
+          <div className="lg:hidden relative h-48 sm:h-56 w-full bg-[#181a1f] overflow-hidden">
+            <Image
+              src="/VEST Test Automation Workstation.png"
+              alt={performance.heading}
+              fill
+              className="object-cover object-[68%_center]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+            {performance.eyebrow && (
+              <div className="relative z-10 h-full p-6 flex flex-col justify-end">
+                <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[#E7651A]">
+                  <span className="w-4 h-[1.5px] bg-[#E7651A]" />
+                  <span>{performance.eyebrow}</span>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Desktop Left Architectural Corner Copy (0%..18% safe zone) */}
+          <div className="hidden lg:flex absolute top-6 left-8 xl:left-12 z-10 pointer-events-none items-start gap-2 text-[10px] xl:text-[11px] font-semibold uppercase tracking-[0.16em] text-white/90 leading-snug drop-shadow-sm">
+
+          </div>
+
+          {/* Center Performance Typography & CTA (36% .. 62% safe white diagonal corridor) */}
+          <div className="relative z-10 w-full px-5 sm:px-8 lg:px-0 py-8 sm:py-10 lg:py-12 flex flex-col lg:block gap-8">
             <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="bg-white p-7 rounded-2xl border border-slate-200 hover:border-slate-300 hover:shadow-md transition-all duration-300 shadow-xs"
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              className="w-full lg:ml-[36%] lg:w-[27%] lg:pr-2"
             >
-              <h3 className="font-bold text-black mb-3 text-base">{performance.leftTitle}</h3>
-              <ul className="space-y-2 text-sm text-slate-700">
-                {performance.leftBullets.map((b, bIdx) => (
-                  <li key={bIdx} className="flex items-start gap-2 hover:translate-x-1 transition-transform duration-200">
-                    <CheckCircle2 className="w-4 h-4 text-[#E7651A] mt-0.5 shrink-0" />
-                    <span>{b}</span>
-                  </li>
-                ))}
-              </ul>
+              {performance.eyebrow && (
+                <div className="hidden lg:inline-flex items-center gap-2.5 text-[11px] font-bold !text-[#E7651A] !bg-transparent uppercase tracking-[0.18em] mb-3">
+                  <span className="!bg-transparent !text-[#E7651A]">{performance.eyebrow}</span>
+                </div>
+              )}
+
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-[2rem] xl:text-[2.35rem] font-black uppercase tracking-[-0.02em] leading-[1.08] !text-[#0B2340] mb-3">
+                {performance.heading}{' '}
+                <span className="block !text-[#E7651A] mt-0.5">{performance.headingAccent}</span>
+              </h2>
+
+              <p className="!text-slate-700 text-xs sm:text-sm leading-relaxed font-normal max-w-md mb-6">
+                {performance.lead}
+              </p>
+
+              <a
+                href="#process"
+                className="inline-flex items-center gap-2.5 px-5 py-2.5 border border-slate-900 text-slate-950 hover:bg-slate-950 hover:text-white text-xs font-bold tracking-wide transition-colors duration-200"
+              >
+                <span>{t('systems.template.seeApproach')}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
             </motion.div>
 
+            {/* Mobile Orange Accent Card */}
+            <div className="lg:hidden flex items-center justify-between bg-[#E7651A] p-6 sm:p-7 rounded-2xl">
+              <div className="text-lg sm:text-xl font-normal uppercase tracking-tight leading-[1.1] text-slate-950">
+                BUILT<br />
+                FOR A<br />
+                <span className="font-black text-black">STABLE</span><br />
+                TOMORROW
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsVideoOpen(true)}
+                aria-label="Play VEST Test Automation showcase video"
+                className="w-11 h-11 rounded-full border border-slate-950/75 text-slate-950 hover:bg-slate-950 hover:text-white flex items-center justify-center transition-colors duration-200 shrink-0 cursor-pointer"
+              >
+                <Play className="w-4 h-4 fill-current ml-0.5" />
+              </button>
+            </div>
+          </div>
+
+          {/* Desktop Right Orange Panel Foreground (Wrapper at 60%..100%; inner div percentage padding calculates relative to this 40% wrapper!) */}
+          <div className="hidden lg:block absolute inset-y-0 right-0 w-[40%] z-10 pointer-events-none">
+            <div className="h-full w-full flex flex-col justify-between py-8 xl:py-10 pl-[34%] pr-10 xl:pr-14">
+              <div className="text-black/45 text-2xl font-extralight leading-none select-none">
+                +
+              </div>
+
+              <div className="text-xl xl:text-2xl font-normal uppercase tracking-tight leading-[1.12] text-slate-950 pl-6">
+                BUILT<br />
+                FOR A<br />
+                <span className="font-black text-black">STABLE</span><br />
+                TOMORROW
+              </div>
+
+              <div className="flex justify-end pointer-events-auto">
+                <button
+                  type="button"
+                  onClick={() => setIsVideoOpen(true)}
+                  aria-label="Play VEST Test Automation showcase video"
+                  className="w-11 h-11 rounded-full border border-slate-950/75 text-slate-950 hover:bg-slate-950 hover:text-white flex items-center justify-center transition-colors duration-200 shrink-0 cursor-pointer"
+                >
+                  <Play className="w-4 h-4 fill-current ml-0.5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Band 2: Clean White 5-Metric Bar */}
+        <div className="bg-white border-y border-slate-200/80 shadow-sm">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-7">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 lg:gap-4 items-center">
+              {performance.metrics.map((m, mIdx) => {
+                const METRIC_ICONS = [Cpu, Zap, Database, Layers, Gauge];
+                const MetricIcon = METRIC_ICONS[mIdx % METRIC_ICONS.length];
+
+                return (
+                  <motion.div
+                    key={mIdx}
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.45, delay: mIdx * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                    className="flex items-center gap-3.5 justify-start lg:justify-center group cursor-default"
+                  >
+                    <MetricIcon className="w-7 h-7 sm:w-8 sm:h-8 text-slate-800 group-hover:text-[#E7651A] transition-colors shrink-0" strokeWidth={1.6} />
+                    <div className="text-left">
+                      <div className="text-lg sm:text-xl font-black text-[#E7651A] tracking-tight leading-none">
+                        {m.value}
+                      </div>
+                      <div className="text-[11px] sm:text-xs font-medium text-slate-600 mt-1 leading-snug max-w-[140px]">
+                        {m.label}
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Band 3: Slanted Contrast Cards (Code Quality & Crash-Proof Execution) */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-10">
+            {/* Left Slanted Dark Card */}
             <motion.div
-              initial={{ opacity: 0, x: 40 }}
+              initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="bg-white p-7 rounded-2xl border border-slate-200 hover:border-slate-300 hover:shadow-md transition-all duration-300 shadow-xs"
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              className="drop-shadow-[0_12px_28px_rgba(15,23,42,0.12)]"
             >
-              <h3 className="font-bold text-black mb-3 text-base">{performance.rightTitle}</h3>
-              <ul className="space-y-2 text-sm text-slate-700">
-                {performance.rightBullets.map((b, bIdx) => (
-                  <li key={bIdx} className="flex items-start gap-2 hover:translate-x-1 transition-transform duration-200">
-                    <CheckCircle2 className="w-4 h-4 text-[#E7651A] mt-0.5 shrink-0" />
-                    <span>{b}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="relative h-full bg-[#222428] text-white px-7 py-8 sm:px-11 sm:py-9 md:px-14 rounded-xl md:rounded-none md:[clip-path:polygon(6%_0%,100%_0%,94%_100%,0%_100%)] overflow-hidden">
+                {/* Bottom-Right Diagonal Orange Accent Wedge */}
+                <div
+                  className="hidden sm:block absolute right-3 bottom-0 w-10 h-14 bg-[#E7651A]"
+                  style={{ clipPath: 'polygon(45% 0, 100% 0, 55% 100%, 0 100%)' }}
+                />
+
+                <h3 className="font-bold !text-white mb-4 text-lg sm:text-xl flex items-center gap-2.5">
+                  <span className="!text-white">{performance.leftTitle}</span>
+                </h3>
+                <ul className="space-y-2.5 text-xs sm:text-sm relative z-10">
+                  {performance.leftBullets.map((b, bIdx) => (
+                    <li key={bIdx} className="flex items-start gap-2.5 !text-white hover:translate-x-1 transition-transform duration-200">
+                      <CheckCircle2 className="w-4 h-4 text-[#E7651A] mt-0.5 shrink-0" />
+                      <span className="!text-white">{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </motion.div>
+
+            {/* Right Slanted White Card */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+              className="drop-shadow-[0_12px_28px_rgba(15,23,42,0.08)]"
+            >
+              <div className="relative h-full bg-white text-slate-900 px-7 py-8 sm:px-11 sm:py-9 md:px-14 rounded-xl md:rounded-none md:[clip-path:polygon(6%_0%,100%_0%,94%_100%,0%_100%)] border border-slate-200/70 md:border-0">
+                <h3 className="font-bold text-slate-950 mb-4 text-lg sm:text-xl flex items-center gap-2.5">
+                  <span>{performance.rightTitle}</span>
+                </h3>
+                <ul className="space-y-2.5 text-xs sm:text-sm">
+                  {performance.rightBullets.map((b, bIdx) => (
+                    <li key={bIdx} className="flex items-start gap-2.5 text-slate-700 hover:translate-x-1 transition-transform duration-200">
+                      <CheckCircle2 className="w-4 h-4 text-[#E7651A] mt-0.5 shrink-0" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </motion.div>
           </div>
         </div>
@@ -651,8 +990,8 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
             <div className="text-[11px] font-black tracking-[0.2em] uppercase text-[#E7651A] mb-4">
               {process.eyebrow || "DEVELOPMENT PROCESS"}
             </div>
-            <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-black text-[var(--ink)] tracking-[-0.03em] leading-tight mb-4">
-              {process.heading} <span className="text-black">{process.headingAccent}</span>
+            <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-black !text-[#0B2340] tracking-[-0.03em] leading-tight mb-4">
+              {process.heading} <span className="!text-[#E7651A]">{process.headingAccent}</span>
             </h2>
             <p className="text-slate-600 text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
               {(process as any).lead || (process as any).description || "From initial requirements elicitation to automated FAT/SAT deployment, our deterministic engineering lifecycle ensures zero runtime regressions."}
@@ -675,49 +1014,48 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
               {process.steps.map((step, i) => {
                 const isEven = i % 2 === 0;
                 const numStr = step.number < 10 ? `0${step.number}` : `${step.number}`;
-                const [firstWord, ...restWords] = step.title.split(' ');
 
-                const STEP_CONFIGS: Record<number, { label: string; icon: any; image: string; deliverables: string[] }> = {
+                const STEP_CONFIGS: Record<number, { label: string; icon: any; deliverables: string[] }> = {
                   1: {
                     label: 'CONCEPT & REQUIREMENTS',
                     icon: Lightbulb,
-                    image: '/img-1.png',
+
                     deliverables: ['Test Routine Specification', 'Signal Limit Matrix', 'User Access & Audit Trail', 'Initial FAT Criteria']
                   },
                   2: {
                     label: 'ARCHITECTURE & DESIGN',
                     icon: Monitor,
-                    image: '/img-2.png',
+
                     deliverables: ['Module Class UML Diagrams', 'Queue / Event Channel Protocols', 'Actor Tree & DQMH Modules', 'HAL Interface Definitions']
                   },
                   3: {
                     label: 'HARDWARE ABSTRACTION',
                     icon: Cpu,
-                    image: '/img-3.png',
+
                     deliverables: ['Interchangeable Instrument Drivers', 'SCPI / VISA Protocol Adapters', 'Offline Simulation Stubs', 'Hardware Loopback Verification']
                   },
                   4: {
                     label: 'CORE IMPLEMENTATION',
                     icon: Compass,
-                    image: '/img-4.png',
+
                     deliverables: ['Asynchronous Engine Implementation', 'State Transition Handlers', 'TDMS / Database Logging Engines', 'SubVI Error Cluster Routing']
                   },
                   5: {
                     label: 'UI & ERGONOMICS',
                     icon: Code2,
-                    image: '/img-5.png',
+
                     deliverables: ['Dynamic Subpanel Framework', '24/7 Dark/Light Operator HMI', 'Interactive Calibration Wizards', 'Automated Recipe Batch Loaders']
                   },
                   6: {
                     label: 'MEMORY & STRESS AUDIT',
                     icon: Activity,
-                    image: '/cdaq-chassis.jpg',
+
                     deliverables: ['72-Hour Continuous Run Benchmark', 'DETT Reference Leak Eradication', 'Thread Execution Trace Report', 'VI Analyzer Automated Code Score']
                   },
                   7: {
                     label: 'FAT/SAT COMMISSIONING',
                     icon: Rocket,
-                    image: '/Machine.png',
+
                     deliverables: ['Final Standalone Executable (.exe)', 'Factory Acceptance (FAT) Sign-Off', 'Site Commissioning (SAT) Protocol', 'Complete Uncompiled VI Source Code']
                   }
                 };
@@ -769,7 +1107,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                       className={`flex-1 w-full pl-20 md:pl-0 relative z-10 ${isEven ? 'md:text-right' : 'md:text-left'}`}
                     >
                       {/* Floating Background Image (Same side as content) */}
-                      <div className={`hidden lg:block absolute top-[60%] -translate-y-1/2 w-[600px] xl:w-[800px] -z-10 pointer-events-none ${isEven ? '-left-32 xl:-left-64' : '-right-32 xl:-right-64'}`}>
+                      {/* <div className={`hidden lg:block absolute top-[60%] -translate-y-1/2 w-[600px] xl:w-[800px] -z-10 pointer-events-none ${isEven ? '-left-32 xl:-left-64' : '-right-32 xl:-right-64'}`}>
                         {conf.image && (
                           <motion.div
                             variants={{
@@ -782,7 +1120,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                             <img src={conf.image} alt={step.title} className="w-full h-auto object-contain mix-blend-multiply opacity-25" />
                           </motion.div>
                         )}
-                      </div>
+                      </div> */}
 
                       {/* Giant background number (Mobile Only) */}
                       <div className={`md:hidden absolute -top-12 text-[140px] font-black text-slate-100/70 leading-none pointer-events-none select-none -z-10 ${isEven ? 'right-0' : '-left-6'}`}>
@@ -790,19 +1128,19 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                       </div>
 
                       {/* Mobile Image (Hidden on Desktop) */}
-                      {conf.image && (
+                      {/* {conf.image && (
                         <div className="lg:hidden w-full mb-8 opacity-90 mix-blend-multiply">
                           <img src={conf.image} alt={step.title} className="w-full h-auto object-contain" />
                         </div>
-                      )}
+                      )} */}
 
                       {/* Eyebrow */}
                       <div className={`relative z-10 text-[11px] font-black tracking-[0.2em] uppercase text-[#E7651A] mb-4 flex items-center ${isEven ? 'md:justify-end' : ''}`}>
                         {conf.label}
                       </div>
 
-                      <h3 className="relative z-10 font-display text-4xl md:text-5xl font-black text-[var(--ink)] mb-6 tracking-tight leading-tight">
-                        {firstWord} <span className="text-black">{restWords.join(' ')}</span>
+                      <h3 className="relative z-10 font-display text-4xl md:text-5xl font-black !text-black mb-6 tracking-tight leading-tight">
+                        {step.title}
                       </h3>
 
                       <p className={`relative z-10 text-[#536578] font-medium leading-relaxed text-[16px] mb-10 max-w-[46ch] ${isEven ? 'md:ml-auto' : ''}`}>
@@ -856,9 +1194,9 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                     {deliverables.eyebrow || "ENGINEERING BEFORE QUOTATION"}
                   </span>
                 </div>
-                <h2 className="font-display text-4xl md:text-5xl lg:text-[54px] font-black text-[var(--ink)] leading-[1.05] tracking-tight mb-3">
+                <h2 className="font-display text-4xl md:text-5xl lg:text-[54px] font-black !text-[#0B2340] leading-[1.05] tracking-tight mb-3">
                   {deliverables.heading}{' '}
-                  <span className="text-black">{deliverables.headingAccent}</span>
+                  <span className="!text-[#E7651A]">{deliverables.headingAccent}</span>
                 </h2>
                 <p className="text-slate-500 text-[15px] lg:text-[16.5px] leading-relaxed font-medium max-w-lg mb-6">
                   {(deliverables as any).lead || (deliverables as any).description || "A useful proposal starts with useful data. Every system we deliver is validated for throughput, hardware determinism, error recovery, and comprehensive lifecycle operating criteria."}
@@ -995,9 +1333,9 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
           <div className="text-xs font-bold text-slate-500 uppercase tracking-[0.25em] mb-3">
             WHERE PRECISION MATTERS
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black text-[var(--ink)] tracking-[-0.03em] mb-3">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black !text-[#0B2340] tracking-[-0.03em] mb-3">
             {applications.heading || "Built around your industry."}{' '}
-            {applications.headingAccent && <span className="text-black">{applications.headingAccent}</span>}
+            {applications.headingAccent && <span className="!text-[#E7651A]">{applications.headingAccent}</span>}
           </h2>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-normal max-w-2xl">
             {(applications as any).lead || (applications as any).description || "Proven test, measurement, and automated validation platforms deployed across mission-critical global industrial sectors."}
@@ -1065,8 +1403,8 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
             <p className="text-xs font-bold tracking-[0.25em] text-[#E7651A] uppercase mb-2">
               {whyUs.eyebrow}
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[var(--ink)] tracking-[-0.03em] mb-3">
-              {whyUs.heading} <span className="text-black">{whyUs.headingAccent}</span>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black !text-[#0B2340] tracking-[-0.03em] mb-3">
+              {whyUs.heading} <span className="!text-[#E7651A]">{whyUs.headingAccent}</span>
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-normal max-w-2xl mx-auto">
               {(whyUs as any).lead || (whyUs as any).description || "Certified LabVIEW Architects and Hardware Integration Specialists delivering zero-defect deterministic automation."}
@@ -1111,7 +1449,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                   })}
                 </div>
 
-                {/* Center Column: Big VEST Solutions Logo Emblem (Drops down from the TOP) */}
+                {/* Center Column: Big VEST Innovations Logo Emblem (Drops down from the TOP) */}
                 <motion.div
                   initial={{ opacity: 0, y: -70, scale: 0.92 }}
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -1129,17 +1467,17 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                     <div className="absolute -inset-20 sm:-inset-28 rounded-full border border-dashed border-slate-300/80 -z-10 pointer-events-none animate-[spin_60s_linear_infinite]"></div>
 
                     <Image
-                      src="/images/vest-emblem.png"
-                      alt="VEST Solutions"
-                      width={380}
-                      height={194}
-                      className="w-56 sm:w-64 lg:w-80 h-auto object-contain drop-shadow-sm select-none transition-transform duration-300 hover:scale-105"
+                      src="/images/logo.png"
+                      alt="VEST Innovations"
+                      width={200}
+                      height={200}
+                      className="w-36 h-36 sm:w-44 sm:h-44 lg:w-48 lg:h-48 object-contain rounded-3xl drop-shadow-sm select-none transition-transform duration-300 hover:scale-105"
                       priority
                     />
 
                     <div className="mt-5 sm:mt-6 text-center">
-                      <div className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight uppercase">
-                        <span className="text-[#f97316]">VEST</span> <span className="text-[#0B2340]">SOLUTIONS</span>
+                      <div className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight uppercase whitespace-nowrap">
+                        <span className="text-[#f97316]">VEST</span> <span className="text-[#0B2340]">INNOVATIONS</span>
                       </div>
                       <div className="text-xs sm:text-sm font-extrabold text-[#E7651A] tracking-[0.28em] uppercase mt-1.5 sm:mt-2">
                         ADVANCED INDUSTRIAL AUTOMATION
@@ -1200,9 +1538,9 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
             <div className="text-xs font-bold text-[#E7651A] uppercase tracking-widest mb-2">
               {perspective.eyebrow}
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[var(--ink)] tracking-[-0.03em] mb-4">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black !text-[#0B2340] tracking-[-0.03em] mb-4">
               {perspective.heading}{' '}
-              <span className="text-black">{perspective.headingAccent}</span>
+              <span className="!text-[#E7651A]">{perspective.headingAccent}</span>
             </h2>
             <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-normal">
               {perspective.lead}
@@ -1237,7 +1575,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                       ? '/LabVIEW Machine Vision Inspection System.png'
                       : perspective.rightTitle?.includes('clean-sheet rewrite is truly necessary') || slug === 'legacy-code-refactoring'
                         ? '/When to Rewrite from Scratch.png'
-                        : '/Silver Laptop Showing LabVIEW Block Diagram.png');
+                        : '/Laptop LabVIEW Industrial Test Controller.png');
 
             return (
               <div className="space-y-10 sm:space-y-16 md:space-y-20 lg:space-y-28">
@@ -1256,7 +1594,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                       alt={perspective.leftTitle || 'Perspective Visual'}
                       width={560}
                       height={315}
-                      className="w-full max-w-[480px] h-auto object-contain select-none transition-transform duration-500 hover:scale-[1.03] hover:drop-shadow-lg"
+                      className="w-full max-w-[480px] h-auto object-contain select-none"
                       priority
                     />
                   </motion.div>
@@ -1319,7 +1657,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                       alt={perspective.rightTitle || 'Perspective Visual'}
                       width={560}
                       height={315}
-                      className="w-full max-w-[480px] h-auto object-contain select-none mb-6 transition-transform duration-500 hover:scale-[1.03] hover:drop-shadow-lg"
+                      className="w-full max-w-[480px] h-auto object-contain select-none mb-6"
                     />
                   </motion.div>
                 </div>
@@ -1343,8 +1681,8 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
             <div className="text-xs font-bold text-[#E7651A] uppercase tracking-widest mb-2">
               {mistakes.eyebrow}
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[var(--ink)] tracking-[-0.03em] mb-3">
-              {mistakes.heading} <span className="text-black">{mistakes.headingAccent}</span>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black !text-[#0B2340] tracking-[-0.03em] mb-3">
+              {mistakes.heading} <span className="!text-[#E7651A]">{mistakes.headingAccent}</span>
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-normal">
               {(mistakes as any).lead || (mistakes as any).description || "Architectural pitfalls that turn scalable test systems into unmaintainable legacy technical debt."}
@@ -1390,9 +1728,9 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
             <div className="text-xs font-bold text-slate-500 uppercase tracking-[0.25em] mb-3">
               {faq.eyebrow || "FAQ"}
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[var(--ink)] tracking-[-0.03em] mb-3">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black !text-[#0B2340] tracking-[-0.03em] mb-3">
               {faq.heading}{' '}
-              <span className="text-black">{faq.headingAccent}</span>
+              <span className="!text-[#E7651A]">{faq.headingAccent}</span>
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-normal max-w-2xl">
               {(faq as any).lead || (faq as any).description || "Answers to technical questions regarding architecture patterns, instrument drivers, FAT/SAT deployment, and full source code ownership."}
@@ -1437,6 +1775,61 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
       </section>
       {/* Global Footer */}
       <Footer />
+
+      {/* Video Showcase Popup Modal */}
+      <AnimatePresence>
+        {isVideoOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setIsVideoOpen(false)}
+            className="fixed inset-0 z-[9999] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Engineering Video Showcase"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-4xl bg-slate-950 border border-white/15 rounded-2xl overflow-hidden shadow-2xl"
+            >
+              {/* Modal Top Bar */}
+              <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 bg-slate-900/95 border-b border-white/10">
+                <div className="flex items-center gap-2.5">
+                  <span className="w-2 h-2 rounded-full bg-[#E7651A]" />
+                  <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-white">
+                    VEST Innovations — Test &amp; Automation Showcase
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsVideoOpen(false)}
+                  aria-label="Close video popup"
+                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#E7651A] text-white flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Video Player */}
+              <div className="relative aspect-video w-full bg-black">
+                <video
+                  src="/Video Project 1.mp4"
+                  controls
+                  autoPlay
+                  playsInline
+                  className="w-full h-full object-contain"
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

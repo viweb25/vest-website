@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from '@/components/site/Navbar';
 import Footer from '@/components/site/Footer';
@@ -14,8 +15,8 @@ import SmartTestSystemsSection from '@/components/services/SmartTestSystemsSecti
 import WhyChooseLabviewBanner from '@/components/services/WhyChooseLabviewBanner';
 import ComprehensiveEngineeringServices from '@/components/services/ComprehensiveEngineeringServices';
 import { LinkPreview } from '@/components/ui/link-preview';
-import LabviewEngineeringHero from '@/components/services/LabviewEngineeringHero';
-import InteractiveFloorGrid from '@/components/site/InteractiveFloorGrid';
+import DimensionalWorkflowHero from '@/components/services/DimensionalWorkflowHero';
+import { LABVIEW_ENGINEERING_HERO_CONTENT, LABVIEW_APP_HERO_STYLE } from '@/data/labviewAppHeroContent';
 import {
   ArrowRight,
   Zap,
@@ -719,6 +720,7 @@ function VirtualInstrumentWaveform() {
 // MAIN PAGE COMPONENT
 // ═════════════════════════════════════════════════════════════════════════════
 export default function LabVIEWEngineeringPage() {
+  const { t } = useTranslation();
   useLenis();
 
   return (
@@ -728,9 +730,18 @@ export default function LabVIEWEngineeringPage() {
       <main className="flex flex-col relative z-10 overflow-x-clip bg-white">
 
         {/* ═════════════════════════════════════════════════════════════════════
-            1. 3D ISOMETRIC LABVIEW ARCHITECTURE CORE HERO (SYNTRA SYSTEM)
+            1. INTERACTIVE 3D DIMENSIONAL LABVIEW WORKFLOW HERO
         ═════════════════════════════════════════════════════════════════════ */}
-        <LabviewEngineeringHero />
+        <DimensionalWorkflowHero
+          content={LABVIEW_ENGINEERING_HERO_CONTENT}
+          accent="#E7651A"
+          style={LABVIEW_APP_HERO_STYLE}
+          breadcrumbs={[
+            { label: t('common.home'), href: '/' },
+            { label: t('common.systems'), href: '/services/systems' },
+            { label: t('systems.tabs.labview') },
+          ]}
+        />
 
         {/* ═════════════════════════════════════════════════════════════════════
             2. PROVEN COMPETENCIES - CORE ENGINEERING CAPABILITIES CARDS
@@ -750,8 +761,7 @@ export default function LabVIEWEngineeringPage() {
         {/* ═════════════════════════════════════════════════════════════════════
             4. ARCHITECTURAL INTEGRITY: RISKS OF UNSTRUCTURED CODE (PDF Page 5-7)
         ═════════════════════════════════════════════════════════════════════ */}
-        <section className="py-24 hero-styled-bg relative isolate overflow-hidden">
-          <InteractiveFloorGrid />
+        <section className="py-24 bg-white relative isolate overflow-hidden">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
 
             <div className="text-center max-w-3xl mx-auto mb-16">
@@ -815,8 +825,7 @@ export default function LabVIEWEngineeringPage() {
         {/* ═════════════════════════════════════════════════════════════════════
             5. CORE ENGINEERING DOMAIN SOLUTIONS (PDF Page 7-9)
         ═════════════════════════════════════════════════════════════════════ */}
-        <section id="solutions" className="py-24 hero-styled-bg relative isolate overflow-hidden">
-          <InteractiveFloorGrid />
+        <section id="solutions" className="py-24 bg-white relative isolate overflow-hidden">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
 
             <motion.div
@@ -977,6 +986,61 @@ export default function LabVIEWEngineeringPage() {
             8. INTELLIGENT AI TESTING SUITE (PDF Page 14-15)
         ═════════════════════════════════════════════════════════════════════ */}
         <SmartTestSystemsSection />
+
+        {/* ═════════════════════════════════════════════════════════════════════
+            9. LABVIEW ENGINEERING FREQUENTLY ASKED QUESTIONS (Matches FAQPage JSON-LD)
+        ═════════════════════════════════════════════════════════════════════ */}
+        <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto border-t border-slate-200">
+          <div className="mb-10 text-center">
+            <span className="inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-[#E7651A] mb-3">
+              Technical FAQ
+            </span>
+            <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#0B2340] tracking-tight">
+              LabVIEW Development &amp; ATE Questions
+            </h2>
+          </div>
+          <div className="space-y-4">
+            {[
+              {
+                q: 'Why hire VEST Innovations for LabVIEW development in India?',
+                a: 'Our Chennai engineering team architects clean DQMH, Actor Framework, and HAL/MAL LabVIEW applications across NI CompactDAQ, CompactRIO, PXI, and bench instruments.',
+              },
+              {
+                q: 'Do you build custom data acquisition (DAQ) systems?',
+                a: 'Yes. We design multi-channel CompactDAQ and PXI data acquisition systems for temperature, strain, vibration, current, voltage, and CAN-FD logging.',
+              },
+              {
+                q: 'Can you modernize legacy LabVIEW applications?',
+                a: 'Yes. We refactor legacy spaghetti code, resolve race conditions and memory leaks, and upgrade projects to modern 64-bit LabVIEW without production disruption.',
+              },
+              {
+                q: 'What third-party benchtop instruments can you automate?',
+                a: 'We automate Keysight, Tektronix, Chroma, Rohde & Schwarz, and Keithley instruments via SCPI, VISA, GPIB, LAN, and USB interfaces.',
+              },
+              {
+                q: 'Do you integrate TestStand alongside LabVIEW?',
+                a: 'Yes. We build LabVIEW+ Suite test executives combining NI TestStand parallel sequencing, database traceability, and automated PDF/ATML reports.',
+              },
+              {
+                q: 'Do you serve factories near Tambaram, Chennai and abroad?',
+                a: 'Yes. From our HQ near Tambaram, Chennai and our Ciudad Juárez, Mexico office, we support manufacturers across Tamil Nadu, India, and global deployments.',
+              },
+            ].map((item, idx) => (
+              <details
+                key={idx}
+                className="group rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs transition-all hover:border-slate-300"
+              >
+                <summary className="cursor-pointer list-none font-bold text-slate-900 text-base sm:text-lg flex items-center justify-between gap-4">
+                  <span>{item.q}</span>
+                  <span className="text-[#E7651A] font-black text-xl transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+                  {item.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
 
       </main>
 

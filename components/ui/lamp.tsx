@@ -57,7 +57,7 @@ export function LampDemo() {
               <div className="w-1.5 h-1.5 bg-blue-500 rounded-full" />
             </div>
             <span className="text-xs font-bold tracking-widest text-slate-300 uppercase">
-              WHY VI WEBSYNC
+              WHY VEST INNOVATIONS
             </span>
           </div>
 

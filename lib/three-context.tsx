@@ -90,4 +90,4 @@ export function useThreeState() {
 
 export const WHATSAPP_URL =
   'https://wa.me/918886711810?text=' +
-  encodeURIComponent('Hi, I’d like a demo of RepairSync.');
+  encodeURIComponent('Hi, I would like to schedule a consultation with VEST Innovations.');

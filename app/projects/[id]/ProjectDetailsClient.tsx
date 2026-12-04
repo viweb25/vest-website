@@ -123,16 +123,16 @@ const getProjectData = (id: string) => {
     },
     {
       id: "9",
-      title: "Mobile-first service management app",
+      title: "Industrial field telemetry app",
       image:
         "https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1600&q=80",
-      category: "Service businesses",
+      category: "Industrial Operations",
       challenge:
-        "Job tracking and customer records are spread across paper and messages.",
+        "Equipment inspection logs, calibration histories, and field job records are spread across paper and disconnected messages.",
       solution:
-        "A mobile application with job tracking, service records and dashboards, as in RepairSync.",
+        "A cross-platform mobile and cloud application by VEST Innovations with equipment tracking, inspection records, and live operational dashboards.",
       technology: ["Mobile", "Cloud", "APIs", "PostgreSQL"],
-      outcome: "One digital record for every job.",
+      outcome: "One searchable digital record for every field inspection and service task.",
     },
     {
       id: "10",
@@ -429,7 +429,7 @@ export default function ProjectDetailsPage({
             >
               <div>
                 <h3 className="text-xl font-bold text-slate-900 mb-2">
-                  Challenge
+                  Problem &amp; Challenge
                 </h3>
 
                 <p className="text-base md:text-lg leading-relaxed font-normal text-slate-700">
@@ -439,7 +439,7 @@ export default function ProjectDetailsPage({
 
               <div>
                 <h3 className="text-xl font-bold text-slate-900 mb-2">
-                  Solution
+                  Engineering Solution
                 </h3>
 
                 <p className="text-base md:text-lg leading-relaxed font-normal text-slate-700">
@@ -449,7 +449,7 @@ export default function ProjectDetailsPage({
 
               <div>
                 <h3 className="text-xl font-bold text-slate-900 mb-2">
-                  Typical outcome
+                  Result &amp; Outcome
                 </h3>
 
                 <p className="text-base md:text-lg leading-relaxed font-normal text-slate-700">
@@ -468,13 +468,15 @@ export default function ProjectDetailsPage({
             <div className="flex flex-col gap-4 w-full pt-4 pr-10 pl-0 pb-12">
               <img
                 src="https://images.unsplash.com/photo-1542281286-9e0a16bb7366?w=1600&q=80"
-                alt="Project related visual"
+                alt={`${project.title} — ${project.category} engineering environment`}
+                loading="lazy"
                 className="w-full h-[55vh] object-cover"
               />
 
               <img
                 src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1600&q=80"
-                alt="Project related visual"
+                alt={`${project.title} — industrial instrumentation and telemetry`}
+                loading="lazy"
                 className="w-full h-[55vh] object-cover"
               />
             </div>

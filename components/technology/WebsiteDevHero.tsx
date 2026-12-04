@@ -8,6 +8,7 @@ import {
   CheckCircle, Star, ArrowUpRight 
 } from 'lucide-react';
 import Link from 'next/link';
+import { useTranslation } from 'react-i18next';
 
 const cap = {
   eyebrow: 'WEBSITE DEVELOPMENT',
@@ -36,9 +37,20 @@ const cap = {
 };
 
 export function WebsiteDevHero() {
+  const { t } = useTranslation();
   const currentAccent = 'text-[#E7651A]';
   const currentHoverAccent = 'hover:text-[#E7651A]';
   const currentHoverBorder = 'hover:border-[#E7651A]';
+
+  const translatedStatsRaw = t('webDev.stats', { returnObjects: true });
+  const translatedStats = Array.isArray(translatedStatsRaw)
+    ? (translatedStatsRaw as { value: string; label: string }[])
+    : cap.stats;
+
+  const translatedItemsRaw = t('webDev.items', { returnObjects: true });
+  const translatedItems = Array.isArray(translatedItemsRaw)
+    ? (translatedItemsRaw as { name: string; desc: string }[])
+    : [];
 
   return (
     <section className="pt-24 pb-12 md:pt-28 md:pb-16 bg-white relative overflow-hidden flex items-center">
@@ -52,13 +64,13 @@ export function WebsiteDevHero() {
           {/* LEFT COLUMN: TITLE & COLLAGE */}
           <div className="lg:w-[45%] flex flex-col">
             <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-slate-400 mb-4">
-              {cap.eyebrow}
+              {t('webDev.eyebrow')}
             </p>
             <h3 className="text-[clamp(2.5rem,4vw,3.5rem)] font-bold tracking-tight leading-[1.1] text-black mb-6">
-              {cap.title}
+              {t('webDev.title')}
             </h3>
             <p className="text-[17px] leading-relaxed max-w-lg mb-10 animate-shimmer font-medium">
-              {cap.description}
+              {t('webDev.description')}
             </p>
 
             {/* Image representing the UI */}
@@ -78,13 +90,13 @@ export function WebsiteDevHero() {
           <div className="lg:w-[55%] flex flex-col h-full pt-2">
             {/* STATS BAR */}
             <div className="flex items-center justify-between border-b border-slate-200/60 pb-6 mb-6">
-              {cap.stats.map((stat, idx) => (
+              {translatedStats.map((stat, idx) => (
                 <React.Fragment key={idx}>
                   <div className="flex flex-col gap-1">
                     <span className="text-2xl md:text-[28px] font-extrabold text-black tracking-tight leading-none">{stat.value}</span>
                     <span className="text-[9px] text-slate-400 font-bold tracking-widest uppercase mt-1">{stat.label}</span>
                   </div>
-                  {idx < cap.stats.length - 1 && (
+                  {idx < translatedStats.length - 1 && (
                     <div className="hidden md:block w-px h-8 bg-slate-200/80" />
                   )}
                 </React.Fragment>
@@ -96,6 +108,7 @@ export function WebsiteDevHero() {
               {cap.items.map((item, idx) => {
                 const ItemIcon = item.icon;
                 const isLastInCol = idx >= cap.items.length - 2;
+                const localizedItem = translatedItems[idx];
 
                 return (
                   <div key={idx} className={`flex items-center gap-4 py-4 ${!isLastInCol ? 'border-b border-slate-200/60' : ''}`}>
@@ -106,8 +119,8 @@ export function WebsiteDevHero() {
 
                     {/* Text content */}
                     <div className="flex-1 flex flex-col justify-center">
-                      <h4 className="text-[14px] font-bold text-black mb-0.5 tracking-tight">{item.name}</h4>
-                      <p className="text-[11.5px] text-slate-500 leading-tight">{item.desc}</p>
+                      <h4 className="text-[14px] font-bold text-black mb-0.5 tracking-tight">{localizedItem?.name || item.name}</h4>
+                      <p className="text-[11.5px] text-slate-500 leading-tight">{localizedItem?.desc || item.desc}</p>
                     </div>
 
                     {/* Checkmark */}
@@ -125,18 +138,18 @@ export function WebsiteDevHero() {
                   {[...Array(5)].map((_, idx) => (
                     <Star key={idx} size={14} className="fill-yellow-400 text-yellow-400" />
                   ))}
-                  <span className="text-xs font-bold text-slate-700 ml-2">4.9/5 on Trustpilot</span>
+                  <span className="text-xs font-bold text-slate-700 ml-2">{t('webDev.trustRating')}</span>
                 </div>
                 <p className="text-[11px] text-slate-500 leading-relaxed italic">
-                  "Their work has been phenomenal. We went from a simple concept to a complete digital presence in just a few months."
+                  {t('webDev.trustQuote')}
                 </p>
               </div>
 
               {/* CTA */}
               <div className="flex flex-col items-start sm:items-end gap-3 w-full sm:w-auto">
-                <p className="text-sm font-bold text-slate-800">Want a solution like this?</p>
+                <p className="text-sm font-bold text-slate-800">{t('webDev.ctaPrompt')}</p>
                 <Link href="/contact" className={`group inline-flex items-center gap-2 px-7 py-3.5 rounded-none border-1.5 border-[#0B2340] hover:border-[#E7651A] bg-transparent text-[#0B2340] hover:text-[#E7651A] hover:bg-transparent transition-all text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] shadow-none`}>
-                  Start Your Project
+                  {t('common.startProject')}
                   <ArrowUpRight size={17} strokeWidth={2.5} className="text-[#0B2340] group-hover:text-[#E7651A] transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
               </div>

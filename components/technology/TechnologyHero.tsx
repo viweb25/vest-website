@@ -4,8 +4,10 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight, MonitorPlay, Sparkles, Code } from 'lucide-react';
 import Link from 'next/link';
+import { useTranslation } from 'react-i18next';
 
 export default function TechnologyHero() {
+  const { t } = useTranslation();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
 
@@ -62,7 +64,7 @@ export default function TechnologyHero() {
           >
             <Sparkles size={14} className="text-[#0e7c86]" />
             <span className="text-[11px] font-bold tracking-[0.12em] uppercase text-[#0b2027]">
-              Technology
+              {t('webDev.techHero.eyebrow')}
             </span>
           </motion.div>
 
@@ -74,9 +76,9 @@ export default function TechnologyHero() {
             className="font-black text-black leading-tight tracking-tight"
             style={{ fontSize: 'clamp(2.4rem, 4vw, 4.5rem)' }}
           >
-            Digital Products.<br />
-            Intelligent Software.<br />
-            Connected Businesses.
+            {t('webDev.techHero.titleLine1')}<br />
+            {t('webDev.techHero.titleLine2')}<br />
+            {t('webDev.techHero.titleLine3')}
           </motion.h1>
 
           {/* Description */}
@@ -87,7 +89,7 @@ export default function TechnologyHero() {
             className="font-bold leading-relaxed max-w-[65ch] text-[#44616b]"
             style={{ fontSize: 'clamp(0.95rem, 1.1vw, 1.1rem)' }}
           >
-            Web, software, mobile, cloud and AI solutions from a team that also understands machines, test systems and engineering data.
+            {t('webDev.techHero.description')}
           </motion.p>
 
           {/* CTAs */}
@@ -102,14 +104,14 @@ export default function TechnologyHero() {
               className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-transparent hover:bg-transparent border-1.5 border-[#0B2340] hover:border-[#E7651A] text-[#0B2340] hover:text-[#E7651A] text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] rounded-none transition-all active:scale-95 group shadow-none"
             >
               <Code size={17} className="text-[#0B2340] group-hover:text-[#E7651A] transition-colors" />
-              <span>Start Your Project</span>
+              <span>{t('common.startProject')}</span>
             </Link>
             <Link
               href="/demo?service=Technology%20Solutions"
               className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-transparent hover:bg-transparent border-1.5 border-[#0B2340] hover:border-[#E7651A] text-[#0B2340] hover:text-[#E7651A] text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] rounded-none transition-all active:scale-95 group shadow-none"
             >
               <MonitorPlay size={17} className="text-[#0B2340] group-hover:text-[#E7651A] transition-colors" />
-              <span>Book a Demo</span>
+              <span>{t('common.bookDemo')}</span>
               <ArrowUpRight size={17} className="text-[#0B2340] group-hover:text-[#E7651A] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </motion.div>

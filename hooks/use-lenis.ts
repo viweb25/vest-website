@@ -34,6 +34,7 @@ export function useLenis(onScroll?: (progress: number) => void) {
       lenisRef.current = lenis;
       lenisInstance = lenis;
       gsapInstance = gsap;
+      (window as any).__vestLenis = lenis;
 
       // Sync Lenis scroll with GSAP ScrollTrigger
       lenis.on('scroll', ScrollTrigger.update);
@@ -60,8 +61,9 @@ export function useLenis(onScroll?: (progress: number) => void) {
 
     return () => {
       if (gsapInstance && lenisInstance) {
-        // we can't easily remove the specific update function since it's defined inside initLenis,
-        // but we can just destroy lenis
+        if ((window as any).__vestLenis === lenisInstance) {
+          delete (window as any).__vestLenis;
+        }
         lenisInstance.destroy();
       }
       lenisRef.current = null;

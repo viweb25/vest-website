@@ -427,7 +427,7 @@ type Rig = {
 }
 
 export default function FuzzyCritters({
-  wordmark = "VEST INNOVATION",
+  wordmark = "VEST INNOVATIONS",
   critters = DEFAULT_CRITTERS,
   gravity = 2600,
   bounce = 0.32,

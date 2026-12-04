@@ -27,7 +27,7 @@ export default function FloatingContact() {
   return (
     <AnimatePresence>
       {isVisible && (
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, scale: 0.8, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.8, y: 20 }}
@@ -35,7 +35,7 @@ export default function FloatingContact() {
         >
           <AnimatePresence>
             {isOpen && (
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0, y: 10, scale: 0.9 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 10, scale: 0.9 }}
@@ -49,7 +49,7 @@ export default function FloatingContact() {
                     <FontAwesomeIcon icon={faWhatsapp} className="w-5 h-5" />
                   </div>
                 </a>
-                
+
                 <a href="tel:+918886711810" className="group flex items-center gap-3">
                   <span className="bg-white px-3 py-1.5 rounded-lg shadow-sm border border-zinc-100 text-xs font-bold text-[#0B2540] opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
                     Call Us
@@ -59,7 +59,7 @@ export default function FloatingContact() {
                   </div>
                 </a>
 
-                <a href="mailto:admin@viwebsync.com" className="group flex items-center gap-3">
+                <a href="mailto:info@vestinnovations.com" className="group flex items-center gap-3">
                   <span className="bg-white px-3 py-1.5 rounded-lg shadow-sm border border-zinc-100 text-xs font-bold text-[#0B2540] opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
                     Send Email
                   </span>
@@ -71,7 +71,7 @@ export default function FloatingContact() {
             )}
           </AnimatePresence>
 
-          <button 
+          <button
             onClick={() => setIsOpen(!isOpen)}
             className="w-14 h-14 bg-[#E7651A] text-white rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow hover:scale-105 active:scale-95"
             aria-label="Contact Options"

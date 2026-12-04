@@ -2,17 +2,18 @@ import type { Metadata } from "next";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import { blogContent } from "@/data/blogContent";
 import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 
 export const metadata: Metadata = {
-  title: "Engineering Insights | LabVIEW & AI Automation | VI WebSync",
+  title: "Engineering Insights | LabVIEW & AI Automation | VEST Innovations",
   description: "Full engineering case studies and insights on LabVIEW, AI automation, and Industrial IoT.",
   alternates: { canonical: "/blogs" },
 };
 
-export const revalidate = 0;
+export const dynamic = 'force-static';
 
 export default function BlogListingPage() {
   const blogList = Object.entries(blogContent);
@@ -25,8 +26,15 @@ export default function BlogListingPage() {
 
           {/* ── COMPACT HEADER ────────────────────────────────────────── */}
           <header className="mb-12 pb-8">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 mb-6">
+              <Link href="/" className="hover:text-[#E7651A] transition-colors">
+                Home
+              </Link>
+              <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+              <span className="text-[#0B2340]">Blog</span>
+            </nav>
             <span className="text-gray-600 font-black text-[10px] uppercase tracking-[0.3em] block mb-2">
-              VI WebSync Journal · Engineering Intelligence
+              VEST Innovations Journal · Engineering Intelligence
             </span>
             <h1 className="text-5xl sm:text-6xl md:text-[5.5rem] font-black text-black tracking-tight leading-[1.05]">
               Insights &amp; Innovation

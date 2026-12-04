@@ -3,29 +3,43 @@
 import React, { useState, useEffect } from 'react';
 
 export default function LogoSplash() {
-  const [show, setShow] = useState<boolean>(true);
+  const [show, setShow] = useState<boolean>(false);
   const [isExiting, setIsExiting] = useState<boolean>(false);
 
   useEffect(() => {
-    // Lock scrolling while splash screen plays
-    document.body.style.overflow = 'hidden';
+    // Check if the user has already seen the splash in this session
+    try {
+      const alreadyShown = sessionStorage.getItem('vest_splash_shown');
+      if (alreadyShown) {
+        setShow(false);
+        return;
+      }
 
-    // Fade out starts at 3.4 seconds (after tile, polygons, shine, text rise, glow finish)
-    const exitTimer = setTimeout(() => {
-      setIsExiting(true);
-    }, 3400);
+      // Mark as shown so navigation across any link never triggers it again
+      sessionStorage.setItem('vest_splash_shown', 'true');
+      setShow(true);
+      document.body.style.overflow = 'hidden';
 
-    // Unmount completely at 4.1 seconds and restore scrolling
-    const closeTimer = setTimeout(() => {
-      document.body.style.overflow = '';
+      // Fade out starts at 3.4 seconds (after tile, polygons, shine, text rise, glow finish)
+      const exitTimer = setTimeout(() => {
+        setIsExiting(true);
+      }, 3400);
+
+      // Unmount completely at 4.1 seconds and restore scrolling
+      const closeTimer = setTimeout(() => {
+        document.body.style.overflow = '';
+        setShow(false);
+      }, 4100);
+
+      return () => {
+        clearTimeout(exitTimer);
+        clearTimeout(closeTimer);
+        document.body.style.overflow = '';
+      };
+    } catch {
+      // In case sessionStorage is restricted
       setShow(false);
-    }, 4100);
-
-    return () => {
-      clearTimeout(exitTimer);
-      clearTimeout(closeTimer);
-      document.body.style.overflow = '';
-    };
+    }
   }, []);
 
   const handleSkip = () => {
@@ -116,12 +130,16 @@ export default function LogoSplash() {
           </svg>
         </div>
         <div className="logo-splash-brand">
-          <h1 className="logo-splash-company">
-            <span>VEST INNOVATION PVT LIMITED</span>
-          </h1>
+          <div className="logo-splash-company">
+            <span>VEST INNOVATIONS</span>
+          </div>
+          <p className="logo-splash-tagline">
+            <span className="logo-splash-pb">Precision Engineering &amp;</span>{' '}
+            <span className="logo-splash-vi">Intelligent Automation</span>
+          </p>
           <p className="logo-splash-powered">
-            <span className="logo-splash-pb">Powered by</span>{' '}
-            <span className="logo-splash-vi">VI websync</span>
+            <span className="logo-splash-pb">Industrial Systems by</span>{' '}
+            <span className="logo-splash-vi">VEST Innovations</span>
           </p>
         </div>
       </div>

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import HowItWorksSlider from '@/components/services/HowItWorksSlider';
+import { useTranslation } from 'react-i18next';
 
 const PIPELINE_DATA = {
   id: 'process-intro',
@@ -105,5 +106,28 @@ const PIPELINE_DATA = {
 };
 
 export default function Pipeline() {
-  return <HowItWorksSlider data={PIPELINE_DATA} />;
+  const { t } = useTranslation();
+  const translatedSteps = PIPELINE_DATA.steps.map((s, idx) => ({
+    ...s,
+    tag: t(`home.pipeline.steps.${idx}.tag`, { defaultValue: s.tag }),
+    title: t(`home.pipeline.steps.${idx}.title`, { defaultValue: s.title }),
+    description: t(`home.pipeline.steps.${idx}.description`, { defaultValue: s.description }),
+    highlights: [
+      t(`home.pipeline.steps.${idx}.highlights.0`, { defaultValue: s.highlights[0] }),
+      t(`home.pipeline.steps.${idx}.highlights.1`, { defaultValue: s.highlights[1] }),
+      t(`home.pipeline.steps.${idx}.highlights.2`, { defaultValue: s.highlights[2] }),
+    ],
+  }));
+
+  return (
+    <HowItWorksSlider
+      data={{
+        ...PIPELINE_DATA,
+        heading: t('home.pipeline.heading'),
+        headingAccent: t('home.pipeline.headingAccent'),
+        lead: t('home.pipeline.lead'),
+        steps: translatedSteps,
+      }}
+    />
+  );
 }

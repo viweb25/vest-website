@@ -3,41 +3,52 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import Navbar from '@/components/site/Navbar';
 import Footer from '@/components/site/Footer';
+import { createPageMetadata } from '@/lib/seo';
+import { JsonLd, buildBreadcrumbSchema } from '@/components/seo/JsonLd';
 
-export const metadata: Metadata = {
-  title: 'Terms & Conditions | VEST Solutions',
-  description: 'Terms and Conditions for VEST Solutions Private Limited.',
-};
+export const metadata: Metadata = createPageMetadata({
+  title: 'Terms & Conditions',
+  description:
+    'Comprehensive Terms and Conditions governing VEST website usage, quotations, software/SaaS subscriptions, engineering services, and intellectual property.',
+  path: '/terms-and-conditions',
+});
 
 const SECTIONS = [
-  { id: 'about', title: '1. About VEST Solutions' },
-  { id: 'website-use', title: '2. Website Use' },
+  { id: 'about', title: '1. About VEST Innovations' },
+  { id: 'website-use', title: '2. Website Use & Restrictions' },
   { id: 'information', title: '3. Website Information' },
   { id: 'enquiries', title: '4. Enquiries & Quotations' },
   { id: 'services', title: '5. Engineering & Technical Services' },
-  { id: 'third-party', title: '6. Third-Party Technologies' },
-  { id: 'ip', title: '7. Intellectual Property' },
-  { id: 'confidentiality', title: '8. Confidentiality' },
-  { id: 'client-resp', title: '9. Client Responsibilities' },
-  { id: 'payments', title: '10. Payments & Commercial Terms' },
-  { id: 'delivery', title: '11. Delivery & Timelines' },
-  { id: 'acceptance', title: '12. Testing & Acceptance' },
-  { id: 'warranties', title: '13. Warranties & Support' },
-  { id: 'liability', title: '14. Limitation of Liability' },
-  { id: 'force-majeure', title: '15. Force Majeure' },
-  { id: 'third-party-links', title: '16. Links to Other Sites' },
-  { id: 'privacy', title: '17. Privacy' },
-  { id: 'changes', title: '18. Changes to These Terms' },
-  { id: 'termination', title: '19. Termination' },
-  { id: 'governing-law', title: '20. Governing Law' },
-  { id: 'severability', title: '21. Severability' },
-  { id: 'entire-agreement', title: '22. Entire Agreement' },
-  { id: 'contact', title: '23. Contact Us' },
+  { id: 'saas-products', title: '6. Software & SaaS Applications' },
+  { id: 'third-party', title: '7. Third-Party Hardware & APIs' },
+  { id: 'ip', title: '8. Intellectual Property' },
+  { id: 'confidentiality', title: '9. Confidentiality & NDA' },
+  { id: 'client-resp', title: '10. Client Responsibilities' },
+  { id: 'payments', title: '11. Payments & Commercial Terms' },
+  { id: 'returns', title: '12. Returns, Refunds & Cancellations' },
+  { id: 'delivery', title: '13. Delivery & Timelines' },
+  { id: 'acceptance', title: '14. Testing, FAT/SAT & Acceptance' },
+  { id: 'warranties', title: '15. Warranties & SLA Support' },
+  { id: 'liability', title: '16. Limitation of Liability' },
+  { id: 'force-majeure', title: '17. Force Majeure' },
+  { id: 'third-party-links', title: '18. Links to Other Sites' },
+  { id: 'privacy', title: '19. Privacy & Cookies' },
+  { id: 'changes', title: '20. Changes to These Terms' },
+  { id: 'termination', title: '21. Suspension & Termination' },
+  { id: 'governing-law', title: '22. Governing Law & Jurisdiction' },
+  { id: 'severability', title: '23. Severability & Entire Agreement' },
+  { id: 'contact', title: '24. Contact Us' },
 ];
 
 export default function TermsAndConditionsPage() {
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Terms & Conditions', path: '/terms-and-conditions' },
+  ]);
+
   return (
-    <div className="bg-slate-50/60 min-h-screen flex flex-col font-sans selection:bg-[#d4ff00] selection:text-black">
+    <div className="bg-slate-50/60 min-h-screen flex flex-col font-sans selection:bg-[#E7651A] selection:text-white">
+      <JsonLd data={breadcrumb} />
       {/* Sticky Navbar */}
       <header className="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-zinc-200/80">
         <Navbar />
@@ -45,21 +56,22 @@ export default function TermsAndConditionsPage() {
 
       <main className="flex-1 pt-32 pb-24 md:pt-36 md:pb-28">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-
           {/* Header Banner */}
           <div className="mb-14 pt-4 md:pt-8 text-zinc-950">
-            <div className="max-w-2xl">
-              <p className="text-sm font-bold text-slate-500 uppercase tracking-widest mb-4">
+            <div className="max-w-3xl">
+              <p className="text-sm font-bold text-[#E7651A] uppercase tracking-widest mb-3">
                 Legal Documentation
               </p>
-              <h1 className="text-3xl md:text-5xl lg:text-6xl font-black tracking-tight uppercase leading-none text-black">
+              <h1 className="text-3xl md:text-5xl lg:text-6xl font-black tracking-tight uppercase leading-none text-[#0B2340]">
                 Terms &amp; Conditions
               </h1>
+              <p className="mt-4 text-sm font-medium text-zinc-500">
+                Effective Date: December 4, 2026 &bull; Entity: VEST
+              </p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-
             {/* Quick Navigation - Sticky Sidebar */}
             <aside className="hidden lg:block lg:col-span-4 sticky top-28 bg-white border border-zinc-200/80 rounded-2xl p-6 shadow-sm max-h-[calc(100vh-8rem)] overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
               <p className="text-xs font-bold text-zinc-400 uppercase tracking-widest mb-4">
@@ -70,7 +82,7 @@ export default function TermsAndConditionsPage() {
                   <a
                     key={sec.id}
                     href={`#${sec.id}`}
-                    className="block py-1.5 px-3 rounded-lg text-zinc-600 hover:text-orange-600 hover:bg-orange-50/60 font-medium transition"
+                    className="block py-1.5 px-3 rounded-lg text-zinc-600 hover:text-[#E7651A] hover:bg-orange-50/60 font-medium transition"
                   >
                     {sec.title}
                   </a>
@@ -80,69 +92,60 @@ export default function TermsAndConditionsPage() {
 
             {/* Document Body */}
             <article className="lg:col-span-8 bg-white border border-zinc-200/80 rounded-3xl p-8 md:p-12 shadow-sm space-y-12">
-
               {/* Intro section */}
               <div className="border-b border-zinc-100 pb-8 space-y-4 text-zinc-700 leading-relaxed text-base md:text-lg">
                 <p>
-                  Welcome to <strong className="text-zinc-950 font-bold">VEST Solutions Private Limited</strong> (&quot;VEST Solutions&quot;, &quot;VEST&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;). These Terms &amp; Conditions govern your access to and use of our website, <strong className="text-zinc-950">vestsolution.com</strong>, and the services, information, and materials made available through the website.
+                  Welcome to <strong className="text-zinc-950 font-bold">VEST</strong> (&quot;VEST Innovations&quot;, &quot;VEST&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;). These Terms &amp; Conditions govern your access to and use of <strong className="text-zinc-950">vestinnovations.com</strong>, our consultation portals, software applications, hardware supply, and engineering services.
                 </p>
                 <p>
-                  By accessing or using this website, submitting an enquiry, requesting a quotation, or engaging with our services, you acknowledge that you have read, understood, and agreed to these Terms &amp; Conditions.
+                  By accessing or using this website, submitting an enquiry, requesting a quotation, or subscribing to a software application, you confirm that you are legally authorized to bind yourself or the organization you represent and agree to these Terms &amp; Conditions.
                 </p>
-                <p className="text-sm text-zinc-500 bg-amber-50/70 border border-amber-200/60 rounded-xl p-4">
-                  If you do not agree with any part of these terms, please discontinue use of the website immediately.
+                <p className="text-sm text-zinc-600 bg-amber-50/70 border border-amber-200/60 rounded-xl p-4">
+                  If you do not agree with any provision of these Terms, please discontinue use of the website immediately.
                 </p>
               </div>
 
               {/* 1. About */}
               <section id="about" className="scroll-mt-28 space-y-4">
-                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">1. About VEST Solutions</h2>
+                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">1. About VEST Innovations</h2>
                 <p className="text-zinc-700 leading-relaxed">
-                  VEST Solutions Private Limited provides engineering, industrial systems, intelligent automation, software, AI, cloud, testing, measurement, and related technology solutions.
+                  VEST delivers industrial automation, automated test equipment, measurement instrumentation, engineering documentation, enterprise software, and AI-enabled digital systems globally through offices in India, Mexico, Canada, and the United States.
                 </p>
-                <p className="text-zinc-700 font-medium">Our capabilities include:</p>
+                <p className="text-zinc-700 font-medium">Core engineering and software capabilities include:</p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-zinc-600">
                   {[
-                    'Civil and structural engineering',
-                    'Steel detailing and engineering documentation',
-                    'Shop drawings and Bill of Materials (BOM)',
-                    'Industrial automation solutions',
-                    'LabVIEW development and integration',
-                    'PLC, DAQ, HIL and machine testing solutions',
-                    'Industrial monitoring and measurement systems',
-                    'Intelligent automation and predictive solutions',
-                    'Software and application development',
-                    'Mobile and web application development',
-                    'Cloud and API-based solutions',
-                    'Artificial Intelligence and computer vision solutions',
-                    'Data, analytics and digital platforms',
-                    'Engineering consulting and technical support',
+                    'LabVIEW application architecture & DQMH/AF systems',
+                    'CompactDAQ, CompactRIO FPGA & PXIe test stations',
+                    'PLC, HMI & SCADA industrial line integration',
+                    'AI computer vision inspection & predictive analytics',
+                    'Civil, structural steel detailing & BOM packages',
+                    'Enterprise ERP, RepairSync & LPGConnect software',
+                    'Custom web, mobile & cloud API development',
+                    'On-site commissioning (FAT/SAT) & SLA support',
                   ].map((cap, i) => (
                     <div key={i} className="flex items-center gap-2 p-2.5 rounded-lg bg-zinc-50 border border-zinc-100">
-                      <span className="w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#E7651A] shrink-0" />
                       <span>{cap}</span>
                     </div>
                   ))}
                 </div>
                 <p className="text-xs text-zinc-500 italic mt-3">
-                  The actual scope, deliverables, timelines, specifications, commercial terms, and responsibilities for a project will be defined separately through a quotation, proposal, Statement of Work (SOW), purchase order, or written agreement.
+                  Exact technical scope, deliverables, schedules, hardware bills of materials, and commercial pricing for client engagements are governed separately by an executed Quotation, Purchase Order (PO), or Statement of Work (SOW).
                 </p>
               </section>
 
               {/* 2. Website Use */}
               <section id="website-use" className="scroll-mt-28 space-y-4">
-                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">2. Website Use</h2>
+                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">2. Website Use &amp; Restrictions</h2>
                 <p className="text-zinc-700 leading-relaxed">
-                  You may use this website only for lawful purposes and in accordance with these Terms. You agree not to:
+                  You may use this website strictly for lawful evaluation and business enquiries. You agree not to:
                 </p>
-                <ul className="space-y-2 text-zinc-600 text-sm md:text-base list-disc list-inside marker:text-orange-500">
-                  <li>Use the website for fraudulent, unlawful, or unauthorized purposes.</li>
-                  <li>Attempt to gain unauthorized access to our systems, servers, databases, or networks.</li>
-                  <li>Introduce malicious software, viruses, or harmful code.</li>
-                  <li>Copy, reproduce, modify, distribute, or commercially exploit website content without written permission.</li>
-                  <li>Interfere with the security, functionality, or operation of the website.</li>
-                  <li>Use automated systems or scraping tools to collect website content without prior written authorization.</li>
-                  <li>Misrepresent your identity or affiliation when communicating with VEST Solutions.</li>
+                <ul className="space-y-2 text-zinc-600 text-sm md:text-base list-disc list-inside marker:text-[#E7651A]">
+                  <li>Use the website or APIs for fraudulent, unlawful, or unauthorized purposes.</li>
+                  <li>Probe, scan, bypass authentication, or attempt unauthorized access to servers, portals, or databases.</li>
+                  <li>Upload malicious payloads, viruses, automated spam, or denial-of-service traffic.</li>
+                  <li>Copy, mirror, scrape, or commercially redistribute website text, graphics, or product documentation without written permission.</li>
+                  <li>Impersonate any company, employee, or representative when submitting booking or quote requests.</li>
                 </ul>
               </section>
 
@@ -150,10 +153,7 @@ export default function TermsAndConditionsPage() {
               <section id="information" className="scroll-mt-28 space-y-4">
                 <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">3. Website Information</h2>
                 <p className="text-zinc-700 leading-relaxed">
-                  The information published on this website is provided for general informational and business purposes. While VEST Solutions makes reasonable efforts to maintain accurate and current information, we do not guarantee that all website content will always be complete, accurate, current, or free from errors.
-                </p>
-                <p className="text-zinc-700 leading-relaxed">
-                  Technical information, service descriptions, project information, and specifications may be updated or changed without prior notice and should not be considered a substitute for project-specific engineering analysis.
+                  Case studies, hardware diagrams, software previews, and specification tables published on vestinnovations.com are provided for general informational guidance. While we take reasonable care to keep technical descriptions accurate, specifications may evolve across product releases without prior notice and do not replace formal project engineering validation.
                 </p>
               </section>
 
@@ -161,171 +161,219 @@ export default function TermsAndConditionsPage() {
               <section id="enquiries" className="scroll-mt-28 space-y-4">
                 <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">4. Project Enquiries and Quotations</h2>
                 <p className="text-zinc-700 leading-relaxed">
-                  Submitting an enquiry through the website does not automatically create a contractual relationship. A project will be considered formally accepted only after technical and commercial terms are mutually agreed upon in writing.
+                  Submitting a contact form, requesting a quote, or scheduling an engineering consultation does not create a binding contract or obligate either party. Unless stated otherwise on the quote document, commercial proposals remain valid for <strong className="text-zinc-900">30 calendar days</strong> from issuance and take legal effect only upon written acceptance (signed SOW or formal Purchase Order) and applicable advance milestone payment.
                 </p>
               </section>
 
-              {/* 5. Services */}
+              {/* 5. Engineering Services */}
               <section id="services" className="scroll-mt-28 space-y-4">
                 <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">5. Engineering and Technical Services</h2>
                 <p className="text-zinc-700 leading-relaxed">
-                  Solutions are developed based on inputs, drawings, and specifications provided by the client. The client is responsible for providing complete and accurate information. Changes after commencement may require adjustments to scope, delivery schedules, and commercial terms.
+                  Solutions are engineered around the technical inputs, wiring diagrams, UUT specifications, and site conditions supplied by the client. Any post-kickoff changes in measurement requirements, instrument models, regulatory standards, or CAD criteria constitute a Scope Change and will be documented with updated cost and delivery estimates prior to execution.
                 </p>
               </section>
 
-              {/* 6. Third-Party Technologies */}
+              {/* 6. SaaS & Software Products */}
+              <section id="saas-products" className="scroll-mt-28 space-y-4">
+                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">6. Software &amp; SaaS Applications</h2>
+                <p className="text-zinc-700 leading-relaxed">
+                  Subscriptions or licenses to VEST software platforms—including <strong className="text-zinc-900">VEST ERP</strong>, <strong className="text-zinc-900">RepairSync</strong>, <strong className="text-zinc-900">LPGConnect</strong> (Android &amp; Windows), and workflow automation tools—grant a non-exclusive, non-transferable right for authorized organization staff to operate the software for internal business operations.
+                </p>
+                <p className="text-zinc-700 leading-relaxed">
+                  Clients retain 100% ownership of all business records, customer ledgers, cylinder stock data, invoices, and operational telemetry entered into these applications. Reverse engineering, unauthorized credential sharing across separate legal entities, or reselling the software without an authorized partner agreement is prohibited.
+                </p>
+              </section>
+
+              {/* 7. Third-Party Hardware & APIs */}
               <section id="third-party" className="scroll-mt-28 space-y-4">
-                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">6. Third-Party Technologies and Services</h2>
+                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">7. Third-Party Hardware, Software &amp; APIs</h2>
                 <p className="text-zinc-700 leading-relaxed">
-                  VEST Solutions may integrate third-party hardware, software, APIs, or cloud platforms. The performance, licensing, and availability of these components remain under the control of their respective providers.
+                  Systems delivered by VEST frequently integrate OEM hardware and platforms such as National Instruments (NI CompactDAQ, CompactRIO, PXIe, LabVIEW, TestStand), Siemens/Allen-Bradley PLCs, Keysight/Chroma instruments, cloud servers, or WhatsApp Business APIs. Licensing terms, firmware updates, OEM warranties, and external API uptime remain governed by the respective manufacturer or platform provider.
                 </p>
               </section>
 
-              {/* 7. IP */}
+              {/* 8. IP */}
               <section id="ip" className="scroll-mt-28 space-y-4">
-                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">7. Intellectual Property</h2>
+                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">8. Intellectual Property</h2>
                 <p className="text-zinc-700 leading-relaxed">
-                  All intellectual property contained on this website (branding, code, graphics, documentation, methodologies) belongs to VEST Solutions or its licensors. Deliverables for client engagements are governed by separate project contracts.
+                  All trademarks, logos, editorial content, and proprietary SaaS codebases displayed on this website belong exclusively to VEST  or its licensors.
+                </p>
+                <p className="text-zinc-700 leading-relaxed">
+                  For custom client software and LabVIEW engineering engagements, upon receipt of full final milestone payment, full ownership of custom project-specific source code, uncompiled LabVIEW VIs, schematics, and documentation transfers to the client as specified in the project SOW—while VEST retains rights to pre-existing generic libraries, reusable frameworks, and engineering know-how.
                 </p>
               </section>
 
-              {/* 8. Confidentiality */}
+              {/* 9. Confidentiality */}
               <section id="confidentiality" className="scroll-mt-28 space-y-4">
-                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">8. Confidentiality</h2>
+                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">9. Confidentiality &amp; Non-Disclosure</h2>
                 <p className="text-zinc-700 leading-relaxed">
-                  Both parties agree to use reasonable care to protect confidential and proprietary information shared during consultations or project executions, subject to standard non-disclosure practices.
+                  Both parties agree to safeguard confidential technical drawings, commercial quotes, proprietary source code, test recipes, and pricing terms shared during discovery calls or contract performance using at least the same degree of care used to protect their own confidential information.
                 </p>
               </section>
 
-              {/* 9. Client Responsibilities */}
+              {/* 10. Client Responsibilities */}
               <section id="client-resp" className="scroll-mt-28 space-y-4">
-                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">9. Client Responsibilities</h2>
-                <ul className="space-y-2 text-zinc-600 text-sm md:text-base list-disc list-inside marker:text-orange-500">
-                  <li>Providing accurate project data, drawings, and requirements.</li>
-                  <li>Providing timely approvals, site access, system credentials, and feedback.</li>
-                  <li>Complying with necessary safety, statutory, and operational regulations.</li>
+                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">10. Client Responsibilities</h2>
+                <ul className="space-y-2 text-zinc-600 text-sm md:text-base list-disc list-inside marker:text-[#E7651A]">
+                  <li>Supplying accurate UUT schematics, electrical power specifications, mechanical tolerances, and sample test units on time.</li>
+                  <li>Designating technical points of contact for prompt UAT feedback and milestone sign-offs.</li>
+                  <li>Ensuring safe electrical/mechanical site readiness, network access, and statutory plant compliance during on-site SAT commissioning.</li>
                 </ul>
               </section>
 
-              {/* 10. Payments */}
+              {/* 11. Payments */}
               <section id="payments" className="scroll-mt-28 space-y-4">
-                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">10. Payments and Commercial Terms</h2>
+                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">11. Payments and Commercial Terms</h2>
                 <p className="text-zinc-700 leading-relaxed">
-                  Pricing, milestone schedules, statutory taxes, and invoice terms will be specified in the formal quotation or agreement. Scope expansions will be billed separately.
+                  Project fees, milestone payment schedules, hardware procurement advances, applicable GST/withholding taxes, and travel/commissioning expenses are detailed in the governing quotation or SOW. Overdue invoices beyond agreed credit terms may attract statutory late-payment interest and temporary pause of development, shipping, or SaaS access until accounts are settled.
                 </p>
               </section>
 
-              {/* 11. Delivery */}
+              {/* 12. Returns & Refunds */}
+              <section id="returns" className="scroll-mt-28 space-y-4">
+                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">12. Returns, Refunds &amp; Cancellations</h2>
+                <p className="text-zinc-700 leading-relaxed">
+                  Hardware RMA eligibility, Dead-on-Arrival (DOA) replacements, SaaS subscription cancellations, and project milestone cancellation settlements are governed by our dedicated{' '}
+                  <Link href="/return-policy" className="text-[#E7651A] font-semibold underline decoration-2 underline-offset-4">
+                    Return &amp; Refund Policy
+                  </Link>
+                  .
+                </p>
+              </section>
+
+              {/* 13. Delivery */}
               <section id="delivery" className="scroll-mt-28 space-y-4">
-                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">11. Delivery and Timelines</h2>
+                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">13. Delivery and Timelines</h2>
                 <p className="text-zinc-700 leading-relaxed">
-                  Timelines are planned estimates dependent on component availability, client approvals, and environmental conditions. VEST Solutions is not liable for delays outside its direct control.
+                  Delivery schedules represent best-faith engineering estimates dependent on timely client inputs, sign-offs, OEM component lead times, customs clearance, and site availability. VEST Innovations shall not be penalized for schedule shifts caused by late client approvals or global OEM hardware supply delays.
                 </p>
               </section>
 
-              {/* 12 - 19 Summarized Group */}
+              {/* 14. Acceptance */}
               <section id="acceptance" className="scroll-mt-28 space-y-4">
-                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">12. Testing, Commissioning and Acceptance</h2>
+                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">14. Testing, Commissioning and Acceptance</h2>
                 <p className="text-zinc-700 leading-relaxed">
-                  Deliverables will undergo testing as per defined acceptance criteria. Deliverables are considered accepted if no written non-conformities are raised during the agreed validation window.
+                  Delivered systems undergo Factory Acceptance Testing (FAT) and/or Site Acceptance Testing (SAT) against agreed acceptance criteria. Deliverables are deemed formally accepted upon written sign-off, placement into live production use, or expiration of the agreed review period (default 10 business days after delivery) without documented material non-conformities.
                 </p>
               </section>
 
+              {/* 15. Warranties */}
               <section id="warranties" className="scroll-mt-28 space-y-4">
-                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">13. Warranties and Support</h2>
+                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">15. Warranties and Support</h2>
                 <p className="text-zinc-700 leading-relaxed">
-                  Support and post-delivery warranties are defined solely in project-specific contracts. No implied warranties arise from general website material.
+                  Custom engineering deliverables carry the specific defect-liability warranty and SLA support period stated in the executed contract (covering workmanship and code defects under normal documented operating conditions). Warranties do not cover damage from unauthorized third-party code edits, improper electrical wiring, power surges, or unapproved hardware modifications.
                 </p>
               </section>
 
+              {/* 16. Liability */}
               <section id="liability" className="scroll-mt-28 space-y-4">
-                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">14. Limitation of Liability</h2>
+                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">16. Limitation of Liability</h2>
                 <p className="text-zinc-700 leading-relaxed">
-                  To the maximum extent permitted by law, VEST Solutions will not be liable for any indirect, special, consequential, or business loss resulting from the use of our website or services.
+                  To the maximum extent permitted by applicable law, VEST shall not be liable for indirect, incidental, consequential, or lost-profit damages arising out of website use, production downtime, or third-party infrastructure failures. Under any paid engagement, VEST&apos;s aggregate cumulative liability shall not exceed the total fees actually paid by the client for the specific deliverable giving rise to the claim during the preceding six (6) months.
                 </p>
               </section>
 
+              {/* 17. Force Majeure */}
               <section id="force-majeure" className="scroll-mt-28 space-y-4">
-                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">15. Force Majeure</h2>
+                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">17. Force Majeure</h2>
                 <p className="text-zinc-700 leading-relaxed">
-                  We are not responsible for delays or failures caused by natural disasters, telecommunications blackouts, industrial disputes, or circumstances beyond reasonable human control.
+                  Neither party shall be liable for delays or failure to perform obligations resulting from events beyond reasonable control, including natural disasters, power or telecommunications blackouts, cyber incidents despite reasonable security controls, pandemics, strikes, government embargoes, or upstream semiconductor/hardware shortages.
                 </p>
               </section>
 
+              {/* 18. Third-Party Links */}
               <section id="third-party-links" className="scroll-mt-28 space-y-4">
-                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">16. Links to Third-Party Websites</h2>
+                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">18. Links to Third-Party Websites</h2>
                 <p className="text-zinc-700 leading-relaxed">
-                  External links are provided strictly for convenience. We do not endorse or take responsibility for external third-party sites or their privacy practices.
+                  External links to OEM documentation, partner apps, or video walkthroughs are provided solely for technical convenience. VEST does not control or assume liability for the content, availability, or privacy practices of external sites.
                 </p>
               </section>
 
+              {/* 19. Privacy */}
               <section id="privacy" className="scroll-mt-28 space-y-4">
-                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">17. Privacy</h2>
+                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">19. Privacy &amp; Cookies</h2>
                 <p className="text-zinc-700 leading-relaxed">
-                  Your website usage is also covered by our <Link href="/privacy" className="text-orange-600 font-semibold underline decoration-2 underline-offset-4">Privacy Policy</Link>, detailing data handling and compliance.
+                  Your collection, processing, and protection of personal data are governed by our{' '}
+                  <Link href="/privacy-policy" className="text-[#E7651A] font-semibold underline decoration-2 underline-offset-4">
+                    Privacy Policy
+                  </Link>{' '}
+                  and{' '}
+                  <Link href="/cookies" className="text-[#E7651A] font-semibold underline decoration-2 underline-offset-4">
+                    Cookie Policy
+                  </Link>
+                  .
                 </p>
               </section>
 
+              {/* 20. Changes */}
               <section id="changes" className="scroll-mt-28 space-y-4">
-                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">18. Changes to These Terms</h2>
+                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">20. Changes to These Terms</h2>
                 <p className="text-zinc-700 leading-relaxed">
-                  We reserve the right to amend these terms at any time. Changes become effective immediately upon being posted to this page.
+                  VEST Innovations reserves the right to revise these Terms &amp; Conditions at any time. Updated terms take effect immediately upon publication on this page; continued website or service use constitutes acceptance of the revised terms.
                 </p>
               </section>
 
+              {/* 21. Termination */}
               <section id="termination" className="scroll-mt-28 space-y-4">
-                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">19. Termination</h2>
+                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">21. Suspension &amp; Termination</h2>
                 <p className="text-zinc-700 leading-relaxed">
-                  Access to the website may be terminated without prior notice if fraudulent activity, misuse, or security infringements are detected.
+                  We may suspend or terminate access to this website or active portals without prior notice if fraudulent conduct, security abuse, non-payment beyond cure periods, or breach of intellectual property rights occurs.
                 </p>
               </section>
 
+              {/* 22. Governing Law */}
               <section id="governing-law" className="scroll-mt-28 space-y-4">
-                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">20. Governing Law and Jurisdiction</h2>
+                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">22. Governing Law and Jurisdiction</h2>
                 <p className="text-zinc-700 leading-relaxed">
-                  These terms are governed exclusively by the laws of <strong className="text-zinc-900">India</strong>, and any legal disputes will fall under the jurisdiction of competent courts local to VEST Solutions Private Limited.
+                  These Terms &amp; Conditions are governed exclusively by the laws of <strong className="text-zinc-900">India</strong>. Subject to good-faith executive dispute resolution, competent courts in <strong className="text-zinc-900">Chennai, Tamil Nadu</strong> shall have exclusive jurisdiction over disputes arising under these Terms.
                 </p>
               </section>
 
+              {/* 23. Severability & Entire Agreement */}
               <section id="severability" className="scroll-mt-28 space-y-4">
-                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">21. Severability</h2>
+                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">23. Severability &amp; Entire Agreement</h2>
                 <p className="text-zinc-700 leading-relaxed">
-                  If any provision of these terms is deemed unenforceable, all remaining clauses shall persist in full force and effect.
+                  If any provision of these Terms is held invalid or unenforceable by a court of competent jurisdiction, the remaining clauses continue in full force and effect. Together with our Privacy Policy and Return &amp; Refund Policy, these Terms represent the entire agreement governing general website usage, while signed SOWs or MSAs govern contracted project deliverables.
                 </p>
               </section>
 
-              <section id="entire-agreement" className="scroll-mt-28 space-y-4">
-                <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">22. Entire Agreement</h2>
-                <p className="text-zinc-700 leading-relaxed">
-                  These terms represent the complete agreement for site visitors. Separate written client contracts and SOWs supersede these terms for specific engagements.
-                </p>
-              </section>
-
-              {/* 23. Contact Card */}
+              {/* 24. Contact Card */}
               <section id="contact" className="scroll-mt-28">
                 <div className="rounded-2xl border border-zinc-200 bg-gradient-to-br from-zinc-50 to-white p-8">
-                  <h3 className="text-xl font-bold text-zinc-900 mb-2">23. Contact Us</h3>
+                  <h3 className="text-xl font-bold text-zinc-900 mb-2">24. Contact Us</h3>
                   <p className="text-zinc-600 mb-6 leading-relaxed">
-                    If you have questions regarding these Terms &amp; Conditions or our services, please reach out to us:
+                    If you have questions regarding these Terms &amp; Conditions, commercial agreements, or legal notices, please reach out to us:
                   </p>
 
-                  <div className="space-y-1 text-sm text-zinc-700">
-                    <p className="font-bold text-zinc-900">VEST Solutions Private Limited</p>
+                  <div className="space-y-1.5 text-sm text-zinc-700">
+                    <p className="font-bold text-zinc-900">VEST Innovations Private Limited</p>
+                    <p>Anthanathan Nagar, Mannivakkam, Chennai, Tamil Nadu 600048, India</p>
+                    <p>
+                      Email:{' '}
+                      <a href="mailto:admin@vestinnovations.com" className="text-[#E7651A] font-semibold hover:underline">
+                        admin@vestinnovations.com
+                      </a>
+                    </p>
+                    <p>
+                      Phone:{' '}
+                      <a href="tel:+918886711810" className="text-[#0B2340] font-semibold hover:underline">
+                        +91-88867-11810
+                      </a>
+                    </p>
                     <p>
                       Official Website:{' '}
-                      <a href="https://vestsolution.com" className="text-orange-600 font-semibold hover:underline">
-                        vestsolution.com
+                      <a href="https://vestinnovations.com" className="text-[#E7651A] font-semibold hover:underline">
+                        vestinnovations.com
                       </a>
                     </p>
                   </div>
 
                   <div className="mt-8 pt-6 border-t border-zinc-200/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-zinc-400 font-medium">
                     <span>Engineering precision. Industrial intelligence. Digital innovation.</span>
-                    <span>&copy; 2026 VEST Solutions. All Rights Reserved.</span>
+                    <span>&copy; 2026 VEST Innovations. All Rights Reserved.</span>
                   </div>
                 </div>
               </section>
-
             </article>
           </div>
         </div>

@@ -1,0 +1,438 @@
+{
+  "nav": {
+    "home": "ACCUEIL",
+    "systems": "Systèmes",
+    "technology": "Technologie",
+    "products": "Produits",
+    "projects": "Projets",
+    "about": "À propos",
+    "blog": "Blog",
+    "contact": "Contact",
+    "bookDemo": "Réserver une Démo",
+    "bookConsultation": "Réserver une Consultation",
+    "getQuote": "Demander un Devis",
+    "contacts": "CONTACTS",
+    "followUs": "SUIVEZ-NOUS :",
+    "profile": "Profil",
+    "logout": "Déconnexion",
+    "language": "Langue",
+    "systemsItems": {
+      "labview": {
+        "title": "Ingénierie LabVIEW",
+        "description": "Bancs de test sur mesure, DAQ et pilotage d'instruments."
+      },
+      "plc": {
+        "title": "Programmation Automate (PLC) & Automatisation",
+        "description": "Contrôle machine fiable, IHM et intégration atelier."
+      },
+      "ai": {
+        "title": "Automatisation Intelligente LabVIEW + IA",
+        "description": "Systèmes de test nouvelle génération propulsés par le ML et l'IA."
+      }
+    },
+    "techItems": {
+      "web": {
+        "title": "DÉVELOPPEMENT WEB",
+        "description": "Sites web réactifs sur mesure conçus pour la performance et l'échelle."
+      },
+      "software": {
+        "title": "DÉVELOPPEMENT LOGICIEL",
+        "description": "Logiciels d'entreprise robustes adaptés à vos flux métiers."
+      },
+      "mobile": {
+        "title": "DÉVELOPPEMENT MOBILE",
+        "description": "Applications natives et multiplateformes pour iOS et Android."
+      },
+      "cloud": {
+        "title": "CLOUD & IA",
+        "description": "Infrastructure cloud moderne et intégration avancée de l'IA."
+      },
+      "marketing": {
+        "title": "MARKETING DIGITAL",
+        "description": "Stratégies digitales pilotées par les données pour accélérer votre croissance."
+      }
+    }
+  },
+  "common": {
+    "home": "Accueil",
+    "systems": "Systèmes",
+    "about": "À propos",
+    "blog": "Blog",
+    "contact": "Contact",
+    "industries": "Industries",
+    "faq": "FAQ",
+    "products": "Produits",
+    "learnMore": "En savoir plus",
+    "readMore": "Lire la suite",
+    "bookDemo": "Réserver une Démo",
+    "requestQuote": "DEMANDER UN DEVIS",
+    "talkEngineer": "PARLER À UN INGÉNIEUR",
+    "startProject": "Démarrer Votre Projet"
+  },
+  "hero": {
+    "eyebrow": "INDUSTRIEL · DIGITAL · IA",
+    "titleLine1": "Façonner",
+    "titleLine2": "l'avenir grâce aux",
+    "titleAccent": "technologies intelligentes",
+    "descriptionPrefix": "VEST Innovation",
+    "description": "conçoit des solutions d'ingénierie avancée, systèmes de test LabVIEW, automatisation industrielle, logiciels, inspection par vision IA, cloud et plateformes digitales pour optimiser productivité, fiabilité et qualité.",
+    "bookDemo": "RÉSERVER UNE DÉMO",
+    "exploreSolutions": "EXPLORER LES SOLUTIONS",
+    "featured": {
+      "compactdaq": {
+        "title": "CompactDAQ",
+        "category": "Acquisition de Données Modulaire",
+        "description": "Les systèmes CompactDAQ acquièrent et valident les mesures à toute distance et dans tout environnement grâce à des modules portables et synchronisés."
+      },
+      "compactrio": {
+        "title": "CompactRIO",
+        "category": "Mesure et Contrôle Distribués",
+        "description": "CompactRIO associe traitement temps réel, logique FPGA et modules d'E/S conditionnées pour l'IIoT industriel et le contrôle en boucle fermée."
+      },
+      "pxi": {
+        "title": "PXI",
+        "category": "Test Haute Performance",
+        "description": "PXI est une plateforme modulaire ouverte combinant instrumentation multivoies et synchronisation sub-nanoseconde pour la validation et la production."
+      }
+    }
+  },
+  "home": {
+    "pipeline": {
+      "heading": "De l'acier à la décision,",
+      "headingAccent": "un flux connecté",
+      "lead": "Faites défiler pour parcourir les étapes d'un système conçu, automatisé et piloté par la donnée.",
+      "steps": [
+        {
+          "tag": "Tester",
+          "title": "Système de Test LabVIEW",
+          "description": "Les bancs LabVIEW valident les performances, journalisent les mesures et automatisent la vérification.",
+          "highlights": ["Validation des performances", "Séquences automatisées", "Journalisation des essais"]
+        },
+        {
+          "tag": "Automatiser",
+          "title": "Contrôle Automate (PLC)",
+          "description": "La logique automate, les verrouillages et l'IHM orchestrent les séquences machine avec sûreté.",
+          "highlights": ["Logique automate", "Verrouillages sécurité", "Pilotage IHM"]
+        },
+        {
+          "tag": "Mesurer",
+          "title": "Capteurs & DAQ",
+          "description": "Les capteurs et baies d'acquisition capturent les signaux fidèles du comportement machine.",
+          "highlights": ["Capteurs industriels", "Matériel DAQ", "Signaux temps réel"]
+        },
+        {
+          "tag": "Analyser",
+          "title": "Modèle IA",
+          "description": "Les modèles détectent les anomalies, estiment l'état et révèlent les tendances industrielles.",
+          "highlights": ["Détection d'anomalies", "Estimation d'état", "Analytique machine"]
+        },
+        {
+          "tag": "Connecter",
+          "title": "Cloud",
+          "description": "Bases de données, API et plateformes cloud relient usines, laboratoires et équipes.",
+          "highlights": ["Plateformes cloud", "APIs & bases de données", "Systèmes connectés"]
+        },
+        {
+          "tag": "Décider",
+          "title": "Tableau de Bord Mobile",
+          "description": "Les tableaux de bord transforment les données en décisions, de l'atelier à la direction.",
+          "highlights": ["Tableaux temps réel", "Accès mobile", "Décisions pilotées"]
+        },
+        {
+          "tag": "Concevoir",
+          "title": "Machines & Robotique",
+          "description": "Les machines industrielles et la robotique mettent les conceptions d'ingénierie en mouvement.",
+          "highlights": ["Machines industrielles", "Automatisation robotisée", "Systèmes sur mesure"]
+        }
+      ]
+    },
+    "benefits": {
+      "category": "[ L'Avantage Vest ]",
+      "eyebrow": "Conçu pour la Fiabilité",
+      "support": "Excellence Technique",
+      "scroll": "Faites défiler pour découvrir ↓",
+      "enterLabel": "Entrer",
+      "headline": "Nous combinons ingénierie, automatisation industrielle, LabVIEW, IA et génie logiciel pour livrer des solutions fiables, évolutives et concrètes qui améliorent l'efficacité opérationnelle.",
+      "features": [
+        {
+          "title": "Expertise Ingénierie",
+          "description": "Livrables de génie civil, charpente métallique et plans de fabrication."
+        },
+        {
+          "title": "Automatisation Industrielle",
+          "description": "Contrôle machine, supervision et bancs de test reliant matériel et logiciel."
+        },
+        {
+          "title": "Maîtrise LabVIEW & PLC",
+          "description": "Du pilotage d'instruments et DAQ jusqu'à l'IHM et l'intégration PLC-PC."
+        },
+        {
+          "title": "IA & Génie Logiciel",
+          "description": "Pipelines de données, analytique et modèles convertissant les signaux en décisions."
+        },
+        {
+          "title": "Déploiement International",
+          "description": "Communication fluide et documentation rigoureuse en Inde, Amérique et Europe."
+        },
+        {
+          "title": "Support Technique à Distance",
+          "description": "Diagnostic en ligne et assistance applicative adaptés à votre projet."
+        },
+        {
+          "title": "Solutions Évolutives",
+          "description": "Architectures modulaires évoluant d'une station unique à un parc multi-sites."
+        },
+        {
+          "title": "Ingénierie Orientée Client",
+          "description": "Spécifications claires, suivi transparent et transfert complet du code source."
+        }
+      ]
+    },
+    "techEcosystem": {
+      "title": "Écosystème Technologique & Ingénierie",
+      "description": "Les plateformes, protocoles et langages utilisés par nos ingénieurs. Cette liste présente nos compétences techniques et n'implique pas de partenariat officiel."
+    },
+    "faq": {
+      "heading": "Tout ce que Vous Devez Savoir.",
+      "subtitle": "Réponses précises sur nos architectures de test automatisé, l'intégration matérielle, les délais et la propriété du code source.",
+      "cta": "Une question spécifique ? Échangez avec nos ingénieurs",
+      "items": [
+        {
+          "question": "Quelle est la prochaine étape après le partage de mon projet ?",
+          "answer": "Notre équipe d'ingénieurs réalise une étude de faisabilité sous 24 heures et planifie un appel technique sous NDA pour définir le matériel, les protocoles et un devis par jalons."
+        },
+        {
+          "question": "Comment garantissez-vous la réussite des développements ?",
+          "answer": "Nous appliquons les standards CLA (Certified LabVIEW Architect), les couches d'abstraction HAL/MAL, les architectures DQMH / Actor Framework et des tests FAT et SAT rigoureux."
+        },
+        {
+          "question": "Quels systèmes et produits avez-vous déjà livrés ?",
+          "answer": "Bancs de test ATE pour calculateurs automobiles, testeurs fin de ligne (EOL) pour batteries VE, cellules de vision industrielle par IA, systèmes NI CompactDAQ/PXI et VEST ERP."
+        },
+        {
+          "question": "Quel est le délai moyen d'un projet ?",
+          "answer": "Un prototype ou refactoring prend 2 à 4 semaines. Un banc de test automatisé clé en main avec armoire et automate prend généralement de 6 à 12 semaines."
+        },
+        {
+          "question": "Quelles plateformes matérielles et protocoles supportez-vous ?",
+          "answer": "Toute la gamme National Instruments (PXIe, CompactRIO, CompactDAQ, FlexRIO), automates Siemens, Allen-Bradley, Omron, Mitsubishi et bus CAN-FD, Modbus, PROFINET, OPC UA, GPIB et SCPI/VISA."
+        },
+        {
+          "question": "Pouvez-vous moderniser notre code LabVIEW existant ?",
+          "answer": "Oui, nous auditons et refactorisons le code hérité vers des modules propres DQMH ou Actor Framework sous LabVIEW 2024+ sans interruption de production."
+        },
+        {
+          "question": "Assurez-vous la mise en service sur site et la formation ?",
+          "answer": "Oui, nos ingénieurs interviennent dans le monde entier pour l'installation, l'étalonnage, les essais SAT, la documentation SAD et la formation des opérateurs."
+        },
+        {
+          "question": "Comment gérez-vous la propriété intellectuelle et le code source ?",
+          "answer": "Vous conservez 100 % des droits de propriété intellectuelle et recevez l'intégralité du code source non compilé (.lvproj, VIs, schémas CAD, programmes PLC) sans verrouillage."
+        }
+      ]
+    }
+  },
+  "engineering": {
+    "hero": {
+      "titleLine1": "Concevoir le",
+      "titleLine2": "Monde Réel,",
+      "titleLine3": "à Grande Échelle",
+      "description": "VEST Innovation fournit des services d'ingénierie civile, structurelle, charpente métallique, dossiers de fabrication et nomenclatures BOM pour des projets internationaux."
+    },
+    "disciplines": {
+      "heading": "Disciplines Clés d'Ingénierie",
+      "description": "Documentation technique structurée et plans d'exécution conformes aux normes internationales de fabrication et de chantier.",
+      "items": [
+        {
+          "title": "Génie Civil",
+          "desc": "Plans et documentation accompagnant le projet de l'implantation à la construction.",
+          "services": ["Plans de Génie Civil", "Dossiers d'Exécution", "Plans d'Implantation", "Documentation Technique", "Métrés Quantitatifs", "Support BOQ / BOM", "Notes Techniques"]
+        },
+        {
+          "title": "Ingénierie Structurelle",
+          "desc": "Plans de charpente métallique prêts pour la fabrication en atelier et le montage.",
+          "services": ["Détails Charpente Acier", "Plans Structurels", "Plans de Fabrication", "Plans de Montage", "Détails d'Assemblage", "Plans de Barres", "Documentation Structurelle", "Plans d'Atelier"]
+        },
+        {
+          "title": "Serrurerie & Métallerie",
+          "desc": "Plans de détail pour les ouvrages métalliques secondaires de vos sites industriels.",
+          "services": ["Plateformes", "Escaliers", "Garde-corps", "Échelles", "Supports d'Équipements", "Supports Tuyauterie", "Passerelles", "Ouvrages Divers", "Composants Acier"]
+        },
+        {
+          "title": "Nomenclatures BOM & Matériaux",
+          "desc": "Données matériaux structurées pour fluidifier achats et fabrication sans reprise.",
+          "services": ["Nomenclatures (BOM)", "Relevés Matériaux", "Métrés", "Listes de Débit", "Tableaux Matériaux", "Listes Composants", "Dossiers Achats"]
+        }
+      ]
+    }
+  },
+  "systems": {
+    "hero": {
+      "eyebrow": "Systèmes",
+      "titleLine1": "Tester. Mesurer.",
+      "titleLine2": "Automatiser.",
+      "titleLine3": "Analyser.",
+      "description": "VEST Innovation est spécialisé dans l'automatisation industrielle et les systèmes de test, d'un rack d'instrumentation unique à une ligne de production connectée.",
+      "viewLabviewSuite": "VOIR LA SUITE D'INGÉNIERIE LABVIEW"
+    },
+    "tabs": {
+      "labview": "Ingénierie LabVIEW",
+      "plc": "Programmation PLC & Automatisation",
+      "ai": "Automatisation Intelligente LabVIEW + IA"
+    },
+    "template": {
+      "tabs": {
+        "overview": "Aperçu",
+        "capabilities": "Capacités",
+        "about": "Présentation",
+        "architecture": "Architecture",
+        "hardware": "Matériel Supporté",
+        "process": "Processus",
+        "faq": "FAQ"
+      },
+      "bookConsultation": "Réserver Consultation",
+      "seeApproach": "Notre Approche"
+    }
+  },
+  "products": {
+    "pageTitle": "Parcourir tous les produits",
+    "searchPlaceholder": "Rechercher des produits...",
+    "filterBy": "Filtrer par",
+    "hardware": "Matériel",
+    "software": "Logiciel",
+    "showAll": "Tout afficher",
+    "showingPrefix": "Affichage de",
+    "showingMid": "sur",
+    "showingSuffix": "produits",
+    "reset": "Réinitialiser",
+    "noResults": "Aucun produit ne correspond à votre recherche.",
+    "madeBy": "conçu par",
+    "seeDetails": "Voir les détails",
+    "liveDemo": "Démo en direct",
+    "noLiveDemo": "Pas de démo",
+    "backToProducts": "RETOUR AUX PRODUITS",
+    "meta": {
+      "maker": "Éditeur",
+      "type": "Type",
+      "category": "Catégorie",
+      "status": "Statut",
+      "available": "Disponible"
+    },
+    "keyFeatures": "Fonctionnalités Clés",
+    "specifications": "Spécifications",
+    "items": {
+      "compactdaq": {
+        "title": "CompactDAQ",
+        "subtitle": "Acquisition de Données Modulaire"
+      },
+      "compactrio": {
+        "title": "CompactRIO",
+        "subtitle": "Mesure et Contrôle Distribués"
+      },
+      "pxi": {
+        "title": "PXI",
+        "subtitle": "Test Haute Performance"
+      },
+      "labview-suite": {
+        "title": "LabVIEW+ Suite",
+        "subtitle": "Suite Logicielle de Test Automatisé"
+      },
+      "teststand": {
+        "title": "NI TestStand",
+        "subtitle": "Gestion et Exécution de Séquences de Test"
+      },
+      "erp": {
+        "title": "VEST ERP",
+        "subtitle": "Plateforme de Gestion d'Entreprise"
+      },
+      "repairsync": {
+        "title": "RepairSync",
+        "subtitle": "Logiciel pour Ateliers de Réparation Mobile"
+      },
+      "lpgconnect": {
+        "title": "LPGConnect",
+        "subtitle": "Stocks, Ventes et Facturation pour Agences GPL"
+      },
+      "auto-posting": {
+        "title": "n8n Auto Posting",
+        "subtitle": "Automatisation de Contenu"
+      },
+      "puro": {
+        "title": "Puro Firing Box",
+        "subtitle": "Matériel Industriel Propriétaire"
+      }
+    }
+  },
+  "webDev": {
+    "techHero": {
+      "eyebrow": "Technologie",
+      "titleLine1": "Produits Digitaux.",
+      "titleLine2": "Logiciels Intelligents.",
+      "titleLine3": "Entreprises Connectées.",
+      "description": "Solutions web, logicielles, mobiles, cloud et IA conçues par une équipe qui maîtrise également les machines industrielles et la donnée de test."
+    },
+    "eyebrow": "DÉVELOPPEMENT WEB",
+    "title": "Des sites web moteurs de croissance.",
+    "description": "Sites modernes et performants adaptés à votre activité. Nous concevons, développons et déployons des solutions web évolutives aux résultats mesurables.",
+    "stats": [
+      { "value": "100+", "label": "PROJETS LIVRÉS" },
+      { "value": "4.9", "label": "NOTE CLIENT ★" },
+      { "value": "98%", "label": "FIDÉLITÉ CLIENT" },
+      { "value": "30+", "label": "SECTEURS COUVERTS" }
+    ],
+    "items": [
+      { "name": "Sites Institutionnels", "desc": "Vitrine professionnelle à votre image" },
+      { "name": "Design Réactif", "desc": "Parfait sur ordinateur, tablette et mobile" },
+      { "name": "Sites d'Ingénierie", "desc": "Solutions web dédiées à l'industrie" },
+      { "name": "SEO", "desc": "Meilleure visibilité et nouveaux clients" },
+      { "name": "Plateformes B2B", "desc": "Portails évolutifs pour votre croissance" },
+      { "name": "Intégration API", "desc": "Connexion fluide à vos services tiers" },
+      { "name": "E-Commerce", "desc": "Boutiques en ligne complètes" },
+      { "name": "CMS", "desc": "Gestion de contenu simple et rapide" },
+      { "name": "Applications Web", "desc": "Outils web métier sur mesure" },
+      { "name": "Déploiement Cloud", "desc": "Sécurisé, évolutif et haute disponibilité" }
+    ],
+    "trustRating": "4.9/5 sur Trustpilot",
+    "trustQuote": "\"Leur travail est remarquable. Nous sommes passés d'une idée simple à une présence digitale complète en quelques mois.\"",
+    "ctaPrompt": "Vous souhaitez une solution similaire ?"
+  },
+  "footer": {
+    "tagline": "Ingénierie de Précision & Automatisation Intelligente. Solutions innovantes de test, mesure et automatisation industrielle pour les entreprises mondiales.",
+    "followUs": "SUIVEZ-NOUS",
+    "coreExpertise": "Expertise Clé",
+    "company": "Entreprise",
+    "quickLinks": "Liens Rapides",
+    "products": "Produits",
+    "globalOffices": "Bureaux Mondiaux",
+    "links": {
+      "labview": "Ingénierie LabVIEW",
+      "plc": "Automates PLC & Industrie",
+      "ai": "Automatisation Intelligente (IA)",
+      "web": "Développement Web",
+      "software": "Développement Logiciel",
+      "mobile": "Applications Mobiles",
+      "cloud": "Cloud & IA",
+      "marketing": "Marketing Digital",
+      "services": "Services",
+      "caseStudies": "Études de Cas",
+      "blog": "Blog",
+      "careers": "Carrières",
+      "about": "À propos",
+      "contact": "Contact",
+      "bookDemo": "Réserver une Démo ↗",
+      "products": "Produits",
+      "industries": "Industries",
+      "faq": "FAQ",
+      "sitemap": "Plan du Site",
+      "aiVision": "Contrôle Vision IA"
+    },
+    "legal": {
+      "copyright": "© {{year}} VEST INNOVATION® — INGÉNIERIE DE PRÉCISION & AUTOMATISATION INTELLIGENTE",
+      "privacy": "POLITIQUE DE CONFIDENTIALITÉ",
+      "terms": "CONDITIONS GÉNÉRALES",
+      "returnPolicy": "POLITIQUE DE RETOUR",
+      "cookies": "COOKIES",
+      "sitemap": "PLAN DU SITE"
+    }
+  }
+}

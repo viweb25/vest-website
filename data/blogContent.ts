@@ -18,7 +18,7 @@ export type BlogPost = {
 export const blogContent: Record<string, BlogPost> = {
   "access-blueprint-engineering-education": {
     title: "Access as the Blueprint for Engineering Education",
-    metaTitle: "Access as the Blueprint for Engineering Education | VEST Solutions",
+    metaTitle: "Remote Labs & Engineering Education",
     metaDescription:
       "How institutions are reshaping engineering education through flexible learning models, portable student labs, and practical AI integration.",
     schemaHeadline:
@@ -71,7 +71,7 @@ When students can experiment, fail, iterate, and succeed in their own dorm rooms
 
   "bringing-intelligence-closer-data": {
     title: "Bringing Intelligence Closer to the Data: Combining Instrumentation with Accelerated Computing",
-    metaTitle: "Bringing Intelligence Closer to the Data | NI + NVIDIA Computing | VEST Solutions",
+    metaTitle: "Edge AI Inference with NI & NVIDIA",
     metaDescription:
       "Accelerating semiconductor and wireless test by converging NI high-bandwidth instrumentation with NVIDIA GPU acceleration for real-time edge AI inference.",
     schemaHeadline:
@@ -129,9 +129,9 @@ The future of automated test is not just measuring signals faster—it is unders
 
   "labview-best-version-still-ahead": {
     title: "40 Years In: The Best Version of LabVIEW Is Still Ahead",
-    metaTitle: "40 Years In: The Best Version of LabVIEW Is Still Ahead | VEST Solutions",
+    metaTitle: "40 Years of LabVIEW & Modern Test",
     metaDescription:
-      "Reflecting on 40 years of LabVIEW evolution: Why graphical dataflow programming, open ecosystem integration, and AI orchestration ensure LabVIEW's best days are ahead.",
+      "Explore 40 years of LabVIEW evolution: graphical dataflow, Python interoperability, CI/CD, and AI-driven automated test orchestration.",
     schemaHeadline:
       "40 Years of Graphical Programming: Why the Future of LabVIEW is Brighter Than Ever",
     excerpt:
@@ -178,9 +178,9 @@ LabVIEW's ability to unify human intuition, deterministic execution, and open co
 
   "labview-let-me-dream-curiosity-engineering-future-development": {
     title: "LabVIEW Let Me Dream: Curiosity, Engineering, and the Future of Development",
-    metaTitle: "LabVIEW Let Me Dream: Curiosity, Engineering, and Future Development | VEST Solutions",
+    metaTitle: "LabVIEW Curiosity & Software Craft",
     metaDescription:
-      "Christopher Cilino reflects on how engineering curiosity and graphical programming bridge the gap between creative problem-solving and industrial software craftsmanship.",
+      "How graphical programming in LabVIEW removes syntax barriers and empowers engineers with DQMH and Actor Framework test architectures.",
     schemaHeadline:
       "From Curiosity to Craftsmanship: How Graphical Programming Unlocks Engineering Ingenuity",
     excerpt:

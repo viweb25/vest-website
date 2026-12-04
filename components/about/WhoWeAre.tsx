@@ -61,7 +61,6 @@ export default function WhoWeAre() {
       <div className="container mx-auto px-6">
         <div className="max-w-6xl mx-auto">
           <SectionHeader 
-            eyebrow="WHO WE ARE"
             title="Technology with purpose."
             description="We believe that the best digital products are born from a deep understanding of human needs. Our mission is to bridge the gap between complex engineering and intuitive design, creating platforms that not only work flawlessly but feel completely natural."
           />
@@ -80,7 +79,7 @@ export default function WhoWeAre() {
               <AnimatedCounter value={45} label="Happy Clients" />
             </motion.div>
             <motion.div variants={itemVariants}>
-              <AnimatedCounter value={10} label="Years of Experience" />
+              <AnimatedCounter value={3} label="Years of Experience" />
             </motion.div>
           </motion.div>
         </div>

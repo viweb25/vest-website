@@ -1,0 +1,438 @@
+{
+  "nav": {
+    "home": "HOME",
+    "systems": "Systems",
+    "technology": "Technology",
+    "products": "Products",
+    "projects": "Projects",
+    "about": "About Us",
+    "blog": "Blog",
+    "contact": "Contact Us",
+    "bookDemo": "Book a Demo",
+    "bookConsultation": "Book Consultation",
+    "getQuote": "Get a Quote",
+    "contacts": "CONTACTS",
+    "followUs": "FOLLOW US:",
+    "profile": "Profile",
+    "logout": "Logout",
+    "language": "Language",
+    "systemsItems": {
+      "labview": {
+        "title": "LabVIEW Engineering",
+        "description": "Custom test systems, DAQ, and instrument control solutions."
+      },
+      "plc": {
+        "title": "PLC Programming & Industrial Automation",
+        "description": "Reliable machine control, HMI, and factory floor integration."
+      },
+      "ai": {
+        "title": "Intelligent Automation with LabVIEW + AI",
+        "description": "Next-gen test systems powered by machine learning and AI."
+      }
+    },
+    "techItems": {
+      "web": {
+        "title": "WEBSITE DEVELOPMENT",
+        "description": "Custom, responsive websites built for scale and performance."
+      },
+      "software": {
+        "title": "SOFTWARE DEVELOPMENT",
+        "description": "Robust enterprise software solutions tailored to your needs."
+      },
+      "mobile": {
+        "title": "MOBILE APP DEVELOPMENT",
+        "description": "Native and cross-platform mobile experiences for iOS & Android."
+      },
+      "cloud": {
+        "title": "CLOUD & AI",
+        "description": "Next-gen cloud infrastructure and advanced AI integration."
+      },
+      "marketing": {
+        "title": "DIGITAL MARKETING",
+        "description": "Data-driven marketing strategies to accelerate digital growth."
+      }
+    }
+  },
+  "common": {
+    "home": "Home",
+    "systems": "Systems",
+    "about": "About",
+    "blog": "Blog",
+    "contact": "Contact",
+    "industries": "Industries",
+    "faq": "FAQ",
+    "products": "Products",
+    "learnMore": "Learn More",
+    "readMore": "Read More",
+    "bookDemo": "Book a Demo",
+    "requestQuote": "REQUEST A QUOTE",
+    "talkEngineer": "TALK TO AN ENGINEER",
+    "startProject": "Start Your Project"
+  },
+  "hero": {
+    "eyebrow": "INDUSTRIAL · DIGITAL · AI",
+    "titleLine1": "Engineering the",
+    "titleLine2": "future through",
+    "titleAccent": "intelligent technology",
+    "descriptionPrefix": "VEST Innovation",
+    "description": "delivers advanced engineering, LabVIEW test systems, industrial automation, software, AI vision inspection, cloud, and digital solutions designed to improve productivity, reliability, quality, and operational efficiency.",
+    "bookDemo": "BOOK A DEMO",
+    "exploreSolutions": "EXPLORE SOLUTIONS",
+    "featured": {
+      "compactdaq": {
+        "title": "CompactDAQ",
+        "category": "Modular Data Acquisition",
+        "description": "CompactDAQ systems collect and deliver data validation to meet test requirements at any distance, in any environment. Portable, modular solutions that synchronize measurements across networks to digitize data closer to sensors."
+      },
+      "compactrio": {
+        "title": "CompactRIO",
+        "category": "Distributed Measurement and Control",
+        "description": "CompactRIO systems combine high-performance real-time processing, FPGA hardware logic, and conditioned I/O modules, making them ideal for Industrial IoT, autonomous field data logging, and closed-loop control."
+      },
+      "pxi": {
+        "title": "PXI",
+        "category": "High-Performance Test",
+        "description": "PXI is an open, modular test and measurement platform combining multi-channel instrumentation and sub-nanosecond synchronization to build high-throughput automated validation and production test systems."
+      }
+    }
+  },
+  "home": {
+    "pipeline": {
+      "heading": "From steel to decision,",
+      "headingAccent": "one connected flow",
+      "lead": "Scroll to move through the stages of an engineered, automated and data-driven system.",
+      "steps": [
+        {
+          "tag": "Test",
+          "title": "LabVIEW Test System",
+          "description": "LabVIEW test systems validate performance, log results and automate verification.",
+          "highlights": ["Performance validation", "Automated test sequences", "Test data logging"]
+        },
+        {
+          "tag": "Automate",
+          "title": "PLC Control",
+          "description": "PLC logic, interlocking and HMI coordinate machine sequences reliably and safely.",
+          "highlights": ["PLC logic", "Machine interlocking", "HMI control"]
+        },
+        {
+          "tag": "Measure",
+          "title": "Sensors & DAQ",
+          "description": "Sensors and data acquisition hardware capture the signals that describe real machine behaviour.",
+          "highlights": ["Industrial sensors", "Data acquisition hardware", "Real-time machine signals"]
+        },
+        {
+          "tag": "Analyze",
+          "title": "AI Model",
+          "description": "Models detect anomalies, estimate condition and surface patterns in machine and test data.",
+          "highlights": ["Anomaly detection", "Condition estimation", "Machine data analytics"]
+        },
+        {
+          "tag": "Connect",
+          "title": "Cloud",
+          "description": "Databases, APIs and cloud platforms connect plants, labs and teams across regions.",
+          "highlights": ["Cloud platforms", "APIs & databases", "Connected industrial systems"]
+        },
+        {
+          "tag": "Decide",
+          "title": "Mobile Dashboard",
+          "description": "Dashboards turn data into decisions, from the plant floor to the management review.",
+          "highlights": ["Real-time dashboards", "Mobile access", "Data-driven decisions"]
+        },
+        {
+          "tag": "Engineer",
+          "title": "Machine",
+          "description": "Industrial machinery and robotic automation bring engineered designs into motion.",
+          "highlights": ["Industrial machinery", "Robotic automation", "Engineered machine systems"]
+        }
+      ]
+    },
+    "benefits": {
+      "category": "[ The Vest Advantage ]",
+      "eyebrow": "Built for Reliability",
+      "support": "Engineering Excellence",
+      "scroll": "Scroll for a closer look ↓",
+      "enterLabel": "Step inside",
+      "headline": "We combine engineering expertise, industrial automation, LabVIEW, AI and software capabilities to deliver reliable, scalable and practical solutions that improve efficiency, simplify operations and support long-term growth.",
+      "features": [
+        {
+          "title": "Engineering Expertise",
+          "description": "Civil, structural and steel detailing deliverables prepared for fabrication and construction workflows."
+        },
+        {
+          "title": "Industrial Automation Experience",
+          "description": "Machine control, monitoring and test systems that connect hardware to dependable software."
+        },
+        {
+          "title": "LabVIEW & PLC Expertise",
+          "description": "From instrument control and DAQ to sequence logic, HMI and PLC-to-PC integration."
+        },
+        {
+          "title": "AI & Software Engineering",
+          "description": "Data pipelines, analytics and models that turn machine data into decisions."
+        },
+        {
+          "title": "International Project Delivery",
+          "description": "Clear communication and documentation for teams across India, North America and Europe."
+        },
+        {
+          "title": "Remote Engineering Support",
+          "description": "Online troubleshooting and application support arranged around your project."
+        },
+        {
+          "title": "Scalable Technology Solutions",
+          "description": "Modular architectures that grow from a single machine to multi-site platforms."
+        },
+        {
+          "title": "Customer-Focused Engineering",
+          "description": "Defined requirements, transparent progress and a maintainable handover."
+        }
+      ]
+    },
+    "techEcosystem": {
+      "title": "Technology & Engineering Ecosystem",
+      "description": "The platforms, protocols and languages our engineers work with. Technologies are listed to show what our engineers work with. Listing does not imply official partnership, certification or authorisation."
+    },
+    "faq": {
+      "heading": "Everything You Need to Know.",
+      "subtitle": "Clear answers about our automated test architecture, hardware integration, project timelines, and full source code ownership.",
+      "cta": "Have a specific project question? Talk with our engineers",
+      "items": [
+        {
+          "question": "What should I do now that I've shared my project idea with you?",
+          "answer": "Once you submit your project specifications or concept, our senior solutions engineering team conducts a thorough technical feasibility review within 24 hours. We then schedule a technical discovery call under NDA to review your hardware requirements (NI, PLCs, sensors, communication protocols), finalize project scope, and provide a transparent, milestone-based engineering proposal."
+        },
+        {
+          "question": "How does your team ensure the success of product development?",
+          "answer": "We apply Certified LabVIEW Architect (CLA) and industrial automation standards at every phase. We employ modular Software Abstraction Layers (HAL/MAL), Actor Framework and DQMH design patterns, continuous automated regression testing, and Hardware-in-the-Loop (HIL) simulation. Every test bench and control cell undergoes stringent Factory Acceptance Testing (FAT) before shipment and Site Acceptance Testing (SAT) on your factory floor."
+        },
+        {
+          "question": "What are some of the products you've successfully developed?",
+          "answer": "Our portfolio spans high-speed Automated Test Equipment (ATE) for automotive ECUs, End-of-Line (EOL) functional testers for EV battery modules, sub-millimeter AI Vision Check machine inspection cells, multi-channel NI CompactDAQ/PXI data acquisition systems, automated PLC/SCADA assembly cells, and VEST ERP software."
+        },
+        {
+          "question": "How long will my project take to complete?",
+          "answer": "Timelines depend on system complexity and physical hardware integration. Rapid software prototyping, proof-of-concept (PoC), and legacy code refactoring typically take 2 to 4 weeks. Full turnkey automated test stations or industrial automation cells with custom fixturing, electrical panels, and PLC/SCADA integration generally span 6 to 12 weeks, structured into trackable weekly sprint milestones."
+        },
+        {
+          "question": "What hardware platforms and instrument protocols do you support?",
+          "answer": "We natively support the complete National Instruments hardware family (PXIe chassis, CompactRIO, CompactDAQ, FlexRIO) and top-tier industrial PLCs (Siemens S7-1200/1500, Allen-Bradley ControlLogix, Omron, Mitsubishi, Schneider Electric). For industrial networking and bench instruments, we interface via CAN/CAN-FD, LIN, Automotive Ethernet, Modbus TCP/RTU, EtherNet/IP, PROFINET, OPC UA, GPIB, USB, and SCPI/VISA standards."
+        },
+        {
+          "question": "Can you modernize and refactor our existing legacy LabVIEW code?",
+          "answer": "Yes, legacy code refactoring is one of our core specialties. We perform in-depth architectural audits to eliminate monolithic spaghetti code, race conditions, memory leaks, and deprecated drivers. We refactor legacy VIs into clean, modular DQMH or Actor Framework modules and migrate them seamlessly to modern LabVIEW 2024+ environments with zero disruption to production."
+        },
+        {
+          "question": "Do you provide on-site deployment, commissioning, and training?",
+          "answer": "Yes. While core architecture and hardware design are developed in-house, our engineers travel globally for on-site commissioning, electrical wire-up verification, sensor calibration, and Factory Acceptance Testing. We provide comprehensive Software Architecture Documents (SAD), user manuals, hands-on operator training, and 24/7 ongoing technical support SLAs."
+        },
+        {
+          "question": "How do you handle intellectual property (IP) and source code ownership?",
+          "answer": "You retain 100% complete intellectual property and source code ownership. Upon project delivery and milestone sign-off, we hand over all uncompiled LabVIEW source code (.lvproj), custom VI libraries, CAD schematics, PLC ladder logic/function blocks, and compiled standalone installers with absolutely no vendor lock-ins or recurring proprietary fees."
+        }
+      ]
+    }
+  },
+  "engineering": {
+    "hero": {
+      "titleLine1": "Engineering the",
+      "titleLine2": "Real World,",
+      "titleLine3": "at Scale",
+      "description": "VEST Innovation provides engineering services covering civil, structural, steel detailing, fabrication documentation, BOM development, and related engineering deliverables for international projects."
+    },
+    "disciplines": {
+      "heading": "Core Engineering Disciplines",
+      "description": "Structured engineering documentation and steel detailing packages tailored to international fabrication and site standards.",
+      "items": [
+        {
+          "title": "Civil Engineering",
+          "desc": "Drawings and documentation that carry a project from layout to construction.",
+          "services": ["Civil Engineering Drawings", "Construction Documentation", "Layout Drawings", "Engineering Documentation", "Quantity Take-Off", "BOQ / BOM Support", "Technical Documentation"]
+        },
+        {
+          "title": "Structural Engineering",
+          "desc": "Structural steel detailing and drawings prepared for fabrication and erection.",
+          "services": ["Structural Steel Detailing", "Structural Drawings", "Steel Fabrication Drawings", "Erection Drawings", "Connection Detailing", "Member Detailing", "Structural Documentation", "Shop Drawings"]
+        },
+        {
+          "title": "Miscellaneous Steel Detailing",
+          "desc": "Detailing for the many secondary steel items every industrial and building project needs.",
+          "services": ["Platforms", "Staircases", "Handrails", "Ladders", "Equipment Supports", "Pipe Supports", "Walkways", "Miscellaneous Structures", "Industrial Steel Components"]
+        },
+        {
+          "title": "BOM & Material Documentation",
+          "desc": "Material information organised so procurement and fabrication can move without rework.",
+          "services": ["Bill of Materials", "Material Take-Off", "Quantity Take-Off", "Fabrication Lists", "Material Schedules", "Component Lists", "Procurement Support Documentation"]
+        }
+      ]
+    }
+  },
+  "systems": {
+    "hero": {
+      "eyebrow": "Systems",
+      "titleLine1": "Test. Measure.",
+      "titleLine2": "Automate.",
+      "titleLine3": "Analyze.",
+      "description": "VEST Innovation is an engineering systems provider specializing in industrial automation and test systems, from a single instrument rack to a connected production line.",
+      "viewLabviewSuite": "VIEW DEDICATED LABVIEW ENGINEERING SUITE"
+    },
+    "tabs": {
+      "labview": "LabVIEW Engineering",
+      "plc": "PLC Programming & Industrial Automation",
+      "ai": "Intelligent Automation with LabVIEW + AI"
+    },
+    "template": {
+      "tabs": {
+        "overview": "Overview",
+        "capabilities": "Capabilities",
+        "about": "About",
+        "architecture": "Architecture",
+        "hardware": "Hardware Support",
+        "process": "Process",
+        "faq": "FAQ"
+      },
+      "bookConsultation": "Book Consultation",
+      "seeApproach": "See Our Approach"
+    }
+  },
+  "products": {
+    "pageTitle": "Browse all products",
+    "searchPlaceholder": "Search products...",
+    "filterBy": "Filter by",
+    "hardware": "Hardware",
+    "software": "Software",
+    "showAll": "Show all",
+    "showingPrefix": "Showing",
+    "showingMid": "of",
+    "showingSuffix": "products",
+    "reset": "Reset",
+    "noResults": "No products found matching your criteria.",
+    "madeBy": "made by",
+    "seeDetails": "See details",
+    "liveDemo": "Live Demo",
+    "noLiveDemo": "No Live Demo",
+    "backToProducts": "BACK TO PRODUCTS",
+    "meta": {
+      "maker": "Maker",
+      "type": "Type",
+      "category": "Category",
+      "status": "Status",
+      "available": "Available"
+    },
+    "keyFeatures": "Key Features",
+    "specifications": "Specifications",
+    "items": {
+      "compactdaq": {
+        "title": "CompactDAQ",
+        "subtitle": "Modular Data Acquisition"
+      },
+      "compactrio": {
+        "title": "CompactRIO",
+        "subtitle": "Distributed Measurement and Control"
+      },
+      "pxi": {
+        "title": "PXI",
+        "subtitle": "High-Performance Test"
+      },
+      "labview-suite": {
+        "title": "LabVIEW+ Suite",
+        "subtitle": "Automated Test System Development Software"
+      },
+      "teststand": {
+        "title": "NI TestStand",
+        "subtitle": "Automated Test Management & Execution Platform"
+      },
+      "erp": {
+        "title": "VEST ERP",
+        "subtitle": "Enterprise Business Platform"
+      },
+      "repairsync": {
+        "title": "RepairSync",
+        "subtitle": "Mobile Phone Repair Shop Software"
+      },
+      "lpgconnect": {
+        "title": "LPGConnect",
+        "subtitle": "Inventory, Sales & Billing for LPG Agencies"
+      },
+      "auto-posting": {
+        "title": "n8n Auto Posting",
+        "subtitle": "Content Automation"
+      },
+      "puro": {
+        "title": "Puro Firing Box",
+        "subtitle": "Proprietary Hardware"
+      }
+    }
+  },
+  "webDev": {
+    "techHero": {
+      "eyebrow": "Technology",
+      "titleLine1": "Digital Products.",
+      "titleLine2": "Intelligent Software.",
+      "titleLine3": "Connected Businesses.",
+      "description": "Web, software, mobile, cloud and AI solutions from a team that also understands machines, test systems and engineering data."
+    },
+    "eyebrow": "WEBSITE DEVELOPMENT",
+    "title": "Websites that drive business.",
+    "description": "Modern, high-performance websites tailored for your business needs. We design, develop and deploy scalable web solutions that look great and deliver real results.",
+    "stats": [
+      { "value": "100+", "label": "PROJECTS DELIVERED" },
+      { "value": "4.9", "label": "CLIENT RATING ★" },
+      { "value": "98%", "label": "CLIENT RETENTION" },
+      { "value": "30+", "label": "INDUSTRIES SERVED" }
+    ],
+    "items": [
+      { "name": "Corporate Websites", "desc": "Professional websites for your brand" },
+      { "name": "Responsive Design", "desc": "Perfect on all devices" },
+      { "name": "Engineering Websites", "desc": "Industry-focused web solutions" },
+      { "name": "SEO", "desc": "Higher visibility, more customers" },
+      { "name": "B2B Websites", "desc": "Scalable platforms for business growth" },
+      { "name": "API Integration", "desc": "Seamless third-party integration" },
+      { "name": "E-Commerce", "desc": "Feature-rich online stores" },
+      { "name": "CMS", "desc": "Easy content management" },
+      { "name": "Web Applications", "desc": "Custom web applications for your needs" },
+      { "name": "Cloud Deployment", "desc": "Secure, scalable and reliable" }
+    ],
+    "trustRating": "4.9/5 on Trustpilot",
+    "trustQuote": "\"Their work has been phenomenal. We went from a simple concept to a complete digital presence in just a few months.\"",
+    "ctaPrompt": "Want a solution like this?"
+  },
+  "footer": {
+    "tagline": "Precision Engineering & Intelligent Automation. Delivering innovative test, measurement and industrial automation solutions for global enterprises.",
+    "followUs": "FOLLOW US",
+    "coreExpertise": "Core Expertise",
+    "company": "Company",
+    "quickLinks": "Quick Links",
+    "products": "Products",
+    "globalOffices": "Global Offices",
+    "links": {
+      "labview": "LabVIEW Engineering",
+      "plc": "PLC & Industrial Automation",
+      "ai": "Intelligent Automation (AI)",
+      "web": "Website Development",
+      "software": "Software Development",
+      "mobile": "Mobile App Development",
+      "cloud": "Cloud & AI",
+      "marketing": "Digital Marketing",
+      "services": "Services",
+      "caseStudies": "Case Studies",
+      "blog": "Blog",
+      "careers": "Careers",
+      "about": "About",
+      "contact": "Contact",
+      "bookDemo": "Book a Demo ↗",
+      "products": "Products",
+      "industries": "Industries",
+      "faq": "FAQ",
+      "sitemap": "Sitemap",
+      "aiVision": "AI Vision Check"
+    },
+    "legal": {
+      "copyright": "© {{year}} VEST INNOVATION® — PRECISION ENGINEERING & INTELLIGENT AUTOMATION",
+      "privacy": "PRIVACY POLICY",
+      "terms": "TERMS AND CONDITIONS",
+      "returnPolicy": "RETURN POLICY",
+      "cookies": "COOKIES",
+      "sitemap": "SITEMAP"
+    }
+  }
+}

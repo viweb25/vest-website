@@ -4,9 +4,9 @@ export const ai_object_detection: ServicePageData = {
   slug: "ai-object-detection",
   aliases: ["vision", "object-detection"],
   meta: {
-    title: "AI-Based Object Detection Systems | Industrial AI Vision – VEST Solutions",
+    title: "AI Object Detection & Industrial Vision",
     description: "Custom AI object detection for industrial automation: component identification, part inspection, counting, positioning, and real-time manufacturing.",
-    keywords: "AI object detection, industrial machine vision, AI visual inspection, LabVIEW AI, YOLO industrial inspection, component detection, conveyor counting, pick and place vision, manufacturing AI, VEST Solutions"
+    keywords: "AI object detection, industrial machine vision, AI visual inspection, LabVIEW AI, YOLO industrial inspection, component detection, conveyor counting, pick and place vision, manufacturing AI, VEST Innovations"
   },
   hero: {
     eyebrow: "Industrial Machine Vision",
@@ -28,7 +28,7 @@ export const ai_object_detection: ServicePageData = {
     eyebrow: "About the Service",
     heading: "Intelligent Object Detection for",
     headingAccent: "Smart Manufacturing",
-    paragraph1: "At VEST Solutions, we develop customized AI-powered object detection systems using advanced machine vision and deep learning. Our solutions integrate industrial cameras, computer vision algorithms, deep learning models, LabVIEW applications and automation hardware to deliver intelligent visual inspection systems.",
+    paragraph1: "At VEST Innovations, we develop customized AI-powered object detection systems using advanced machine vision and deep learning. Our solutions integrate industrial cameras, computer vision algorithms, deep learning models, LabVIEW applications and automation hardware to deliver intelligent visual inspection systems.",
     paragraph2: "Whether you need to identify automotive components, detect missing parts, count products on a conveyor, verify assembly or locate objects for robotic applications, we build software tailored to your production requirements."
   },
   capabilities: {
@@ -331,9 +331,9 @@ export const ai_object_detection: ServicePageData = {
     ]
   },
   whyUs: {
-    eyebrow: "Why VEST Solutions",
+    eyebrow: "Why VEST Innovations",
     heading: "Why Choose",
-    headingAccent: "VEST Solutions?",
+    headingAccent: "VEST Innovations?",
     col1: [
       "Certified LabVIEW engineering team (CLD/CLA certified)",
       "Combined AI, Python, and industrial automation expertise",
@@ -489,7 +489,7 @@ export const ai_object_detection: ServicePageData = {
     ]
   },
   cta: {
-    title: "Build Your Intelligent Object Detection System with VEST Solutions",
+    title: "Build Your Intelligent Object Detection System with VEST Innovations",
     description: "Transform conventional inspection into intelligent, automated systems with customized AI object detection and industrial machine vision.",
     buttonText: "Request a Feasibility Assessment",
     buttonHref: "/book?service=ai-object-detection"

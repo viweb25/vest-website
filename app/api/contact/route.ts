@@ -16,7 +16,8 @@ export async function POST(request: Request) {
 
     const mailOptions = {
       from: process.env.GMAIL_USER,
-      to: 'sbchandran1412@gmail.com',
+      // TODO: Confirm production recipient email (flag sbchandran1412@gmail.com vs admin@vestinnovations.com)
+      to: process.env.CONTACT_TO_EMAIL || 'sbchandran1412@gmail.com',
       subject: `New Demo Request from ${name} (${shop_name})`,
       text: `
         You have received a new demo request:

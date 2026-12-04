@@ -22,7 +22,7 @@ const JOBS = [
   {
     t: 'Software Developer',
     skills: ['Python', 'JavaScript / TypeScript', 'React', 'FastAPI', 'SQL / PostgreSQL', 'REST APIs', 'Git'],
-    res: ['Build web applications, APIs and internal tools', 'Contribute to product development for RepairSync, VEST ERP and other platforms', 'Write tests and maintainable, documented code'],
+    res: ['Build web applications, APIs and internal tools', 'Contribute to industrial software and enterprise platforms such as VEST ERP and AI Vision Check', 'Write tests and maintainable, documented code'],
     qual: ['Degree in computer science or a related field, or equivalent experience', 'Portfolio or project experience with modern web stacks']
   },
   {
@@ -34,7 +34,7 @@ const JOBS = [
   {
     t: 'Mobile Application Developer',
     skills: ['Android', 'iOS', 'Cross-platform frameworks', 'REST APIs', 'UI implementation', 'App store release'],
-    res: ['Develop and maintain mobile apps such as RepairSync', 'Integrate with cloud APIs and notifications', 'Prepare and publish app releases'],
+    res: ['Develop and maintain mobile engineering and plant telemetry applications', 'Integrate with cloud APIs and real-time operational notifications', 'Prepare and publish production app releases'],
     qual: ['Degree or equivalent experience', 'Published apps or demonstrable mobile projects']
   },
   {
@@ -85,12 +85,13 @@ export default function CareersPage() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(242,103,14,0.05)_0%,transparent_70%)] pointer-events-none" />
         <div className="mx-auto max-w-5xl px-6 relative z-10 text-center">
           <SectionHeader
+            as="h1"
             eyebrow="CAREERS"
             className="text-center items-center flex flex-col mb-10"
             title={
               <>
                 Build the Future with <br className="hidden md:block" />
-                VEST Solutions
+                VEST Innovations
               </>
             }
             description="Work on engineering, automation and technology projects that solve real-world problems."

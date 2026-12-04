@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { useTranslation } from 'react-i18next';
 import Navbar from '@/components/site/Navbar';
 import Footer from '@/components/site/Footer';
 import { useLenis } from '@/hooks/use-lenis';
@@ -16,6 +17,7 @@ import SystemsPricing from '@/components/systems/SystemsPricing';
 import SystemsFAQ from '@/components/systems/SystemsFAQ';
 
 export default function SystemsPage() {
+  const { t } = useTranslation();
   // Initialize Lenis smooth scrolling for this page
   useLenis();
   const [activeTab, setActiveTab] = useState('labview');
@@ -37,7 +39,7 @@ export default function SystemsPage() {
                 : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300 hover:text-slate-900'
                 }`}
             >
-              LabVIEW Engineering
+              {t('systems.tabs.labview')}
             </button>
             <button
               onClick={() => setActiveTab('plc')}
@@ -46,7 +48,7 @@ export default function SystemsPage() {
                 : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300 hover:text-slate-900'
                 }`}
             >
-              PLC Programming &amp; Industrial Automation
+              {t('systems.tabs.plc')}
             </button>
             <button
               onClick={() => setActiveTab('ai')}
@@ -55,7 +57,7 @@ export default function SystemsPage() {
                 : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300 hover:text-slate-900'
                 }`}
             >
-              Intelligent Automation with LabVIEW + AI
+              {t('systems.tabs.ai')}
             </button>
           </div>
         </div>
@@ -67,7 +69,7 @@ export default function SystemsPage() {
                 href="/services/labview-engineering"
                 className="btn-box-accent !rounded-none"
               >
-                <span>VIEW DEDICATED LABVIEW ENGINEERING SUITE</span>
+                <span>{t('systems.hero.viewLabviewSuite')}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

@@ -1,14 +1,19 @@
+'use client';
+
 import { SectionHeader } from '@/components/ui/section-header';
 import Image from 'next/image';
+import { useTranslation } from 'react-i18next';
 
 export default function TechnologyEcosystem() {
+  const { t } = useTranslation();
+
   return (
     <section id="technology-ecosystem" className="relative w-full bg-white pt-12 sm:pt-16 pb-4 sm:pb-6 md:pb-10">
       <div className="text-center z-20 px-4 sm:px-8 w-full mb-2 relative">
         <SectionHeader
           eyebrow=""
-          title="Technology & Engineering Ecosystem"
-          description="The platforms, protocols and languages our engineers work with. Technologies are listed to show what our engineers work with. Listing does not imply official partnership, certification or authorisation."
+          title={t('home.techEcosystem.title')}
+          description={t('home.techEcosystem.description')}
           className="text-center flex flex-col items-center"
         />
       </div>

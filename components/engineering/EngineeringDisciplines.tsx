@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Building2, Layers, Wrench, FileText, Check, ArrowRight, MoveRight, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
+import { useTranslation } from 'react-i18next';
 import { SectionHeader } from '@/components/ui/section-header';
 
 const DISCIPLINES = [
@@ -58,7 +59,12 @@ const DISCIPLINES = [
 ];
 
 function DisciplineCard({ item, index }: { item: typeof DISCIPLINES[0]; index: number }) {
+  const { t } = useTranslation();
   const Icon = item.icon;
+  const translatedTitle = t(`engineering.disciplines.items.${index}.title`, item.title);
+  const translatedDesc = t(`engineering.disciplines.items.${index}.desc`, item.desc);
+  const translatedServicesRaw = t(`engineering.disciplines.items.${index}.services`, { returnObjects: true });
+  const translatedServices = Array.isArray(translatedServicesRaw) ? (translatedServicesRaw as string[]) : item.services;
 
   return (
     <motion.div
@@ -77,7 +83,7 @@ function DisciplineCard({ item, index }: { item: typeof DISCIPLINES[0]; index: n
 
         {/* Image */}
         {item.image && (
-          <img src={item.image} alt={item.title} className="w-[120%] h-[120%] -ml-[10%] object-contain mix-blend-multiply opacity-90 absolute top-0 pointer-events-none" />
+          <img src={item.image} alt={translatedTitle} className="w-[120%] h-[120%] -ml-[10%] object-contain mix-blend-multiply opacity-90 absolute top-0 pointer-events-none" />
         )}
 
         {/* Icon Badge overlapping bottom left */}
@@ -87,15 +93,15 @@ function DisciplineCard({ item, index }: { item: typeof DISCIPLINES[0]; index: n
       </div>
 
       <h3 className="text-[19px] font-bold text-[#0B2340] mb-3 leading-snug tracking-tight">
-        {item.title}
+        {translatedTitle}
       </h3>
 
       <p className="text-[#64748b] text-[13.5px] leading-relaxed mb-6 font-medium">
-        {item.desc}
+        {translatedDesc}
       </p>
 
       <ul className="space-y-2.5 mb-8 flex-grow">
-        {item.services.map(s => (
+        {translatedServices.map(s => (
           <li key={s} className="flex items-start gap-2.5 text-[13px] text-[#475569] font-medium leading-snug">
             <div className="mt-0.5 rounded-full bg-[#0a5270] text-white p-[3px] shrink-0">
               <Check size={10} strokeWidth={3.5} />
@@ -106,23 +112,21 @@ function DisciplineCard({ item, index }: { item: typeof DISCIPLINES[0]; index: n
       </ul>
 
       <Link href={item.href || '#'} className="mt-auto flex items-center gap-1.5 text-[13.5px] font-semibold text-[#0a5270] transition-colors group-hover:text-[#0B2340] cursor-pointer">
-        Learn More <ArrowUpRight size={15} strokeWidth={2} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        {t('common.learnMore')} <ArrowUpRight size={15} strokeWidth={2} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </Link>
     </motion.div>
   );
 }
 
 export default function EngineeringDisciplines() {
+  const { t } = useTranslation();
   return (
     <section id="disciplines" className="py-24 md:py-32 bg-[#F4F6F8] relative overflow-hidden">
       <div className="relative z-10 max-w-[2000px] mx-auto px-6 sm:px-10">
         <SectionHeader
-          eyebrow="Engineering Disciplines"
           className="text-center items-center flex flex-col mb-16"
-          title={
-            <>Engineering<br />Disciplines</>
-          }
-          description="Integrated engineering deliverables designed to support every stage of your project."
+          title={t('engineering.disciplines.heading')}
+          description={t('engineering.disciplines.description')}
         />
 
         <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-4 xl:gap-4">

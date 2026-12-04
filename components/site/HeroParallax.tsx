@@ -36,8 +36,8 @@ const PARTICLES = [
 const FLOATING_CARDS = [
   {
     icon: FileText,
-    label: 'Repair Ticket',
-    detail: '#RS-2847 — Repairing',
+    label: 'Test Sequence',
+    detail: '#VST-2847 — Running',
     color: '#E7651A',
     pos: { top: '5%', right: '-6%' },
     mobilePos: { top: '3%', right: '1%' },
@@ -47,8 +47,8 @@ const FLOATING_CARDS = [
   },
   {
     icon: CreditCard,
-    label: 'Invoice Ready',
-    detail: '₹2,450 — Paid',
+    label: 'QA Report Ready',
+    detail: '99.4% Yield — Passed',
     color: '#16a34a',
     pos: { top: '42%', right: '-12%' },
     mobilePos: { top: '38%', right: '-2%' },
@@ -58,8 +58,8 @@ const FLOATING_CARDS = [
   },
   {
     icon: Package,
-    label: 'Stock Alert',
-    detail: 'LCD Panel — 3 left',
+    label: 'DAQ Telemetry',
+    detail: 'cDAQ-9189 — 50 kS/s',
     color: '#d97706',
     pos: { bottom: '24%', left: '-8%' },
     mobilePos: { bottom: '20%', left: '1%' },
@@ -69,8 +69,8 @@ const FLOATING_CARDS = [
   },
   {
     icon: UserCheck,
-    label: 'Staff Check-in',
-    detail: 'Ravi — Clocked 9:02 AM',
+    label: 'Batch Sign-Off',
+    detail: 'Line A — Verified',
     color: '#7c3aed',
     pos: { bottom: '5%', right: '-5%' },
     mobilePos: { bottom: '2%', right: '3%' },
@@ -80,8 +80,8 @@ const FLOATING_CARDS = [
   },
   {
     icon: MessageCircle,
-    label: 'WhatsApp Sent',
-    detail: 'Customer notified — Ready',
+    label: 'PLC Interlock OK',
+    detail: 'OPC UA — Online',
     color: '#15803d',
     pos: { top: '70%', left: '-5%' },
     mobilePos: { top: '64%', left: '0%' },
@@ -339,8 +339,8 @@ export default function HeroParallax() {
                 {/* Screen header */}
                 <div className="hero-screen-header">
                   <div className="hero-screen-logo">
-                    <div className="hero-screen-logo-icon">R</div>
-                    <span className="hero-screen-logo-text">RepairSync</span>
+                    <div className="hero-screen-logo-icon">V</div>
+                    <span className="hero-screen-logo-text">VEST ERP</span>
                   </div>
                   <div className="hero-screen-avatar">
                     <UserCheck size={9} />
@@ -349,9 +349,9 @@ export default function HeroParallax() {
 
                 {/* Pipeline tracker */}
                 <div className="hero-screen-pipeline">
-                  <div className="hero-pipeline-label">Repair Pipeline</div>
+                  <div className="hero-pipeline-label">Test &amp; QA Pipeline</div>
                   <div className="hero-pipeline-stages">
-                    {['Received', 'Diagnosing', 'Approval', 'Repairing', 'Ready', 'Delivered'].map(
+                    {['Intake', 'DAQ Sync', 'Inspection', 'Validation', 'Pass', 'Shipped'].map(
                       (stage, idx) => (
                         <div
                           key={stage}
@@ -368,50 +368,50 @@ export default function HeroParallax() {
                   </div>
                 </div>
 
-                {/* Repair tickets */}
+                {/* Production batches */}
                 <div className="hero-screen-tickets">
                   <div className="hero-ticket">
                     <div className="hero-ticket-left">
                       <div className="hero-ticket-status hero-ticket-status--green" />
                       <div>
-                        <div className="hero-ticket-id">#RS-2847</div>
-                        <div className="hero-ticket-device">iPhone 15 Pro</div>
+                        <div className="hero-ticket-id">#VST-2847</div>
+                        <div className="hero-ticket-device">ECU Bench #04</div>
                       </div>
                     </div>
-                    <div className="hero-ticket-badge hero-ticket-badge--green">Ready</div>
+                    <div className="hero-ticket-badge hero-ticket-badge--green">Passed</div>
                   </div>
 
                   <div className="hero-ticket">
                     <div className="hero-ticket-left">
                       <div className="hero-ticket-status hero-ticket-status--blue" />
                       <div>
-                        <div className="hero-ticket-id">#RS-2846</div>
-                        <div className="hero-ticket-device">Samsung S24</div>
+                        <div className="hero-ticket-id">#VST-2846</div>
+                        <div className="hero-ticket-device">cDAQ Sensor Rig</div>
                       </div>
                     </div>
-                    <div className="hero-ticket-badge hero-ticket-badge--blue">Repairing</div>
+                    <div className="hero-ticket-badge hero-ticket-badge--blue">Running</div>
                   </div>
 
                   <div className="hero-ticket">
                     <div className="hero-ticket-left">
                       <div className="hero-ticket-status hero-ticket-status--yellow" />
                       <div>
-                        <div className="hero-ticket-id">#RS-2845</div>
-                        <div className="hero-ticket-device">OnePlus 12</div>
+                        <div className="hero-ticket-id">#VST-2845</div>
+                        <div className="hero-ticket-device">PXI RF Array</div>
                       </div>
                     </div>
-                    <div className="hero-ticket-badge hero-ticket-badge--yellow">Awaiting</div>
+                    <div className="hero-ticket-badge hero-ticket-badge--yellow">Queued</div>
                   </div>
 
                   <div className="hero-ticket">
                     <div className="hero-ticket-left">
                       <div className="hero-ticket-status hero-ticket-status--purple" />
                       <div>
-                        <div className="hero-ticket-id">#RS-2844</div>
-                        <div className="hero-ticket-device">Pixel 9</div>
+                        <div className="hero-ticket-id">#VST-2844</div>
+                        <div className="hero-ticket-device">AI Vision Cell</div>
                       </div>
                     </div>
-                    <div className="hero-ticket-badge hero-ticket-badge--purple">Diagnosing</div>
+                    <div className="hero-ticket-badge hero-ticket-badge--purple">Inspecting</div>
                   </div>
                 </div>
 
@@ -447,7 +447,7 @@ export default function HeroParallax() {
           </div>
         </div>
 
-        {/* Layer 4: Floating RepairSync UI cards */}
+        {/* Layer 4: Floating VEST Innovations UI cards */}
         {FLOATING_CARDS.map((card, i) => (
           <div
             key={card.label}

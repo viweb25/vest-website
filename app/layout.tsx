@@ -1,7 +1,10 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import { AuthProvider } from '@/providers/AuthProvider';
+import { I18nProvider } from '@/providers/I18nProvider';
 import LogoSplash from '@/components/site/LogoSplash';
+import { JsonLd, buildLocalBusinessSchemas } from '@/components/seo/JsonLd';
+import { SITE_URL } from '@/data/sitemapData';
 import dynamic from 'next/dynamic';
 
 const InteractiveDotGrid = dynamic(
@@ -9,29 +12,57 @@ const InteractiveDotGrid = dynamic(
   { ssr: false }
 );
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
-  title: 'VI WebSync',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'VEST Innovations | LabVIEW & Industrial Automation India',
+    template: '%s | VEST Innovations',
+  },
   description:
-    'The all-in-one app for mobile phone repair shops — track every repair from intake to pickup, bill customers accurately, manage staff attendance and payroll, and keep spare-parts stock under control. A product of VI WebSync Technologies.',
+    'VEST Innovations delivers LabVIEW test systems, CompactDAQ/PXI integration, PLC automation, AI vision, and custom software in Chennai, India and Mexico.',
   keywords: [
-    'phone repair shop software',
-    'repair ticket tracking',
-    'mobile repair billing',
-    'WhatsApp repair updates',
-    'RepairSync',
-    'VI WebSync',
+    'VEST Innovations',
+    'VEST Innovations Chennai',
+    'LabVIEW development company India',
+    'LabVIEW programmer Chennai',
+    'PLC programming services Chennai',
+    'AI vision inspection system',
+    'CompactDAQ system integrator India',
+    'CompactRIO programming services',
+    'PXI test system development',
   ],
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
-    title: 'VI WebSync — run your repair shop without the chaos',
+    title: 'VEST Innovations | LabVIEW & Industrial Automation India',
     description:
-      'The all-in-one app for mobile phone repair shops. Track repairs, bill accurately, manage staff & stock. A product of VI WebSync Technologies.',
+      'VEST Innovations delivers LabVIEW test systems, CompactDAQ/PXI integration, PLC automation, AI vision, and custom software in Chennai, India and Mexico.',
     type: 'website',
+    url: SITE_URL,
+    siteName: 'VEST Innovations',
+    images: [
+      {
+        url: `${SITE_URL}/images/logo.png`,
+        width: 1200,
+        height: 630,
+        alt: 'VEST Innovations — Engineering, Test & Intelligent Automation',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'VI WebSync — run your repair shop without the chaos',
+    title: 'VEST Innovations | LabVIEW & Industrial Automation India',
     description:
-      'The all-in-one app for mobile phone repair shops. A product of VI WebSync Technologies.',
+      'VEST Innovations delivers LabVIEW test systems, CompactDAQ/PXI integration, PLC automation, AI vision, and custom software in Chennai, India and Mexico.',
+    images: [`${SITE_URL}/images/logo.png`],
+  },
+  icons: {
+    icon: [
+      { url: '/favicon.ico' },
+      { url: '/images/logo.png', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: '/images/logo.png',
   },
 };
 
@@ -69,10 +100,51 @@ export default function RootLayout({
         {/* Global Interactive Background System */}
         {/* <InteractiveDotGrid /> */}
 
+        <I18nProvider>
         <AuthProvider>
+          <JsonLd
+            data={[
+              {
+                '@context': 'https://schema.org',
+                '@type': 'Organization',
+                '@id': `${SITE_URL}/#organization`,
+                name: 'VEST Innovations',
+                legalName: 'VEST Innovations Private Limited',
+                url: SITE_URL,
+                logo: `${SITE_URL}/images/logo.png`,
+                email: 'admin@vestinnovations.com',
+                telephone: '+91-88867-11810',
+                description:
+                  'Engineering, industrial automation, LabVIEW automated test systems, AI vision inspection, software, cloud, and digital solutions provider in Chennai, India and Ciudad Juárez, Mexico.',
+                address: {
+                  '@type': 'PostalAddress',
+                  streetAddress: 'Anthanathan Nagar, Mannivakkam',
+                  addressLocality: 'Chennai',
+                  addressRegion: 'Tamil Nadu',
+                  postalCode: '600048',
+                  addressCountry: 'IN',
+                },
+                contactPoint: {
+                  '@type': 'ContactPoint',
+                  contactType: 'technical support and engineering enquiries',
+                  email: 'admin@vestinnovations.com',
+                  telephone: '+91-88867-11810',
+                  url: `${SITE_URL}/contact`,
+                },
+              },
+              ...buildLocalBusinessSchemas(),
+              {
+                '@context': 'https://schema.org',
+                '@type': 'WebSite',
+                name: 'VEST Innovations',
+                url: SITE_URL,
+              },
+            ]}
+          />
           <LogoSplash />
           {children}
         </AuthProvider>
+        </I18nProvider>
       </body>
     </html>
   );

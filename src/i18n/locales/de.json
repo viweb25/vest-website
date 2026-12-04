@@ -1,0 +1,438 @@
+{
+  "nav": {
+    "home": "STARTSEITE",
+    "systems": "Systeme",
+    "technology": "Technologie",
+    "products": "Produkte",
+    "projects": "Projekte",
+    "about": "Über uns",
+    "blog": "Blog",
+    "contact": "Kontakt",
+    "bookDemo": "Demo buchen",
+    "bookConsultation": "Beratung buchen",
+    "getQuote": "Angebot anfordern",
+    "contacts": "KONTAKT",
+    "followUs": "FOLGEN SIE UNS:",
+    "profile": "Profil",
+    "logout": "Abmelden",
+    "language": "Sprache",
+    "systemsItems": {
+      "labview": {
+        "title": "LabVIEW-Engineering",
+        "description": "Maßgeschneiderte Prüfsysteme, DAQ und Gerätesteuerung."
+      },
+      "plc": {
+        "title": "SPS-Programmierung & Industrieautomation",
+        "description": "Zuverlässige Maschinensteuerung, HMI und Fertigungsintegration."
+      },
+      "ai": {
+        "title": "Intelligente Automation mit LabVIEW + KI",
+        "description": "Prüfsysteme der nächsten Generation mit Machine Learning und KI."
+      }
+    },
+    "techItems": {
+      "web": {
+        "title": "WEBENTWICKLUNG",
+        "description": "Responsives Webdesign für Skalierbarkeit und Höchstleistung."
+      },
+      "software": {
+        "title": "SOFTWAREENTWICKLUNG",
+        "description": "Robuste Unternehmenssoftware exakt für Ihre Abläufe."
+      },
+      "mobile": {
+        "title": "MOBILE-APP-ENTWICKLUNG",
+        "description": "Native und plattformübergreifende Apps für iOS & Android."
+      },
+      "cloud": {
+        "title": "CLOUD & KI",
+        "description": "Moderne Cloud-Infrastruktur und fortschrittliche KI-Integration."
+      },
+      "marketing": {
+        "title": "DIGITALES MARKETING",
+        "description": "Datengetriebene Marketingstrategien für digitales Wachstum."
+      }
+    }
+  },
+  "common": {
+    "home": "Startseite",
+    "systems": "Systeme",
+    "about": "Über uns",
+    "blog": "Blog",
+    "contact": "Kontakt",
+    "industries": "Branchen",
+    "faq": "FAQ",
+    "products": "Produkte",
+    "learnMore": "Mehr erfahren",
+    "readMore": "Weiterlesen",
+    "bookDemo": "Demo buchen",
+    "requestQuote": "ANGEBOT ANFORDERN",
+    "talkEngineer": "MIT INGENIEUR SPRECHEN",
+    "startProject": "Projekt starten"
+  },
+  "hero": {
+    "eyebrow": "INDUSTRIELL · DIGITAL · KI",
+    "titleLine1": "Die Zukunft",
+    "titleLine2": "gestalten mit",
+    "titleAccent": "intelligenter Technologie",
+    "descriptionPrefix": "VEST Innovation",
+    "description": "liefert fortschrittliches Engineering, LabVIEW-Prüfsysteme, Industrieautomation, Software, KI-Bildverarbeitung sowie Cloud- und Digitallösungen für mehr Produktivität, Zuverlässigkeit und Qualität.",
+    "bookDemo": "DEMO BUCHEN",
+    "exploreSolutions": "LÖSUNGEN ENTDECKEN",
+    "featured": {
+      "compactdaq": {
+        "title": "CompactDAQ",
+        "category": "Modulare Datenerfassung",
+        "description": "CompactDAQ-Systeme erfassen und validieren Messdaten über jede Distanz in tragbaren, netzwerksynchronisierten Modulen direkt am Sensor."
+      },
+      "compactrio": {
+        "title": "CompactRIO",
+        "category": "Verteilte Messung & Steuerung",
+        "description": "CompactRIO vereint Echtzeitverarbeitung, FPGA-Logik und konditionierte I/O-Module für Industrial IoT und geschlossene Regelkreise."
+      },
+      "pxi": {
+        "title": "PXI",
+        "category": "Hochleistungstests",
+        "description": "PXI ist eine offene modulare Testplattform mit Mehrkanal-Instrumentierung und Sub-Nanosekunden-Synchronisation für Validierung und Produktion."
+      }
+    }
+  },
+  "home": {
+    "pipeline": {
+      "heading": "Vom Stahl zur Entscheidung,",
+      "headingAccent": "ein verbundener Ablauf",
+      "lead": "Scrollen Sie durch die Phasen eines konstruierten, automatisierten und datengesteuerten Systems.",
+      "steps": [
+        {
+          "tag": "Prüfen",
+          "title": "LabVIEW-Prüfsystem",
+          "description": "LabVIEW-Prüfsysteme validieren Leistung, protokollieren Ergebnisse und automatisieren Tests.",
+          "highlights": ["Leistungsvalidierung", "Automatisierte Testabläufe", "Messdatenprotokollierung"]
+        },
+        {
+          "tag": "Automatisieren",
+          "title": "SPS-Steuerung",
+          "description": "SPS-Logik, Verriegelungen und HMI koordinieren Maschinenabläufe sicher und zuverlässig.",
+          "highlights": ["SPS-Logik", "Maschinenverriegelung", "HMI-Bedienung"]
+        },
+        {
+          "tag": "Messen",
+          "title": "Sensorik & DAQ",
+          "description": "Sensoren und Datenerfassung erfassen die physikalischen Signale des realen Anlagenverhaltens.",
+          "highlights": ["Industriesensoren", "DAQ-Hardware", "Echtzeit-Signale"]
+        },
+        {
+          "tag": "Analysieren",
+          "title": "KI-Modell",
+          "description": "Modelle erkennen Anomalien, schätzen Zustände und decken Muster in Maschinendaten auf.",
+          "highlights": ["Anomalieerkennung", "Zustandsbewertung", "Maschinendatenanalyse"]
+        },
+        {
+          "tag": "Verbinden",
+          "title": "Cloud",
+          "description": "Datenbanken, APIs und Cloud-Plattformen vernetzen Werke, Labore und Standorte weltweit.",
+          "highlights": ["Cloud-Plattformen", "APIs & Datenbanken", "Vernetzte Systeme"]
+        },
+        {
+          "tag": "Entscheiden",
+          "title": "Mobiles Dashboard",
+          "description": "Dashboards verwandeln Rohdaten in klare Entscheidungen – von der Werkhalle bis zum Management.",
+          "highlights": ["Echtzeit-Dashboards", "Mobiler Zugriff", "Datenbasierte Entscheidungen"]
+        },
+        {
+          "tag": "Konstruieren",
+          "title": "Maschine & Robotik",
+          "description": "Industriemaschinen und Robotik setzen technische Konstruktionen präzise in Bewegung um.",
+          "highlights": ["Industriemaschinen", "Roboterautomation", "Systemkonstruktion"]
+        }
+      ]
+    },
+    "benefits": {
+      "category": "[ Der Vest-Vorteil ]",
+      "eyebrow": "Für Zuverlässigkeit gebaut",
+      "support": "Technische Exzellenz",
+      "scroll": "Für Details nach unten scrollen ↓",
+      "enterLabel": "Einblick erhalten",
+      "headline": "Wir verbinden Ingenieurskompetenz, Industrieautomation, LabVIEW, KI und Softwareentwicklung zu verlässlichen, skalierbaren Praxislösungen für langfristiges Wachstum.",
+      "features": [
+        {
+          "title": "Ingenieurskompetenz",
+          "description": "Bau-, Stahlbau- und Detailkonstruktionen bereit für Fertigung und Montage."
+        },
+        {
+          "title": "Industrieautomation",
+          "description": "Steuerungs-, Überwachungs- und Prüfsysteme, die Hardware und Software verbinden."
+        },
+        {
+          "title": "LabVIEW- & SPS-Expertise",
+          "description": "Von Gerätesteuerung und DAQ bis Ablaufsteuerung, HMI und SPS-PC-Kopplung."
+        },
+        {
+          "title": "KI & Software-Engineering",
+          "description": "Datenpipelines, Analytik und Modelle für fundierte Betriebsentscheidungen."
+        },
+        {
+          "title": "Internationale Projektabwicklung",
+          "description": "Klare Kommunikation und Dokumentation für Teams in Indien, Amerika und Europa."
+        },
+        {
+          "title": "Remote-Engineering-Support",
+          "description": "Online-Fehleranalyse und Anwendungsbetreuung rund um Ihr Projekt."
+        },
+        {
+          "title": "Skalierbare Technologielösungen",
+          "description": "Modulare Architekturen vom Einzelprüfstand bis zur Multi-Site-Plattform."
+        },
+        {
+          "title": "Kundenorientiertes Engineering",
+          "description": "Klare Anforderungen, transparenter Fortschritt und vollständige Quellcodeübergabe."
+        }
+      ]
+    },
+    "techEcosystem": {
+      "title": "Technologie- & Engineering-Ökosystem",
+      "description": "Plattformen, Protokolle und Sprachen, mit denen unsere Ingenieure arbeiten. Die Auflistung zeigt unsere Kompetenzen und impliziert keine offizielle Partnerschaft."
+    },
+    "faq": {
+      "heading": "Alles, was Sie wissen müssen.",
+      "subtitle": "Klare Antworten zu unserer Testautomatisierung, Hardware-Integration, Projektlaufzeiten und vollständigen Quellcode-Eigentumsrechten.",
+      "cta": "Haben Sie eine konkrete Projektfrage? Sprechen Sie mit unseren Ingenieuren",
+      "items": [
+        {
+          "question": "Was passiert, nachdem ich meine Projektidee eingereicht habe?",
+          "answer": "Unser Senior-Engineering-Team prüft innerhalb von 24 Stunden die technische Machbarkeit und plant ein vertrauliches Gespräch (NDA) zur Abstimmung von Hardware, Protokollen und Meilensteinen."
+        },
+        {
+          "question": "Wie sichern Sie den Projekterfolg in der Entwicklung?",
+          "answer": "Wir arbeiten nach Certified LabVIEW Architect (CLA)-Standards, HAL/MAL-Abstraktionen, DQMH / Actor Framework, HIL-Simulation sowie strengen FAT- und SAT-Abnahmetests."
+        },
+        {
+          "question": "Welche Systeme und Produkte haben Sie erfolgreich entwickelt?",
+          "answer": "Unser Portfolio umfasst ATE-Prüfstände für Kfz-Steuergeräte, EOL-Tester für EV-Batteriemodule, KI-Vision-Inspektionszellen, NI CompactDAQ/PXI-Systeme und VEST ERP."
+        },
+        {
+          "question": "Wie lange dauert die Umsetzung eines Projekts?",
+          "answer": "Prototypen oder Code-Refactorings dauern meist 2 bis 4 Wochen; schlüsselfertige Prüfsysteme und Automatisierungszellen in der Regel 6 bis 12 Wochen."
+        },
+        {
+          "question": "Welche Hardwareplattformen und Protokolle unterstützen Sie?",
+          "answer": "Das gesamte National Instruments Portfolio (PXIe, CompactRIO, CompactDAQ, FlexRIO), SPS von Siemens, Allen-Bradley, Omron und Mitsubishi sowie CAN-FD, Modbus, PROFINET, OPC UA und SCPI/VISA."
+        },
+        {
+          "question": "Können Sie bestehenden LabVIEW-Legacy-Code modernisieren?",
+          "answer": "Ja. Wir auditieren monolithischen Code auf Race Conditions und Speicherlecks und überführen ihn sauber in modulare DQMH- oder Actor-Framework-Architekturen unter LabVIEW 2024+."
+        },
+        {
+          "question": "Bieten Sie Inbetriebnahme vor Ort und Schulungen an?",
+          "answer": "Ja. Unsere Ingenieure begleiten weltweit Installation, Kalibrierung, SAT-Abnahmen, ausführliche SAD-Dokumentation und Bedienerschulungen."
+        },
+        {
+          "question": "Wie sind geistiges Eigentum (IP) und Quellcode geregelt?",
+          "answer": "Sie behalten 100 % aller IP-Rechte und erhalten sämtliche unkompilierten LabVIEW-Quellcodes (.lvproj), VIs, CAD-Pläne und SPS-Logik ohne Herstellerbindung."
+        }
+      ]
+    }
+  },
+  "engineering": {
+    "hero": {
+      "titleLine1": "Die reale Welt",
+      "titleLine2": "konstruieren,",
+      "titleLine3": "im großen Maßstab",
+      "description": "VEST Innovation bietet Ingenieurdienstleistungen für Bauwesen, Tragwerksplanung, Stahlbau-Detailkonstruktion, Fertigungsunterlagen und Stücklisten (BOM) für internationale Projekte."
+    },
+    "disciplines": {
+      "heading": "Zentrale Ingenieurdisziplinen",
+      "description": "Strukturierte Konstruktionsunterlagen und Stahlbau-Detailpakete nach internationalen Fertigungs- und Baustellenstandards.",
+      "items": [
+        {
+          "title": "Bauingenieurwesen",
+          "desc": "Zeichnungen und Dokumentationen vom Lageplan bis zur Bauausführung.",
+          "services": ["Bauingenieur-Zeichnungen", "Ausführungsdokumentation", "Lagepläne", "Technische Dokumentation", "Mengenermittlung", "BOQ / BOM-Unterstützung", "Projektberichte"]
+        },
+        {
+          "title": "Tragwerks- & Stahlbauplanung",
+          "desc": "Stahlbau-Detailkonstruktion und Zeichnungen für Fertigung und Montage.",
+          "services": ["Stahlbau-Detaillierung", "Tragwerkspläne", "Fertigungszeichnungen", "Montagepläne", "Anschlussdetails", "Bauteilzeichnungen", "Stahlbaudokumentation", "Werkstattzeichnungen"]
+        },
+        {
+          "title": "Sekundärstahl-Detaillierung",
+          "desc": "Detailplanung für sekundäre Stahlbauteile in Industrie- und Bauprojekten.",
+          "services": ["Bühnen & Podeste", "Treppen", "Geländer", "Leitern", "Gerätehalterungen", "Rohrhalterungen", "Laufstege", "Sonderkonstruktionen", "Industriestahlbauteile"]
+        },
+        {
+          "title": "Stücklisten & Materialdokumentation",
+          "desc": "Sauber strukturierte Materialdaten für Einkauf und Fertigung ohne Nacharbeit.",
+          "services": ["Stücklisten (BOM)", "Materialauszüge", "Mengenermittlungen", "Fertigungslisten", "Materiallisten", "Komponentenlisten", "Beschaffungsunterlagen"]
+        }
+      ]
+    }
+  },
+  "systems": {
+    "hero": {
+      "eyebrow": "Systeme",
+      "titleLine1": "Testen. Messen.",
+      "titleLine2": "Automatisieren.",
+      "titleLine3": "Analysieren.",
+      "description": "VEST Innovation ist Systemanbieter für Industrieautomation und Prüftechnik – vom einzelnen Messrack bis zur voll vernetzten Produktionslinie.",
+      "viewLabviewSuite": "ZUR DEDIZIERTEN LABVIEW-ENGINEERING-SUITE"
+    },
+    "tabs": {
+      "labview": "LabVIEW-Engineering",
+      "plc": "SPS-Programmierung & Industrieautomation",
+      "ai": "Intelligente Automation mit LabVIEW + KI"
+    },
+    "template": {
+      "tabs": {
+        "overview": "Übersicht",
+        "capabilities": "Kompetenzen",
+        "about": "Über den Service",
+        "architecture": "Architektur",
+        "hardware": "Hardware-Support",
+        "process": "Ablauf",
+        "faq": "FAQ"
+      },
+      "bookConsultation": "Beratung buchen",
+      "seeApproach": "Unser Ansatz"
+    }
+  },
+  "products": {
+    "pageTitle": "Alle Produkte durchsuchen",
+    "searchPlaceholder": "Produkte suchen...",
+    "filterBy": "Filtern nach",
+    "hardware": "Hardware",
+    "software": "Software",
+    "showAll": "Alle anzeigen",
+    "showingPrefix": "Zeige",
+    "showingMid": "von",
+    "showingSuffix": "Produkten",
+    "reset": "Zurücksetzen",
+    "noResults": "Keine passenden Produkte gefunden.",
+    "madeBy": "entwickelt von",
+    "seeDetails": "Details ansehen",
+    "liveDemo": "Live-Demo",
+    "noLiveDemo": "Keine Demo",
+    "backToProducts": "ZURÜCK ZU PRODUKTEN",
+    "meta": {
+      "maker": "Hersteller",
+      "type": "Typ",
+      "category": "Kategorie",
+      "status": "Status",
+      "available": "Verfügbar"
+    },
+    "keyFeatures": "Hauptmerkmale",
+    "specifications": "Spezifikationen",
+    "items": {
+      "compactdaq": {
+        "title": "CompactDAQ",
+        "subtitle": "Modulare Datenerfassung"
+      },
+      "compactrio": {
+        "title": "CompactRIO",
+        "subtitle": "Verteilte Messung & Steuerung"
+      },
+      "pxi": {
+        "title": "PXI",
+        "subtitle": "Hochleistungstests"
+      },
+      "labview-suite": {
+        "title": "LabVIEW+ Suite",
+        "subtitle": "Entwicklungssuite für automatisierte Tests"
+      },
+      "teststand": {
+        "title": "NI TestStand",
+        "subtitle": "Testmanagement- & Ausführungsplattform"
+      },
+      "erp": {
+        "title": "VEST ERP",
+        "subtitle": "Modulare Unternehmensplattform"
+      },
+      "repairsync": {
+        "title": "RepairSync",
+        "subtitle": "Software für Handy-Reparaturbetriebe"
+      },
+      "lpgconnect": {
+        "title": "LPGConnect",
+        "subtitle": "Lager, Vertrieb & Abrechnung für Flüssiggas-Händler"
+      },
+      "auto-posting": {
+        "title": "n8n Auto Posting",
+        "subtitle": "Content-Automatisierung"
+      },
+      "puro": {
+        "title": "Puro Firing Box",
+        "subtitle": "Proprietäre Industriehardware"
+      }
+    }
+  },
+  "webDev": {
+    "techHero": {
+      "eyebrow": "Technologie",
+      "titleLine1": "Digitale Produkte.",
+      "titleLine2": "Intelligente Software.",
+      "titleLine3": "Vernetzte Unternehmen.",
+      "description": "Web-, Software-, Mobile-, Cloud- und KI-Lösungen von einem Team, das auch Maschinen, Prüfsysteme und Industriedaten versteht."
+    },
+    "eyebrow": "WEBENTWICKLUNG",
+    "title": "Websites, die Wachstum antreiben.",
+    "description": "Moderne, leistungsstarke Websites für Ihr Unternehmen. Wir gestalten, entwickeln und betreiben skalierbare Weblösungen mit messbarem Erfolg.",
+    "stats": [
+      { "value": "100+", "label": "GELIEFERTE PROJEKTE" },
+      { "value": "4.9", "label": "KUNDENBEWERTUNG ★" },
+      { "value": "98%", "label": "KUNDENBINDUNG" },
+      { "value": "30+", "label": "BRANCHEN" }
+    ],
+    "items": [
+      { "name": "Unternehmenswebsites", "desc": "Professioneller Webauftritt für Ihre Marke" },
+      { "name": "Responsives Design", "desc": "Perfekt auf jedem Endgerät" },
+      { "name": "Engineering-Websites", "desc": "Industrieorientierte Weblösungen" },
+      { "name": "SEO", "desc": "Mehr Sichtbarkeit und neue Kunden" },
+      { "name": "B2B-Plattformen", "desc": "Skalierbare digitale Geschäftsplattformen" },
+      { "name": "API-Integration", "desc": "Nahtlose Drittanbieter-Anbindung" },
+      { "name": "E-Commerce", "desc": "Leistungsstarke Online-Shops" },
+      { "name": "CMS", "desc": "Einfache Inhaltsverwaltung" },
+      { "name": "Webapplikationen", "desc": "Maßgeschneiderte Web-Apps für Ihren Bedarf" },
+      { "name": "Cloud-Deployment", "desc": "Sicher, skalierbar und hochverfügbar" }
+    ],
+    "trustRating": "4.9/5 auf Trustpilot",
+    "trustQuote": "\"Die Zusammenarbeit war herausragend. Von einer ersten Idee sind wir in wenigen Monaten zu einer starken digitalen Präsenz gewachsen.\"",
+    "ctaPrompt": "Wünschen Sie eine ähnliche Lösung?"
+  },
+  "footer": {
+    "tagline": "Präzisions-Engineering & Intelligente Automation. Innovative Test-, Mess- und Automatisierungslösungen für globale Unternehmen.",
+    "followUs": "FOLGEN SIE UNS",
+    "coreExpertise": "Kernkompetenzen",
+    "company": "Unternehmen",
+    "quickLinks": "Schnelllinks",
+    "products": "Produkte",
+    "globalOffices": "Globale Standorte",
+    "links": {
+      "labview": "LabVIEW-Engineering",
+      "plc": "SPS & Industrieautomation",
+      "ai": "Intelligente Automation (KI)",
+      "web": "Webentwicklung",
+      "software": "Softwareentwicklung",
+      "mobile": "Mobile-App-Entwicklung",
+      "cloud": "Cloud & KI",
+      "marketing": "Digitales Marketing",
+      "services": "Leistungen",
+      "caseStudies": "Fallstudien",
+      "blog": "Blog",
+      "careers": "Karriere",
+      "about": "Über uns",
+      "contact": "Kontakt",
+      "bookDemo": "Demo buchen ↗",
+      "products": "Produkte",
+      "industries": "Branchen",
+      "faq": "FAQ",
+      "sitemap": "Sitemap",
+      "aiVision": "KI-Bildinspektion"
+    },
+    "legal": {
+      "copyright": "© {{year}} VEST INNOVATION® — PRÄZISIONS-ENGINEERING & INTELLIGENTE AUTOMATION",
+      "privacy": "DATENSCHUTZ",
+      "terms": "AGB & NUTZUNGSBEDINGUNGEN",
+      "returnPolicy": "RÜCKGABERICHTLINIE",
+      "cookies": "COOKIES",
+      "sitemap": "SITEMAP"
+    }
+  }
+}

@@ -71,7 +71,6 @@ export default function EngineeringWorkflow() {
     <section className="py-24 md:py-32 bg-[#F4F6F8] relative overflow-hidden" ref={containerRef}>
       <div className="max-w-[1400px] mx-auto px-6 sm:px-10">
         <SectionHeader
-          eyebrow="Engineering Workflow"
           className="text-center items-center flex flex-col mb-16 md:mb-24"
           title={<>From 3D Model<br />to Site Installation</>}
           description="One coordinated chain of deliverables, systematically executed."

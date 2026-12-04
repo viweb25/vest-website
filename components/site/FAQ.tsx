@@ -4,6 +4,8 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, MessageSquare } from 'lucide-react';
+import { JsonLd, buildFaqSchema } from '@/components/seo/JsonLd';
+import { useTranslation } from 'react-i18next';
 
 interface FAQItem {
   question: string;
@@ -24,7 +26,7 @@ const FAQ_LIST: FAQItem[] = [
   },
   {
     question: "What are some of the products you've successfully developed?",
-    answer: "Our portfolio spans high-speed Automated Test Equipment (ATE) for automotive ECUs, End-of-Line (EOL) functional testers for EV battery modules, sub-millimeter AI machine vision inspection cells, multi-channel NI CompactDAQ/PXI data acquisition systems, automated PLC/SCADA assembly cells, and proprietary software platforms including VEST ERP and RepairSync.",
+    answer: "Our portfolio spans high-speed Automated Test Equipment (ATE) for automotive ECUs, End-of-Line (EOL) functional testers for EV battery modules, sub-millimeter AI Vision Check machine inspection cells, multi-channel NI CompactDAQ/PXI data acquisition systems, automated PLC/SCADA assembly cells, and VEST ERP software.",
     category: "Products"
   },
   {
@@ -55,7 +57,13 @@ const FAQ_LIST: FAQItem[] = [
 ];
 
 export default function FAQ() {
+  const { t } = useTranslation();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const translatedFaqs = FAQ_LIST.map((faq, idx) => ({
+    ...faq,
+    question: t(`home.faq.items.${idx}.question`, { defaultValue: faq.question }),
+    answer: t(`home.faq.items.${idx}.answer`, { defaultValue: faq.answer }),
+  }));
 
   const toggle = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -63,6 +71,11 @@ export default function FAQ() {
 
   return (
     <section id="faq" className="relative pt-4 sm:pt-6 md:pt-14 pb-16 md:pb-28 bg-white overflow-hidden">
+      <JsonLd
+        data={buildFaqSchema(
+          FAQ_LIST.map(({ question, answer }) => ({ question, answer }))
+        )}
+      />
       <div className="mx-auto max-w-7xl px-6 md:px-12 lg:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-12 lg:gap-20 items-start">
           
@@ -71,11 +84,11 @@ export default function FAQ() {
             <div>
               {/* Main Heading */}
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#0B2340] leading-[1.1] tracking-tight mb-6">
-                Everything You Need to Know.
+                {t('home.faq.heading')}
               </h2>
 
               <p className="text-base sm:text-lg text-[#536578] leading-relaxed max-w-md font-normal mb-8">
-                Clear answers about our automated test architecture, hardware integration, project timelines, and full source code ownership.
+                {t('home.faq.subtitle')}
               </p>
 
               {/* Quick Contact CTA */}
@@ -87,7 +100,7 @@ export default function FAQ() {
                   <span className="w-9 h-9 rounded-full bg-[#F4F6F8] flex items-center justify-center group-hover:bg-[#E7651A] group-hover:text-white transition-all shadow-sm">
                     <MessageSquare className="w-4 h-4" />
                   </span>
-                  <span>Have a specific project question? Talk with our engineers</span>
+                  <span>{t('home.faq.cta')}</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </div>
@@ -96,7 +109,7 @@ export default function FAQ() {
 
           {/* Right Column: Minimalist Divider-Based Accordion List */}
           <div className="flex flex-col pt-2 border-t border-neutral-300">
-            {FAQ_LIST.map((faq, index) => {
+            {translatedFaqs.map((faq, index) => {
               const isOpen = openIndex === index;
               return (
                 <div

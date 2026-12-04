@@ -2,9 +2,10 @@
 
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowUpRight, ChevronDown, MonitorPlay, Sparkles, UploadCloud } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ChevronRight, MonitorPlay, Sparkles, UploadCloud } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import { useTranslation } from 'react-i18next';
 
 const SystemsHeroCanvas = dynamic(() => import('./SystemsHeroCanvas'), { ssr: false });
 
@@ -17,6 +18,7 @@ const TECH_LABELS = [
 ];
 
 export default function SystemsHero() {
+  const { t } = useTranslation();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
 
@@ -27,7 +29,7 @@ export default function SystemsHero() {
   return (
     <section
       ref={ref}
-      className="relative w-full aspect-[2.2/1] flex items-center overflow-hidden bg-white"
+      className="relative w-full min-h-[480px] sm:min-h-[540px] aspect-[2.2/1] flex items-center overflow-hidden bg-white"
     >
       {/* Background Image */}
       <div
@@ -61,10 +63,19 @@ export default function SystemsHero() {
         </div>
       ))}
 
-      <div className="relative z-10 w-full px-4 md:px-8 lg:px-12 xl:px-16 pt-12 md:pt-20 flex flex-col items-start justify-center text-left">
+      <div className="relative z-10 w-full px-4 md:px-8 lg:px-12 xl:px-16 pt-24 pb-10 md:pt-28 md:pb-12 flex flex-col items-start justify-center text-left">
 
         {/* ── Left: text content ─────────────────────────────── */}
-        <motion.div style={{ y: headingY, opacity: contentO }} className="flex flex-col items-start gap-8 max-w-[800px]">
+        <motion.div style={{ y: headingY, opacity: contentO }} className="flex flex-col items-start gap-6 md:gap-8 max-w-[800px]">
+
+          {/* Breadcrumb Navigation */}
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 -mb-2">
+            <Link href="/" className="hover:text-[#E7651A] transition-colors">
+              {t('common.home')}
+            </Link>
+            <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+            <span className="text-[#0B2340]">{t('common.systems')}</span>
+          </nav>
 
           {/* Eyebrow */}
           <motion.div
@@ -75,7 +86,7 @@ export default function SystemsHero() {
           >
             <Sparkles size={14} className="text-[#E7651A]" />
             <span className="text-[11px] font-bold tracking-[0.12em] uppercase text-[#0B2340]">
-              Systems
+              {t('systems.hero.eyebrow')}
             </span>
           </motion.div>
 
@@ -87,9 +98,9 @@ export default function SystemsHero() {
             className="font-black text-black leading-tight tracking-tight"
             style={{ fontSize: 'clamp(2.4rem, 5.5vw, 5rem)' }}
           >
-            Test. Measure.<br />
-            Automate.<br />
-            Analyze.
+            {t('systems.hero.titleLine1')}<br />
+            {t('systems.hero.titleLine2')}<br />
+            {t('systems.hero.titleLine3')}
           </motion.h1>
 
           {/* Description */}
@@ -100,7 +111,7 @@ export default function SystemsHero() {
             className="font-bold leading-relaxed max-w-[60ch] text-[#536578]"
             style={{ fontSize: 'clamp(0.95rem, 1.1vw, 1.1rem)' }}
           >
-            VEST Solutions is an engineering systems provider specializing in industrial automation and test systems, from a single instrument rack to a connected production line.
+            {t('systems.hero.description')}
           </motion.p>
 
           {/* CTAs */}
@@ -115,7 +126,7 @@ export default function SystemsHero() {
               className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-transparent hover:bg-transparent border-1.5 border-[#0B2340] hover:border-[#E7651A] text-[#0B2340] hover:text-[#E7651A] text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] rounded-none transition-all active:scale-95 group shadow-none"
             >
               <UploadCloud size={17} className="text-[#0B2340] group-hover:text-[#E7651A] transition-colors" />
-              <span>REQUEST A QUOTE</span>
+              <span>{t('common.requestQuote')}</span>
             </Link>
             <Link
               href="/demo?service=LabVIEW%20Development"
