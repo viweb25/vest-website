@@ -9,7 +9,7 @@ import { JsonLd, buildBreadcrumbSchema } from '@/components/seo/JsonLd';
 export const metadata: Metadata = createPageMetadata({
   title: 'Terms & Conditions',
   description:
-    'Comprehensive Terms and Conditions governing VEST Innovations Private Limited website usage, quotations, software/SaaS subscriptions, engineering services, and intellectual property.',
+    'Comprehensive Terms and Conditions governing VEST website usage, quotations, software/SaaS subscriptions, engineering services, and intellectual property.',
   path: '/terms-and-conditions',
 });
 
@@ -66,7 +66,7 @@ export default function TermsAndConditionsPage() {
                 Terms &amp; Conditions
               </h1>
               <p className="mt-4 text-sm font-medium text-zinc-500">
-                Effective Date: December 4, 2026 &bull; Entity: VEST Innovations Private Limited
+                Effective Date: December 4, 2026 &bull; Entity: VEST
               </p>
             </div>
           </div>
@@ -95,7 +95,7 @@ export default function TermsAndConditionsPage() {
               {/* Intro section */}
               <div className="border-b border-zinc-100 pb-8 space-y-4 text-zinc-700 leading-relaxed text-base md:text-lg">
                 <p>
-                  Welcome to <strong className="text-zinc-950 font-bold">VEST Innovations Private Limited</strong> (&quot;VEST Innovation&quot;, &quot;VEST&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;). These Terms &amp; Conditions govern your access to and use of <strong className="text-zinc-950">vestinnovations.com</strong>, our consultation portals, software applications, hardware supply, and engineering services.
+                  Welcome to <strong className="text-zinc-950 font-bold">VEST</strong> (&quot;VEST Innovations&quot;, &quot;VEST&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;). These Terms &amp; Conditions govern your access to and use of <strong className="text-zinc-950">vestinnovations.com</strong>, our consultation portals, software applications, hardware supply, and engineering services.
                 </p>
                 <p>
                   By accessing or using this website, submitting an enquiry, requesting a quotation, or subscribing to a software application, you confirm that you are legally authorized to bind yourself or the organization you represent and agree to these Terms &amp; Conditions.
@@ -109,7 +109,7 @@ export default function TermsAndConditionsPage() {
               <section id="about" className="scroll-mt-28 space-y-4">
                 <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">1. About VEST Innovations</h2>
                 <p className="text-zinc-700 leading-relaxed">
-                  VEST Innovations Private Limited delivers industrial automation, automated test equipment, measurement instrumentation, engineering documentation, enterprise software, and AI-enabled digital systems globally through offices in India, Mexico, Canada, and the United States.
+                  VEST delivers industrial automation, automated test equipment, measurement instrumentation, engineering documentation, enterprise software, and AI-enabled digital systems globally through offices in India, Mexico, Canada, and the United States.
                 </p>
                 <p className="text-zinc-700 font-medium">Core engineering and software capabilities include:</p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-zinc-600">
@@ -196,7 +196,7 @@ export default function TermsAndConditionsPage() {
               <section id="ip" className="scroll-mt-28 space-y-4">
                 <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">8. Intellectual Property</h2>
                 <p className="text-zinc-700 leading-relaxed">
-                  All trademarks, logos, editorial content, and proprietary SaaS codebases displayed on this website belong exclusively to VEST Innovations Private Limited or its licensors.
+                  All trademarks, logos, editorial content, and proprietary SaaS codebases displayed on this website belong exclusively to VEST  or its licensors.
                 </p>
                 <p className="text-zinc-700 leading-relaxed">
                   For custom client software and LabVIEW engineering engagements, upon receipt of full final milestone payment, full ownership of custom project-specific source code, uncompiled LabVIEW VIs, schematics, and documentation transfers to the client as specified in the project SOW—while VEST retains rights to pre-existing generic libraries, reusable frameworks, and engineering know-how.
@@ -269,7 +269,7 @@ export default function TermsAndConditionsPage() {
               <section id="liability" className="scroll-mt-28 space-y-4">
                 <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">16. Limitation of Liability</h2>
                 <p className="text-zinc-700 leading-relaxed">
-                  To the maximum extent permitted by applicable law, VEST Innovations Private Limited shall not be liable for indirect, incidental, consequential, or lost-profit damages arising out of website use, production downtime, or third-party infrastructure failures. Under any paid engagement, VEST&apos;s aggregate cumulative liability shall not exceed the total fees actually paid by the client for the specific deliverable giving rise to the claim during the preceding six (6) months.
+                  To the maximum extent permitted by applicable law, VEST shall not be liable for indirect, incidental, consequential, or lost-profit damages arising out of website use, production downtime, or third-party infrastructure failures. Under any paid engagement, VEST&apos;s aggregate cumulative liability shall not exceed the total fees actually paid by the client for the specific deliverable giving rise to the claim during the preceding six (6) months.
                 </p>
               </section>
 
@@ -370,7 +370,7 @@ export default function TermsAndConditionsPage() {
 
                   <div className="mt-8 pt-6 border-t border-zinc-200/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-zinc-400 font-medium">
                     <span>Engineering precision. Industrial intelligence. Digital innovation.</span>
-                    <span>&copy; 2026 VEST Innovation. All Rights Reserved.</span>
+                    <span>&copy; 2026 VEST Innovations. All Rights Reserved.</span>
                   </div>
                 </div>
               </section>

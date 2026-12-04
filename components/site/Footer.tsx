@@ -365,7 +365,7 @@ export default function Footer() {
                     <ScrambleText>Primary</ScrambleText>
                   </span>
                   <span className="px-2.5 py-0.5 rounded bg-white/10 text-slate-300 text-[11px] font-medium border border-white/5">
-                    <ScrambleText>VEST Innovation — India Office</ScrambleText>
+                    <ScrambleText>VEST Innovations — India Office</ScrambleText>
                   </span>
                 </div>
                 <p className="text-[13px] leading-relaxed text-[#8DABC8]">
@@ -380,7 +380,7 @@ export default function Footer() {
                 </h5>
                 <div className="flex flex-wrap items-center gap-2 mb-3">
                   <span className="px-2.5 py-0.5 rounded bg-white/10 text-slate-300 text-[11px] font-medium border border-white/5">
-                    <ScrambleText>VEST Innovation — Mexico Office</ScrambleText>
+                    <ScrambleText>VEST Innovations — Mexico Office</ScrambleText>
                   </span>
                 </div>
                 <p className="text-[13px] leading-relaxed text-[#8DABC8]">
@@ -395,7 +395,7 @@ export default function Footer() {
                 </h5>
                 <div className="flex flex-wrap items-center gap-2 mb-3">
                   <span className="px-2.5 py-0.5 rounded bg-white/10 text-slate-300 text-[11px] font-medium border border-white/5">
-                    <ScrambleText>VEST Innovation — Canada Office</ScrambleText>
+                    <ScrambleText>VEST Innovations — Canada Office</ScrambleText>
                   </span>
                 </div>
                 <p className="text-[13px] leading-relaxed text-[#8DABC8]">
@@ -410,7 +410,7 @@ export default function Footer() {
                 </h5>
                 <div className="flex flex-wrap items-center gap-2 mb-3">
                   <span className="px-2.5 py-0.5 rounded bg-white/10 text-slate-300 text-[11px] font-medium border border-white/5">
-                    <ScrambleText>VEST Innovation — US Office</ScrambleText>
+                    <ScrambleText>VEST Innovations — US Office</ScrambleText>
                   </span>
                 </div>
                 <p className="text-[13px] leading-relaxed text-[#8DABC8]">
@@ -437,7 +437,7 @@ export default function Footer() {
         </div>
 
         {/* FUZZY CRITTERS INTERACTIVE ANIMATION */}
-        <FuzzyCritters wordmark="VEST INNOVATION" />
+        <FuzzyCritters wordmark="VEST INNOVATIONS" />
       </ScrambleContext.Provider>
     </footer>
   );

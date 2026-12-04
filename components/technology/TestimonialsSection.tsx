@@ -61,7 +61,7 @@ const PAGE_REVIEWS: Record<
   'website-development': [
     {
       quote:
-        '"VEST Innovation rebuilt our corporate and project showcase site with sub-second load speeds. Inbound enquiries nearly doubled within two months of launch."',
+        '"VEST Innovations rebuilt our corporate and project showcase site with sub-second load speeds. Inbound enquiries nearly doubled within two months of launch."',
       author: 'Karthik Subramanian',
       role: 'Timberpark Renovations',
     },
@@ -73,7 +73,7 @@ const PAGE_REVIEWS: Record<
     },
     {
       quote:
-        '"Mobile-first layouts, sharp product visuals, and rock-solid reliability. VEST Innovation turned our outdated site into our highest-converting sales channel."',
+        '"Mobile-first layouts, sharp product visuals, and rock-solid reliability. VEST Innovations turned our outdated site into our highest-converting sales channel."',
       author: 'Meera Krishnan',
       role: 'VEST Global Cargo',
     },
@@ -81,7 +81,7 @@ const PAGE_REVIEWS: Record<
   'mobile-app-development': [
     {
       quote:
-        '"Our iOS and Android field-service app built by VEST Innovation works flawlessly even in low-network zones. Technician check-ins and dispatch tracking take seconds now."',
+        '"Our iOS and Android field-service app built by VEST Innovations works flawlessly even in low-network zones. Technician check-ins and dispatch tracking take seconds now."',
       author: 'Arvind Narayanan',
       role: 'Apex Fleet & Logistics',
     },
@@ -93,7 +93,7 @@ const PAGE_REVIEWS: Record<
     },
     {
       quote:
-        '"Rare to find mobile developers who understand both crisp UX and complex backend APIs. VEST Innovation nailed our customer booking app from day one."',
+        '"Rare to find mobile developers who understand both crisp UX and complex backend APIs. VEST Innovations nailed our customer booking app from day one."',
       author: 'Sanjay Mehta',
       role: 'Horizon Mobility Group',
     },
@@ -101,13 +101,13 @@ const PAGE_REVIEWS: Record<
   'software-development': [
     {
       quote:
-        '"Replacing disconnected spreadsheets with VEST Innovation\' custom ERP software saved our operations team over 15 hours every week across inventory and billing."',
+        '"Replacing disconnected spreadsheets with VEST Innovations\' custom ERP software saved our operations team over 15 hours every week across inventory and billing."',
       author: 'Venkatesh Iyer',
       role: 'Precision Forge Works',
     },
     {
       quote:
-        '"VEST Innovation engineered a modular software suite tailored to our QA workflow. Role permissions, audit trails, and automated PDF reporting are effortless now."',
+        '"VEST Innovations engineered a modular software suite tailored to our QA workflow. Role permissions, audit trails, and automated PDF reporting are effortless now."',
       author: 'Deepak Deshmukh',
       role: 'Meridian Manufacturing',
     },
@@ -121,19 +121,19 @@ const PAGE_REVIEWS: Record<
   'cloud-ai': [
     {
       quote:
-        '"Moving our workloads to AWS with VEST Innovation cut API latency in half and gave us automated scaling during peak demand without manual DevOps firefighting."',
+        '"Moving our workloads to AWS with VEST Innovations cut API latency in half and gave us automated scaling during peak demand without manual DevOps firefighting."',
       author: 'Siddharth Nair',
       role: 'Stratos Telemetry Systems',
     },
     {
       quote:
-        '"The predictive maintenance AI pipeline VEST Innovation deployed flagged motor wear weeks before failure, saving us from an unscheduled assembly line shutdown."',
+        '"The predictive maintenance AI pipeline VEST Innovations deployed flagged motor wear weeks before failure, saving us from an unscheduled assembly line shutdown."',
       author: 'Harishankar Pillai',
       role: 'Titan Industrial Automation',
     },
     {
       quote:
-        '"From secure cloud microservices to real-time anomaly dashboards, VEST Innovation bridged our plant hardware and cloud analytics seamlessly."',
+        '"From secure cloud microservices to real-time anomaly dashboards, VEST Innovations bridged our plant hardware and cloud analytics seamlessly."',
       author: 'Nandini Rajagopal',
       role: 'Spectra Energy Tech',
     },
@@ -141,19 +141,19 @@ const PAGE_REVIEWS: Record<
   'digital-marketing': [
     {
       quote:
-        '"Our core service pages moved from page four to top-three Google rankings within five months thanks to VEST Innovation\' technical SEO and content strategy."',
+        '"Our core service pages moved from page four to top-three Google rankings within five months thanks to VEST Innovations\' technical SEO and content strategy."',
       author: 'Vikramaditya Menon',
       role: 'Menon Precision Tools',
     },
     {
       quote:
-        '"The performance campaigns managed by VEST Innovation cut our cost per qualified B2B lead by 38% while doubling monthly consultation bookings."',
+        '"The performance campaigns managed by VEST Innovations cut our cost per qualified B2B lead by 38% while doubling monthly consultation bookings."',
       author: 'Shruti Kulkarni',
       role: 'Verve Living Interiors',
     },
     {
       quote:
-        '"Transparent reporting, sharp ad creatives, and steady organic growth. VEST Innovation feels like an in-house growth team rather than an outside agency."',
+        '"Transparent reporting, sharp ad creatives, and steady organic growth. VEST Innovations feels like an in-house growth team rather than an outside agency."',
       author: 'Prakash Chawla',
       role: 'Chawla Engineering Corp',
     },
@@ -244,7 +244,7 @@ export function TestimonialsSection() {
               {/* Card 2: Facebook (Top Right) */}
               <div className="absolute top-[130px] right-0 w-[300px] bg-white rounded-xl shadow-xl shadow-black/5 p-4 z-20 transform rotate-2 hover:rotate-0 hover:z-[60] transition-transform origin-bottom-right border border-gray-200">
                 <p className="text-xs text-gray-800 leading-relaxed mb-3">
-                  Can't recommend VEST Innovation enough for their help building a fresh new site and campaign for my business. The team went above & beyond, thanks again, 5 star service.
+                  Can't recommend VEST Innovations enough for their help building a fresh new site and campaign for my business. The team went above & beyond, thanks again, 5 star service.
                 </p>
                 <div className="border-t border-gray-100 pt-2 flex items-center gap-4 text-gray-500 text-xs font-semibold">
                   <span className="flex items-center gap-1 text-[#1877f2]">👍 2</span>
@@ -258,7 +258,7 @@ export function TestimonialsSection() {
                   <span className="text-[10px] text-gray-500">9 weeks ago</span>
                 </div>
                 <p className="text-xs text-gray-800 leading-relaxed">
-                  VEST Innovation have done an amazing job. Great communication from start to finish, professional and offering the best advice. For me, there's no one else I would use. 10/10.
+                  VEST Innovations have done an amazing job. Great communication from start to finish, professional and offering the best advice. For me, there's no one else I would use. 10/10.
                 </p>
               </div>
 
@@ -283,7 +283,7 @@ export function TestimonialsSection() {
                 </div>
                 <p className="font-bold text-xs text-gray-900 mb-1">Reliable growth partner for years..</p>
                 <p className="text-xs text-gray-700 leading-relaxed">
-                  VEST Innovation have done an outstanding job on our eCommerce growth. We've seen a huge lift in sales and lead conversions across every campaign.
+                  VEST Innovations have done an outstanding job on our eCommerce growth. We've seen a huge lift in sales and lead conversions across every campaign.
                 </p>
               </div>
 

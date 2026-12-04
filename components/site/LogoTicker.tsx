@@ -5,12 +5,12 @@ import { motion } from 'framer-motion';
 import UniqueLaurelBranch from '@/components/site/UniqueLaurelBranch';
 
 const logos = [
-  { name: 'Logo 1', icon: <img src="/1.png" alt="VEST Innovation Client Partner 1" loading="lazy" className="h-9 sm:h-12 md:h-16 w-auto object-contain max-w-[100px] sm:max-w-none" /> },
-  { name: 'Logo 2', icon: <img src="/2.png" alt="VEST Innovation Client Partner 2" loading="lazy" className="h-9 sm:h-12 md:h-16 w-auto object-contain max-w-[100px] sm:max-w-none" /> },
-  { name: 'Logo 3', icon: <img src="/3.webp" alt="VEST Innovation Client Partner 3" loading="lazy" className="h-9 sm:h-12 md:h-16 w-auto object-contain max-w-[100px] sm:max-w-none" /> },
-  { name: 'Logo 4', icon: <img src="/4.png" alt="VEST Innovation Client Partner 4" loading="lazy" className="h-9 sm:h-12 md:h-16 w-auto object-contain max-w-[100px] sm:max-w-none" /> },
-  { name: 'Logo 5', icon: <img src="/5.png" alt="VEST Innovation Client Partner 5" loading="lazy" className="h-9 sm:h-12 md:h-16 w-auto object-contain max-w-[100px] sm:max-w-none" /> },
-  { name: 'Napcen', icon: <img src="/Napcen-logo.webp" alt="Napcen — VEST Innovation Industrial Client" loading="lazy" className="h-9 sm:h-12 md:h-16 w-auto object-contain max-w-[100px] sm:max-w-none" /> },
+  { name: 'Logo 1', icon: <img src="/1.png" alt="VEST Innovations Client Partner 1" loading="lazy" className="h-9 sm:h-12 md:h-16 w-auto object-contain max-w-[100px] sm:max-w-none" /> },
+  { name: 'Logo 2', icon: <img src="/2.png" alt="VEST Innovations Client Partner 2" loading="lazy" className="h-9 sm:h-12 md:h-16 w-auto object-contain max-w-[100px] sm:max-w-none" /> },
+  { name: 'Logo 3', icon: <img src="/3.webp" alt="VEST Innovations Client Partner 3" loading="lazy" className="h-9 sm:h-12 md:h-16 w-auto object-contain max-w-[100px] sm:max-w-none" /> },
+  { name: 'Logo 4', icon: <img src="/4.png" alt="VEST Innovations Client Partner 4" loading="lazy" className="h-9 sm:h-12 md:h-16 w-auto object-contain max-w-[100px] sm:max-w-none" /> },
+  { name: 'Logo 5', icon: <img src="/5.png" alt="VEST Innovations Client Partner 5" loading="lazy" className="h-9 sm:h-12 md:h-16 w-auto object-contain max-w-[100px] sm:max-w-none" /> },
+  { name: 'Napcen', icon: <img src="/Napcen-logo.webp" alt="Napcen — VEST Innovations Industrial Client" loading="lazy" className="h-9 sm:h-12 md:h-16 w-auto object-contain max-w-[100px] sm:max-w-none" /> },
 ];
 
 export default function LogoTicker() {

@@ -8,7 +8,7 @@ import { JsonLd, buildBreadcrumbSchema } from '@/components/seo/JsonLd';
 export const metadata: Metadata = createPageMetadata({
   title: 'Return, Refund & Cancellation Policy',
   description:
-    'Return, Refund, RMA, and Project Cancellation Policy for VEST Innovations Private Limited covering hardware platforms, SaaS subscriptions, and engineering services.',
+    'Return, Refund, RMA, and Project Cancellation Policy for VEST covering hardware platforms, SaaS subscriptions, and engineering services.',
   path: '/return-policy',
 });
 
@@ -49,7 +49,7 @@ export default function ReturnPolicyPage() {
                 Return &amp; Refund Policy
               </h1>
               <p className="mt-4 text-sm font-medium text-zinc-500">
-                Effective Date: December 4, 2026 &bull; Entity: VEST Innovations Private Limited
+                Effective Date: December 4, 2026 &bull; Entity: VEST
               </p>
             </div>
           </div>
@@ -78,7 +78,7 @@ export default function ReturnPolicyPage() {
               {/* Intro */}
               <div className="border-b border-zinc-100 pb-8 space-y-4 text-zinc-700 leading-relaxed text-base md:text-lg">
                 <p>
-                  This Return, Refund &amp; Cancellation Policy outlines how <strong className="text-zinc-950 font-bold">VEST Innovations Private Limited</strong> (&quot;VEST Innovation&quot;, &quot;we&quot;, &quot;us&quot;) handles hardware returns, Return Merchandise Authorizations (RMAs), software subscription cancellations, and custom engineering project settlements.
+                  This Return, Refund &amp; Cancellation Policy outlines how <strong className="text-zinc-950 font-bold">VEST</strong> (&quot;VEST Innovations&quot;, &quot;we&quot;, &quot;us&quot;) handles hardware returns, Return Merchandise Authorizations (RMAs), software subscription cancellations, and custom engineering project settlements.
                 </p>
                 <p className="text-sm text-zinc-600 bg-amber-50/70 border border-amber-200/60 rounded-xl p-4">
                   Where an executed Purchase Order (PO), Statement of Work (SOW), or written Master Services Agreement contains specific return or cancellation terms, those project-specific contractual clauses take precedence.
@@ -89,7 +89,7 @@ export default function ReturnPolicyPage() {
               <section id="overview" className="scroll-mt-28 space-y-4">
                 <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">1. Scope &amp; Applicability</h2>
                 <p className="text-zinc-700 leading-relaxed">
-                  Because VEST Innovation delivers three distinct categories of solutions, return and refund eligibility depends on the product or service type purchased:
+                  Because VEST Innovations delivers three distinct categories of solutions, return and refund eligibility depends on the product or service type purchased:
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
                   <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-200/70">
@@ -117,7 +117,7 @@ export default function ReturnPolicyPage() {
               <section id="hardware-returns" className="scroll-mt-28 space-y-4">
                 <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">2. Hardware Returns, Dead-on-Arrival (DOA) &amp; RMA</h2>
                 <p className="text-zinc-700 leading-relaxed">
-                  Standard, non-custom hardware products supplied by VEST Innovation are eligible for return or replacement under the following conditions:
+                  Standard, non-custom hardware products supplied by VEST Innovations are eligible for return or replacement under the following conditions:
                 </p>
                 <ul className="space-y-2.5 text-zinc-600 text-sm md:text-base list-disc list-inside marker:text-[#E7651A]">
                   <li>
@@ -267,7 +267,7 @@ export default function ReturnPolicyPage() {
 
                   <div className="mt-8 pt-6 border-t border-zinc-200/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-zinc-400 font-medium">
                     <span>Engineering precision. Industrial intelligence. Digital innovation.</span>
-                    <span>&copy; 2026 VEST Innovation. All Rights Reserved.</span>
+                    <span>&copy; 2026 VEST Innovations. All Rights Reserved.</span>
                   </div>
                 </div>
               </section>

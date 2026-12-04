@@ -1,5 +1,5 @@
 // ═════════════════════════════════════════════════════════════════════════════
-// VEST INNOVATION - 10 COMPREHENSIVE INDUSTRIAL ENGINEERING SERVICES DATA
+// VEST INNOVATIONS - 10 COMPREHENSIVE INDUSTRIAL ENGINEERING SERVICES DATA
 // Unified Data Architecture powering /services/[slug] with reusable ServiceTemplate
 // ═════════════════════════════════════════════════════════════════════════════
 
@@ -191,7 +191,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
     "meta": {
       "title": "AI Object Detection & Industrial Vision",
       "description": "Custom AI object detection for industrial automation: component identification, part inspection, counting, positioning, and real-time manufacturing.",
-      "keywords": "AI object detection, industrial machine vision, AI visual inspection, LabVIEW AI, YOLO industrial inspection, component detection, conveyor counting, pick and place vision, manufacturing AI, VEST Innovation"
+      "keywords": "AI object detection, industrial machine vision, AI visual inspection, LabVIEW AI, YOLO industrial inspection, component detection, conveyor counting, pick and place vision, manufacturing AI, VEST Innovations"
     },
     "hero": {
       "eyebrow": "Industrial Machine Vision",
@@ -213,7 +213,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       "eyebrow": "About the Service",
       "heading": "Intelligent Object Detection for",
       "headingAccent": "Smart Manufacturing",
-      "paragraph1": "At VEST Innovation, we develop customized AI-powered object detection systems using advanced machine vision and deep learning. Our solutions integrate industrial cameras, computer vision algorithms, deep learning models, LabVIEW applications and automation hardware to deliver intelligent visual inspection systems.",
+      "paragraph1": "At VEST Innovations, we develop customized AI-powered object detection systems using advanced machine vision and deep learning. Our solutions integrate industrial cameras, computer vision algorithms, deep learning models, LabVIEW applications and automation hardware to deliver intelligent visual inspection systems.",
       "paragraph2": "Whether you need to identify automotive components, detect missing parts, count products on a conveyor, verify assembly or locate objects for robotic applications, we build software tailored to your production requirements."
     },
     "capabilities": {
@@ -522,9 +522,9 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       ]
     },
     "whyUs": {
-      "eyebrow": "Why VEST Innovation",
+      "eyebrow": "Why VEST Innovations",
       "heading": "Why Choose",
-      "headingAccent": "VEST Innovation?",
+      "headingAccent": "VEST Innovations?",
       "col1": [
         "Certified LabVIEW engineering team (CLD/CLA certified)",
         "Combined AI, Python, and industrial automation expertise",
@@ -680,7 +680,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       ]
     },
     "cta": {
-      "title": "Build Your Intelligent Object Detection System with VEST Innovation",
+      "title": "Build Your Intelligent Object Detection System with VEST Innovations",
       "description": "Transform conventional inspection into intelligent, automated systems with customized AI object detection and industrial machine vision.",
       "buttonText": "Request a Feasibility Assessment",
       "buttonHref": "/book?service=ai-object-detection"
@@ -695,7 +695,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
     "meta": {
       "title": "LabVIEW Application Development India",
       "description": "Custom LabVIEW software architecture for automated test, real-time control, and measurement using Actor Framework, DQMH, and CLD/CLA standards.",
-      "keywords": "LabVIEW development, Actor Framework, DQMH, NI LabVIEW consulting, LabVIEW architecture, Certified LabVIEW Developer, VEST Innovation"
+      "keywords": "LabVIEW development, Actor Framework, DQMH, NI LabVIEW consulting, LabVIEW architecture, Certified LabVIEW Developer, VEST Innovations"
     },
     "hero": {
       "eyebrow": "Certified NI Software Architecture",
@@ -717,7 +717,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       "eyebrow": "About the Service",
       "heading": "Deterministic LabVIEW Systems for",
       "headingAccent": "Mission-Critical Operations",
-      "paragraph1": "VEST Innovation engineers enterprise-level LabVIEW software built strictly around National Instruments certified architectures. We specialize in transforming fragile monolithic code into robust, asynchronously decoupled modules using Delacor Queued Message Handler (DQMH), Actor Framework, and Object-Oriented LabVIEW (LVOOP).",
+      "paragraph1": "VEST Innovations engineers enterprise-level LabVIEW software built strictly around National Instruments certified architectures. We specialize in transforming fragile monolithic code into robust, asynchronously decoupled modules using Delacor Queued Message Handler (DQMH), Actor Framework, and Object-Oriented LabVIEW (LVOOP).",
       "paragraph2": "Whether you are designing a new test executive from the ground up, requiring high-channel DAQ streaming, or stabilizing 24/7 manufacturing line software, our Certified LabVIEW Architects (CLA) ensure zero-crash reliability, clean subVI hierarchies, and transparent dataflow."
     },
     "capabilities": {
@@ -1030,7 +1030,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       ]
     },
     "whyUs": {
-      "eyebrow": "Why VEST Innovation",
+      "eyebrow": "Why VEST Innovations",
       "heading": "Why Choose",
       "headingAccent": "Our Engineers?",
       "col1": [
@@ -1177,7 +1177,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
     },
     "cta": {
       "title": "Engineer Your LabVIEW Software with Certified Architects",
-      "description": "Stop struggling with fragile, crashing code. Partner with VEST Innovation for rock-solid, enterprise-grade LabVIEW architecture.",
+      "description": "Stop struggling with fragile, crashing code. Partner with VEST Innovations for rock-solid, enterprise-grade LabVIEW architecture.",
       "buttonText": "Schedule an Architecture Consultation",
       "buttonHref": "/book?service=labview-app-dev"
     }
@@ -1191,7 +1191,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
     "meta": {
       "title": "Automated Test Systems (ATE & EOL)",
       "description": "Turnkey automated test equipment (ATE), End-of-Line (EOL) testing benches, and TestStand test executives for electronics and automotive manufacturing.",
-      "keywords": "Automated Test Equipment, ATE, End-of-Line testing, EOL test bench, NI TestStand, LabVIEW ATE, functional test fixture, VEST Innovation"
+      "keywords": "Automated Test Equipment, ATE, End-of-Line testing, EOL test bench, NI TestStand, LabVIEW ATE, functional test fixture, VEST Innovations"
     },
     "hero": {
       "eyebrow": "Manufacturing Quality & ATE",
@@ -1213,7 +1213,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       "eyebrow": "About the Service",
       "heading": "High-Throughput Testing for",
       "headingAccent": "Zero-Defect Production",
-      "paragraph1": "VEST Innovation engineers complete automated test equipment (ATE) and End-of-Line (EOL) test stations. We bridge mechanical fixturing, pneumatic clamping, precision instrumentation, and software test executives to ensure 100% functional verification of manufactured units.",
+      "paragraph1": "VEST Innovations engineers complete automated test equipment (ATE) and End-of-Line (EOL) test stations. We bridge mechanical fixturing, pneumatic clamping, precision instrumentation, and software test executives to ensure 100% functional verification of manufactured units.",
       "paragraph2": "Powered by NI TestStand and LabVIEW, our test stations reduce production bottlenecks, eliminate operator subjectivity, and log comprehensive parametric test measurements directly to factory MES and SQL databases."
     },
     "capabilities": {
@@ -1524,9 +1524,9 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       ]
     },
     "whyUs": {
-      "eyebrow": "Why VEST Innovation",
+      "eyebrow": "Why VEST Innovations",
       "heading": "Why Choose",
-      "headingAccent": "VEST Innovation?",
+      "headingAccent": "VEST Innovations?",
       "col1": [
         "Turnkey mechanical, electrical, and software engineering under one roof",
         "Extensive NI TestStand and LabVIEW certified architecture experience",
@@ -1672,7 +1672,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       ]
     },
     "cta": {
-      "title": "Build Your High-Throughput ATE Station with VEST Innovation",
+      "title": "Build Your High-Throughput ATE Station with VEST Innovations",
       "description": "Eliminate production bottlenecks, eliminate manual testing subjectivity, and achieve 100% manufacturing quality compliance.",
       "buttonText": "Request an ATE Technical Proposal",
       "buttonHref": "/book?service=automated-test-systems"
@@ -1687,7 +1687,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
     "meta": {
       "title": "NI PXI, cDAQ & Bench Instrument Setup",
       "description": "Seamless interfacing with NI PXI, CompactDAQ, CompactRIO, PLCs, and third-party laboratory instruments via SCPI, VISA, and bus protocols.",
-      "keywords": "NI PXI integration, CompactDAQ, CompactRIO, SCPI automation, VISA drivers, instrument control, labview hardware, VEST Innovation"
+      "keywords": "NI PXI integration, CompactDAQ, CompactRIO, SCPI automation, VISA drivers, instrument control, labview hardware, VEST Innovations"
     },
     "hero": {
       "eyebrow": "",
@@ -1709,7 +1709,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       "eyebrow": "About the Service",
       "heading": "Unified Hardware Control for",
       "headingAccent": "Complex Multi-Instrument Rigs",
-      "paragraph1": "At VEST Innovation, we eliminate the communication chaos of multi-vendor hardware environments. We develop standardized, high-speed instrument drivers and hardware abstraction layers (HAL) that unify National Instruments PXIe, cDAQ, and cRIO platforms with standalone bench instruments.",
+      "paragraph1": "At VEST Innovations, we eliminate the communication chaos of multi-vendor hardware environments. We develop standardized, high-speed instrument drivers and hardware abstraction layers (HAL) that unify National Instruments PXIe, cDAQ, and cRIO platforms with standalone bench instruments.",
       "paragraph2": "Whether automating high-bandwidth oscilloscopes over Gigabit LAN, synchronizing multichannel digitisers via PXI star triggers, or integrating legacy GPIB meters, we deliver bulletproof communication architectures that never drop packets or hang the software."
     },
     "capabilities": {
@@ -2020,7 +2020,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       ]
     },
     "whyUs": {
-      "eyebrow": "Why VEST Innovation",
+      "eyebrow": "Why VEST Innovations",
       "heading": "Why Choose",
       "headingAccent": "Our Engineers?",
       "col1": [
@@ -2168,7 +2168,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       ]
     },
     "cta": {
-      "title": "Unify Your Hardware Ecosystem with VEST Innovation",
+      "title": "Unify Your Hardware Ecosystem with VEST Innovations",
       "description": "Achieve deterministic multi-instrument synchronization and eliminate communication errors on your test benches.",
       "buttonText": "Schedule a Hardware Consultation",
       "buttonHref": "/book?service=hardware-instrument-integration"
@@ -2181,9 +2181,9 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       "plc-scada"
     ],
     "meta": {
-      "title": "PLC & Industrial SCADA Automation Systems | VEST Innovation",
+      "title": "PLC & Industrial SCADA Automation Systems | VEST Innovations",
       "description": "Bridging LabVIEW and test benches with industrial PLCs (Siemens, Allen-Bradley) via OPC UA, Modbus TCP, EtherNet/IP, and SCADA dashboards.",
-      "keywords": "PLC integration, industrial automation, SCADA, Siemens S7-1500, Allen-Bradley, OPC UA, EtherNet/IP, Modbus TCP, VEST Innovation"
+      "keywords": "PLC integration, industrial automation, SCADA, Siemens S7-1500, Allen-Bradley, OPC UA, EtherNet/IP, Modbus TCP, VEST Innovations"
     },
     "hero": {
       "eyebrow": "Plant Floor Control & HMI",
@@ -2205,7 +2205,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       "eyebrow": "About the Service",
       "heading": "Bridging the Gap Between",
       "headingAccent": "Measurement and Industrial Control",
-      "paragraph1": "VEST Innovation engineers robust industrial automation architectures that connect high-speed PC-based test and measurement systems with factory floor PLCs. We eliminate the boundary between lab-grade data acquisition and shop-floor manufacturing execution.",
+      "paragraph1": "VEST Innovations engineers robust industrial automation architectures that connect high-speed PC-based test and measurement systems with factory floor PLCs. We eliminate the boundary between lab-grade data acquisition and shop-floor manufacturing execution.",
       "paragraph2": "We specialize in Siemens (S7-1200 / S7-1500), Rockwell / Allen-Bradley (ControlLogix / CompactLogix), Mitsubishi, and Omron controllers, integrating them via deterministic industrial Ethernet protocols, fail-safe safety circuits, and responsive SCADA/HMI dashboards."
     },
     "capabilities": {
@@ -2516,9 +2516,9 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       ]
     },
     "whyUs": {
-      "eyebrow": "Why VEST Innovation",
+      "eyebrow": "Why VEST Innovations",
       "heading": "Why Choose",
-      "headingAccent": "VEST Innovation?",
+      "headingAccent": "VEST Innovations?",
       "col1": [
         "Cross-disciplinary mastery of both industrial PLCs and advanced PC/LabVIEW software",
         "Certified safety system engineering (TUV / CE / OSHA compliant practices)",
@@ -2664,7 +2664,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       ]
     },
     "cta": {
-      "title": "Modernize Your Plant Floor with VEST Innovation",
+      "title": "Modernize Your Plant Floor with VEST Innovations",
       "description": "Bridge the gap between precision test measurements and industrial PLC automation. Eliminate downtime with certified architectures.",
       "buttonText": "Request an Automation Consultation",
       "buttonHref": "/book?service=industrial-automation"
@@ -2679,7 +2679,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
     "meta": {
       "title": "AI Vision Inspection System India",
       "description": "High-speed automated optical inspection (AOI) for microscopic surface defects, part presence, metrology, and deep learning anomaly detection.",
-      "keywords": "Automated Optical Inspection, AOI, AI defect detection, surface crack detection, ONNX machine vision, LabVIEW vision, VEST Innovation"
+      "keywords": "Automated Optical Inspection, AOI, AI defect detection, surface crack detection, ONNX machine vision, LabVIEW vision, VEST Innovations"
     },
     "hero": {
       "eyebrow": "Computer Vision & Quality Gates",
@@ -2701,7 +2701,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       "eyebrow": "About the Service",
       "heading": "Microscopic Precision for",
       "headingAccent": "High-Speed Inspection",
-      "paragraph1": "VEST Innovation develops industrial Automated Optical Inspection (AOI) systems that detect microscopic defects invisible to human inspectors. By uniting custom telecentric optics, multi-spectral lighting, and ONNX-accelerated deep learning models, we inspect 100% of production parts at line speeds.",
+      "paragraph1": "VEST Innovations develops industrial Automated Optical Inspection (AOI) systems that detect microscopic defects invisible to human inspectors. By uniting custom telecentric optics, multi-spectral lighting, and ONNX-accelerated deep learning models, we inspect 100% of production parts at line speeds.",
       "paragraph2": "From detecting hairline cracks in automotive metal castings to verifying sub-millimeter component placement on printed circuit boards, our systems eliminate human eye fatigue, classify defect types in real time, and trigger pneumatic scrap ejection without slowing the line."
     },
     "capabilities": {
@@ -3010,9 +3010,9 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       ]
     },
     "whyUs": {
-      "eyebrow": "Why VEST Innovation",
+      "eyebrow": "Why VEST Innovations",
       "heading": "Why Choose",
-      "headingAccent": "VEST Innovation?",
+      "headingAccent": "VEST Innovations?",
       "col1": [
         "Optics-first philosophy: 80% of vision problems are solved by proper lighting, not bigger neural nets",
         "Certified LabVIEW Vision and deep learning engineering team",
@@ -3158,8 +3158,8 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       ]
     },
     "cta": {
-      "title": "Achieve Zero Defect Quality with VEST Innovation",
-      "description": "Stop relying on human visual fatigue. Partner with VEST Innovation for deterministic, microscopic Automated Optical Inspection.",
+      "title": "Achieve Zero Defect Quality with VEST Innovations",
+      "description": "Stop relying on human visual fatigue. Partner with VEST Innovations for deterministic, microscopic Automated Optical Inspection.",
       "buttonText": "Send Your Parts for a Feasibility Study",
       "buttonHref": "/book?service=ai-vision-inspection"
     }
@@ -3173,7 +3173,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
     "meta": {
       "title": "Legacy LabVIEW Code Refactoring",
       "description": "Modernizing monolithic, buggy, or obsolete LabVIEW codebases into clean, modular, maintainable architectures without starting from scratch.",
-      "keywords": "LabVIEW refactoring, legacy code modernization, spaghetti code cleanup, LabVIEW memory leak, DQMH migration, race condition elimination, VEST Innovation"
+      "keywords": "LabVIEW refactoring, legacy code modernization, spaghetti code cleanup, LabVIEW memory leak, DQMH migration, race condition elimination, VEST Innovations"
     },
     "hero": {
       "eyebrow": "Architecture Recovery & Modernization",
@@ -3196,7 +3196,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       "heading": "Rescuing Mission-Critical Systems from",
       "headingAccent": "Technical Debt",
       "paragraph1": "Many manufacturing lines and aerospace test benches rely on 10- or 15-year-old LabVIEW codebases originally written by engineers who have long since left the company. Over the years, patches and emergency modifications turn the block diagrams into an unmaintainable tangled mess of global variables, race conditions, and random crashes.",
-      "paragraph2": "At VEST Innovation, we specialize in legacy LabVIEW code refactoring. We audit, decouple, and systematically modernize your software into certified modular frameworks like DQMH and Actor Framework, upgrading obsolete hardware drivers and migrating to modern 64-bit LabVIEW 2024+ without breaking your physical test process."
+      "paragraph2": "At VEST Innovations, we specialize in legacy LabVIEW code refactoring. We audit, decouple, and systematically modernize your software into certified modular frameworks like DQMH and Actor Framework, upgrading obsolete hardware drivers and migrating to modern 64-bit LabVIEW 2024+ without breaking your physical test process."
     },
     "capabilities": {
       "eyebrow": "What We Offer",
@@ -3504,7 +3504,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       ]
     },
     "whyUs": {
-      "eyebrow": "Why VEST Innovation",
+      "eyebrow": "Why VEST Innovations",
       "heading": "Why Choose",
       "headingAccent": "Our Architects?",
       "col1": [
@@ -3652,7 +3652,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       ]
     },
     "cta": {
-      "title": "Rescue Your Legacy LabVIEW Codebase with VEST Innovation",
+      "title": "Rescue Your Legacy LabVIEW Codebase with VEST Innovations",
       "description": "Stop worrying about system crashes and unmaintainable code. Modernize your test benches with certified architecture.",
       "buttonText": "Schedule a Legacy Codebase Audit",
       "buttonHref": "/book?service=legacy-code-refactoring"
@@ -3665,9 +3665,9 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       "battery-test"
     ],
     "meta": {
-      "title": "EV & Battery Pack Automated Test Benches | VEST Innovation",
+      "title": "EV & Battery Pack Automated Test Benches | VEST Innovations",
       "description": "High-voltage battery pack cycling, BMS CAN-FD validation, cell balancing, and thermal chamber integration for electric vehicle manufacturing.",
-      "keywords": "EV battery test bench, battery pack cycling, BMS test, regenerative electronic load, LabVIEW battery test, CAN-FD battery validation, VEST Innovation"
+      "keywords": "EV battery test bench, battery pack cycling, BMS test, regenerative electronic load, LabVIEW battery test, CAN-FD battery validation, VEST Innovations"
     },
     "hero": {
       "eyebrow": "Automotive & E-Mobility",
@@ -3689,7 +3689,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       "eyebrow": "About the Service",
       "heading": "High-Voltage Precision for",
       "headingAccent": "Next-Gen E-Mobility",
-      "paragraph1": "VEST Innovation engineers automated test benches for electric vehicle (EV) battery cells, modules, and full high-voltage battery packs. We integrate high-power regenerative DC power supplies, multi-channel cell voltage monitoring (CVM), and environmental thermal chambers under a unified LabVIEW test executive.",
+      "paragraph1": "VEST Innovations engineers automated test benches for electric vehicle (EV) battery cells, modules, and full high-voltage battery packs. We integrate high-power regenerative DC power supplies, multi-channel cell voltage monitoring (CVM), and environmental thermal chambers under a unified LabVIEW test executive.",
       "paragraph2": "Our systems validate battery management system (BMS) communication over CAN-FD, measure internal resistance (DCIR) with milliohm accuracy, and execute complex drive cycle simulations (WLTP, US06) while enforcing multi-tier electrical and thermal safety shutdowns."
     },
     "capabilities": {
@@ -3998,9 +3998,9 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       ]
     },
     "whyUs": {
-      "eyebrow": "Why VEST Innovation",
+      "eyebrow": "Why VEST Innovations",
       "heading": "Why Choose",
-      "headingAccent": "VEST Innovation?",
+      "headingAccent": "VEST Innovations?",
       "col1": [
         "Deep experience with 400V and 800V automotive EV battery architectures",
         "Combined mastery of high-power electrical engineering and certified NI software",
@@ -4144,7 +4144,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       ]
     },
     "cta": {
-      "title": "Engineer Your EV Battery Test Bench with VEST Innovation",
+      "title": "Engineer Your EV Battery Test Bench with VEST Innovations",
       "description": "Accelerate your e-mobility validation with high-voltage regenerative cycling, sub-millivolt cell precision, and deterministic safety.",
       "buttonText": "Schedule a Battery Test Consultation",
       "buttonHref": "/book?service=ev-battery-test-benches"
@@ -4159,7 +4159,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
     "meta": {
       "title": "Hardware-in-the-Loop (HIL) Simulators",
       "description": "Validating complex electronic control units (ECUs) in real time using NI PXI, FPGA plant models, and automated fault insertion testing.",
-      "keywords": "Hardware in the Loop, HIL simulator, NI PXI HIL, ECU validation, fault insertion unit, LabVIEW FPGA, VeriStand, VEST Innovation"
+      "keywords": "Hardware in the Loop, HIL simulator, NI PXI HIL, ECU validation, fault insertion unit, LabVIEW FPGA, VeriStand, VEST Innovations"
     },
     "hero": {
       "eyebrow": "Aerospace, Defense & ECU Validation",
@@ -4181,7 +4181,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       "eyebrow": "About the Service",
       "heading": "Deterministic Verification for",
       "headingAccent": "Safety-Critical Embedded Controllers",
-      "paragraph1": "VEST Innovation designs and builds turnkey Hardware-in-the-Loop (HIL) simulators that trick embedded control units (ECUs) into believing they are operating inside a real physical aircraft, vehicle, or power grid. We emulate real-world sensors, actuators, and communication networks with sub-microsecond determinism.",
+      "paragraph1": "VEST Innovations designs and builds turnkey Hardware-in-the-Loop (HIL) simulators that trick embedded control units (ECUs) into believing they are operating inside a real physical aircraft, vehicle, or power grid. We emulate real-world sensors, actuators, and communication networks with sub-microsecond determinism.",
       "paragraph2": "By running mathematical plant models on NI PXI Real-Time and FPGA hardware, our HIL systems execute thousands of automated regression tests, edge-case failure simulations, and Fault Insertion Unit (FIU) tests without endangering expensive physical prototypes or personnel."
     },
     "capabilities": {
@@ -4493,9 +4493,9 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       ]
     },
     "whyUs": {
-      "eyebrow": "Why VEST Innovation",
+      "eyebrow": "Why VEST Innovations",
       "heading": "Why Choose",
-      "headingAccent": "VEST Innovation?",
+      "headingAccent": "VEST Innovations?",
       "col1": [
         "Deep expertise in both NI Real-Time/FPGA hardware and MATLAB/Simulink plant modeling",
         "Turnkey mechanical, electrical, and software engineering: no hand-waving between contractors",
@@ -4639,8 +4639,8 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       ]
     },
     "cta": {
-      "title": "Validate Your Mission-Critical ECUs with VEST Innovation",
-      "description": "Find software bugs and electrical faults in the lab, not in the field. Partner with VEST Innovation for turnkey HIL simulators.",
+      "title": "Validate Your Mission-Critical ECUs with VEST Innovations",
+      "description": "Find software bugs and electrical faults in the lab, not in the field. Partner with VEST Innovations for turnkey HIL simulators.",
       "buttonText": "Schedule a HIL Architecture Consultation",
       "buttonHref": "/book?service=hardware-in-the-loop-hil"
     }
@@ -4654,7 +4654,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
     "meta": {
       "title": "RF & Wireless Automated Test Systems",
       "description": "Automated S-parameter extraction, multi-port VNA automation, spectrum analysis, and RF switching matrices up to 40 GHz for aerospace and telecom.",
-      "keywords": "RF automated test, VNA automation, S-parameter extraction, spectrum analyzer automation, LabVIEW RF, microwave test bench, VEST Innovation"
+      "keywords": "RF automated test, VNA automation, S-parameter extraction, spectrum analyzer automation, LabVIEW RF, microwave test bench, VEST Innovations"
     },
     "hero": {
       "eyebrow": "Microwave & Telecommunications",
@@ -4676,7 +4676,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       "eyebrow": "About the Service",
       "heading": "High-Frequency Precision for",
       "headingAccent": "Aerospace, Defense & Telecom",
-      "paragraph1": "VEST Innovation engineers automated RF and microwave test systems that eliminate the tedious manual knob-turning of traditional laboratory characterization. We automate Vector Network Analyzers (VNAs), Spectrum Analyzers, Power Meters, and multi-port coaxial switching matrices across frequencies from DC up to 40 GHz.",
+      "paragraph1": "VEST Innovations engineers automated RF and microwave test systems that eliminate the tedious manual knob-turning of traditional laboratory characterization. We automate Vector Network Analyzers (VNAs), Spectrum Analyzers, Power Meters, and multi-port coaxial switching matrices across frequencies from DC up to 40 GHz.",
       "paragraph2": "Whether characterizing radar transmit/receive modules, verifying 5G front-end filters, or conducting automated wireless transceiver regulatory compliance, our systems automate NIST-traceable calibration, de-embed fixture parasitics, and output complete Touchstone (.s2p) data files in seconds."
     },
     "capabilities": {
@@ -4987,9 +4987,9 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       ]
     },
     "whyUs": {
-      "eyebrow": "Why VEST Innovation",
+      "eyebrow": "Why VEST Innovations",
       "heading": "Why Choose",
-      "headingAccent": "VEST Innovation?",
+      "headingAccent": "VEST Innovations?",
       "col1": [
         "Deep microwave engineering expertise up to 40 GHz across multi-vendor instruments (Keysight, R&S, Anritsu)",
         "Turnkey automated coaxial matrix design eliminating human cable swapping errors",
@@ -5133,7 +5133,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       ]
     },
     "cta": {
-      "title": "Automate Your Microwave Testing with VEST Innovation",
+      "title": "Automate Your Microwave Testing with VEST Innovations",
       "description": "Achieve sub-0.05 dB measurement repeatability and accelerate S-parameter sweeps up to 40 GHz with certified RF engineering.",
       "buttonText": "Schedule an RF Testing Consultation",
       "buttonHref": "/book?service=rf-wireless-automated-test"
@@ -5149,8 +5149,8 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
     ],
     "meta": {
       "title": "NI TestStand Test Sequencing Systems",
-      "description": "Automated test execution, UUT database logging, and parallel NI TestStand sequencing engineered by VEST Innovation for high-volume ATE.",
-      "keywords": "NI TestStand, TestStand development, automated test sequencer, test executive, LabVIEW TestStand, parallel UUT testing, custom process model, automated test stand, ATML test reports, TestStand database logging, VEST Innovation"
+      "description": "Automated test execution, UUT database logging, and parallel NI TestStand sequencing engineered by VEST Innovations for high-volume ATE.",
+      "keywords": "NI TestStand, TestStand development, automated test sequencer, test executive, LabVIEW TestStand, parallel UUT testing, custom process model, automated test stand, ATML test reports, TestStand database logging, VEST Innovations"
     },
     "hero": {
       "eyebrow": "Test Executive Architecture",
@@ -5468,7 +5468,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       ]
     },
     "whyUs": {
-      "eyebrow": "Why VEST Innovation",
+      "eyebrow": "Why VEST Innovations",
       "heading": "World-Class NI TestStand Expertise for",
       "headingAccent": "High-Stakes Testing",
       "col1": [
@@ -5599,7 +5599,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       ]
     },
     "cta": {
-      "title": "Architect Your TestStand Automation Framework with VEST Innovation",
+      "title": "Architect Your TestStand Automation Framework with VEST Innovations",
       "description": "Accelerate test throughput, enforce 100% data traceability, and deploy modular test stations with Certified TestStand Architects.",
       "buttonText": "Schedule a TestStand Consultation",
       "buttonHref": "/book?service=teststand-automation"

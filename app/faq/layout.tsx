@@ -8,7 +8,7 @@ export const metadata: Metadata = createPageMetadata({
   description:
     'Answers on LabVIEW DQMH, Actor Framework, CompactDAQ, CompactRIO, PXI hardware, PLC handshaking, IP ownership, and support.',
   path: '/faq',
-  keywords: ['LabVIEW consulting FAQ', 'NI CompactDAQ integration', 'VEST Innovation FAQ'],
+  keywords: ['LabVIEW consulting FAQ', 'NI CompactDAQ integration', 'VEST Innovations FAQ'],
 });
 
 export default function FaqLayout({ children }: { children: React.ReactNode }) {

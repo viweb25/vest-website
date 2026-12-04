@@ -447,7 +447,7 @@ export default function HeroParallax() {
           </div>
         </div>
 
-        {/* Layer 4: Floating VEST Innovation UI cards */}
+        {/* Layer 4: Floating VEST Innovations UI cards */}
         {FLOATING_CARDS.map((card, i) => (
           <div
             key={card.label}

@@ -180,7 +180,7 @@ export default function WhyChooseLabviewBanner() {
                 <div className="flex items-center gap-2.5">
                   <span className="w-2 h-2 rounded-full bg-[#E7651A]" />
                   <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-white">
-                    VEST Innovation — Test &amp; Automation Showcase
+                    VEST Innovations — Test &amp; Automation Showcase
                   </span>
                 </div>
                 <button

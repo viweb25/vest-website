@@ -1,6 +1,6 @@
-# Technical SEO & Content Strategy Audit — VEST Innovation (`https://vestinnovations.com/`)
+# Technical SEO & Content Strategy Audit — VEST Innovations (`https://vestinnovations.com/`)
 
-**Official Brand Name:** **VEST Innovation** *(Legal entity: VEST Innovations Private Limited)*  
+**Official Brand Name:** **VEST Innovations** *(Legal entity: VEST Innovations Private Limited)*  
 **Locations:** Tambaram West, Chennai, Tamil Nadu, India (HQ) | Ciudad Juárez, Chihuahua, Mexico  
 **Confirmed Public Email:** `admin@vestinnovations.com`  
 **Audit & Implementation Scope:** Technical SEO, Brand Cleanup, Structured Data (JSON-LD), Keyword Mapping, Content Strategy, and Local/Off-Page Roadmap.
@@ -20,7 +20,7 @@ A full source-code inspection of the Next.js App Router codebase identified four
 | **Critical** | Placeholder client strip showing `"Logo 1"` – `"Logo 5"` (`/1.png`–`/5.png`) in `LogoTicker.tsx`. | **Fixed** (placeholders removed; verified `Napcen` kept + `TODO` added) |
 | **Critical** | Broken legal/navigation footer links (`/privacy-policy`, `/cookies`, `/sitemap`) returning 404. | **Fixed** (real App Router pages created & added to XML sitemap) |
 | **High** | Multiple `<h1>` elements on single routes (`LogoSplash.tsx`, `InversionCircleScrollAnimation.tsx`, `pricing/page.tsx`, mobile/desktop `<h1>` duplication in `ProductDetailsClient.tsx`), plus missing `<h1>` (`SectionHeader` rendering `<h2>` on `ContactHero` and `CareersPage`). | **Fixed** (strict 1 visible `<h1>` per page) |
-| **High** | Dynamic service (`/services/[slug]`) and blog (`/blogs/[slug]`) titles stacking `"| VEST Innovation"` twice or exceeding `60` characters (`51ch–88ch+`), plus `teststand-automation` and two blog posts exceeding `155` char descriptions. | **Fixed** (`cleanTitle` normalization + trimmed metadata across `data/servicesData.ts`, `data/services/ai-object-detection.ts`, `data/blogContent.ts`) |
+| **High** | Dynamic service (`/services/[slug]`) and blog (`/blogs/[slug]`) titles stacking `"| VEST Innovations"` twice or exceeding `60` characters (`51ch–88ch+`), plus `teststand-automation` and two blog posts exceeding `155` char descriptions. | **Fixed** (`cleanTitle` normalization + trimmed metadata across `data/servicesData.ts`, `data/services/ai-object-detection.ts`, `data/blogContent.ts`) |
 | **High** | 25+ static App Router pages (`about`, `book`, `careers`, `contact`, `faq`, `industries`, `products`, `projects`, `pricing`, `services/*`, etc.) lacked route-level `layout.tsx` metadata, canonicals, and JSON-LD; test/verification routes (`verify-email`, `zoom-parallax-demo`) were indexable. | **Fixed** (added 26 route `layout.tsx` files with unique titles/descriptions, JSON-LD, and `noindex` on utility/demo routes) |
 | **Medium** | `FAQPage` JSON-LD on `/services/labview-engineering` and `/products/[id]` existed without matching visible FAQ sections in the DOM; missing `public/llms.txt` for AI answer engines. | **Fixed** (added matching visible FAQ blocks + created `public/llms.txt`) |
 | **Medium** | Many raw `<img>` tags with uncompressed large `.png` assets (>1–3 MB) instead of `next/image` / WebP optimization, impacting LCP and payload size. | **Documented in Core Web Vitals Backlog** |
@@ -29,15 +29,15 @@ A full source-code inspection of the Next.js App Router codebase identified four
 
 ## Phase 1 – Critical Fixes Implemented
 
-### 1. Brand Standardization (`VEST Innovation`)
-Every user-facing brand occurrence was unified to **`VEST Innovation`** across titles, metadata, schema, navigation, hero sections, testimonials, service templates, and footer copy. **`VEST Innovations Private Limited`** is preserved strictly for `legalName` in `Organization` JSON-LD, `Privacy Policy`, and contract clauses in `Terms & Conditions`.
+### 1. Brand Standardization (`VEST Innovations`)
+Every user-facing brand occurrence was unified to **`VEST Innovations`** across titles, metadata, schema, navigation, hero sections, testimonials, service templates, and footer copy. **`VEST Innovations Private Limited`** is preserved strictly for `legalName` in `Organization` JSON-LD, `Privacy Policy`, and contract clauses in `Terms & Conditions`.
 
 ### 2. Legacy Brand, `RepairSync` & Placeholder Removal
 - **Header (`Navbar.tsx`):** Replaced `Track Repair` CTA button with `Book Consultation` (`/book`); replaced `"Open • 2h 54m left"` status copy with `"Available • Chennai & Mexico"`.
 - **Hero Parallax (`HeroParallax.tsx`):** Replaced `RepairSync` repair-shop ticket/device cards (`#RS-2847` phone repair UI) with `VEST ERP` industrial quality inspection, telemetry, and CRM order workflow cards.
-- **Pricing (`app/pricing/page.tsx`):** Rewrote `PLANS`, comparison table, `FAQ`, and typewriter labels from repair-shop POS pricing tiers to **VEST Innovation** engineering engagement models (Custom LabVIEW & DAQ Engineering, PLC/SCADA Automation, Turnkey ATE & AI Vision Systems).
-- **Products (`app/products/page.tsx`, `ProductDetailsClient.tsx`, `app/products/[id]/page.tsx`, `data/sitemapData.ts`):** Added `/products/ai-vision-check` (`AI Vision Check` with `/AI Machine Vision Inspection System.png`) AND published **RepairSync** (`/products/repairsync`, `/repair.png`) as a dedicated **VEST Innovation** SaaS product sourced directly from `https://repairsys.vercel.app/` (rebranded strictly to `VEST Innovation` with full 6-stage pipeline, Starter/Growth/Pro plans, `Product` JSON-LD, and 5 matching `FAQPage` items).
-- **Projects (`app/projects/page.tsx`, `app/projects/[id]/page.tsx`, `ProjectDetailsClient.tsx`, `components/ui/3d-sliding-cards.tsx`):** Replaced legacy `"Ai Lavview"` and repair-shop placeholder copy on Project #9 with `Industrial Field Telemetry App` / `VEST Innovation`.
+- **Pricing (`app/pricing/page.tsx`):** Rewrote `PLANS`, comparison table, `FAQ`, and typewriter labels from repair-shop POS pricing tiers to **VEST Innovations** engineering engagement models (Custom LabVIEW & DAQ Engineering, PLC/SCADA Automation, Turnkey ATE & AI Vision Systems).
+- **Products (`app/products/page.tsx`, `ProductDetailsClient.tsx`, `app/products/[id]/page.tsx`, `data/sitemapData.ts`):** Added `/products/ai-vision-check` (`AI Vision Check` with `/AI Machine Vision Inspection System.png`) AND published **RepairSync** (`/products/repairsync`, `/repair.png`) as a dedicated **VEST Innovations** SaaS product sourced directly from `https://repairsys.vercel.app/` (rebranded strictly to `VEST Innovations` with full 6-stage pipeline, Starter/Growth/Pro plans, `Product` JSON-LD, and 5 matching `FAQPage` items).
+- **Projects (`app/projects/page.tsx`, `app/projects/[id]/page.tsx`, `ProjectDetailsClient.tsx`, `components/ui/3d-sliding-cards.tsx`):** Replaced legacy `"Ai Lavview"` and repair-shop placeholder copy on Project #9 with `Industrial Field Telemetry App` / `VEST Innovations`.
 - **Careers (`app/careers/page.tsx`), Home FAQ (`FAQ.tsx`), WhatsApp Context (`lib/three-context.tsx`), Contact Email CTA (`TechnologyCTA.tsx`), Sitemap Hero (`SitemapClient.tsx`):** Scrubbed all mentions of `RepairSync`, `ADMIN@VIWEBSYNC.COM` (`-> ADMIN@VESTINNOVATIONS.COM`), and legacy brand variants.
 
 ### 3. Contact Email & Trusted-By Logo Strip
@@ -50,24 +50,24 @@ Every user-facing brand occurrence was unified to **`VEST Innovation`** across t
 ## Phase 2 – Technical SEO Audit Results
 
 ### 1. Titles (`<= 60` chars), Meta Descriptions (`<= 155` chars), Canonical & H1 Matrix
-All page titles use `template: '%s | VEST Innovation'` in `app/layout.tsx` (root default is `55ch`). Dynamic service and blog routes strip any trailing brand suffix via regex before applying the template so brand suffixes never double-stack.
+All page titles use `template: '%s | VEST Innovations'` in `app/layout.tsx` (root default is `55ch`). Dynamic service and blog routes strip any trailing brand suffix via regex before applying the template so brand suffixes never double-stack.
 
 | Route | Final Title (`<= 60ch`) | Desc Len | Canonical | Single Visible H1 | JSON-LD Schemas |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| `/` | `VEST Innovation \| LabVIEW & Industrial Automation India` (55ch) | 150ch | `/` | Yes (`Hero.tsx`) | `Organization`, `LocalBusiness` (x2), `FAQPage` |
-| `/about` | `About VEST Innovation \| Industrial Automation India` (56ch) | 139ch | `/about` | Yes (`AboutHero`) | `BreadcrumbList` |
-| `/book` | `Book LabVIEW & Automation Consultation \| VEST Innovation` (56ch) | 133ch | `/book` | Yes (`Book`) | `BreadcrumbList` |
-| `/careers` | `Engineering Careers Chennai \| VEST Innovation` (54ch) | 136ch | `/careers` | Yes (`SectionHeader as="h1"`) | `BreadcrumbList` |
-| `/contact` | `Contact VEST Innovation \| Chennai & Mexico` (58ch) | 138ch | `/contact` | Yes (`SectionHeader as="h1"`) | `BreadcrumbList`, `LocalBusiness` |
-| `/faq` | `LabVIEW & Industrial Automation FAQ \| VEST Innovation` (52ch) | 123ch | `/faq` | Yes (`FaqHero`) | `BreadcrumbList`, `FAQPage` |
-| `/industries` | `Industrial Automation & Test Sectors \| VEST Innovation` (56ch) | 130ch | `/industries` | Yes (`Industries`) | `BreadcrumbList` |
-| `/pricing` | `Engineering & Automation Pricing \| VEST Innovation` (57ch) | 126ch | `/pricing` | Yes (duplicate `h1` -> `h2`) | `BreadcrumbList` |
-| `/products` | `NI CompactDAQ, cRIO & PXI Products \| VEST Innovation` (57ch) | 119ch | `/products` | Yes (`Products`) | `BreadcrumbList` |
+| `/` | `VEST Innovations \| LabVIEW & Industrial Automation India` (55ch) | 150ch | `/` | Yes (`Hero.tsx`) | `Organization`, `LocalBusiness` (x2), `FAQPage` |
+| `/about` | `About VEST Innovations \| Industrial Automation India` (56ch) | 139ch | `/about` | Yes (`AboutHero`) | `BreadcrumbList` |
+| `/book` | `Book LabVIEW & Automation Consultation \| VEST Innovations` (56ch) | 133ch | `/book` | Yes (`Book`) | `BreadcrumbList` |
+| `/careers` | `Engineering Careers Chennai \| VEST Innovations` (54ch) | 136ch | `/careers` | Yes (`SectionHeader as="h1"`) | `BreadcrumbList` |
+| `/contact` | `Contact VEST Innovations \| Chennai & Mexico` (58ch) | 138ch | `/contact` | Yes (`SectionHeader as="h1"`) | `BreadcrumbList`, `LocalBusiness` |
+| `/faq` | `LabVIEW & Industrial Automation FAQ \| VEST Innovations` (52ch) | 123ch | `/faq` | Yes (`FaqHero`) | `BreadcrumbList`, `FAQPage` |
+| `/industries` | `Industrial Automation & Test Sectors \| VEST Innovations` (56ch) | 130ch | `/industries` | Yes (`Industries`) | `BreadcrumbList` |
+| `/pricing` | `Engineering & Automation Pricing \| VEST Innovations` (57ch) | 126ch | `/pricing` | Yes (duplicate `h1` -> `h2`) | `BreadcrumbList` |
+| `/products` | `NI CompactDAQ, cRIO & PXI Products \| VEST Innovations` (57ch) | 119ch | `/products` | Yes (`Products`) | `BreadcrumbList` |
 | `/products/[id]` | Unique product title (all `<= 55ch`) | `<= 150ch` | `/products/[id]` | Yes (mobile `role="heading"`) | `BreadcrumbList`, `Product`, `FAQPage` (core 4) |
-| `/projects` | `Automation Case Studies \| VEST Innovation` (48ch) | 125ch | `/projects` | Yes (`Projects`) | `BreadcrumbList` |
-| `/services` | `Industrial & Software Services \| VEST Innovation` (54ch) | 129ch | `/services` | Yes | `BreadcrumbList` |
-| `/services/systems` | `LabVIEW, PLC & AI Automation India \| VEST Innovation` (54ch) | 129ch | `/services/systems` | Yes (overlay `h1` -> `div`) | `BreadcrumbList`, `Service`, `FAQPage` |
-| `/services/labview-engineering` | `LabVIEW Development Company India \| VEST Innovation` (51ch) | 129ch | `/services/labview-engineering` | Yes | `BreadcrumbList`, `Service`, `FAQPage` |
+| `/projects` | `Automation Case Studies \| VEST Innovations` (48ch) | 125ch | `/projects` | Yes (`Projects`) | `BreadcrumbList` |
+| `/services` | `Industrial & Software Services \| VEST Innovations` (54ch) | 129ch | `/services` | Yes | `BreadcrumbList` |
+| `/services/systems` | `LabVIEW, PLC & AI Automation India \| VEST Innovations` (54ch) | 129ch | `/services/systems` | Yes (overlay `h1` -> `div`) | `BreadcrumbList`, `Service`, `FAQPage` |
+| `/services/labview-engineering` | `LabVIEW Development Company India \| VEST Innovations` (51ch) | 129ch | `/services/labview-engineering` | Yes | `BreadcrumbList`, `Service`, `FAQPage` |
 | `/services/[slug]` | 11 dynamic slugs trimmed (`49ch–59ch`) | `135ch–150ch` | `/services/[slug]` | Yes | `BreadcrumbList`, `Service`, `FAQPage` |
 | `/services/technology/*` | 5 sub-routes + index (`48ch–56ch`) | `122ch–129ch` | Exact sub-path | Yes | `BreadcrumbList`, `Service` |
 | `/services/engineering` (+4 AEC routes) | Structural / Civil / Steel / BOM (`50ch–57ch`) | `113ch–120ch` | Exact sub-path | Yes | `BreadcrumbList`, `Service` |
@@ -78,12 +78,12 @@ All page titles use `template: '%s | VEST Innovation'` in `app/layout.tsx` (root
 ### 2. Crawlability, `robots.txt`, `sitemap.xml`, `llms.txt` & 404 Handling
 - **`app/robots.ts`:** Generates `/robots.txt` allowing public routes, pointing explicitly to `https://vestinnovations.com/sitemap.xml`, and disallowing `/api/`, `/verify-email`, `/login`, `/register`, `/dashboard`, and `/zoom-parallax-demo`.
 - **`app/sitemap.ts` & `data/sitemapData.ts`:** Dynamically pulls all 40+ public pages (including newly added `/privacy-policy`, `/cookies`, `/sitemap`, `/products/ai-vision-check`, 11 `/services/[slug]` pages, and all `/blogs/[slug]` articles) using `new Date().toISOString().split('T')[0]` for accurate `lastmod`.
-- **`public/llms.txt`:** Added concise AI-crawler directory following the emerging `llms.txt` specification covering VEST Innovation's brand identity, HQ/Mexico locations, services, NI products, industries, and blog links.
+- **`public/llms.txt`:** Added concise AI-crawler directory following the emerging `llms.txt` specification covering VEST Innovations's brand identity, HQ/Mexico locations, services, NI products, industries, and blog links.
 - **404 Page (`app/not-found.tsx`):** *Pending/Recommended check* — verify a branded `app/not-found.tsx` exists with links back to `/`, `/services`, `/products`, and `/contact` (`TODO` in 90-day plan if not customized).
 
 ### 3. Structured Data (JSON-LD) Summary
 Implemented inside `components/seo/JsonLd.tsx`:
-- `Organization` (Name: `VEST Innovation`, Legal Name: `VEST Innovations Private Limited`, URL, Logo, ContactPoint)
+- `Organization` (Name: `VEST Innovations`, Legal Name: `VEST Innovations Private Limited`, URL, Logo, ContactPoint)
 - `LocalBusiness` (x2): **Chennai HQ (Tambaram West, Tamil Nadu, India)** and **Ciudad Juárez Office (Chihuahua, Mexico)** with `TODO` noted for verified local Mexico phone and street address.
 - `Service`: Injected across all `/services/*` static & dynamic service routes.
 - `Product`: Injected across all `/products/[id]` pages (`CompactDAQ`, `CompactRIO`, `PXI`, `AI Vision Check`, `LabVIEW+ Suite`, `VEST ERP`, `n8n Auto Posting`, `Puro Firing Box`).
@@ -124,9 +124,9 @@ Current audit findings requiring ongoing engineering sprints:
 | **software development company Chennai** | High-Volume Local Commercial | High | **P2** | `/services/technology/software-development` |
 | **website development company Tambaram** | Hyper-Local Commercial | Low | **P1** | `/services/technology/website-development` |
 | **mobile app development Chennai** | Local Commercial | High | **P2** | `/services/technology/mobile-app-development` |
-| **VEST Innovation** | Navigational / Brand | Low | **P1** | `/` (Home) |
-| **VEST Innovation Chennai** | Brand + Local Navigational | Low | **P1** | `/contact` & `/` |
-| **VEST Innovation LabVIEW** | Brand + Service Navigational | Low | **P1** | `/services/labview-engineering` |
+| **VEST Innovations** | Navigational / Brand | Low | **P1** | `/` (Home) |
+| **VEST Innovations Chennai** | Brand + Local Navigational | Low | **P1** | `/contact` & `/` |
+| **VEST Innovations LabVIEW** | Brand + Service Navigational | Low | **P1** | `/services/labview-engineering` |
 | **LabVIEW developer in Chennai** | Local Commercial | Low | **P1** | `/services/labview-engineering` |
 | **PLC automation near Tambaram** | Hyper-Local Commercial | Low | **P1** | `/contact` & `/services/industrial-automation` |
 | **industrial automation Tamil Nadu** | Regional B2B | Medium | **P2** | `/industries` & `/services/systems` |
@@ -136,7 +136,7 @@ Current audit findings requiring ongoing engineering sprints:
 
 ### Page-by-Page Keyword Map (1 Primary + 2–3 Secondary)
 
-- **`/` (Home):** Primary: `VEST Innovation` | Secondary: `LabVIEW engineering India`, `industrial automation Chennai`, `AI vision inspection systems`
+- **`/` (Home):** Primary: `VEST Innovations` | Secondary: `LabVIEW engineering India`, `industrial automation Chennai`, `AI vision inspection systems`
 - **`/services/systems`:** Primary: `industrial automation company Chennai` | Secondary: `PLC SCADA automation Tamil Nadu`, `industrial IoT solutions India`, `LabVIEW system integration`
 - **`/services/labview-engineering`:** Primary: `LabVIEW development company India` | Secondary: `LabVIEW programmer Chennai`, `LabVIEW consulting services`, `custom DAQ integration`
 - **`/services/labview-application-development`:** Primary: `LabVIEW consulting services` | Secondary: `DQMH LabVIEW architecture`, `Actor Framework developer India`, `NI certified LabVIEW developer`
@@ -165,14 +165,14 @@ Current audit findings requiring ongoing engineering sprints:
 
 | Page | SEO `<title>` (`<= 60ch`) | Meta Description (`<= 155ch`) | Recommended `<h1>` | Natural Intro Paragraph |
 | :--- | :--- | :--- | :--- | :--- |
-| **`/` (Home)** | `VEST Innovation \| LabVIEW & Industrial Automation India` | `VEST Innovation builds custom LabVIEW test systems, CompactDAQ/cRIO/PXI benches, PLC automation, AI vision, and software in Chennai & Mexico.` | `Engineering LabVIEW Test Systems, Industrial Automation & AI Vision` | From our engineering hub near Tambaram, Chennai and our office in Ciudad Juárez, Mexico, **VEST Innovation** designs deterministic LabVIEW test stations, PLC/SCADA control cells, AI Vision Check inspection lines, and enterprise software for manufacturers. |
-| **`/services/labview-engineering`** | `LabVIEW Development Company India \| VEST Innovation` | `Certified LabVIEW programmers in Chennai for CompactDAQ, CompactRIO, PXI, ATE benches, DQMH architecture, and instrument control.` | `Custom LabVIEW Development & Automated Test Engineering in India` | **VEST Innovation** delivers modular, source-owned LabVIEW applications across NI CompactDAQ, CompactRIO, and PXI platforms—helping R&D and manufacturing teams in Chennai, Tamil Nadu, and globally validate products faster with clean DQMH and HAL/MAL architectures. |
-| **`/services/industrial-automation`** | `PLC & Industrial SCADA Automation Systems \| VEST Innovation` | `PLC programming in Chennai (Siemens, Allen-Bradley, Mitsubishi, Omron), SCADA/HMI panels, and smart factory IIoT integration by VEST Innovation.` | `PLC Programming, SCADA & Industrial Automation Systems` | Improve shop-floor reliability across Chennai, Oragadam, and Sriperumbudur with deterministic PLC logic, operator-friendly HMI/SCADA screens, and unified MES/OPC UA telemetry engineered by **VEST Innovation**. |
-| **`/products/ai-vision-check`** | `AI Vision Check Inspection System \| VEST Innovation` | `Industrial AI vision inspection system by VEST Innovation for real-time surface defect detection, dimensional gauging, and PLC reject integration.` | `AI Vision Check: Real-Time Industrial Quality Inspection` | Eliminate escaped assembly and surface defects without slowing down your conveyor. **AI Vision Check** combines industrial GigE cameras, optical lighting, deep-learning defect classifiers, and direct PLC reject actuation. |
-| **`/products/compactdaq`** | `NI CompactDAQ Data Acquisition India \| VEST Innovation` | `CompactDAQ USB and Ethernet data acquisition systems integrated by VEST Innovation with C-Series I/O modules for sensor and electrical validation.` | `CompactDAQ Modular Data Acquisition Systems` | Pair hot-swappable NI C-Series I/O modules with custom LabVIEW, Python, or FlexLogger logging applications tailored to thermal, strain, vibration, and electrical test stands. |
-| **`/products/compactrio`** | `CompactRIO FPGA & RT Systems India \| VEST Innovation` | `NI CompactRIO Linux Real-Time and FPGA embedded control systems engineered by VEST Innovation for industrial IoT, monitoring, and closed-loop control.` | `CompactRIO Embedded Real-Time & FPGA Control` | Run mission-critical closed-loop control, microsecond hardware interlocks, and unattended industrial IoT acquisition on rugged NI CompactRIO Linux Real-Time and FPGA targets. |
-| **`/products/pxi`** | `PXI Test System Development India \| VEST Innovation` | `PXI automated test systems designed by VEST Innovation with sub-nanosecond synchronization, modular instruments, and LabVIEW/TestStand sequencing.` | `PXI High-Speed Automated Test & Validation Chassis` | Consolidate oscilloscopes, DMMs, SMUs, switching matrices, and RF instruments into one synchronized PXI Express rack powered by LabVIEW and NI TestStand. |
-| **`/services/technology/website-development`** | `Website Development Company Tambaram \| VEST Innovation` | `High-speed corporate, SaaS, and e-commerce web development in Chennai by VEST Innovation using Next.js, TypeScript, and SEO-first UI architecture.` | `Performance-First Website Development in Tambaram & Chennai` | We architect fast, mobile-ready websites and customer portals using React, Next.js, and technical SEO foundations built for industrial, engineering, and B2B growth. |
+| **`/` (Home)** | `VEST Innovations \| LabVIEW & Industrial Automation India` | `VEST Innovations builds custom LabVIEW test systems, CompactDAQ/cRIO/PXI benches, PLC automation, AI vision, and software in Chennai & Mexico.` | `Engineering LabVIEW Test Systems, Industrial Automation & AI Vision` | From our engineering hub near Tambaram, Chennai and our office in Ciudad Juárez, Mexico, **VEST Innovations** designs deterministic LabVIEW test stations, PLC/SCADA control cells, AI Vision Check inspection lines, and enterprise software for manufacturers. |
+| **`/services/labview-engineering`** | `LabVIEW Development Company India \| VEST Innovations` | `Certified LabVIEW programmers in Chennai for CompactDAQ, CompactRIO, PXI, ATE benches, DQMH architecture, and instrument control.` | `Custom LabVIEW Development & Automated Test Engineering in India` | **VEST Innovations** delivers modular, source-owned LabVIEW applications across NI CompactDAQ, CompactRIO, and PXI platforms—helping R&D and manufacturing teams in Chennai, Tamil Nadu, and globally validate products faster with clean DQMH and HAL/MAL architectures. |
+| **`/services/industrial-automation`** | `PLC & Industrial SCADA Automation Systems \| VEST Innovations` | `PLC programming in Chennai (Siemens, Allen-Bradley, Mitsubishi, Omron), SCADA/HMI panels, and smart factory IIoT integration by VEST Innovations.` | `PLC Programming, SCADA & Industrial Automation Systems` | Improve shop-floor reliability across Chennai, Oragadam, and Sriperumbudur with deterministic PLC logic, operator-friendly HMI/SCADA screens, and unified MES/OPC UA telemetry engineered by **VEST Innovations**. |
+| **`/products/ai-vision-check`** | `AI Vision Check Inspection System \| VEST Innovations` | `Industrial AI vision inspection system by VEST Innovations for real-time surface defect detection, dimensional gauging, and PLC reject integration.` | `AI Vision Check: Real-Time Industrial Quality Inspection` | Eliminate escaped assembly and surface defects without slowing down your conveyor. **AI Vision Check** combines industrial GigE cameras, optical lighting, deep-learning defect classifiers, and direct PLC reject actuation. |
+| **`/products/compactdaq`** | `NI CompactDAQ Data Acquisition India \| VEST Innovations` | `CompactDAQ USB and Ethernet data acquisition systems integrated by VEST Innovations with C-Series I/O modules for sensor and electrical validation.` | `CompactDAQ Modular Data Acquisition Systems` | Pair hot-swappable NI C-Series I/O modules with custom LabVIEW, Python, or FlexLogger logging applications tailored to thermal, strain, vibration, and electrical test stands. |
+| **`/products/compactrio`** | `CompactRIO FPGA & RT Systems India \| VEST Innovations` | `NI CompactRIO Linux Real-Time and FPGA embedded control systems engineered by VEST Innovations for industrial IoT, monitoring, and closed-loop control.` | `CompactRIO Embedded Real-Time & FPGA Control` | Run mission-critical closed-loop control, microsecond hardware interlocks, and unattended industrial IoT acquisition on rugged NI CompactRIO Linux Real-Time and FPGA targets. |
+| **`/products/pxi`** | `PXI Test System Development India \| VEST Innovations` | `PXI automated test systems designed by VEST Innovations with sub-nanosecond synchronization, modular instruments, and LabVIEW/TestStand sequencing.` | `PXI High-Speed Automated Test & Validation Chassis` | Consolidate oscilloscopes, DMMs, SMUs, switching matrices, and RF instruments into one synchronized PXI Express rack powered by LabVIEW and NI TestStand. |
+| **`/services/technology/website-development`** | `Website Development Company Tambaram \| VEST Innovations` | `High-speed corporate, SaaS, and e-commerce web development in Chennai by VEST Innovations using Next.js, TypeScript, and SEO-first UI architecture.` | `Performance-First Website Development in Tambaram & Chennai` | We architect fast, mobile-ready websites and customer portals using React, Next.js, and technical SEO foundations built for industrial, engineering, and B2B growth. |
 
 ---
 
@@ -182,16 +182,16 @@ Current audit findings requiring ongoing engineering sprints:
 
 #### Blueprint A: LabVIEW Engineering (`/services/labview-engineering`) — ~900 Words
 - **H1:** LabVIEW Development Company in India — Custom Automated Test & DAQ Systems
-- **Intro (120 words):** Why modular software engineering in NI LabVIEW cuts test cycle time and removes vendor lock-in. Mention VEST Innovation's Tamil Nadu (Tambaram, Chennai) and Ciudad Juárez, Mexico delivery footprint.
+- **Intro (120 words):** Why modular software engineering in NI LabVIEW cuts test cycle time and removes vendor lock-in. Mention VEST Innovations's Tamil Nadu (Tambaram, Chennai) and Ciudad Juárez, Mexico delivery footprint.
 - **H2: Modular LabVIEW Software Architectures Built to Scale (180 words):** DQMH (Delacor Queued Message Handler), Actor Framework, Queued State Machines, Hardware Abstraction Layers (HAL), Measurement Abstraction Layers (MAL), Git CI/CD workflows, and clean project packaging without uncompiled spaghetti dependencies.
 - **H2: End-of-Line (EOL) ATE & Instrument Control (180 words):** SCPI/VISA drivers over GPIB, LXI/LAN, USB, RS-485/Modbus, CAN/CAN-FD, LIN, and Automotive Ethernet. Sequencing parallel Unit-Under-Test (UUT) fixtures with NI TestStand, database SQL/TDMS reporting, and barcode traceability.
 - **H2: Legacy LabVIEW Code Modernization & Migration (140 words):** Eliminating race conditions, memory leaks, broken global variables, and 32-bit driver locks when migrating legacy LabVIEW VIs to modern 64-bit LabVIEW releases and Windows 11 / NI Linux Real-Time hardware.
 - **H2: Delivery Model & 100% Source Code Handover (120 words):** Requirement specification -> System Architecture Document (SAD) -> Hardware integration -> Factory Acceptance Testing (FAT) -> Site Acceptance Testing (SAT) with full `.lvproj` source code delivery.
 - **H2: Frequently Asked Questions (8 Questions — Schema-Ready):**
-  1. Why hire VEST Innovation for LabVIEW development in India?
+  1. Why hire VEST Innovations for LabVIEW development in India?
   2. Do you deliver full `.lvproj` uncompiled LabVIEW source code with no runtime lock-in?
   3. Can you refactor legacy LabVIEW spaghetti code into DQMH or Actor Framework?
-  4. Which third-party benchtop instruments can VEST Innovation automate with LabVIEW?
+  4. Which third-party benchtop instruments can VEST Innovations automate with LabVIEW?
   5. Do you integrate NI TestStand and Python scripts alongside LabVIEW VIs?
   6. How long does a typical custom automated test bench take to build?
   7. Do you provide on-site commissioning near Tambaram, Oragadam, Sriperumbudur, and Mexico?
@@ -204,7 +204,7 @@ Current audit findings requiring ongoing engineering sprints:
 - **H2: HMI Screens, Plant SCADA & IIoT Connectivity (180 words):** Operator-first HMIs with clean fault diagnostics, recipe selection, batch traceability, OPC UA / MQTT telemetry bridges, and SQL historization connecting floor cells to plant MES/ERP systems.
 - **H2: Panel Retrofits, LabVIEW-to-PLC Handshaking & SAT Support (150 words):** Replacing aging relay panels, commissioning Ethernet/IP and PROFINET fieldbuses, and synchronizing automated test stations (LabVIEW/PXI) with pneumatic/servo PLC fixtures.
 - **H2: Frequently Asked Questions (7 Questions):**
-  1. Which PLC hardware brands does VEST Innovation program in Chennai?
+  1. Which PLC hardware brands does VEST Innovations program in Chennai?
   2. Can you connect our existing shop-floor PLCs to an MES database or cloud dashboard?
   3. How do you synchronize PLC conveyor fixtures with LabVIEW EOL test benches?
   4. Do you support Factory Acceptance Testing (FAT) before plant installation?
@@ -225,7 +225,7 @@ Current audit findings requiring ongoing engineering sprints:
   4. Does AI Vision Check run offline on-premise without factory internet dependency?
   5. Can you inspect reflective machined parts and transparent packaging?
   6. How fast can inference run per part on moving conveyors?
-  7. Can we test a proof-of-concept with our sample parts at VEST Innovation Chennai?
+  7. Can we test a proof-of-concept with our sample parts at VEST Innovations Chennai?
 
 #### Blueprint D: CompactDAQ (`/products/compactdaq`) — ~820 Words
 - **H1:** NI CompactDAQ System Integration for Multi-Sensor Data Acquisition in India
@@ -235,7 +235,7 @@ Current audit findings requiring ongoing engineering sprints:
 - **H2: Custom LabVIEW, FlexLogger & Python Data Pipelines (160 words):** Live FFT spectrum plots, alarm limits, automatic TDMS / CSV / SQL streaming, and automated PDF compliance test reports.
 - **H2: Frequently Asked Questions (6 Questions):**
   1. What measurements does NI CompactDAQ support?
-  2. Does VEST Innovation integrate CompactDAQ with LabVIEW and Python?
+  2. Does VEST Innovations integrate CompactDAQ with LabVIEW and Python?
   3. How do I choose between USB CompactDAQ and Ethernet/TSN CompactDAQ chassis?
   4. Can CompactDAQ synchronize analog sensors with CAN or LIN vehicle buses?
   5. Can you stream continuous multi-channel waveforms directly to TDMS or SQL?
@@ -249,10 +249,10 @@ Current audit findings requiring ongoing engineering sprints:
 - **H2: Protocol Bridges & Hardware Safety Watchdogs (150 words):** Modbus TCP, OPC UA, EtherCAT, CAN-FD, and deterministic fault watchdogs that bring equipment safely offline even if the host network drops.
 - **H2: Frequently Asked Questions (6 Questions):**
   1. When should I choose CompactRIO over CompactDAQ?
-  2. Does VEST Innovation program both LabVIEW Real-Time and FPGA targets?
+  2. Does VEST Innovations program both LabVIEW Real-Time and FPGA targets?
   3. Can CompactRIO run standalone without a connected Windows PC?
   4. Can you compile LabVIEW FPGA IP and custom DMA FIFO host streams?
-  5. Does VEST Innovation migrate older cRIO-907x/902x projects to modern cRIO-904x/905x targets?
+  5. Does VEST Innovations migrate older cRIO-907x/902x projects to modern cRIO-904x/905x targets?
   6. Can CompactRIO publish edge telemetry via MQTT or OPC UA to our plant cloud?
 
 #### Blueprint F: PXI Automated Test Systems (`/products/pxi`) — ~850 Words
@@ -263,10 +263,10 @@ Current audit findings requiring ongoing engineering sprints:
 - **H2: Mass Interconnect Fixturing & Racks Built for 24/7 Lines (150 words):** Thermal chassis airflow sizing, Virginia Panel / Mac Panel receiver integration, calibration routines, and serviceability documentation.
 - **H2: Frequently Asked Questions (6 Questions):**
   1. What applications are best suited for PXI test systems?
-  2. Can VEST Innovation combine NI PXI cards with third-party instruments?
+  2. Can VEST Innovations combine NI PXI cards with third-party instruments?
   3. How does NI TestStand speed up PXI production testing across multiple UUTs?
   4. Should we select an embedded Windows PXIe controller or MXI remote host PC?
-  5. Can VEST Innovation help retrofit aging VXI or GPIB racks onto PXIe?
+  5. Can VEST Innovations help retrofit aging VXI or GPIB racks onto PXIe?
   6. Do you design turnkey racks including wiring harnesses and mass-interconnect fixtures?
 
 ---
@@ -297,7 +297,7 @@ Current audit findings requiring ongoing engineering sprints:
 ## Phase 5 – Off-Page, Local SEO & Authority Playbook
 
 ### 1. Google Business Profile (GBP) — Chennai HQ Checklist
-- [ ] **Exact Business Name:** `VEST Innovation` *(no keyword stuffing in the GBP title)*.
+- [ ] **Exact Business Name:** `VEST Innovations` *(no keyword stuffing in the GBP title)*.
 - [ ] **Primary Category:** `Automation Company` or `Engineering Consultant`.
 - [ ] **Secondary Categories:** `Software Company`, `Industrial Equipment Supplier` *(test/automation)*, `Website Designer`.
 - [ ] **Address (`TODO` Confirm Exact Street Format):** Tambaram West, Chennai, Tamil Nadu *(must match footer, Contact page, and `LocalBusiness` JSON-LD character-for-character)*.
@@ -310,12 +310,12 @@ Current audit findings requiring ongoing engineering sprints:
 - **NI Partner Network Directory (`TODO` confirm Partner status first):** Verify active partnership tier with National Instruments / Emerson before submitting or updating the profile with Chennai & Ciudad Juárez capabilities, LabVIEW/TestStand specialties, and backlink to `https://vestinnovations.com/services/labview-engineering`.
 - **India B2B Directories:**
   - **IndiaMART:** List turnkey service catalogs (`Automated Test Equipment Development`, `PLC Control Panel & SCADA Programming`, `Machine Vision Inspection System`, `NI Data Acquisition Integration`) targeting Tamil Nadu & India industrial buyers.
-  - **Justdial & Sulekha Business:** Exact NAP match (`VEST Innovation`, Tambaram West address, confirmed phone & `admin@vestinnovations.com`).
-  - **Clutch / GoodFirms:** Profile **VEST Innovation** under *Software Development*, *AI Development*, and *IoT / Embedded Systems* in Chennai once 2–3 verified client reviews can be submitted.
-- **LinkedIn Company Page:** Standardize page title to **VEST Innovation**, add Chennai + Ciudad Juárez locations, link homepage URL, list specialties (`LabVIEW`, `Automated Test Equipment`, `NI CompactDAQ`, `CompactRIO`, `PXI`, `PLC SCADA`, `AI Vision`), and publish technical carousel breakdowns from the 10-post blog calendar.
+  - **Justdial & Sulekha Business:** Exact NAP match (`VEST Innovations`, Tambaram West address, confirmed phone & `admin@vestinnovations.com`).
+  - **Clutch / GoodFirms:** Profile **VEST Innovations** under *Software Development*, *AI Development*, and *IoT / Embedded Systems* in Chennai once 2–3 verified client reviews can be submitted.
+- **LinkedIn Company Page:** Standardize page title to **VEST Innovations**, add Chennai + Ciudad Juárez locations, link homepage URL, list specialties (`LabVIEW`, `Automated Test Equipment`, `NI CompactDAQ`, `CompactRIO`, `PXI`, `PLC SCADA`, `AI Vision`), and publish technical carousel breakdowns from the 10-post blog calendar.
 
 ### 3. Industrial / Engineering Backlink Ideas
-1. **NI Community / VIPM Open-Source Toolkits:** Publish lightweight utility VIs or DQMH helpers on NI Forums / VI Package Manager / GitHub linking cleanly back to VEST Innovation engineering docs.
+1. **NI Community / VIPM Open-Source Toolkits:** Publish lightweight utility VIs or DQMH helpers on NI Forums / VI Package Manager / GitHub linking cleanly back to VEST Innovations engineering docs.
 2. **Tamil Nadu Manufacturing Associations & Industrial Parks:** Member directory links from MSME/industrial associations serving Tambaram MEPZ, Guindy, Oragadam, and Sriperumbudur.
 3. **Engineering College Guest Lectures & Lab Access Stories:** Partner with Anna University / Chennai engineering colleges for hands-on DAQ/LabVIEW workshops and cite speaker/partner bio links.
 4. **Supplier & Hardware Ecosystem Spotlights:** Co-authored technical application notes with industrial camera, sensor, or enclosure distributors.
@@ -344,7 +344,7 @@ Before final DNS launch or publishing directory profiles, confirm these unverifi
 | :--- | :---: | :--- | :---: | :---: |
 | **Days 1–15** | **Quick Win** | Confirm `TODO` contact email (`admin@vestinnovations.com`), Mexico NAP, and verify Google Search Console + Bing Webmaster Tools submission for `https://vestinnovations.com/sitemap.xml`. | High | Low |
 | **Days 1–15** | **Quick Win** | Optimize hero/product `.png` images to compressed `.webp` (`public/*.png` -> `.webp`) and ensure `next/image` dimensions prevent layout shifts on mobile/desktop. | High | Low–Med |
-| **Days 15–30** | **High Impact** | Add a branded `app/not-found.tsx` custom 404 page; claim & fully verify Chennai **Google Business Profile** + **LinkedIn Company Page** under exact NAP `VEST Innovation`. | High | Low |
+| **Days 15–30** | **High Impact** | Add a branded `app/not-found.tsx` custom 404 page; claim & fully verify Chennai **Google Business Profile** + **LinkedIn Company Page** under exact NAP `VEST Innovations`. | High | Low |
 | **Days 31–45** | **Core Growth** | Publish expanded 800–1,000 word copy + visible FAQs from Phase 4 Blueprints onto `/services/labview-engineering`, `/services/industrial-automation`, and `/products/*`. | High | Medium |
 | **Days 45–60** | **Expansion** | Create local landing pages (`/locations/chennai-tambaram`, `/locations/ciudad-juarez`) and publish Blogs #1–#4 from the 10-post calendar. | High | Medium |
 | **Days 61–75** | **Authority** | Submit NI Partner listing (once verified), IndiaMART, Justdial, and Clutch profiles; launch post-SAT Google review collection email workflow. | Medium–High | Low–Med |
@@ -366,7 +366,7 @@ Before final DNS launch or publishing directory profiles, confirm these unverifi
   - `app/verify-email/layout.tsx` (`noindex`), `app/zoom-parallax-demo/layout.tsx` (`noindex`)
 
 ### Modified Core Pages, Components, Data & API Routes
-- `app/layout.tsx` — Fixed wrong root metadata (`VI WebSync` / repair copy -> `VEST Innovation`), standardized Organization schema, added Chennai & Mexico `LocalBusiness` schemas
+- `app/layout.tsx` — Fixed wrong root metadata (`VI WebSync` / repair copy -> `VEST Innovations`), standardized Organization schema, added Chennai & Mexico `LocalBusiness` schemas
 - `components/site/Navbar.tsx`, `components/site/Footer.tsx`, `components/site/Hero.tsx`, `components/site/LogoSplash.tsx`, `components/site/LogoTicker.tsx`, `components/site/HeroParallax.tsx`, `components/site/FAQ.tsx`, `components/site/About.tsx`, `components/site/InversionCircleScrollAnimation.tsx`
 - `components/technology/TechnologyCTA.tsx`, `components/technology/TestimonialsSection.tsx`, `components/ui/section-header.tsx`, `components/ui/3d-sliding-cards.tsx`, `components/ui/lamp.tsx`
 - `components/engineering/EngineeringCTA.tsx`, `components/engineering/EngineeringHero.tsx`, `components/services/CoreCapabilitiesCards.tsx`, `components/services/ServiceTemplate.tsx`

@@ -17,7 +17,7 @@ const getProductData = (id: string) => {
       type: "Modular Data Acquisition System",
       category: "Hardware & DAQ",
       status: "Available",
-      maker: "VEST Innovation",
+      maker: "VEST Innovations",
       lead: "What Is CompactDAQ?\n\nCompactDAQ systems collect and deliver the data validation you need to meet test requirements at any distance, in any environment. These portable, customizable solutions—made of data acquisition modules that can synchronize measurements across a network—help you digitize data closer to sensors, minimizing noise and simplifying cabling in the field.",
       features: [
         "Easy Sensor Connectivity (Any Physical Sensor)",
@@ -46,7 +46,7 @@ const getProductData = (id: string) => {
       type: "Embedded Real-Time Controller & FPGA",
       category: "Embedded & Control",
       status: "Available",
-      maker: "VEST Innovation",
+      maker: "VEST Innovations",
       lead: "What Is CompactRIO?\n\nNI CompactRIO systems provide high-performance processing capabilities, sensor-specific conditioned I/O, and a closely integrated software toolchain that make them ideal for Industrial Internet of Things, monitoring, and control applications. The real-time processor offers reliable, predictable behavior, while the FPGA excels at smaller tasks that require high-speed logic and precise timing.",
       features: [
         "Deterministic NI Linux Real-Time OS",
@@ -75,7 +75,7 @@ const getProductData = (id: string) => {
       type: "High-Speed Automated Test Chassis",
       category: "High-Performance Test",
       status: "Available",
-      maker: "VEST Innovation",
+      maker: "VEST Innovations",
       lead: "What Is PXI?\n\nPXI is an advanced test and measurement platform built for automation that combines hardware and software components to tackle complex device testing efficiently, so that engineers can take their first measurement in seconds and transition to automation within the same system. Renowned for its flexibility and reliability, engineers use this platform to build high-performance, mixed-measurement systems for validation and production test.",
       features: [
         "Flexible and Scalable Architecture (2 to 18 Slots)",
@@ -104,7 +104,7 @@ const getProductData = (id: string) => {
       type: "Automated Test System Development Software",
       category: "Engineering Software",
       status: "Available",
-      maker: "VEST Innovation",
+      maker: "VEST Innovations",
       lead: "A unified software bundle combining LabVIEW, TestStand, DIAdem, and specialized instrument drivers for rapid design, automated sequencing, and deep data analytics across engineering workflows.",
       features: [
         "LabVIEW Professional Development Environment",
@@ -133,7 +133,7 @@ const getProductData = (id: string) => {
       type: "Automated Test Executive Software",
       category: "Test & Execution Platform",
       status: "Available",
-      maker: "VEST Innovation",
+      maker: "VEST Innovations",
       lead: "Automated Test Management & Execution Platform\n\nNI TestStand is a powerful test management software platform designed to develop, execute, and manage automated test sequences for industrial, automotive, and electronic testing applications. It enables engineers to automate complex test procedures, integrate multiple hardware and software components, monitor test execution, and generate detailed test reports.\n\nOur NI TestStand solutions help organizations improve testing efficiency, ensure repeatability, reduce manual intervention, and maintain consistent test quality.",
       features: [
         "Automated Test Sequence Development",
@@ -161,14 +161,14 @@ const getProductData = (id: string) => {
       type: "Business Management Platform",
       category: "SaaS & Enterprise",
       status: "Available",
-      maker: "VEST Innovation",
-      lead: "Unified Operations Without Disconnected Tools\n\nVEST ERP is a modular cloud and enterprise resource planning platform engineered by VEST Innovation to bring CRM, sales quotations, supplier purchasing, multi-warehouse inventory, GST-ready accounting, HR, automated payroll, project tracking, and field service onto one unified database. Start with the exact departments you need today and activate new modules seamlessly as your organization scales.",
+      maker: "VEST Innovations",
+      lead: "Unified Operations Without Disconnected Tools\n\nVEST ERP is a modular cloud and enterprise resource planning platform engineered by VEST Innovations to bring CRM, sales quotations, supplier purchasing, multi-warehouse inventory, GST-ready accounting, HR, automated payroll, project tracking, and field service onto one unified database. Start with the exact departments you need today and activate new modules seamlessly as your organization scales.",
       features: ["CRM & Lead Pipeline", "Sales & Quotations", "Vendor Purchase & GRN", "Multi-Warehouse Inventory", "GST Finance & Accounting", "HR & Shift Management", "Automated Payroll", "Project Milestone Tracking", "Customer Account Portal", "Field Service & AMC", "MIS Financial Reporting", "Executive KPI Dashboard"],
       primaryCta: { label: "Request an ERP Demo", href: "/book?product=erp" },
       secondaryCta: { label: "Schedule ERP Consultation", href: "/book?product=erp" },
       imageSubtitle: "MODULAR BUSINESS MANAGEMENT PLATFORM",
       imageMock: (
-        <img src="/erp.png" alt="VEST ERP Business Management Dashboard by VEST Innovation" className="w-full h-full object-cover object-center" />
+        <img src="/erp.png" alt="VEST ERP Business Management Dashboard by VEST Innovations" className="w-full h-full object-cover object-center" />
       )
     },
     {
@@ -177,8 +177,8 @@ const getProductData = (id: string) => {
       type: "SaaS Platform",
       category: "Repair Operations",
       status: "Available",
-      maker: "VEST Innovation",
-      lead: "The Smarter Way to Run Repairs\n\nRepairSync is an all-in-one management platform by VEST Innovation engineered specifically for mobile phone repair shops and multi-branch service centers. Replace scattered paper job cards and manual status calls with a connected 6-stage repair pipeline—covering under-60-second device intake, diagnostic photo logging, automated WhatsApp quotes and pickup updates, itemized per-ticket profit billing, spare-parts inventory control, and staff attendance & payroll.",
+      maker: "VEST Innovations",
+      lead: "The Smarter Way to Run Repairs\n\nRepairSync is an all-in-one management platform by VEST Innovations engineered specifically for mobile phone repair shops and multi-branch service centers. Replace scattered paper job cards and manual status calls with a connected 6-stage repair pipeline—covering under-60-second device intake, diagnostic photo logging, automated WhatsApp quotes and pickup updates, itemized per-ticket profit billing, spare-parts inventory control, and staff attendance & payroll.",
       features: [
         "Under-60-Second Ticket Intake",
         "6-Stage Visual Repair Pipeline",
@@ -195,7 +195,7 @@ const getProductData = (id: string) => {
       secondaryCta: { label: "Book RepairSync Demo", href: "/book?product=repairsync" },
       imageSubtitle: "MOBILE REPAIR SHOP MANAGEMENT SAAS",
       imageMock: (
-        <img src="/repair.png" alt="RepairSync Mobile Phone Repair Shop Software Dashboard by VEST Innovation" className="w-full h-full object-cover object-center" />
+        <img src="/repair.png" alt="RepairSync Mobile Phone Repair Shop Software Dashboard by VEST Innovations" className="w-full h-full object-cover object-center" />
       )
     },
     {
@@ -204,7 +204,7 @@ const getProductData = (id: string) => {
       type: "Android & Windows App",
       category: "Inventory, Sales & Billing",
       status: "Available",
-      maker: "VEST Innovation",
+      maker: "VEST Innovations",
       lead: "Inventory, Sales and Billing for LPG Agencies\n\nLPGConnect is an Android and Windows application built for LPG agency owners, godown managers, and delivery staff. It shows at a glance where every cylinder is (godown, vehicle, or customer site), what customers owe, and how many empty cylinders still need to come back—uniting vehicle loading, doorstep delivery entry, accessory sales, WhatsApp PDF invoicing, and shift-wise collections in one connected system.",
       features: [
         "Android App (Field Staff) & Windows App (Office)",
@@ -239,7 +239,7 @@ const getProductData = (id: string) => {
       type: "Content Automation",
       category: "Social Media",
       status: "Available",
-      maker: "VEST Innovation",
+      maker: "VEST Innovations",
       lead: "Plan, schedule and publish content from a single workspace, with a calendar and campaign view for the whole team.",
       features: ["Multi-platform publishing", "Content scheduling", "Automated posting", "Media management", "Content calendar", "Campaign management", "Analytics", "Workflow automation"],
       primaryCta: { label: "Request a Demo", href: "#" },
@@ -255,13 +255,13 @@ const getProductData = (id: string) => {
       type: "Proprietary Hardware",
       category: "Industrial Control",
       status: "Available",
-      maker: "VEST Innovation",
-      lead: "A VEST Innovation proprietary product. The overview, applications, features and specifications below are published from approved product documentation only; nothing is estimated.",
+      maker: "VEST Innovations",
+      lead: "A VEST Innovations proprietary product. The overview, applications, features and specifications below are published from approved product documentation only; nothing is estimated.",
       isTable: true,
       tableData: [
-        { label: "Product overview", value: "To be supplied by VEST Innovation" },
-        { label: "Applications", value: "To be supplied by VEST Innovation" },
-        { label: "Features", value: "To be supplied by VEST Innovation" },
+        { label: "Product overview", value: "To be supplied by VEST Innovations" },
+        { label: "Applications", value: "To be supplied by VEST Innovations" },
+        { label: "Features", value: "To be supplied by VEST Innovations" },
         { label: "Electrical ratings", value: "Awaiting verified specification" },
         { label: "Safety and compliance", value: "Awaiting verified approvals" },
         { label: "Dimensions", value: "Awaiting verified specification" },
@@ -1547,7 +1547,7 @@ function ProductInDepthSpecs({ productId, isMobile = false }: { productId: strin
             <div className="border-t border-slate-300 pt-8 space-y-3">
               <h3 className={sectionHeadingClass}>Our NI TestStand Expertise</h3>
               <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-                VEST Innovation delivers NI TestStand test automation solutions focused on industrial testing, functional verification, and automated test sequence development. Our approach combines clean sequence design, multi-vendor hardware integration, execution monitoring, troubleshooting, and automated reporting to ensure dependable day-to-day factory and lab operation.
+                VEST Innovations delivers NI TestStand test automation solutions focused on industrial testing, functional verification, and automated test sequence development. Our approach combines clean sequence design, multi-vendor hardware integration, execution monitoring, troubleshooting, and automated reporting to ensure dependable day-to-day factory and lab operation.
               </p>
               <p className="text-sm sm:text-base font-extrabold text-[#0B2340] tracking-tight pt-1">
                 Reliable Testing. Smarter Automation. Better Quality.
@@ -1945,7 +1945,7 @@ function ProductInDepthSpecs({ productId, isMobile = false }: { productId: strin
                       a: 'CompactDAQ supports voltage, current, thermocouple, RTD, strain gauge, accelerometer (IEPE), and digital I/O via hot-swappable C-Series modules.',
                     },
                     {
-                      q: 'Does VEST Innovation integrate CompactDAQ with LabVIEW and Python?',
+                      q: 'Does VEST Innovations integrate CompactDAQ with LabVIEW and Python?',
                       a: 'Yes, we engineer custom LabVIEW, FlexLogger, Python, and .NET acquisition pipelines synchronized across USB, Ethernet, and TSN CompactDAQ chassis.',
                     },
                   ]
@@ -1956,7 +1956,7 @@ function ProductInDepthSpecs({ productId, isMobile = false }: { productId: strin
                       a: 'Choose CompactRIO when you require standalone embedded execution on NI Linux Real-Time, hardware-timed FPGA logic, or deterministic closed-loop control without a host PC.',
                     },
                     {
-                      q: 'Does VEST Innovation program both LabVIEW Real-Time and FPGA targets?',
+                      q: 'Does VEST Innovations program both LabVIEW Real-Time and FPGA targets?',
                       a: 'Yes, our engineers build full LabVIEW Real-Time and Xilinx FPGA bitfiles, deterministic PID loops, and industrial protocol interfaces on CompactRIO.',
                     },
                   ]
@@ -1966,7 +1966,7 @@ function ProductInDepthSpecs({ productId, isMobile = false }: { productId: strin
                       a: 'PXI excels at high-channel, high-speed production ATE, Hardware-in-the-Loop (HIL) simulation, RF characterization, and mixed-signal electronics validation.',
                     },
                     {
-                      q: 'Can VEST Innovation combine NI PXI cards with third-party instruments?',
+                      q: 'Can VEST Innovations combine NI PXI cards with third-party instruments?',
                       a: 'Yes, we unify PXIe modules with Keysight, Tektronix, Chroma, and Rohde & Schwarz instruments under modular LabVIEW and NI TestStand frameworks.',
                     },
                   ]

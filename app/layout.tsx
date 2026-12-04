@@ -14,14 +14,14 @@ const InteractiveDotGrid = dynamic(
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'VEST Innovation | LabVIEW & Industrial Automation India',
-    template: '%s | VEST Innovation',
+    default: 'VEST Innovations | LabVIEW & Industrial Automation India',
+    template: '%s | VEST Innovations',
   },
   description:
-    'VEST Innovation delivers LabVIEW test systems, CompactDAQ/PXI integration, PLC automation, AI vision, and custom software in Chennai, India and Mexico.',
+    'VEST Innovations delivers LabVIEW test systems, CompactDAQ/PXI integration, PLC automation, AI vision, and custom software in Chennai, India and Mexico.',
   keywords: [
-    'VEST Innovation',
-    'VEST Innovation Chennai',
+    'VEST Innovations',
+    'VEST Innovations Chennai',
     'LabVIEW development company India',
     'LabVIEW programmer Chennai',
     'PLC programming services Chennai',
@@ -34,26 +34,26 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'VEST Innovation | LabVIEW & Industrial Automation India',
+    title: 'VEST Innovations | LabVIEW & Industrial Automation India',
     description:
-      'VEST Innovation delivers LabVIEW test systems, CompactDAQ/PXI integration, PLC automation, AI vision, and custom software in Chennai, India and Mexico.',
+      'VEST Innovations delivers LabVIEW test systems, CompactDAQ/PXI integration, PLC automation, AI vision, and custom software in Chennai, India and Mexico.',
     type: 'website',
     url: SITE_URL,
-    siteName: 'VEST Innovation',
+    siteName: 'VEST Innovations',
     images: [
       {
         url: `${SITE_URL}/images/logo.png`,
         width: 1200,
         height: 630,
-        alt: 'VEST Innovation — Engineering, Test & Intelligent Automation',
+        alt: 'VEST Innovations — Engineering, Test & Intelligent Automation',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'VEST Innovation | LabVIEW & Industrial Automation India',
+    title: 'VEST Innovations | LabVIEW & Industrial Automation India',
     description:
-      'VEST Innovation delivers LabVIEW test systems, CompactDAQ/PXI integration, PLC automation, AI vision, and custom software in Chennai, India and Mexico.',
+      'VEST Innovations delivers LabVIEW test systems, CompactDAQ/PXI integration, PLC automation, AI vision, and custom software in Chennai, India and Mexico.',
     images: [`${SITE_URL}/images/logo.png`],
   },
   icons: {
@@ -108,7 +108,7 @@ export default function RootLayout({
                 '@context': 'https://schema.org',
                 '@type': 'Organization',
                 '@id': `${SITE_URL}/#organization`,
-                name: 'VEST Innovation',
+                name: 'VEST Innovations',
                 legalName: 'VEST Innovations Private Limited',
                 url: SITE_URL,
                 logo: `${SITE_URL}/images/logo.png`,
@@ -136,7 +136,7 @@ export default function RootLayout({
               {
                 '@context': 'https://schema.org',
                 '@type': 'WebSite',
-                name: 'VEST Innovation',
+                name: 'VEST Innovations',
                 url: SITE_URL,
               },
             ]}

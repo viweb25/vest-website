@@ -212,7 +212,7 @@ export default function CoreCapabilitiesCards() {
                 {/* 1. Full Bleed High-Resolution Photograph */}
                 <Image
                   src={cap.image}
-                  alt={`${cap.title} - VEST Innovation`}
+                  alt={`${cap.title} - VEST Innovations`}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"

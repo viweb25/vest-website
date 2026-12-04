@@ -8,7 +8,7 @@ export const metadata: Metadata = createPageMetadata({
   description:
     'Schedule a 1-on-1 engineering scoping call for LabVIEW, CompactDAQ, CompactRIO, PXI, PLC automation, AI vision, or software projects.',
   path: '/book',
-  keywords: ['LabVIEW consulting services', 'VEST Innovation', 'PLC programming services Chennai'],
+  keywords: ['LabVIEW consulting services', 'VEST Innovations', 'PLC programming services Chennai'],
 });
 
 export default function BookLayout({ children }: { children: React.ReactNode }) {

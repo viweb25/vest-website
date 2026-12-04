@@ -335,7 +335,7 @@ function Integration() {
       <div className="absolute top-1/2 left-1/2 z-20 flex h-12 w-12 sm:h-16 sm:w-16 lg:h-20 lg:w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl border border-white bg-white shadow-2xl shadow-black/20 ring-1 ring-black/5 sm:rounded-2xl">
         <img
           src="/images/logo.png"
-          alt="VEST Innovation"
+          alt="VEST Innovations"
           className="w-3/4 h-auto object-contain"
         />
         <motion.div
@@ -428,7 +428,7 @@ export default function AiAutomation() {
             title={
               <>Intelligent<br />automation with<br />LabVIEW + AI</>
             }
-            description="VEST Innovation combines industrial test systems with artificial intelligence to transform machine and production data into actionable insights."
+            description="VEST Innovations combines industrial test systems with artificial intelligence to transform machine and production data into actionable insights."
           />
 
           <div className="flex flex-wrap items-center gap-4">

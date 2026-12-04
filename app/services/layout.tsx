@@ -6,9 +6,9 @@ import { JsonLd, buildBreadcrumbSchema } from '@/components/seo/JsonLd';
 export const metadata: Metadata = createPageMetadata({
   title: 'LabVIEW, PLC, AI & Software Services',
   description:
-    'Full engineering and technology services by VEST Innovation: LabVIEW, PLC/SCADA, AI vision, software, web, mobile, and steel CAD.',
+    'Full engineering and technology services by VEST Innovations: LabVIEW, PLC/SCADA, AI vision, software, web, mobile, and steel CAD.',
   path: '/services',
-  keywords: ['VEST Innovation services', 'LabVIEW development India', 'industrial automation Chennai'],
+  keywords: ['VEST Innovations services', 'LabVIEW development India', 'industrial automation Chennai'],
 });
 
 export default function ServicesLayout({ children }: { children: React.ReactNode }) {

@@ -6,9 +6,9 @@ import { JsonLd, buildBreadcrumbSchema } from '@/components/seo/JsonLd';
 export const metadata: Metadata = createPageMetadata({
   title: 'LabVIEW & Automation Careers Chennai',
   description:
-    'Join VEST Innovation in Chennai. Open roles for LabVIEW developers, PLC programmers, AI engineers, full-stack developers, and detailers.',
+    'Join VEST Innovations in Chennai. Open roles for LabVIEW developers, PLC programmers, AI engineers, full-stack developers, and detailers.',
   path: '/careers',
-  keywords: ['LabVIEW programmer Chennai', 'PLC programmer Chennai', 'VEST Innovation careers'],
+  keywords: ['LabVIEW programmer Chennai', 'PLC programmer Chennai', 'VEST Innovations careers'],
 });
 
 export default function CareersLayout({ children }: { children: React.ReactNode }) {

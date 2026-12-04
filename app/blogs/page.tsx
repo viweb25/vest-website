@@ -8,7 +8,7 @@ import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
 
 export const metadata: Metadata = {
-  title: "Engineering Insights | LabVIEW & AI Automation | VEST Innovation",
+  title: "Engineering Insights | LabVIEW & AI Automation | VEST Innovations",
   description: "Full engineering case studies and insights on LabVIEW, AI automation, and Industrial IoT.",
   alternates: { canonical: "/blogs" },
 };
@@ -34,7 +34,7 @@ export default function BlogListingPage() {
               <span className="text-[#0B2340]">Blog</span>
             </nav>
             <span className="text-gray-600 font-black text-[10px] uppercase tracking-[0.3em] block mb-2">
-              VEST Innovation Journal · Engineering Intelligence
+              VEST Innovations Journal · Engineering Intelligence
             </span>
             <h1 className="text-5xl sm:text-6xl md:text-[5.5rem] font-black text-black tracking-tight leading-[1.05]">
               Insights &amp; Innovation

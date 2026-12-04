@@ -91,7 +91,7 @@ export default function CareersPage() {
             title={
               <>
                 Build the Future with <br className="hidden md:block" />
-                VEST Innovation
+                VEST Innovations
               </>
             }
             description="Work on engineering, automation and technology projects that solve real-world problems."

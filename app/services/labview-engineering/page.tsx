@@ -1002,7 +1002,7 @@ export default function LabVIEWEngineeringPage() {
           <div className="space-y-4">
             {[
               {
-                q: 'Why hire VEST Innovation for LabVIEW development in India?',
+                q: 'Why hire VEST Innovations for LabVIEW development in India?',
                 a: 'Our Chennai engineering team architects clean DQMH, Actor Framework, and HAL/MAL LabVIEW applications across NI CompactDAQ, CompactRIO, PXI, and bench instruments.',
               },
               {

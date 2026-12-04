@@ -130,7 +130,7 @@ const getProjectData = (id: string) => {
       challenge:
         "Equipment inspection logs, calibration histories, and field job records are spread across paper and disconnected messages.",
       solution:
-        "A cross-platform mobile and cloud application by VEST Innovation with equipment tracking, inspection records, and live operational dashboards.",
+        "A cross-platform mobile and cloud application by VEST Innovations with equipment tracking, inspection records, and live operational dashboards.",
       technology: ["Mobile", "Cloud", "APIs", "PostgreSQL"],
       outcome: "One searchable digital record for every field inspection and service task.",
     },

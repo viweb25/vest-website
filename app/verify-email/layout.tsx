@@ -5,7 +5,7 @@ import { createPageMetadata } from '@/lib/seo';
 export const metadata: Metadata = createPageMetadata({
   title: 'Email Verification',
   description:
-    'Account email verification for VEST Innovation.',
+    'Account email verification for VEST Innovations.',
   path: '/verify-email',
   noIndex: true,
 });

@@ -230,7 +230,7 @@ export default function Navbar() {
           >
             <Image
               src="/images/logo.png"
-              alt="VEST Innovation Logo"
+              alt="VEST Innovations Logo"
               width={44}
               height={44}
               className="h-[34px] w-[34px] sm:h-9 sm:w-9 lg:h-10 lg:w-10 object-contain rounded-lg shadow-sm"
@@ -406,7 +406,7 @@ export default function Navbar() {
                     >
                       <Image
                         src="/images/logo.png"
-                        alt="VEST Innovation Logo"
+                        alt="VEST Innovations Logo"
                         width={32}
                         height={32}
                         className="h-8 w-8 object-contain rounded-lg"

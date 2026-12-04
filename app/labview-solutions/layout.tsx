@@ -5,7 +5,7 @@ import { createPageMetadata } from '@/lib/seo';
 export const metadata: Metadata = createPageMetadata({
   title: 'LabVIEW Test Automation & Consulting',
   description:
-    'Enterprise LabVIEW test automation, DAQ system integration, and NI PXI/CompactRIO consulting by VEST Innovation.',
+    'Enterprise LabVIEW test automation, DAQ system integration, and NI PXI/CompactRIO consulting by VEST Innovations.',
   path: '/services/labview-engineering',
 });
 

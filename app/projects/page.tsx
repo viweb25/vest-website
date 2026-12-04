@@ -41,7 +41,7 @@ export default function ProjectsPage() {
         {/* Center / Left Typography */}
         <div className="absolute top-[28%] left-[10vw]">
           <h1 className="text-[8vw] md:text-[80px] font-medium leading-[0.85] tracking-tighter">
-            VEST Innovation
+            VEST Innovations
           </h1>
           <p className="mt-6 text-[11px] font-bold tracking-widest uppercase ml-1">
             Engineering · Automation · Software
@@ -74,7 +74,7 @@ export default function ProjectsPage() {
         {/* Bottom Right Text block */}
         <div className="absolute bottom-6 sm:bottom-8 md:bottom-[10%] lg:bottom-[14%] right-[5vw] max-w-[210px] md:max-w-[240px] pointer-events-auto">
           <p className="text-[10px] font-semibold leading-[1.6] tracking-wider uppercase mb-4 sm:mb-6">
-            VEST Innovation is your trusted engineering partner for LabVIEW test systems, PLC automation, AI machine vision, and enterprise software.
+            VEST Innovations is your trusted engineering partner for LabVIEW test systems, PLC automation, AI machine vision, and enterprise software.
           </p>
           <p className="text-[10px] font-semibold leading-[1.6] tracking-wider uppercase">
             Based locally<br />

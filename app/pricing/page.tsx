@@ -131,7 +131,7 @@ const PLANS = [
 
 const FAQ = [
   {
-    q: 'How does VEST Innovation scope engineering and software projects?',
+    q: 'How does VEST Innovations scope engineering and software projects?',
     a: 'Every engagement begins with a technical scoping call to review your LabVIEW, CompactDAQ/CompactRIO/PXI, PLC, AI vision, or custom software requirements before locking milestones.',
   },
   {
@@ -144,7 +144,7 @@ const FAQ = [
   },
   {
     q: 'Do you support deployments across India and Mexico plants?',
-    a: 'Yes. With engineering teams in Tambaram, Chennai (India) and Ciudad Juárez (Mexico), VEST Innovation supports multi-site manufacturing deployments and remote support.',
+    a: 'Yes. With engineering teams in Tambaram, Chennai (India) and Ciudad Juárez (Mexico), VEST Innovations supports multi-site manufacturing deployments and remote support.',
   },
   {
     q: 'Who retains ownership of custom code and test sequences?',

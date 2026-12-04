@@ -170,7 +170,7 @@ export default function Hero() {
               <div className="relative w-full max-w-[440px] sm:max-w-none flex items-center justify-center lg:justify-end -translate-x-[2px]">
                 <Image
                   src="/Industrial Technology Automation Ecosystem.png"
-                  alt="Isometric IIoT Factory Ecosystem - VEST Innovation"
+                  alt="Isometric IIoT Factory Ecosystem - VEST Innovations"
                   width={1536}
                   height={1024}
                   priority

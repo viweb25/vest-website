@@ -11,7 +11,7 @@ interface PageSeoOptions {
   image?: string;
 }
 
-export const BRAND_NAME = 'VEST Innovation';
+export const BRAND_NAME = 'VEST Innovations';
 export const LEGAL_ENTITY_NAME = 'VEST Innovations Private Limited';
 export const CONFIRMED_CONTACT_EMAIL = 'info@vestinnovations.com';
 export const DEFAULT_OG_IMAGE = '/images/logo.png';

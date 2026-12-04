@@ -25,7 +25,7 @@ const PRODUCT_META: Record<string, ProductSeoEntry> = {
     image: "/CompactDAQ and LabVIEW Monitoring Setup.png",
     category: "Modular Data Acquisition Hardware",
     description:
-      "CompactDAQ USB and Ethernet data acquisition systems integrated by VEST Innovation with C-Series I/O modules for sensor and electrical validation.",
+      "CompactDAQ USB and Ethernet data acquisition systems integrated by VEST Innovations with C-Series I/O modules for sensor and electrical validation.",
     faqs: [
       {
         question: "What measurements does NI CompactDAQ support?",
@@ -33,7 +33,7 @@ const PRODUCT_META: Record<string, ProductSeoEntry> = {
           "CompactDAQ supports voltage, current, thermocouple, RTD, strain gauge, accelerometer (IEPE), and digital I/O via hot-swappable C-Series modules.",
       },
       {
-        question: "Does VEST Innovation integrate CompactDAQ with LabVIEW and Python?",
+        question: "Does VEST Innovations integrate CompactDAQ with LabVIEW and Python?",
         answer:
           "Yes, we engineer custom LabVIEW, FlexLogger, Python, and .NET acquisition pipelines synchronized across USB, Ethernet, and TSN CompactDAQ chassis.",
       },
@@ -45,7 +45,7 @@ const PRODUCT_META: Record<string, ProductSeoEntry> = {
     image: "/CompactRIO with LabVIEW Real-Time Control.png",
     category: "Embedded Real-Time Control",
     description:
-      "NI CompactRIO Linux Real-Time and FPGA embedded control systems engineered by VEST Innovation for industrial IoT, monitoring, and closed-loop control.",
+      "NI CompactRIO Linux Real-Time and FPGA embedded control systems engineered by VEST Innovations for industrial IoT, monitoring, and closed-loop control.",
     faqs: [
       {
         question: "When should I choose CompactRIO over CompactDAQ?",
@@ -53,7 +53,7 @@ const PRODUCT_META: Record<string, ProductSeoEntry> = {
           "Choose CompactRIO when you require standalone embedded execution on NI Linux Real-Time, hardware-timed FPGA logic, or deterministic closed-loop control without a host PC.",
       },
       {
-        question: "Does VEST Innovation program both LabVIEW Real-Time and FPGA targets?",
+        question: "Does VEST Innovations program both LabVIEW Real-Time and FPGA targets?",
         answer:
           "Yes, our engineers build full LabVIEW Real-Time and Xilinx FPGA bitfiles, deterministic PID loops, and industrial protocol interfaces on CompactRIO.",
       },
@@ -65,7 +65,7 @@ const PRODUCT_META: Record<string, ProductSeoEntry> = {
     image: "/PXI Test System LabVIEW Dashboard.png",
     category: "Automated Test & Validation Chassis",
     description:
-      "PXI automated test systems designed by VEST Innovation with sub-nanosecond synchronization, modular instruments, and LabVIEW/TestStand sequencing.",
+      "PXI automated test systems designed by VEST Innovations with sub-nanosecond synchronization, modular instruments, and LabVIEW/TestStand sequencing.",
     faqs: [
       {
         question: "What applications are best suited for PXI test systems?",
@@ -73,7 +73,7 @@ const PRODUCT_META: Record<string, ProductSeoEntry> = {
           "PXI excels at high-channel, high-speed production ATE, Hardware-in-the-Loop (HIL) simulation, RF characterization, and mixed-signal electronics validation.",
       },
       {
-        question: "Can VEST Innovation combine NI PXI cards with third-party instruments?",
+        question: "Can VEST Innovations combine NI PXI cards with third-party instruments?",
         answer:
           "Yes, we unify PXIe modules with Keysight, Tektronix, Chroma, and Rohde & Schwarz instruments under modular LabVIEW and NI TestStand frameworks.",
       },
@@ -85,7 +85,7 @@ const PRODUCT_META: Record<string, ProductSeoEntry> = {
     image: "/Lab Monitor_ Reflective Lab Workspace.png",
     category: "Test & Measurement Software",
     description:
-      "Unified LabVIEW, TestStand, and DIAdem workflows engineered by VEST Innovation for automated sequencing, driver abstraction, and TDMS analytics.",
+      "Unified LabVIEW, TestStand, and DIAdem workflows engineered by VEST Innovations for automated sequencing, driver abstraction, and TDMS analytics.",
   },
   teststand: {
     title: "NI TestStand Automated Test Platform",
@@ -93,14 +93,14 @@ const PRODUCT_META: Record<string, ProductSeoEntry> = {
     image: "/NI TestStand Laptop Workstation.png",
     category: "Automated Test Management Software",
     description:
-      "NI TestStand automated test management and execution platform by VEST Innovation for structured sequences, limit checks, LVC/panel tests, and reporting.",
+      "NI TestStand automated test management and execution platform by VEST Innovations for structured sequences, limit checks, LVC/panel tests, and reporting.",
     keywords: [
       "NI TestStand",
       "TestStand automated test management",
       "TestStand sequence development",
       "LabVIEW TestStand integration",
       "LVC and electrical panel testing",
-      "VEST Innovation TestStand",
+      "VEST Innovations TestStand",
     ],
   },
   repairsync: {
@@ -109,14 +109,14 @@ const PRODUCT_META: Record<string, ProductSeoEntry> = {
     image: "/repair.png",
     category: "Repair Shop Management SaaS",
     description:
-      "All-in-one phone repair shop software by VEST Innovation: ticket pipeline tracking, WhatsApp status alerts, itemized billing, payroll & spare-parts stock.",
+      "All-in-one phone repair shop software by VEST Innovations: ticket pipeline tracking, WhatsApp status alerts, itemized billing, payroll & spare-parts stock.",
     keywords: [
       "RepairSync",
       "phone repair shop software",
       "repair ticket tracking",
       "mobile repair billing software",
       "WhatsApp repair status updates",
-      "VEST Innovation RepairSync",
+      "VEST Innovations RepairSync",
     ],
   },
   lpgconnect: {
@@ -133,7 +133,7 @@ const PRODUCT_META: Record<string, ProductSeoEntry> = {
       "LPG billing app Android Windows",
       "empty cylinder tracking software",
       "WhatsApp LPG invoice billing",
-      "VEST Innovation LPGConnect",
+      "VEST Innovations LPGConnect",
     ],
   },
   erp: {
@@ -142,14 +142,14 @@ const PRODUCT_META: Record<string, ProductSeoEntry> = {
     image: "/erp.png",
     category: "Enterprise Business Software",
     description:
-      "Modular ERP software by VEST Innovation uniting CRM, sales, procurement, inventory, GST finance, HR, payroll, projects, and live dashboards.",
+      "Modular ERP software by VEST Innovations uniting CRM, sales, procurement, inventory, GST finance, HR, payroll, projects, and live dashboards.",
     keywords: [
       "VEST ERP",
       "ERP software Chennai India",
       "modular enterprise resource planning",
       "CRM inventory finance payroll software",
       "custom manufacturing ERP India",
-      "VEST Innovation ERP",
+      "VEST Innovations ERP",
     ],
   },
   "auto-posting": {
@@ -158,7 +158,7 @@ const PRODUCT_META: Record<string, ProductSeoEntry> = {
     image: "/n8n.png",
     category: "Workflow Automation Software",
     description:
-      "Automated multi-channel publishing and campaign workflow platform engineered by VEST Innovation.",
+      "Automated multi-channel publishing and campaign workflow platform engineered by VEST Innovations.",
   },
   puro: {
     title: "Puro Firing Box Industrial Control",
@@ -166,7 +166,7 @@ const PRODUCT_META: Record<string, ProductSeoEntry> = {
     image: "/Firing Box Installation.png",
     category: "Industrial Control Hardware",
     description:
-      "Precision industrial firing control hardware engineered by VEST Innovation for repeatable automated test sequences.",
+      "Precision industrial firing control hardware engineered by VEST Innovations for repeatable automated test sequences.",
   },
 };
 
@@ -178,7 +178,7 @@ export function generateMetadata({ params }: { params: { id: string } }): Metada
   const item = PRODUCT_META[params.id] ?? {
     title: "Product Specifications",
     description:
-      "Explore industrial hardware, LabVIEW systems, and software products engineered by VEST Innovation.",
+      "Explore industrial hardware, LabVIEW systems, and software products engineered by VEST Innovations.",
   };
 
   return createPageMetadata({

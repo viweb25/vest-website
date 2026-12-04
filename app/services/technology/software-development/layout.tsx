@@ -6,7 +6,7 @@ import { JsonLd, buildBreadcrumbSchema, buildServiceSchema } from '@/components/
 export const metadata: Metadata = createPageMetadata({
   title: 'Software Development Company Chennai',
   description:
-    'Custom software development in Chennai covering ERP platforms, REST APIs, telemetry portals, and QA reporting by VEST Innovation.',
+    'Custom software development in Chennai covering ERP platforms, REST APIs, telemetry portals, and QA reporting by VEST Innovations.',
   path: '/services/technology/software-development',
   keywords: ['software development company Chennai', 'custom ERP software Tamil Nadu', 'VEST ERP'],
 });
@@ -14,7 +14,7 @@ export const metadata: Metadata = createPageMetadata({
 export default function SoftwareDevLayout({ children }: { children: React.ReactNode }) {
   const schemas: Array<Record<string, unknown>> = [];
   schemas.push(buildBreadcrumbSchema([{'name': 'Home', 'path': '/'}, {'name': 'Services', 'path': '/services'}, {'name': 'Software Development', 'path': '/services/technology/software-development'}]));
-  schemas.push(buildServiceSchema({ name: 'Custom Enterprise Software Development', description: 'Custom software development in Chennai covering ERP platforms, REST APIs, telemetry portals, and QA reporting by VEST Innovation.', path: '/services/technology/software-development', serviceType: 'Full-Stack Web & Industrial Software' }));
+  schemas.push(buildServiceSchema({ name: 'Custom Enterprise Software Development', description: 'Custom software development in Chennai covering ERP platforms, REST APIs, telemetry portals, and QA reporting by VEST Innovations.', path: '/services/technology/software-development', serviceType: 'Full-Stack Web & Industrial Software' }));
   return (
     <>
       <JsonLd data={schemas} />

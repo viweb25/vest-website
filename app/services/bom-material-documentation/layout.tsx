@@ -6,7 +6,7 @@ import { JsonLd, buildBreadcrumbSchema, buildServiceSchema } from '@/components/
 export const metadata: Metadata = createPageMetadata({
   title: 'BOM & Material Take-Off Services',
   description:
-    'Procurement-ready bills of materials, quantity take-offs, and structural cut lists engineered by VEST Innovation.',
+    'Procurement-ready bills of materials, quantity take-offs, and structural cut lists engineered by VEST Innovations.',
   path: '/services/bom-material-documentation',
   keywords: ['BOM material take-off services', 'steel fabrication bill of materials'],
 });
@@ -14,7 +14,7 @@ export const metadata: Metadata = createPageMetadata({
 export default function BomDocumentationLayout({ children }: { children: React.ReactNode }) {
   const schemas: Array<Record<string, unknown>> = [];
   schemas.push(buildBreadcrumbSchema([{'name': 'Home', 'path': '/'}, {'name': 'Services', 'path': '/services'}, {'name': 'BOM Documentation', 'path': '/services/bom-material-documentation'}]));
-  schemas.push(buildServiceSchema({ name: 'Bills of Materials & Take-Off Documentation', description: 'Procurement-ready bills of materials, quantity take-offs, and structural cut lists engineered by VEST Innovation.', path: '/services/bom-material-documentation', serviceType: 'Material Documentation' }));
+  schemas.push(buildServiceSchema({ name: 'Bills of Materials & Take-Off Documentation', description: 'Procurement-ready bills of materials, quantity take-offs, and structural cut lists engineered by VEST Innovations.', path: '/services/bom-material-documentation', serviceType: 'Material Documentation' }));
   return (
     <>
       <JsonLd data={schemas} />

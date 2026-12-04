@@ -6,7 +6,7 @@ import { JsonLd, buildBreadcrumbSchema, buildServiceSchema } from '@/components/
 export const metadata: Metadata = createPageMetadata({
   title: 'Structural Steel Detailing India',
   description:
-    '3D structural steel modeling, connection engineering, and fabrication shop drawings delivered by VEST Innovation.',
+    '3D structural steel modeling, connection engineering, and fabrication shop drawings delivered by VEST Innovations.',
   path: '/services/structural-engineering',
   keywords: ['structural steel detailing India', 'steel shop drawings Chennai'],
 });
@@ -14,7 +14,7 @@ export const metadata: Metadata = createPageMetadata({
 export default function StructuralLayout({ children }: { children: React.ReactNode }) {
   const schemas: Array<Record<string, unknown>> = [];
   schemas.push(buildBreadcrumbSchema([{'name': 'Home', 'path': '/'}, {'name': 'Services', 'path': '/services'}, {'name': 'Structural Engineering', 'path': '/services/structural-engineering'}]));
-  schemas.push(buildServiceSchema({ name: 'Structural Engineering & Steel Detailing', description: '3D structural steel modeling, connection engineering, and fabrication shop drawings delivered by VEST Innovation.', path: '/services/structural-engineering', serviceType: 'Structural Engineering' }));
+  schemas.push(buildServiceSchema({ name: 'Structural Engineering & Steel Detailing', description: '3D structural steel modeling, connection engineering, and fabrication shop drawings delivered by VEST Innovations.', path: '/services/structural-engineering', serviceType: 'Structural Engineering' }));
   return (
     <>
       <JsonLd data={schemas} />

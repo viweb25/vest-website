@@ -10,7 +10,7 @@ import { ArrowUpRight } from 'lucide-react';
 export const metadata: Metadata = createPageMetadata({
   title: 'HTML Sitemap & Directory',
   description:
-    'Complete directory of VEST Innovation LabVIEW engineering, PLC automation, AI vision, software services, and hardware platforms.',
+    'Complete directory of VEST Innovations LabVIEW engineering, PLC automation, AI vision, software services, and hardware platforms.',
   path: '/sitemap',
 });
 
@@ -30,10 +30,10 @@ export default function SitemapPage() {
             SITE DIRECTORY
           </p>
           <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-[#0B2340] mb-4">
-            VEST Innovation Sitemap
+            VEST Innovations Sitemap
           </h1>
           <p className="text-base text-slate-600 max-w-2xl">
-            Browse every engineering service, hardware platform, product page, case study, and resource published by VEST Innovation.
+            Browse every engineering service, hardware platform, product page, case study, and resource published by VEST Innovations.
           </p>
         </div>
 

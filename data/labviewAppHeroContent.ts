@@ -193,7 +193,7 @@ export const LABVIEW_APP_DEV_HERO_CONTENT: ScrollExperienceContent = {
       color: '#059669',
       status: '100% Source IP',
       panelLabel: 'FAT -> SAT Ready',
-      footer: 'VEST INNOVATION · LABVIEW ENGINEERING & SOURCE OWNERSHIP',
+      footer: 'VEST INNOVATIONS · LABVIEW ENGINEERING & SOURCE OWNERSHIP',
       steps: [
         {
           title: 'Main_Operator_UI.vi',
@@ -218,7 +218,7 @@ export const LABVIEW_APP_DEV_HERO_CONTENT: ScrollExperienceContent = {
     },
   ],
   finale: {
-    eyebrow: 'VEST INNOVATION · CHENNAI & MEXICO',
+    eyebrow: 'VEST INNOVATIONS · CHENNAI & MEXICO',
     title: {
       lines: ['Ready for Deterministic', 'LabVIEW Architecture?'],
       emphasis: 'LabVIEW Architecture?',
@@ -230,7 +230,7 @@ export const LABVIEW_APP_DEV_HERO_CONTENT: ScrollExperienceContent = {
   },
   navLabel: 'LabVIEW architecture walkthrough chapters',
   footer: {
-    disclaimer: 'INTERACTIVE LABVIEW ARCHITECTURE WALKTHROUGH · VEST INNOVATION',
+    disclaimer: 'INTERACTIVE LABVIEW ARCHITECTURE WALKTHROUGH · VEST INNOVATIONS',
     scrollHint: 'SCROLL TO EXPLORE',
   },
 };

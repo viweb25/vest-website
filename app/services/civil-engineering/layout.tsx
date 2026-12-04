@@ -6,7 +6,7 @@ import { JsonLd, buildBreadcrumbSchema, buildServiceSchema } from '@/components/
 export const metadata: Metadata = createPageMetadata({
   title: 'Civil Engineering & CAD Drafting',
   description:
-    'Civil infrastructure CAD drafting, grading layouts, drainage plans, and coordination deliverables by VEST Innovation.',
+    'Civil infrastructure CAD drafting, grading layouts, drainage plans, and coordination deliverables by VEST Innovations.',
   path: '/services/civil-engineering',
   keywords: ['civil CAD drafting Chennai', 'civil infrastructure drawings India'],
 });
@@ -14,7 +14,7 @@ export const metadata: Metadata = createPageMetadata({
 export default function CivilLayout({ children }: { children: React.ReactNode }) {
   const schemas: Array<Record<string, unknown>> = [];
   schemas.push(buildBreadcrumbSchema([{'name': 'Home', 'path': '/'}, {'name': 'Services', 'path': '/services'}, {'name': 'Civil Engineering', 'path': '/services/civil-engineering'}]));
-  schemas.push(buildServiceSchema({ name: 'Civil Engineering & CAD Documentation', description: 'Civil infrastructure CAD drafting, grading layouts, drainage plans, and coordination deliverables by VEST Innovation.', path: '/services/civil-engineering', serviceType: 'Civil Engineering' }));
+  schemas.push(buildServiceSchema({ name: 'Civil Engineering & CAD Documentation', description: 'Civil infrastructure CAD drafting, grading layouts, drainage plans, and coordination deliverables by VEST Innovations.', path: '/services/civil-engineering', serviceType: 'Civil Engineering' }));
   return (
     <>
       <JsonLd data={schemas} />

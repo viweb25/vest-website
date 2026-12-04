@@ -7,7 +7,7 @@ import { JsonLd, buildBreadcrumbSchema } from '@/components/seo/JsonLd';
 export const metadata: Metadata = createPageMetadata({
   title: 'Cookie Policy',
   description:
-    'Cookie usage policy for VEST Innovation covering session authentication cookies and essential website preferences.',
+    'Cookie usage policy for VEST Innovations covering session authentication cookies and essential website preferences.',
   path: '/cookies',
 });
 
@@ -30,7 +30,7 @@ export default function CookiesPolicyPage() {
         </h1>
         <div className="space-y-6 text-sm sm:text-base text-slate-600 leading-relaxed">
           <p>
-            VEST Innovation uses essential cookies to support secure account sign-in sessions, UI preferences, and form state persistence on vestinnovations.com.
+            VEST Innovations uses essential cookies to support secure account sign-in sessions, UI preferences, and form state persistence on vestinnovations.com.
           </p>
           <section>
             <h2 className="text-xl font-bold text-[#0B2340] mb-2">1. Essential &amp; Authentication Cookies</h2>

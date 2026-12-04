@@ -4,11 +4,11 @@ import { createPageMetadata } from '@/lib/seo';
 import { JsonLd, buildBreadcrumbSchema } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Contact VEST Innovation Chennai & Mexico',
+  title: 'Contact VEST Innovations Chennai & Mexico',
   description:
-    'Reach VEST Innovation HQ near Tambaram, Chennai or our Ciudad Juárez, Mexico engineering office for LabVIEW, PLC, AI, and software quotes.',
+    'Reach VEST Innovations HQ near Tambaram, Chennai or our Ciudad Juárez, Mexico engineering office for LabVIEW, PLC, AI, and software quotes.',
   path: '/contact',
-  keywords: ['VEST Innovation Chennai', 'automation company near Tambaram', 'contact VEST Innovation'],
+  keywords: ['VEST Innovations Chennai', 'automation company near Tambaram', 'contact VEST Innovations'],
 });
 
 export default function ContactLayout({ children }: { children: React.ReactNode }) {

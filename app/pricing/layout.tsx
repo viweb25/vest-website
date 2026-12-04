@@ -8,7 +8,7 @@ export const metadata: Metadata = createPageMetadata({
   description:
     'Flexible LabVIEW engineering, industrial automation, and VEST ERP software engagement tiers plus live technical consultations.',
   path: '/pricing',
-  keywords: ['LabVIEW consulting pricing India', 'automation demo VEST Innovation'],
+  keywords: ['LabVIEW consulting pricing India', 'automation demo VEST Innovations'],
 });
 
 export default function PricingLayout({ children }: { children: React.ReactNode }) {

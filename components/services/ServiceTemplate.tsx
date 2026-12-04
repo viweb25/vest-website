@@ -502,7 +502,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
               >
                 <Image
                   src="/LabVIEW Hardware Integration Showcase.png"
-                  alt={`${intro.heading} - VEST Innovation`}
+                  alt={`${intro.heading} - VEST Innovations`}
                   fill
                   className="object-contain object-center"
                 />
@@ -1449,7 +1449,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                   })}
                 </div>
 
-                {/* Center Column: Big VEST Innovation Logo Emblem (Drops down from the TOP) */}
+                {/* Center Column: Big VEST Innovations Logo Emblem (Drops down from the TOP) */}
                 <motion.div
                   initial={{ opacity: 0, y: -70, scale: 0.92 }}
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -1468,7 +1468,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
 
                     <Image
                       src="/images/logo.png"
-                      alt="VEST Innovation"
+                      alt="VEST Innovations"
                       width={200}
                       height={200}
                       className="w-36 h-36 sm:w-44 sm:h-44 lg:w-48 lg:h-48 object-contain rounded-3xl drop-shadow-sm select-none transition-transform duration-300 hover:scale-105"
@@ -1803,7 +1803,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                 <div className="flex items-center gap-2.5">
                   <span className="w-2 h-2 rounded-full bg-[#E7651A]" />
                   <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-white">
-                    VEST Innovation — Test &amp; Automation Showcase
+                    VEST Innovations — Test &amp; Automation Showcase
                   </span>
                 </div>
                 <button

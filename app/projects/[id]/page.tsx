@@ -47,7 +47,7 @@ const PROJECT_META: Record<string, { title: string; description: string }> = {
   "9": {
     title: "Industrial Field Telemetry App",
     description:
-      "Connected digital asset service tracking, equipment records, and mobile dashboards built by VEST Innovation.",
+      "Connected digital asset service tracking, equipment records, and mobile dashboards built by VEST Innovations.",
   },
   "10": {
     title: "Modular ERP Platform",
@@ -64,7 +64,7 @@ export function generateMetadata({ params }: { params: { id: string } }): Metada
   const proj = PROJECT_META[params.id] ?? {
     title: `Engineering Project ${params.id}`,
     description:
-      "Detailed engineering and industrial automation project case study by VEST Innovation.",
+      "Detailed engineering and industrial automation project case study by VEST Innovations.",
   };
 
   return createPageMetadata({

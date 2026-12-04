@@ -52,7 +52,7 @@ export default function Expertise() {
             Engineering Depth <span className="text-[#FF4D15]">Without Silos.</span>
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-            Most companies coordinate separate contractors for automated test benches, factory PLCs, and internal business software. VEST Innovation unifies all three under one engineering roof.
+            Most companies coordinate separate contractors for automated test benches, factory PLCs, and internal business software. VEST Innovations unifies all three under one engineering roof.
           </p>
         </motion.div>
 
@@ -112,7 +112,7 @@ export default function Expertise() {
             <div className="overflow-hidden rounded-2xl">
               <img
                 src="/Futuristic AI Robotics Industrial Collage.png"
-                alt="VEST Innovation AI robotics, industrial automation, and test systems showcase"
+                alt="VEST Innovations AI robotics, industrial automation, and test systems showcase"
                 loading="lazy"
                 className="w-full h-auto block"
               />

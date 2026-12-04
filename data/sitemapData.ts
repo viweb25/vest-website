@@ -27,7 +27,7 @@ export const SITE_URL = (
 
 const HOME_PAGES: SitemapRouteItem[] = [
   {
-    title: 'Home — VEST Innovation',
+    title: 'Home — VEST Innovations',
     href: '/',
     description:
       'Precision engineering, LabVIEW automated test systems, industrial automation, and digital platforms.',
@@ -337,7 +337,7 @@ const PROJECTS_PAGES: SitemapRouteItem[] = [
     title: 'Industrial Field Telemetry App',
     href: '/projects/9',
     description:
-      'Digital asset tracking, inspection records, and mobile dashboards powered by VEST Innovation.',
+      'Digital asset tracking, inspection records, and mobile dashboards powered by VEST Innovations.',
     priority: 0.7,
     changeFrequency: 'monthly',
   },
@@ -356,7 +356,7 @@ const ABOUT_VEST_PAGES: SitemapRouteItem[] = [
     title: 'About Us',
     href: '/about',
     description:
-      'VEST Innovation mission, leadership, global offices, and engineering philosophy.',
+      'VEST Innovations mission, leadership, global offices, and engineering philosophy.',
     priority: 0.85,
     changeFrequency: 'monthly',
   },
@@ -380,7 +380,7 @@ const ABOUT_VEST_PAGES: SitemapRouteItem[] = [
     title: 'Privacy Policy',
     href: '/privacy-policy',
     description:
-      'How VEST Innovation collects, processes, and safeguards technical inquiry and business contact data.',
+      'How VEST Innovations collects, processes, and safeguards technical inquiry and business contact data.',
     priority: 0.4,
     changeFrequency: 'yearly',
   },
@@ -433,7 +433,7 @@ const CONTACT_AND_SUPPORT_PAGES: SitemapRouteItem[] = [
     title: 'Contact Us',
     href: '/contact',
     description:
-      'Reach VEST Innovation engineering teams across India, USA, Canada, and Mexico.',
+      'Reach VEST Innovations engineering teams across India, USA, Canada, and Mexico.',
     priority: 0.85,
     changeFrequency: 'monthly',
   },

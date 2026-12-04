@@ -25,16 +25,16 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     keywords: post.tags,
     alternates: { canonical: `/blogs/${params.slug}` },
     openGraph: {
-      title: `${cleanTitle} | VEST Innovation`,
+      title: `${cleanTitle} | VEST Innovations`,
       description: post.metaDescription,
       url: `${SITE_URL}/blogs/${params.slug}`,
-      siteName: "VEST Innovation",
+      siteName: "VEST Innovations",
       type: "article",
       images: [{ url: post.coverImage, width: 1200, height: 630, alt: post.title }],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${cleanTitle} | VEST Innovation`,
+      title: `${cleanTitle} | VEST Innovations`,
       description: post.metaDescription,
       images: [post.coverImage],
     },
@@ -70,7 +70,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
     },
     publisher: {
       "@type": "Organization",
-      name: "VEST Innovation",
+      name: "VEST Innovations",
       url: SITE_URL,
     },
     mainEntityOfPage: `${SITE_URL}/blogs/${params.slug}`,

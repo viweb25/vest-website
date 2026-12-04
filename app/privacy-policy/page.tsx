@@ -8,7 +8,7 @@ import { JsonLd, buildBreadcrumbSchema } from '@/components/seo/JsonLd';
 export const metadata: Metadata = createPageMetadata({
   title: 'Privacy Policy',
   description:
-    'Comprehensive Privacy Policy for VEST Innovations Private Limited covering website enquiries, consultation bookings, SaaS platforms, and data protection rights.',
+    'Comprehensive Privacy Policy for VEST covering website enquiries, consultation bookings, SaaS platforms, and data protection rights.',
   path: '/privacy-policy',
 });
 
@@ -55,7 +55,7 @@ export default function PrivacyPolicyPage() {
                 Privacy Policy
               </h1>
               <p className="mt-4 text-sm font-medium text-zinc-500">
-                Effective Date: December 4, 2026 &bull; Entity: VEST Innovations Private Limited
+                Effective Date: December 4, 2026 &bull; Entity: VEST
               </p>
             </div>
           </div>
@@ -84,7 +84,7 @@ export default function PrivacyPolicyPage() {
               {/* Intro */}
               <div className="border-b border-zinc-100 pb-8 space-y-4 text-zinc-700 leading-relaxed text-base md:text-lg">
                 <p>
-                  <strong className="text-zinc-950 font-bold">VEST Innovations Private Limited</strong> (&quot;VEST Innovation&quot;, &quot;VEST&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) respects your privacy and is committed to protecting personal and business information entrusted to us through <strong className="text-zinc-950">vestinnovations.com</strong>, our consultation portals, and our enterprise software products.
+                  <strong className="text-zinc-950 font-bold">VEST</strong> (&quot;VEST Innovations&quot;, &quot;VEST&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) respects your privacy and is committed to protecting personal and business information entrusted to us through <strong className="text-zinc-950">vestinnovations.com</strong>, our consultation portals, and our enterprise software products.
                 </p>
                 <p className="text-sm text-zinc-600 bg-slate-50 border border-slate-200/80 rounded-xl p-4">
                   Please read this Privacy Policy alongside our{' '}
@@ -118,7 +118,7 @@ export default function PrivacyPolicyPage() {
               <section id="info-collected" className="scroll-mt-28 space-y-4">
                 <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">2. Information We Collect</h2>
                 <p className="text-zinc-700 leading-relaxed">
-                  Depending on how you interact with VEST Innovation, we may collect the following categories of information:
+                  Depending on how you interact with VEST Innovations, we may collect the following categories of information:
                 </p>
                 <ul className="space-y-2.5 text-zinc-600 text-sm md:text-base list-disc list-inside marker:text-[#E7651A]">
                   <li>
@@ -212,7 +212,7 @@ export default function PrivacyPolicyPage() {
                   <strong className="text-zinc-950">We never sell personal data.</strong> Limited information may be shared only with:
                 </p>
                 <ul className="space-y-2 text-zinc-600 text-sm md:text-base list-disc list-inside marker:text-[#E7651A]">
-                  <li>VEST Innovation engineering offices in India, Mexico, Canada, and the United States strictly to fulfill client projects or regional support.</li>
+                  <li>VEST Innovations engineering offices in India, Mexico, Canada, and the United States strictly to fulfill client projects or regional support.</li>
                   <li>Trusted infrastructure sub-processors (cloud hosting, email relay, database providers, and payment gateways) bound by confidentiality obligations.</li>
                   <li>Authorized regulatory or law enforcement bodies when compelled by valid legal process.</li>
                 </ul>
@@ -299,7 +299,7 @@ export default function PrivacyPolicyPage() {
 
                   <div className="mt-8 pt-6 border-t border-zinc-200/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-zinc-400 font-medium">
                     <span>Engineering precision. Industrial intelligence. Digital innovation.</span>
-                    <span>&copy; 2026 VEST Innovation. All Rights Reserved.</span>
+                    <span>&copy; 2026 VEST Innovations. All Rights Reserved.</span>
                   </div>
                 </div>
               </section>

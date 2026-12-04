@@ -1,9 +1,9 @@
-# VEST Innovation
+# VEST Innovations
 
 > Engineering, industrial automation, LabVIEW automated test systems, AI machine vision, custom software, cloud, and digital solutions provider headquartered in Tambaram, Chennai, India, with an office in Ciudad Juárez, Mexico.
 
 ## Company Overview
-- **Brand Name**: VEST Innovation
+- **Brand Name**: VEST Innovations
 - **Legal Entity**: VEST Innovations Private Limited
 - **Website**: https://vestinnovations.com/
 - **Headquarters**: Anthanathan Nagar, Mannivakkam (near Tambaram), Chennai, Tamil Nadu 600048, India
@@ -31,7 +31,7 @@
 - [Structural & Civil Engineering](https://vestinnovations.com/services/engineering): 3D steel detailing, miscellaneous steel, civil CAD layouts, and BOM documentation.
 
 ## Products & Hardware Platforms
-- [Products Catalog](https://vestinnovations.com/products): NI modular hardware platforms and VEST Innovation software products.
+- [Products Catalog](https://vestinnovations.com/products): NI modular hardware platforms and VEST Innovations software products.
 - [CompactDAQ](https://vestinnovations.com/products/compactdaq): Modular USB/Ethernet DAQ systems with C-Series sensor conditioning.
 - [CompactRIO](https://vestinnovations.com/products/compactrio): Embedded NI Linux Real-Time & FPGA control systems.
 - [PXI](https://vestinnovations.com/products/pxi): High-throughput automated PXI Express instrumentation chassis.

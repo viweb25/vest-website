@@ -131,7 +131,7 @@ export default function LogoSplash() {
         </div>
         <div className="logo-splash-brand">
           <div className="logo-splash-company">
-            <span>VEST INNOVATION</span>
+            <span>VEST INNOVATIONS</span>
           </div>
           <p className="logo-splash-tagline">
             <span className="logo-splash-pb">Precision Engineering &amp;</span>{' '}
@@ -139,7 +139,7 @@ export default function LogoSplash() {
           </p>
           <p className="logo-splash-powered">
             <span className="logo-splash-pb">Industrial Systems by</span>{' '}
-            <span className="logo-splash-vi">VEST Innovation</span>
+            <span className="logo-splash-vi">VEST Innovations</span>
           </p>
         </div>
       </div>

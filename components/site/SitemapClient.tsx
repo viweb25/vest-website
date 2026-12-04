@@ -81,7 +81,7 @@ export default function SitemapClient() {
                 Website <span className="text-black">Sitemap</span>
               </h1>
               <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
-                Navigate the complete VEST Innovation ecosystem across industrial systems, LabVIEW test engineering, technology platforms, NI modular hardware, delivered projects, and technical publications.
+                Navigate the complete VEST Innovations ecosystem across industrial systems, LabVIEW test engineering, technology platforms, NI modular hardware, delivered projects, and technical publications.
               </p>
             </div>
 

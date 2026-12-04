@@ -155,7 +155,7 @@ export default function EngineeringCTA() {
           className="mt-16 flex items-center gap-3 text-[11px] font-mono text-[#0B2340]/20 tracking-widest uppercase"
         >
           <div className="w-8 h-px bg-[#E7651A]/20" />
-          VEST Innovation — Engineering Division
+          VEST Innovations — Engineering Division
           <div className="w-8 h-px bg-[#E7651A]/20" />
         </motion.div>
       </div>
