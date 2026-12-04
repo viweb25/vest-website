@@ -316,7 +316,7 @@ export default function LabviewSection() {
           <div className="lg:max-w-[45%] xl:max-w-[50%]">
             <p className="text-[clamp(1rem,1.2vw,1.15rem)] leading-[1.8] tracking-[0.005em] font-medium text-slate-600">
               <ShimmerText duration={3}>
-                VEST Solutions develops LabVIEW applications for automated test systems, data acquisition and instrument control. Our engineers work with PXI, cDAQ and cRIO platforms, integrate hardware through industrial protocols such as Modbus, CAN, TCP/IP and serial communication, and connect results to databases, web services and REST APIs.
+                VEST Innovations develops LabVIEW applications for automated test systems, data acquisition and instrument control. Our engineers work with PXI, cDAQ and cRIO platforms, integrate hardware through industrial protocols such as Modbus, CAN, TCP/IP and serial communication, and connect results to databases, web services and REST APIs.
               </ShimmerText>
             </p>
           </div>

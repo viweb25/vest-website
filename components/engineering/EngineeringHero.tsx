@@ -2,9 +2,10 @@
 
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { UploadCloud, ArrowUpRight, ChevronDown, Sparkles } from 'lucide-react';
+import { UploadCloud, ArrowUpRight, ChevronDown } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import { useTranslation } from 'react-i18next';
 
 const StructureCanvas = dynamic(() => import('./StructureCanvas'), { ssr: false });
 
@@ -17,6 +18,7 @@ const TECH_LABELS = [
 ];
 
 export default function EngineeringHero() {
+  const { t } = useTranslation();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
 
@@ -66,19 +68,6 @@ export default function EngineeringHero() {
         {/* ── Text content ─────────────────────────────── */}
         <motion.div style={{ y: headingY, opacity: contentO }} className="flex flex-col items-start gap-8 max-w-[800px]">
 
-          {/* Eyebrow */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#E7651A]/25 bg-[#e6f4f5] w-fit"
-          >
-            <Sparkles size={14} className="text-[#E7651A]" />
-            <span className="text-[11px] font-bold tracking-[0.12em] uppercase text-[#0B2340]">
-              Engineering Solutions
-            </span>
-          </motion.div>
-
           {/* Heading */}
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
@@ -87,9 +76,9 @@ export default function EngineeringHero() {
             className="font-black text-black leading-tight tracking-tight"
             style={{ fontSize: 'clamp(2.4rem, 5.5vw, 5rem)' }}
           >
-            Engineering the<br /> Real World,
+            {t('engineering.hero.titleLine1')}<br /> {t('engineering.hero.titleLine2')}
             <br />
-            at Scale
+            {t('engineering.hero.titleLine3')}
           </motion.h1>
 
           {/* Description */}
@@ -105,9 +94,7 @@ export default function EngineeringHero() {
               fontSize: 'clamp(0.95rem, 1.1vw, 1.1rem)',
             }}
           >
-            VEST Solutions provides engineering services covering civil, structural, steel detailing,
-            fabrication documentation, BOM development, and related engineering deliverables for
-            international projects.
+            {t('engineering.hero.description')}
           </motion.p>
 
           {/* CTAs */}
@@ -122,13 +109,13 @@ export default function EngineeringHero() {
               className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-transparent hover:bg-transparent border-1.5 border-[#0B2340] hover:border-[#E7651A] text-[#0B2340] hover:text-[#E7651A] text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] rounded-none transition-all active:scale-95 group shadow-none"
             >
               <UploadCloud size={17} className="text-[#0B2340] group-hover:text-[#E7651A] transition-colors" />
-              <span>REQUEST A QUOTE</span>
+              <span>{t('common.requestQuote')}</span>
             </Link>
             <Link
               href="/contact?topic=Engineering+Consultation"
               className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-transparent hover:bg-transparent border-1.5 border-[#0B2340] hover:border-[#E7651A] text-[#0B2340] hover:text-[#E7651A] text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] rounded-none transition-all active:scale-95 group shadow-none"
             >
-              <span>TALK TO AN ENGINEER</span>
+              <span>{t('common.talkEngineer')}</span>
               <ArrowUpRight size={17} className="text-[#0B2340] group-hover:text-[#E7651A] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </motion.div>

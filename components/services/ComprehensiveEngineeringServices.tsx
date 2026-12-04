@@ -77,7 +77,7 @@ export default function ComprehensiveEngineeringServices() {
 
                 <div className="relative w-28 sm:w-36 aspect-[4/3] shrink-0">
                   <Image
-                    src="/core-services/hd-service-01.png"
+                    src="/LabVIEW Data Acquisition Control Diagram.png"
                     alt="Advanced Test System Architecture LabVIEW Monitor"
                     fill
                     className="object-contain"

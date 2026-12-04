@@ -3,12 +3,15 @@
 import { useEffect, useState } from "react";
 import GlyphPortal from "@/components/ui/glyph-portal";
 import { Compass, Settings, Activity, Network, Globe, Headset, Layers, Target } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const settings = { word: "BENEFITS", scrollLength: 2.4, interactive: true, annotations: false };
 
 export default function Benefits(props: Partial<typeof settings>) {
+  const { t } = useTranslation();
   const s = { ...settings, ...props };
   const face = "var(--font-sans, Inter, Arial, sans-serif)";
+  const featureIcons = [Compass, Settings, Activity, Network, Globe, Headset, Layers, Target];
   
   return (
     <div data-demo-scroll data-slipstream-demo tabIndex={0} role="region" aria-label="Benefits. Scroll to step inside." id="benefits"
@@ -53,7 +56,7 @@ export default function Benefits(props: Partial<typeof settings>) {
         scrollLength={s.scrollLength}
         interactive={s.interactive}
         annotations={s.annotations}
-        enterLabel="Step inside"
+        enterLabel={t('home.benefits.enterLabel')}
         background={
           <div
             data-gp-default-field
@@ -68,10 +71,10 @@ export default function Benefits(props: Partial<typeof settings>) {
         }
         front={
           <>
-            <div data-sublime-header><span data-sublime-logo>vest</span><span data-sublime-category>[ The Vest Advantage ]</span></div>
-            <p data-sublime-eyebrow>Built for Reliability</p>
-            <p data-sublime-support>Engineering Excellence</p>
-            <span data-sublime-scroll>Scroll for a closer look ↓</span>
+            <div data-sublime-header><span data-sublime-logo>vest</span><span data-sublime-category>{t('home.benefits.category')}</span></div>
+            <p data-sublime-eyebrow>{t('home.benefits.eyebrow')}</p>
+            <p data-sublime-support>{t('home.benefits.support')}</p>
+            <span data-sublime-scroll>{t('home.benefits.scroll')}</span>
           </>
         }
       >
@@ -89,17 +92,15 @@ export default function Benefits(props: Partial<typeof settings>) {
                 letterSpacing: '-0.01em',
               }}
             >
-              We combine engineering expertise, industrial automation, LabVIEW, AI and software capabilities to deliver reliable, scalable and practical solutions that improve efficiency, simplify operations and support long-term growth.
+              {t('home.benefits.headline')}
             </h2>
             <div data-slipstream-features>
-              <div data-slipstream-feature><h3><Compass className="w-6 h-6" /> Engineering Expertise</h3><p>Civil, structural and steel detailing deliverables prepared for fabrication and construction workflows.</p></div>
-              <div data-slipstream-feature><h3><Settings className="w-6 h-6" /> Industrial Automation Experience</h3><p>Machine control, monitoring and test systems that connect hardware to dependable software.</p></div>
-              <div data-slipstream-feature><h3><Activity className="w-6 h-6" /> LabVIEW & PLC Expertise</h3><p>From instrument control and DAQ to sequence logic, HMI and PLC-to-PC integration.</p></div>
-              <div data-slipstream-feature><h3><Network className="w-6 h-6" /> AI & Software Engineering</h3><p>Data pipelines, analytics and models that turn machine data into decisions.</p></div>
-              <div data-slipstream-feature><h3><Globe className="w-6 h-6" /> International Project Delivery</h3><p>Clear communication and documentation for teams across India, North America and Europe.</p></div>
-              <div data-slipstream-feature><h3><Headset className="w-6 h-6" /> Remote Engineering Support</h3><p>Online troubleshooting and application support arranged around your project.</p></div>
-              <div data-slipstream-feature><h3><Layers className="w-6 h-6" /> Scalable Technology Solutions</h3><p>Modular architectures that grow from a single machine to multi-site platforms.</p></div>
-              <div data-slipstream-feature><h3><Target className="w-6 h-6" /> Customer-Focused Engineering</h3><p>Defined requirements, transparent progress and a maintainable handover.</p></div>
+              {featureIcons.map((IconComp, idx) => (
+                <div key={idx} data-slipstream-feature>
+                  <h3><IconComp className="w-6 h-6" /> {t(`home.benefits.features.${idx}.title`)}</h3>
+                  <p>{t(`home.benefits.features.${idx}.description`)}</p>
+                </div>
+              ))}
             </div>
           </div>
       </GlyphPortal>

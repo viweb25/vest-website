@@ -25,7 +25,7 @@ export default function FloatingCards() {
       { src: 'https://cdn.21st.dev/assets/mirror/b4/b4fa70f4aa260f7824f44730524387113411bc08cf160d8aea2bef9a8fbb97fa.jpg', title: 'Machine vision inspection', sub: 'AI & Computer Vision' },
       { src: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&q=80', title: 'Structural steel detailing package', sub: 'Engineering' },
       { src: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&q=80', title: 'Miscellaneous steel and BOM documentation', sub: 'Engineering' },
-      { src: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800&q=80', title: 'Mobile-first service management app', sub: 'Software & Technology' },
+      { src: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800&q=80', title: 'Industrial field telemetry app', sub: 'Software & Technology' },
       { src: 'https://images.unsplash.com/photo-1542281286-9e0a16bb7366?w=800&q=80', title: 'Modular ERP platform', sub: 'Software & Technology' },
     ]
 

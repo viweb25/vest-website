@@ -1,7 +1,9 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
+import { ChevronRight } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
 
 export default function ContactHero() {
@@ -29,10 +31,19 @@ export default function ContactHero() {
         />
       </div>
 
+      {/* Breadcrumb Navigation */}
+      <nav aria-label="Breadcrumb" className="relative z-10 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 mb-6">
+        <Link href="/" className="hover:text-[#E7651A] transition-colors">
+          Home
+        </Link>
+        <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+        <span className="text-[#0B2340]">Contact</span>
+      </nav>
+
       <div className="max-w-4xl relative z-10">
-        <SectionHeader 
-          eyebrow="GET IN TOUCH"
-          title={<>LET'S BUILD<br />SOMETHING GREAT.</>}
+        <SectionHeader
+          as="h1"
+          title={<>LET&apos;S BUILD<br />SOMETHING GREAT.</>}
           description="Have a project in mind, need technical support, or want to explore a partnership? Let's talk about your requirements and find the right solution for your business."
         />
       </div>

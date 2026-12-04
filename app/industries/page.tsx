@@ -43,6 +43,9 @@ interface IndustrySector {
   standards: string[];
   hardwarePlatforms: string[];
   description: string;
+  problem: string;
+  solution: string;
+  result: string;
 }
 
 const CATEGORIES = [
@@ -67,6 +70,12 @@ const SECTORS: IndustrySector[] = [
     statBadge: 'DO-178C & MIL-STD-810H Compliant',
     description:
       'We engineer ruggedized, high-throughput verification rigs for avionics bus protocols, flight actuator simulation, radar signal processing, and satellite propulsion telemetries with deterministic FPGA microsecond guarantees.',
+    problem:
+      'Complex avionics buses (MIL-STD-1553B, ARINC 429) and safety-critical actuators require deterministic microsecond fault injection that standard Windows PCs cannot guarantee.',
+    solution:
+      'Deterministic PXIe and FlexRIO FPGA hardware-in-the-loop (HIL) benches programmed in LabVIEW Real-Time with modular Virginia Panel mass-interconnect fixturing.',
+    result:
+      'Repeatable flight-condition regression sweeps, synchronized bus telemetry capture, and full trace logs mapped to certification test procedures.',
     applications: [
       'Avionics full-authority digital engine control (FADEC) validation',
       'Hardware-in-the-Loop (HIL) flight dynamics & telemetry emulation',
@@ -87,6 +96,12 @@ const SECTORS: IndustrySector[] = [
     statBadge: 'ISO 26262 ASIL-D Ready',
     description:
       'Turnkey test automation for modern electric mobility—from multi-cell battery management system (BMS) cycling and high-voltage inverter dynamometers to automated CAN-FD / LIN ECU functional testers.',
+    problem:
+      'EV powertrains and high-voltage BMS packs generate high-frequency CAN-FD traffic alongside thermal and cell-balance faults under dynamic load.',
+    solution:
+      'Modular cRIO Real-Time controllers paired with regenerative DC loads and automated LabVIEW HIL sequencing.',
+    result:
+      'Full BMS fault-injection coverage, synchronized thermal-electrical logging, and repeatable EOL ECU pass/fail traceability.',
     applications: [
       'Battery Pack & Cell Cycler HIL testing with multi-channel cell simulation',
       'Traction motor inverter dynamometer telemetry & torque response',
@@ -107,6 +122,12 @@ const SECTORS: IndustrySector[] = [
     statBadge: 'Sub-Picosecond Timing Jitter',
     description:
       'Accelerate production test time and engineering wafer characterization with parallel multi-site test architectures built on NI STS and PXI modular instrumentation with deep SCPI instrument automation.',
+    problem:
+      'Mixed-signal IC characterization and multi-site wafer screening bottleneck throughput when instruments operate sequentially over slow bus polling.',
+    solution:
+      'Parallel NI PXIe instrumentation with synchronized SMUs, Pickering switching matrices, and multi-threaded LabVIEW DQMH test orchestration.',
+    result:
+      'Reduced per-device test cycle times, deterministic digital timing, and clean parametric yield binning reports.',
     applications: [
       'Wafer-level parametric test and automated prober control',
       'Mixed-signal IC characterization (ADC/DAC linearity, ENOB, THD)',
@@ -127,6 +148,12 @@ const SECTORS: IndustrySector[] = [
     statBadge: 'ISO 13485 & 21 CFR Part 11',
     description:
       'Strictly validated software architectures with cryptographic audit trails, electronic signatures, and automated qualification protocols (IQ/OQ/PQ) for cardiovascular implants, drug delivery pumps, and diagnostic equipment.',
+    problem:
+      'Regulated medical devices demand tamper-evident audit logs, electronic sign-offs, and repeatable calibration verification under strict audit scrutiny.',
+    solution:
+      'Validated LabVIEW TestStand frameworks with role-based access control, automated IQ/OQ/PQ test scripts, and encrypted TDMS/database records.',
+    result:
+      'Audit-ready batch traceability and consistent transducer/fluidic calibration verification across R&D and production.',
     applications: [
       'Automated life-cycle & fatigue testing for medical implants',
       'Precision fluidic dosing, pressure transducer calibration & leakage testing',
@@ -147,6 +174,12 @@ const SECTORS: IndustrySector[] = [
     statBadge: 'Microsecond Waveform Fault Capture',
     description:
       'Continuous condition monitoring, synchronous phasor measurement (PMU), and high-voltage grid simulation for wind turbine converters, solar inverters, and utility-scale energy storage racks.',
+    problem:
+      'Grid-tied inverters and renewable BESS installations experience transient harmonics and structural fatigue events that slow PLC scans miss.',
+    solution:
+      'Ruggedized CompactRIO 905x FPGA nodes performing microsecond waveform capture, IEEE 519 harmonic analysis, and IEC 61850/Modbus telemetry.',
+    result:
+      'Continuous unattended condition monitoring with high-resolution pre/post-fault waveform archival in TDMS.',
     applications: [
       'High-voltage solar inverter grid-tie & anti-islanding compliance',
       'Wind turbine structural health & vibration monitoring via cRIO FPGA',
@@ -167,6 +200,12 @@ const SECTORS: IndustrySector[] = [
     statBadge: '100% Factory Floor Traceability',
     description:
       'Zero-defect assembly lines require synchronized electrical validation, automated vision inspection, pneumatic actuators, and deterministic PLC interlocks connected directly into factory MES systems.',
+    problem:
+      'Disconnected assembly stations, manual visual checks, and non-networked PLCs lead to escaped defects and missing serial traceability.',
+    solution:
+      'Turnkey EOL test cells combining PLC safety interlocks (Siemens/Allen-Bradley), GigE AI machine vision, and LabVIEW-to-MES REST/OPC UA bridges.',
+    result:
+      'Automated pass/fail gate actuation, serialized defect images, and live shop-floor production observability.',
     applications: [
       'Turnkey automated End-of-Line (EOL) functional test cells',
       'Machine vision defect classification, dimension gauging & barcode tracking',
@@ -187,6 +226,12 @@ const SECTORS: IndustrySector[] = [
     statBadge: 'Up to 26.5 GHz Multi-Port RF',
     description:
       'Automated RF testing suites for power amplifiers, phased array antennas, frequency synthesizers, and wireless transceiver modules requiring calibrated S-parameters and spectral purity.',
+    problem:
+      'Multi-port RF switches, thermal chambers, and VNA/VST calibration sweeps are error-prone and slow when configured manually.',
+    solution:
+      'NI PXIe Vector Signal Transceivers unified with automated path de-embedding, SCPI analyzer control, and scripted S-parameter/EVM sweeps.',
+    result:
+      'Consistent multi-band RF characterization and automated compliance reporting across engineering verification labs.',
     applications: [
       'Multi-port Vector Network Analyzer (VNA) automated calibration & measurement',
       'Power amplifier compression, intermodulation (IMD3), and EVM characterization',
@@ -207,6 +252,12 @@ const SECTORS: IndustrySector[] = [
     statBadge: 'Multi-Gigabit Streaming to Disk',
     description:
       'Custom DAQ platforms for research institutes and universities needing flexible, modular measurement setups capable of streaming petabytes of multichannel physical data with nanosecond time stamps.',
+    problem:
+      'High-energy physics, acoustics, and materials labs require synchronized nanosecond triggering and multi-gigabit disk streaming without frame drops.',
+    solution:
+      'High-speed PXIe digitizers and FlexRIO FPGA DSP pipelines writing continuous multi-channel streams to NVMe RAID arrays in open HDF5/TDMS.',
+    result:
+      'Phase-coherent multi-physics datasets ready for immediate downstream Python, MATLAB, or LabVIEW analysis.',
     applications: [
       'Ultra-high-speed transient shock physics and acoustic emission DAQ',
       'Cryogenic temperature control & superconducting magnet telemetry',
@@ -270,16 +321,8 @@ export default function IndustriesPage() {
           </nav>
 
           <div className="max-w-4xl">
-            {/* Eyebrow badge */}
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200/60 text-[#E7651A] text-xs font-extrabold uppercase tracking-widest mb-4"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Mission-Critical Sectors & Global Deployments</span>
-            </motion.div>
+
+
 
             {/* Main Headline */}
             <motion.h1
@@ -340,11 +383,10 @@ export default function IndustriesPage() {
                   key={cat}
                   type="button"
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold tracking-tight whitespace-nowrap transition-all duration-200 shrink-0 ${
-                    active
+                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold tracking-tight whitespace-nowrap transition-all duration-200 shrink-0 ${active
                       ? 'bg-[#0B2340] text-white shadow-md shadow-slate-900/10'
                       : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-200/80'
-                  }`}
+                    }`}
                 >
                   {cat}
                 </button>
@@ -391,9 +433,25 @@ export default function IndustriesPage() {
                       <p className="text-xs sm:text-sm font-semibold text-[#E7651A] mb-3">
                         {sector.tagline}
                       </p>
-                      <p className="text-slate-600 text-sm leading-relaxed mb-6 font-normal">
+                      <p className="text-slate-600 text-sm leading-relaxed mb-5 font-normal">
                         {sector.description}
                       </p>
+
+                      {/* Structured Problem -> Solution -> Result */}
+                      <div className="mb-6 rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-2 text-xs">
+                        <div>
+                          <span className="font-bold uppercase tracking-wider text-slate-500">Problem: </span>
+                          <span className="text-slate-700">{sector.problem}</span>
+                        </div>
+                        <div>
+                          <span className="font-bold uppercase tracking-wider text-[#0B2340]">Solution: </span>
+                          <span className="text-slate-700">{sector.solution}</span>
+                        </div>
+                        <div>
+                          <span className="font-bold uppercase tracking-wider text-[#E7651A]">Result: </span>
+                          <span className="text-slate-700">{sector.result}</span>
+                        </div>
+                      </div>
 
                       {/* Key Applications List */}
                       <div className="mb-6">

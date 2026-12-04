@@ -1,8 +1,15 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
-import { getServiceData, getAllServiceSlugs, SERVICES_DATA } from '@/data/servicesData';
+import { getServiceData, getAllServiceSlugs } from '@/data/servicesData';
 import ServiceTemplate from '@/components/services/ServiceTemplate';
+import {
+  JsonLd,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildServiceSchema,
+} from '@/components/seo/JsonLd';
+import { createPageMetadata } from '@/lib/seo';
 
 interface ServicePageProps {
   params: {
@@ -22,21 +29,22 @@ export function generateMetadata({ params }: ServicePageProps): Metadata {
 
   if (!service) {
     return {
-      title: 'Service Not Found | VEST Solutions',
+      title: 'Service Not Found',
     };
   }
 
-  return {
-    title: service.meta.title,
+  const cleanTitle = service.meta.title
+    .replace(/\s*[|–—-]\s*VEST Innovation(s)?\s*$/i, '')
+    .trim();
+
+  return createPageMetadata({
+    title: cleanTitle,
     description: service.meta.description,
-    keywords: service.meta.keywords,
-    openGraph: {
-      title: service.meta.title,
-      description: service.meta.description,
-      type: 'website',
-      url: `https://vestsolutions.com/services/${service.slug}`,
-    },
-  };
+    path: `/services/${service.slug}`,
+    keywords: service.meta.keywords
+      ? service.meta.keywords.split(',').map((k) => k.trim()).filter(Boolean)
+      : undefined,
+  });
 }
 
 export default function DynamicServicePage({ params }: ServicePageProps) {
@@ -46,6 +54,33 @@ export default function DynamicServicePage({ params }: ServicePageProps) {
     notFound();
   }
 
-  return <ServiceTemplate data={service} />;
-}
+  const serviceTitle = `${service.hero.title} ${service.hero.titleAccent}`.trim();
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Services', path: '/services' },
+    { name: serviceTitle, path: `/services/${service.slug}` },
+  ]);
 
+  const serviceSchema = buildServiceSchema({
+    name: serviceTitle,
+    description: service.meta.description,
+    path: `/services/${service.slug}`,
+    serviceType: service.hero.eyebrow || serviceTitle,
+  });
+
+  const schemas: Array<Record<string, unknown>> = [
+    breadcrumbSchema,
+    serviceSchema,
+  ];
+
+  if (service.faq?.items && service.faq.items.length > 0) {
+    schemas.push(buildFaqSchema(service.faq.items));
+  }
+
+  return (
+    <>
+      <JsonLd data={schemas} />
+      <ServiceTemplate data={service} />
+    </>
+  );
+}

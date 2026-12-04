@@ -3,6 +3,7 @@
 import React from 'react'
 import { Search, ChevronDown, X, Bookmark, Plus, Cpu, Code } from 'lucide-react'
 import Link from 'next/link'
+import { useTranslation } from 'react-i18next'
 import Navbar from '@/components/site/Navbar'
 import Footer from '@/components/site/Footer'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -13,106 +14,140 @@ const productsData = [
     id: "compactdaq",
     title: "CompactDAQ",
     subtitle: "Modular Data Acquisition",
-    maker: "VEST Solutions",
+    maker: "VEST Innovations",
     makerAvatar: "/images/logo.png",
     featured: true,
     liveLink: "/products/compactdaq",
     tags: ["Hardware", "Modular DAQ", "LabVIEW"],
     imageMock: (
-      <img src="/NI CompactDAQ and LabVIEW Studio Setup.png" alt="CompactDAQ" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+      <img src="/CompactDAQ and LabVIEW Monitoring Setup.png" alt="CompactDAQ" className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
     )
   },
   {
     id: "compactrio",
     title: "CompactRIO",
     subtitle: "Distributed Measurement and Control",
-    maker: "VEST Solutions",
+    maker: "VEST Innovations",
     makerAvatar: "/images/logo.png",
     featured: true,
     liveLink: "/products/compactrio",
     tags: ["Hardware", "Embedded RT & FPGA", "LabVIEW"],
     imageMock: (
-      <img src="/NI CompactRIO LabVIEW Control System.png" alt="CompactRIO" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+      <img src="/CompactRIO with LabVIEW Real-Time Control.png" alt="CompactRIO" className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
     )
   },
   {
     id: "pxi",
     title: "PXI",
     subtitle: "High-Performance Test",
-    maker: "VEST Solutions",
+    maker: "VEST Innovations",
     makerAvatar: "/images/logo.png",
     featured: true,
     liveLink: "/products/pxi",
     tags: ["Hardware", "High-Speed Test", "LabVIEW"],
     imageMock: (
-      <img src="/PXI Test System with LabVIEW Dashboard.png" alt="PXI" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+      <img src="/PXI Test System LabVIEW Dashboard.png" alt="PXI" className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
     )
   },
   {
     id: "labview-suite",
     title: "LabVIEW+ Suite",
     subtitle: "Automated Test System Development Software",
-    maker: "VEST Solutions",
+    maker: "VEST Innovations",
     makerAvatar: "/images/logo.png",
     featured: true,
     liveLink: "/products/labview-suite",
     tags: ["Software", "Development Suite", "LabVIEW"],
     imageMock: (
-      <img src="/Lab Monitor_ Reflective Lab Workspace.png" alt="LabVIEW+ Suite" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+      <img src="/Lab Monitor_ Reflective Lab Workspace.png" alt="LabVIEW+ Suite" className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+    )
+  },
+  {
+    id: "teststand",
+    title: "NI TestStand",
+    subtitle: "Automated Test Management & Execution Platform",
+    maker: "VEST Innovations",
+    makerAvatar: "/images/logo.png",
+    featured: true,
+    liveLink: "/products/teststand",
+    tags: ["Software", "NI TestStand", "Automation"],
+    imageMock: (
+      <img src="/NI TestStand Laptop Workstation.png" alt="NI TestStand Automated Test Management & Execution Platform Workstation" className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
     )
   },
   {
     id: "erp",
     title: "VEST ERP",
     subtitle: "Enterprise Business Platform",
-    maker: "VEST Solutions",
+    maker: "VEST Innovations",
     makerAvatar: "/images/logo.png", // Or a default avatar
     featured: true,
     liveLink: "#",
     tags: ["Software", "Enterprise", "SaaS"],
     imageMock: (
-      <img src="/erp.png" alt="VEST ERP" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+      <img src="/erp.png" alt="VEST ERP" className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
     )
   },
   {
     id: "repairsync",
     title: "RepairSync",
-    maker: "VEST Solutions",
+    subtitle: "Mobile Phone Repair Shop Software",
+    maker: "VEST Innovations",
     makerAvatar: "/images/logo.png",
     featured: true,
-    liveLink: "#",
-    tags: ["Software", "Mobile", "Management"],
+    liveLink: "https://repairsys.vercel.app/",
+    tags: ["Software", "SaaS", "Mobile"],
     imageMock: (
-      <img src="/repair.png" alt="RepairSync" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+      <img src="/repair.png" alt="RepairSync Mobile Phone Repair Shop Management Software by VEST Innovations" className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+    )
+  },
+  {
+    id: "lpgconnect",
+    title: "LPGConnect",
+    subtitle: "Inventory, Sales & Billing for LPG Agencies",
+    maker: "VEST Innovations",
+    makerAvatar: "/images/logo.png",
+    featured: true,
+    liveLink: "/products/lpgconnect",
+    tags: ["Software", "Android & Windows", "Inventory & Billing"],
+    imageMock: (
+      <div className="w-full h-full bg-[#FFF8F6] flex items-center justify-center">
+        <img
+          src="/WhatsApp Image 2026-12-03 at 11.57.19 PM.jpeg"
+          alt="LPGConnect — Inventory, sales and billing for LPG agencies"
+          className="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500"
+        />
+      </div>
     )
   },
   {
     id: "auto-posting",
-    title: "N*N Auto Posting",
-    maker: "VEST Solutions",
+    title: "n8n Auto Posting",
+    maker: "VEST Innovations",
     makerAvatar: "/images/logo.png",
     featured: false,
     liveLink: "#",
     tags: ["Software", "Social Media", "Automation"],
     imageMock: (
-      <img src="/n8n.png" alt="N*N Auto Posting" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+      <img src="/n8n.png" alt="n8n Auto Posting" className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
     )
   },
   {
     id: "puro",
     title: "Puro Firing Box",
-    maker: "VEST Solutions",
+    maker: "VEST Innovations",
     makerAvatar: "/images/logo.png",
     featured: false,
     liveLink: "#",
     tags: ["Hardware", "Industrial"],
     imageMock: (
-      <img src="/Firing Box Installation.png" alt="Puro Firing Box" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+      <img src="/Firing Box Installation.png" alt="Puro Firing Box" className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
     )
   }
 ];
 
 export default function ProductsPage() {
+  const { t } = useTranslation();
   const [search, setSearch] = React.useState("");
   const [selectedCategory, setSelectedCategory] = React.useState<'All' | 'Hardware' | 'Software'>('All');
   const [filterOpen, setFilterOpen] = React.useState(false);
@@ -144,12 +179,18 @@ export default function ProductsPage() {
     return productsData.filter((p) => {
       // 1. Search text match
       const q = search.toLowerCase().trim();
+      const localizedTitle = t(`products.items.${p.id}.title`, p.title);
+      const localizedSubtitle = 'subtitle' in p && typeof p.subtitle === 'string'
+        ? t(`products.items.${p.id}.subtitle`, p.subtitle)
+        : '';
       const matchesSearch =
         !q ||
         p.title.toLowerCase().includes(q) ||
+        localizedTitle.toLowerCase().includes(q) ||
         p.maker.toLowerCase().includes(q) ||
         ('subtitle' in p && typeof p.subtitle === 'string' && p.subtitle.toLowerCase().includes(q)) ||
-        p.tags.some((t) => t.toLowerCase().includes(q));
+        localizedSubtitle.toLowerCase().includes(q) ||
+        p.tags.some((tag) => tag.toLowerCase().includes(q));
 
       if (!matchesSearch) return false;
 
@@ -163,7 +204,7 @@ export default function ProductsPage() {
 
       return true;
     });
-  }, [search, selectedCategory]);
+  }, [search, selectedCategory, t]);
 
   const toggleBookmark = (e: React.MouseEvent, id: string) => {
     e.stopPropagation();
@@ -187,7 +228,7 @@ export default function ProductsPage() {
       <main className="container mx-auto px-6 py-24 md:py-32">
         {/* Header */}
         <h1 className="text-5xl md:text-7xl font-semibold tracking-tight mb-8 sm:mb-10">
-          Browse all products
+          {t('products.pageTitle')}
         </h1>
 
         {/* Unified Search & Filter Pill (Matching Reference Image) */}
@@ -200,7 +241,7 @@ export default function ProductsPage() {
             {/* Input Field */}
             <input
               type="text"
-              placeholder="Search products..."
+              placeholder={t('products.searchPlaceholder')}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full bg-transparent border-none outline-none text-sm text-slate-900 placeholder:text-slate-400 font-normal pr-2"
@@ -214,7 +255,7 @@ export default function ProductsPage() {
                 ) : (
                   <Code className="size-3.5 text-emerald-500 shrink-0" />
                 )}
-                <span>{selectedCategory}</span>
+                <span>{selectedCategory === 'Hardware' ? t('products.hardware') : t('products.software')}</span>
                 <button
                   type="button"
                   onClick={(e) => {
@@ -246,7 +287,7 @@ export default function ProductsPage() {
               <PopoverContent align="end" sideOffset={8} className="w-[190px] p-2 bg-white rounded-2xl shadow-xl border border-slate-200">
                 <div className="flex flex-col gap-1.5">
                   <div className="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                    Filter by
+                    {t('products.filterBy')}
                   </div>
 
                   {/* Hardware Option */}
@@ -265,7 +306,7 @@ export default function ProductsPage() {
                   >
                     <div className="flex items-center gap-2.5">
                       <Cpu className={cn("size-4", selectedCategory === 'Hardware' ? "text-amber-400" : "text-amber-500")} />
-                      <span>Hardware</span>
+                      <span>{t('products.hardware')}</span>
                     </div>
                     <span className={cn("text-[11px] font-bold", selectedCategory === 'Hardware' ? "text-white/80" : "text-slate-400")}>
                       ({hardwareCount})
@@ -288,7 +329,7 @@ export default function ProductsPage() {
                   >
                     <div className="flex items-center gap-2.5">
                       <Code className={cn("size-4", selectedCategory === 'Software' ? "text-emerald-400" : "text-emerald-500")} />
-                      <span>Software</span>
+                      <span>{t('products.software')}</span>
                     </div>
                     <span className={cn("text-[11px] font-bold", selectedCategory === 'Software' ? "text-white/80" : "text-slate-400")}>
                       ({softwareCount})
@@ -308,7 +349,7 @@ export default function ProductsPage() {
                         className="w-full flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-rose-600 hover:bg-rose-50 transition-colors"
                       >
                         <X className="size-3" />
-                        <span>Show all</span>
+                        <span>{t('products.showAll')}</span>
                       </button>
                     </>
                   )}
@@ -320,7 +361,7 @@ export default function ProductsPage() {
           {/* Results Count & Reset Button */}
           <div className="flex items-center gap-3">
             <span className="text-xs text-slate-500 font-medium">
-              Showing <strong className="text-slate-900 font-bold">{filteredProducts.length}</strong> of {productsData.length} products
+              {t('products.showingPrefix')} <strong className="text-slate-900 font-bold">{filteredProducts.length}</strong> {t('products.showingMid')} {productsData.length} {t('products.showingSuffix')}
             </span>
 
             {(search || selectedCategory !== 'All') && (
@@ -330,7 +371,7 @@ export default function ProductsPage() {
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-rose-50 border border-rose-200/80 rounded-full text-xs font-semibold hover:bg-rose-100 transition-all text-rose-600 shadow-2xs"
               >
                 <X className="w-3.5 h-3.5" />
-                <span>Reset</span>
+                <span>{t('products.reset')}</span>
               </button>
             )}
           </div>
@@ -339,26 +380,26 @@ export default function ProductsPage() {
         {/* Products Grid */}
         {filteredProducts.length === 0 ? (
           <div className="py-20 text-center text-slate-500">
-            No products found matching your criteria.
+            {t('products.noResults')}
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
             {filteredProducts.map((product) => (
               <div key={product.id} className="group cursor-pointer transform transition-transform duration-300 hover:-translate-y-4 relative z-0 hover:z-10">
                 {/* Image Container */}
-                <Link href={`/products/${product.id}`} className="block relative aspect-[4/3] rounded-[1.5rem] overflow-hidden bg-slate-50 mb-4 border border-slate-200/50 shadow-sm transition-shadow duration-150 group-hover:shadow-xl">
+                <Link href={`/products/${product.id}`} className="block relative aspect-[16/10] rounded-[1.5rem] overflow-hidden bg-white mb-4 border border-slate-200/60 shadow-sm transition-shadow duration-150 group-hover:shadow-xl">
 
                   {/* Custom corner borders to match the original VEST design */}
-                  <div className="absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-[#168a9f] z-10 opacity-30 group-hover:opacity-100 transition-opacity" />
-                  <div className="absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-[#168a9f] z-10 opacity-30 group-hover:opacity-100 transition-opacity" />
+                  <div className="absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-[#168a9f] z-10 opacity-40 group-hover:opacity-100 transition-opacity" />
+                  <div className="absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-[#168a9f] z-10 opacity-40 group-hover:opacity-100 transition-opacity" />
 
                   {/* Category Badge on Card */}
                   <div className="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase text-[#0B2340] shadow-sm z-20 border border-slate-200/70">
-                    {product.tags.includes('Hardware') ? 'Hardware' : 'Software'}
+                    {product.tags.includes('Hardware') ? t('products.hardware') : t('products.software')}
                   </div>
 
                   {/* Render the custom CSS mock instead of an image */}
-                  <div className="absolute inset-0">
+                  <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
                     {product.imageMock}
                   </div>
 
@@ -381,15 +422,15 @@ export default function ProductsPage() {
                       </div>
                       <div className="flex flex-col">
                         <h3 className="font-semibold text-base leading-tight tracking-tight mb-0.5">
-                          {product.title}
+                          {t(`products.items.${product.id}.title`, product.title)}
                         </h3>
                         {'subtitle' in product && product.subtitle ? (
                           <p className="text-xs font-semibold text-[#E7651A] leading-tight mb-0.5">
-                            {product.subtitle}
+                            {t(`products.items.${product.id}.subtitle`, product.subtitle)}
                           </p>
                         ) : null}
                         <p className="text-xs text-slate-500">
-                          made by <span className="text-slate-900 font-medium">{product.maker}</span>
+                          {t('products.madeBy')} <span className="text-slate-900 font-medium">{product.maker}</span>
                         </p>
                       </div>
                     </div>
@@ -398,7 +439,7 @@ export default function ProductsPage() {
                   {/* Hover Actions Row */}
                   <div className="absolute left-1 right-1 top-full pt-2 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-150 ease-out pointer-events-none group-hover:pointer-events-auto flex items-center justify-between">
                     <Link href={`/products/${product.id}`} className="bg-transparent border border-slate-900 hover:bg-slate-900 hover:text-white text-slate-900 font-bold text-xs sm:text-sm px-6 py-2.5 rounded-none transition-all duration-150 ease-out hover:-translate-y-1 active:scale-95 flex items-center justify-center uppercase tracking-wider">
-                      See details
+                      {t('products.seeDetails')}
                     </Link>
                     <div className="flex items-center gap-2">
 
@@ -420,7 +461,7 @@ export default function ProductsPage() {
                         </button>
 
                         <div className="absolute top-full mt-2 opacity-0 group-hover/tooltip:opacity-100 transition-opacity bg-white border border-slate-200 text-black text-[13px] py-1 px-2.5 pointer-events-none whitespace-nowrap shadow-sm z-20 font-medium">
-                          {product.liveLink ? "Live Demo" : "No Live Demo"}
+                          {product.liveLink ? t('products.liveDemo') : t('products.noLiveDemo')}
                         </div>
                       </div>
                     </div>

@@ -54,7 +54,7 @@
   }
 
   .dark {
-    /* RepairSync dark premium palette - Pure Black/White */
+    /* VEST Innovations dark theme palette - Pure Black/White */
     --bg: #000000;
     --surface: #0a0a0a;
     --surface-2: #141414;
@@ -2213,6 +2213,7 @@ body.has-custom-cursor [role="button"] {
 }
 
 .icsa-dark h1,
+.icsa-dark .icsa-title,
 .icsa-dark p {
   color: #0B2340 !important;
 }
@@ -2224,11 +2225,13 @@ body.has-custom-cursor [role="button"] {
 }
 
 .icsa-light h1,
+.icsa-light .icsa-title,
 .icsa-light p {
   color: #ffffff !important;
 }
 
-.icsa-layer h1 {
+.icsa-layer h1,
+.icsa-layer .icsa-title {
   font-size: clamp(2.5rem, 7vw, 5.5rem);
   font-weight: 900;
   letter-spacing: -0.03em;
@@ -2762,7 +2765,9 @@ body.has-custom-cursor [role="button"] {
   position: absolute;
   left: 376px;
   top: 280px;
+  width: 330px;
   display: flex;
+  justify-content: flex-end;
   gap: 24px;
   font-size: 12px;
   font-weight: 600;
@@ -3063,6 +3068,7 @@ body.has-custom-cursor [role="button"] {
     position: relative;
     left: auto;
     top: auto;
+    width: 100%;
     margin-top: 10px;
     justify-content: center;
   }
@@ -3437,10 +3443,17 @@ body.has-custom-cursor [role="button"] {
   display: inline-block;
 }
 
+.logo-splash-tagline {
+  font-family: "Times New Roman", Times, serif;
+  font-size: clamp(16px, 4.2vw, 22px);
+  margin-top: 4px;
+}
+
 .logo-splash-powered {
   font-family: "Times New Roman", Times, serif;
-  font-size: clamp(18px, 4.6vw, 26px);
-  margin-top: 4px;
+  font-size: clamp(14px, 3.6vw, 19px);
+  margin-top: 8px;
+  letter-spacing: 0.02em;
 }
 
 .logo-splash-pb {
@@ -3490,12 +3503,16 @@ body.has-custom-cursor [role="button"] {
   animation: splash-rise 0.7s cubic-bezier(0.2, 0.9, 0.25, 1) 1.5s both;
 }
 
+.logo-splash-play .logo-splash-tagline {
+  animation: splash-fade 0.7s ease-out 1.85s both;
+}
+
 .logo-splash-play .logo-splash-powered {
-  animation: splash-fade 0.7s ease-out 1.95s both;
+  animation: splash-fade 0.7s ease-out 2.15s both;
 }
 
 .logo-splash-play .logo-splash-vi {
-  animation: splash-glow 0.9s ease-out 2.3s both;
+  animation: splash-glow 0.9s ease-out 2.45s both;
 }
 
 @keyframes splash-rise {

@@ -12,9 +12,11 @@ export interface SectionHeaderProps {
   dark?: boolean; // if true, title is text-white, desc is lighter
   smallTitle?: boolean; // if true, renders a smaller title
   titleClassName?: string;
+  as?: 'h1' | 'h2';
 }
 
-export function SectionHeader({ eyebrow, title, description, className, dark, smallTitle, titleClassName }: SectionHeaderProps) {
+export function SectionHeader({ eyebrow, title, description, className, dark, smallTitle, titleClassName, as = 'h2' }: SectionHeaderProps) {
+  const HeadingTag = as === 'h1' ? 'h1' : 'h2';
   return (
     <motion.div 
       className={cn("mb-16", className)}
@@ -38,7 +40,7 @@ export function SectionHeader({ eyebrow, title, description, className, dark, sm
         </div>
       )}
 
-      <h2
+      <HeadingTag
         className={cn("font-black uppercase mb-9", dark ? "text-white" : "text-[#0B2340]", titleClassName)}
         style={{
           fontSize: smallTitle ? "clamp(1.5rem, 3.5vw, 3rem)" : "clamp(2rem, 5vw, 4.25rem)",
@@ -48,7 +50,7 @@ export function SectionHeader({ eyebrow, title, description, className, dark, sm
         }}
       >
         {title}
-      </h2>
+      </HeadingTag>
 
       {description && (
         <ShimmerText

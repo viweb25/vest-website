@@ -88,7 +88,7 @@ export default function AboutAlpha() {
                   <span>TECHNOLOGY.</span>
                 </span>
               }
-              description="VEST Solutions delivers advanced engineering, industrial automation, software, AI, cloud, and digital solutions designed to improve productivity, reliability, quality, and operational efficiency."
+              description="VEST Innovations delivers advanced engineering, industrial automation, software, AI, cloud, and digital solutions designed to improve productivity, reliability, quality, and operational efficiency."
             />
 
             <div className="grid grid-cols-2 gap-x-6 gap-y-6 my-6">

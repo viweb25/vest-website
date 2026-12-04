@@ -5,13 +5,14 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const FEATURED_PRODUCTS = [
   {
     id: 'compactdaq',
     title: 'CompactDAQ',
     category: 'Modular Data Acquisition',
-    image: '/NI CompactDAQ and LabVIEW Studio Setup.png',
+    image: '/CompactDAQ and LabVIEW Monitoring Setup.png',
     description:
       'CompactDAQ systems collect and deliver data validation to meet test requirements at any distance, in any environment. Portable, modular solutions that synchronize measurements across networks to digitize data closer to sensors.',
     href: '/products/compactdaq',
@@ -20,7 +21,7 @@ const FEATURED_PRODUCTS = [
     id: 'compactrio',
     title: 'CompactRIO',
     category: 'Distributed Measurement and Control',
-    image: '/NI CompactRIO LabVIEW Control System.png',
+    image: '/CompactRIO with LabVIEW Real-Time Control.png',
     description:
       'CompactRIO systems combine high-performance real-time processing, FPGA hardware logic, and conditioned I/O modules, making them ideal for Industrial IoT, autonomous field data logging, and closed-loop control.',
     href: '/products/compactrio',
@@ -29,7 +30,7 @@ const FEATURED_PRODUCTS = [
     id: 'pxi',
     title: 'PXI',
     category: 'High-Performance Test',
-    image: '/PXI Test System with LabVIEW Dashboard.png',
+    image: '/PXI Test System LabVIEW Dashboard.png',
     description:
       'PXI is an open, modular test and measurement platform combining multi-channel instrumentation and sub-nanosecond synchronization to build high-throughput automated validation and production test systems.',
     href: '/products/pxi',
@@ -37,8 +38,16 @@ const FEATURED_PRODUCTS = [
 ];
 
 export default function Hero() {
+  const { t } = useTranslation();
   const productSliderRef = useRef<HTMLDivElement>(null);
   const [activeProductIdx, setActiveProductIdx] = useState(0);
+
+  const featuredProducts = FEATURED_PRODUCTS.map((p) => ({
+    ...p,
+    title: t(`hero.featured.${p.id}.title`, { defaultValue: p.title }),
+    category: t(`hero.featured.${p.id}.category`, { defaultValue: p.category }),
+    description: t(`hero.featured.${p.id}.description`, { defaultValue: p.description }),
+  }));
 
   const handleProductScroll = () => {
     const el = productSliderRef.current;
@@ -111,20 +120,20 @@ export default function Hero() {
             {/* Eyebrow Tagline */}
             <div className="inline-flex items-center gap-2.5 mb-5 sm:mb-6">
               <span className="text-[11px] sm:text-[12px] font-extrabold uppercase tracking-[0.22em] text-[#536578]">
-                INDUSTRIAL · DIGITAL · AI
+                {t('hero.eyebrow')}
               </span>
             </div>
 
             {/* Main Headline (Exact typography & line breaks from user reference) */}
             <h1 className="text-4xl sm:text-5xl lg:text-[46px] xl:text-[54px] font-black tracking-[-0.03em] text-[#0B2340] leading-[1.08] mb-6">
-              Engineering the <br />
-              future through <br />
-              <span className="text-[#E7651A]">intelligent technology</span>
+              {t('hero.titleLine1')} <br />
+              {t('hero.titleLine2')} <br />
+              <span className="text-[#E7651A]">{t('hero.titleAccent')}</span>
             </h1>
 
             {/* Description Paragraph */}
             <p className="text-[14px] sm:text-[15px] xl:text-[16px] text-[#536578] leading-relaxed font-normal max-w-[480px] mb-8 sm:mb-10">
-              <strong className="text-[#0B2340] font-semibold">VEST Solutions Private Limited</strong> delivers advanced engineering, industrial automation, software, AI, cloud, and digital solutions designed to improve productivity, reliability, quality, and operational efficiency.
+              <strong className="text-[#0B2340] font-semibold">{t('hero.descriptionPrefix')}</strong> {t('hero.description')}
             </p>
 
             {/* CTA Buttons (Sharp Rectangular Engineering Box Style) */}
@@ -133,7 +142,7 @@ export default function Hero() {
                 href="/contact"
                 className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-transparent hover:bg-transparent border-1.5 border-[#0B2340] hover:border-[#E7651A] text-[#0B2340] hover:text-[#E7651A] text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] rounded-none transition-all active:scale-95 group shadow-none"
               >
-                <span>BOOK A DEMO</span>
+                <span>{t('hero.bookDemo')}</span>
                 <ArrowUpRight size={17} className="text-[#0B2340] group-hover:text-[#E7651A] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
 
@@ -141,7 +150,7 @@ export default function Hero() {
                 href="/services/systems"
                 className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-transparent hover:bg-transparent border-1.5 border-[#0B2340] hover:border-[#E7651A] text-[#0B2340] hover:text-[#E7651A] text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] rounded-none transition-all active:scale-95 group shadow-none"
               >
-                <span>EXPLORE SOLUTIONS</span>
+                <span>{t('hero.exploreSolutions')}</span>
                 <ArrowUpRight size={17} className="text-[#0B2340] group-hover:text-[#E7651A] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </div>
@@ -161,7 +170,7 @@ export default function Hero() {
               <div className="relative w-full max-w-[440px] sm:max-w-none flex items-center justify-center lg:justify-end -translate-x-[2px]">
                 <Image
                   src="/Industrial Technology Automation Ecosystem.png"
-                  alt="Isometric IIoT Factory Ecosystem - VEST Solutions"
+                  alt="Isometric IIoT Factory Ecosystem - VEST Innovations"
                   width={1536}
                   height={1024}
                   priority
@@ -187,48 +196,38 @@ export default function Hero() {
             className="flex md:grid md:grid-cols-3 gap-5 sm:gap-6 md:gap-8 max-w-[1240px] mx-auto overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-smooth -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-auto md:px-0 no-scrollbar pb-3 pt-1"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
-            {FEATURED_PRODUCTS.map((prod) => (
+            {featuredProducts.map((prod) => (
               <Link
                 key={prod.id}
                 href={prod.href}
                 className="group flex flex-col items-center cursor-pointer select-none w-[82vw] max-w-[340px] md:w-auto shrink-0 snap-center md:snap-align-none"
               >
                 {/* White Rounded Card Box with Hover Description Overlay */}
-                <div className="relative w-full aspect-[16/11] sm:aspect-[16/10] bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-[0_4px_20px_-4px_rgba(11,35,64,0.06)] group-hover:border-slate-300 group-hover:shadow-[0_16px_36px_-6px_rgba(11,35,64,0.14)] group-hover:-translate-y-1.5 transition-all duration-300 overflow-hidden">
-                  {/* Default State: Full Product Image */}
-                  <div className="absolute inset-0 flex items-center justify-center">
+                <div className="relative w-full aspect-[16/10] sm:aspect-[16/9.5] bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-[0_4px_20px_-4px_rgba(11,35,64,0.06)] group-hover:border-slate-300 group-hover:shadow-[0_16px_36px_-6px_rgba(11,35,64,0.14)] group-hover:-translate-y-1.5 transition-all duration-300 overflow-hidden">
+                  {/* Default State: Full Product Image (Contain to show 100% of the image without side cropping) */}
+                  <div className="absolute inset-0 flex items-center justify-center p-2.5 sm:p-3">
                     <div className="relative w-full h-full">
                       <Image
                         src={prod.image}
                         alt={prod.title}
                         fill
                         sizes="(max-width: 768px) 85vw, 33vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="object-contain object-center transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
                   </div>
 
-                  {/* Hover Overlay: Dark Card with Faint Background & Description Text */}
-                  <div className="absolute inset-0 bg-[#2f353b]/95 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 sm:p-6 flex flex-col justify-between z-20">
-                    {/* Faint product background watermark */}
-                    <div className="absolute inset-0 opacity-20 pointer-events-none">
-                      <Image
-                        src={prod.image}
-                        alt=""
-                        fill
-                        className="object-cover"
-                      />
-                    </div>
-
-                    {/* White Description Text */}
-                    <p className="relative z-10 text-white text-xs sm:text-[13px] md:text-[13.5px] leading-relaxed font-normal">
+                  {/* Hover Overlay: Light Frosted Card with Black Text over Full Product Image */}
+                  <div className="absolute inset-0 bg-white/80 backdrop-blur-[3px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 sm:p-6 flex flex-col justify-between z-20">
+                    {/* Black Description Text */}
+                    <p className="relative z-10 text-black text-xs sm:text-[13px] md:text-[13.5px] leading-relaxed font-medium">
                       {prod.description}
                     </p>
 
                     {/* Read More Button with » icon */}
                     <div className="relative z-10 flex justify-end items-center mt-2">
-                      <span className="text-[#f59e0b] group-hover:text-[#fbbf24] font-bold text-xs sm:text-sm inline-flex items-center gap-1 transition-colors">
-                        Read More <span className="text-base">&raquo;</span>
+                      <span className="text-[#E7651A] font-bold text-xs sm:text-sm inline-flex items-center gap-1 transition-colors">
+                        {t('common.readMore')} <span className="text-base">&raquo;</span>
                       </span>
                     </div>
                   </div>
@@ -247,19 +246,18 @@ export default function Hero() {
             ))}
           </div>
 
-          {/* Slider Pagination Bars (Interactive on Mobile) */}
-          <div className="flex items-center justify-center gap-2 mt-6 sm:mt-10">
+          {/* Slider Pagination Bars (Mobile Only - Hidden on Desktop) */}
+          <div className="flex md:hidden items-center justify-center gap-2 mt-6">
             {FEATURED_PRODUCTS.map((_, idx) => (
               <button
                 key={idx}
                 type="button"
                 onClick={() => scrollToProduct(idx)}
                 aria-label={`Go to slide ${idx + 1}`}
-                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                  activeProductIdx === idx
-                    ? 'w-10 bg-[#E7651A]'
-                    : 'w-7 bg-slate-300 hover:bg-slate-400'
-                }`}
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${activeProductIdx === idx
+                  ? 'w-10 bg-[#E7651A]'
+                  : 'w-7 bg-slate-300 hover:bg-slate-400'
+                  }`}
               />
             ))}
           </div>

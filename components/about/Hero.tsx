@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ChevronRight } from 'lucide-react';
 
 const CUBE_SLIDES = [
   {
@@ -53,6 +53,15 @@ export default function Hero() {
   return (
     <section className="relative bg-white pt-4 pb-8 sm:pt-8 sm:pb-12 lg:pt-10 lg:pb-14 overflow-hidden">
       <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
+        {/* Breadcrumb Navigation */}
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 mb-6">
+          <Link href="/" className="hover:text-[#E7651A] transition-colors">
+            Home
+          </Link>
+          <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+          <span className="text-[#0B2340]">About</span>
+        </nav>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
           {/* Left Column: Life at VEST Content */}
@@ -62,14 +71,6 @@ export default function Hero() {
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6 xl:col-span-6 z-10"
           >
-            {/* Eyebrow badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-50 border border-slate-200/80 mb-6">
-              <span className="w-2 h-2 rounded-full bg-[#FF4D15] animate-pulse" />
-              <span className="text-xs font-bold tracking-wider text-slate-700 uppercase font-mono">
-                About Us
-              </span>
-            </div>
-
             {/* Main Headline */}
             <h1 className="text-5xl sm:text-6xl md:text-7xl font-extrabold text-slate-950 tracking-tight leading-[1.06] mb-6">
               We Build <br />
@@ -77,8 +78,11 @@ export default function Hero() {
             </h1>
 
             {/* Narrative Description */}
-            <p className="text-base sm:text-lg md:text-[18px] text-slate-600 leading-relaxed font-normal mb-8 max-w-xl">
-              We are a collective of designers, engineers, and strategists crafting digital experiences that transcend the ordinary. Driven by innovation, built for the future.
+            <p className="text-base sm:text-lg md:text-[18px] text-slate-700 leading-relaxed font-normal mb-4 max-w-xl">
+              <strong className="font-bold text-slate-900">VEST Innovations</strong> is an engineering and technology company uniting industrial automation, test instrumentation, AI machine vision, and custom digital software under one roof.
+            </p>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal mb-8 max-w-xl">
+              From our engineering headquarters near Tambaram, Chennai and our office in Ciudad Juárez, Mexico, our teams architect modular LabVIEW test stations (CompactDAQ, CompactRIO, PXI), deterministic PLC &amp; SCADA cells, AI Vision Check inspection systems, and enterprise SaaS platforms built with complete source-code ownership.
             </p>
 
             {/* Action Buttons */}

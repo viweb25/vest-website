@@ -163,7 +163,7 @@ function HeroSection({
             WebkitClipPath: `circle(${clipR}px at 50% calc(50% + ${yOff}px))`,
           }}
         >
-          <h1 className="text-white" style={{ color: '#ffffff' }}>{title}</h1>
+          <div className="icsa-title text-white" aria-hidden="true" style={{ color: '#ffffff' }}>{title}</div>
           {subtitle && <p className="text-white" style={{ color: '#ffffff', opacity: 0.9 }}>{subtitle}</p>}
         </div>
       </section>

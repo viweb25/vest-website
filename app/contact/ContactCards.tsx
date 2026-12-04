@@ -21,7 +21,7 @@ function CopyButton({ text, label }: { text: string; label: string }) {
   };
 
   return (
-    <button 
+    <button
       onClick={handleCopy}
       className="inline-flex items-center justify-center p-1 rounded hover:bg-slate-100 text-[#1D79C5] hover:text-[#0B2540] transition-colors"
       title={copied ? "Copied!" : `Copy ${label}`}
@@ -51,7 +51,7 @@ export default function ContactCards() {
   };
 
   return (
-    <motion.div 
+    <motion.div
       variants={containerVariants}
       initial="hidden"
       whileInView="visible"
@@ -94,11 +94,11 @@ export default function ContactCards() {
             <div className="flex-1">
               <div className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">Email</div>
               <div className="text-[#0B2540] font-black text-lg mb-3 break-all flex items-center gap-2">
-                admin@viwebsync.com
-                <CopyButton text="admin@viwebsync.com" label="email address" />
+                info@vestinnovations.com
+                <CopyButton text="info@vestinnovations.com" label="email address" />
               </div>
               <div className="flex items-center gap-4">
-                <a href="mailto:admin@viwebsync.com" className="text-xs font-bold text-slate-500 hover:text-[#0B2540] transition-colors">SEND EMAIL →</a>
+                <a href="mailto:info@vestinnovations.com" className="text-xs font-bold text-slate-500 hover:text-[#0B2540] transition-colors">SEND EMAIL →</a>
               </div>
             </div>
           </div>
@@ -115,9 +115,9 @@ export default function ContactCards() {
               <div className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">WhatsApp</div>
               <div className="text-[#0B2540] font-black text-lg mb-1">Chat with us instantly</div>
               <p className="text-xs text-slate-500 mb-4">Quick technical response</p>
-              <a 
-                href="https://wa.me/918886711810" 
-                target="_blank" 
+              <a
+                href="https://wa.me/918886711810"
+                target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-xs font-bold text-[#25D366] hover:text-[#1eb857] transition-colors"
               >
@@ -135,21 +135,39 @@ export default function ContactCards() {
             </div>
             <div className="flex-1 space-y-4">
               <div>
-                <div className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">1. India Office (HQ)</div>
+                <div className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">1. India Office (Primary)</div>
                 <div className="text-[#0B2540] font-black text-base mb-1 flex items-center justify-between gap-2">
-                  Tambaram, Tamil Nadu
-                  <CopyButton text="Fortune House, Srinivasa Nagar, New Perungalathur, Tambaram, Tamil Nadu - 600063, India." label="India address" />
+                  Mannivakkam, Chennai
+                  <CopyButton text="Anthanathan Nagar, Mannivakkam, Chennai, Tamilnadu 600048" label="India address" />
                 </div>
-                <p className="text-sm text-slate-500 font-medium">Fortune House, Srinivasa Nagar, New Perungalathur, Tambaram, Tamil Nadu - 600063, India.</p>
+                <p className="text-sm text-slate-500 font-medium">Anthanathan Nagar, Mannivakkam, Chennai, Tamilnadu 600048</p>
               </div>
 
               <div className="pt-3 border-t border-zinc-100">
                 <div className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">2. Mexico Office</div>
                 <div className="text-[#0B2540] font-black text-base mb-1 flex items-center justify-between gap-2">
                   Ciudad Juárez, Mexico
-                  <CopyButton text="Arroz #6734, Granjero, Ciudad Juárez, Chihuahua 32690, Mexico." label="Mexico address" />
+                  <CopyButton text="Arroz #6734, Granjero, Ciudad Juárez, Chihuahua 32690" label="Mexico address" />
                 </div>
-                <p className="text-sm text-slate-500 font-medium">Arroz #6734, Granjero, Ciudad Juárez, Chihuahua 32690, Mexico.</p>
+                <p className="text-sm text-slate-500 font-medium">Arroz #6734, Granjero, Ciudad Juárez, Chihuahua 32690</p>
+              </div>
+
+              <div className="pt-3 border-t border-zinc-100">
+                <div className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">3. Canada Office</div>
+                <div className="text-[#0B2540] font-black text-base mb-1 flex items-center justify-between gap-2">
+                  Markham, Ontario
+                  <CopyButton text="2600B John St, Markham, Ontario (ON) L3R 3W3" label="Canada address" />
+                </div>
+                <p className="text-sm text-slate-500 font-medium">2600B John St, Markham, Ontario (ON) L3R 3W3</p>
+              </div>
+
+              <div className="pt-3 border-t border-zinc-100">
+                <div className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">4. US Office</div>
+                <div className="text-[#0B2540] font-black text-base mb-1 flex items-center justify-between gap-2">
+                  Columbia, Maryland
+                  <CopyButton text="7080 Columbia Gateway Dr, Columbia, Maryland (MD) 21046-2132" label="US address" />
+                </div>
+                <p className="text-sm text-slate-500 font-medium">7080 Columbia Gateway Dr, Columbia, Maryland (MD) 21046-2132</p>
               </div>
 
               <div className="flex items-center gap-4 pt-1">

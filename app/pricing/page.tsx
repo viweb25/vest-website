@@ -69,86 +69,86 @@ function Counter({ end, duration = 2000, suffix = '' }: { end: number; duration?
 const PLANS = [
   {
     name: 'Starter',
-    sub: 'Single shop, 1–2 staff',
+    sub: 'Focused LabVIEW / Software Sprint',
     monthlyPrice: 5208,
     yearlyPrice: 50000,
-    cta: 'Start Free Trial',
+    cta: 'Book Consultation',
     ctaTarget: 'contact',
     popular: false,
     features: [
-      { label: 'Repair ticket tracking', value: 'Yes' },
-      { label: 'WhatsApp status updates', value: 'Limited / add-on' },
-      { label: 'Itemized billing', value: 'Yes' },
-      { label: 'Purchases & stock', value: 'Basic' },
-      { label: 'Staff attendance & payroll', value: 'No' },
-      { label: 'Role-based access', value: 'Owner only' },
-      { label: 'Customer self-tracking', value: 'Yes' },
-      { label: 'Shops', value: '1' },
+      { label: 'DAQ / ATE module scoping', value: 'Yes' },
+      { label: 'Automated status alerts', value: 'Optional' },
+      { label: 'Engineering milestone reports', value: 'Yes' },
+      { label: 'VEST ERP / Telemetry access', value: 'Basic' },
+      { label: 'PLC & SCADA integration', value: 'No' },
+      { label: 'Role-based access control', value: 'Admin' },
+      { label: 'Client QA portal', value: 'Yes' },
+      { label: 'Supported sites', value: '1' },
       { label: 'Support', value: 'Email' },
     ],
   },
   {
     name: 'Growth',
-    sub: 'Single shop, growing team',
+    sub: 'End-to-End Test & Automation',
     monthlyPrice: 8333,
     yearlyPrice: 80000,
     cta: 'Book a Demo',
     ctaTarget: 'contact',
     popular: true,
     features: [
-      { label: 'Repair ticket tracking', value: 'Yes' },
-      { label: 'WhatsApp status updates', value: 'Yes' },
-      { label: 'Itemized billing', value: 'Yes' },
-      { label: 'Purchases & stock', value: 'Full' },
-      { label: 'Staff attendance & payroll', value: 'Yes' },
-      { label: 'Role-based access', value: 'Yes' },
-      { label: 'Customer self-tracking', value: 'Yes' },
-      { label: 'Shops', value: '1' },
-      { label: 'Support', value: 'Email + WhatsApp' },
+      { label: 'DAQ / ATE module scoping', value: 'Yes' },
+      { label: 'Automated status alerts', value: 'Yes' },
+      { label: 'Engineering milestone reports', value: 'Yes' },
+      { label: 'VEST ERP / Telemetry access', value: 'Full' },
+      { label: 'PLC & SCADA integration', value: 'Yes' },
+      { label: 'Role-based access control', value: 'Yes' },
+      { label: 'Client QA portal', value: 'Yes' },
+      { label: 'Supported sites', value: '1' },
+      { label: 'Support', value: 'Priority Engineering' },
     ],
   },
   {
     name: 'Pro',
-    sub: 'Multi-shop operators',
+    sub: 'Multi-Plant & Custom Turnkey',
     monthlyPrice: 10417,
     yearlyPrice: 100000,
-    cta: 'Contact Sales',
+    cta: 'Contact Engineering',
     ctaTarget: 'contact',
     popular: false,
     features: [
-      { label: 'Repair ticket tracking', value: 'Yes' },
-      { label: 'WhatsApp status updates', value: 'Yes' },
-      { label: 'Itemized billing', value: 'Yes' },
-      { label: 'Purchases & stock', value: 'Full' },
-      { label: 'Staff attendance & payroll', value: 'Yes' },
-      { label: 'Role-based access', value: 'Yes' },
-      { label: 'Customer self-tracking', value: 'Yes' },
-      { label: 'Shops', value: 'Multiple (multi-shop dashboard)' },
-      { label: 'Support', value: 'Priority / dedicated' },
+      { label: 'DAQ / ATE module scoping', value: 'Yes' },
+      { label: 'Automated status alerts', value: 'Yes' },
+      { label: 'Engineering milestone reports', value: 'Yes' },
+      { label: 'VEST ERP / Telemetry access', value: 'Full' },
+      { label: 'PLC & SCADA integration', value: 'Yes' },
+      { label: 'Role-based access control', value: 'Yes' },
+      { label: 'Client QA portal', value: 'Yes' },
+      { label: 'Supported sites', value: 'Multiple (multi-plant)' },
+      { label: 'Support', value: 'Dedicated Architect' },
     ],
   },
 ];
 
 const FAQ = [
   {
-    q: 'Is there a free trial?',
-    a: 'Yes — the Starter plan offers a free trial so you can try RepairSync in your shop before paying anything.',
+    q: 'How does VEST Innovations scope engineering and software projects?',
+    a: 'Every engagement begins with a technical scoping call to review your LabVIEW, CompactDAQ/CompactRIO/PXI, PLC, AI vision, or custom software requirements before locking milestones.',
   },
   {
-    q: 'Can I switch plans later?',
-    a: 'Absolutely. You can move between Starter, Growth, and Pro at any time as your shop grows or your needs change.',
+    q: 'Can we scale engagement tiers as our plant expands?',
+    a: 'Yes. You can move cleanly between single-station Starter packages, Growth automation retainers, and multi-plant Pro architectures as your production line grows.',
   },
   {
-    q: 'Is there a setup fee?',
-    a: 'No. There is no setup fee — sign up and start creating tickets right away.',
+    q: 'Are there upfront consultation charges?',
+    a: 'Initial technical discovery consultations and scoping reviews are complimentary through our booking page.',
   },
   {
-    q: 'Do you support more than one shop location?',
-    a: 'Yes. The Pro plan includes a multi-shop dashboard so platform admins can manage multiple locations from one place.',
+    q: 'Do you support deployments across India and Mexico plants?',
+    a: 'Yes. With engineering teams in Tambaram, Chennai (India) and Ciudad Juárez (Mexico), VEST Innovations supports multi-site manufacturing deployments and remote support.',
   },
   {
-    q: 'What happens to my data if I cancel?',
-    a: 'Your data remains yours. If you cancel, you can export your ticket, billing, and stock history before your account is closed.',
+    q: 'Who retains ownership of custom code and test sequences?',
+    a: 'Project IP, source code, and documentation ownership are clearly defined in your service agreement so your team can inspect, audit, and maintain your systems.',
   },
 ];
 
@@ -197,20 +197,18 @@ function SimpleAccordion({ items }: { items: { q: string, a: string }[] }) {
 }
 
 const TYPEWRITER_WORDS = [
-  "PLCs",
-  "HMIs",
-  "Servo Drives",
-  "Industrial PCs",
-  "CNC Machines",
-  "VFDs",
-  "LabVIEW Systems"
+  "LabVIEW Test Systems",
+  "Modular DAQ & PXI Racks",
+  "Industrial PLC Automation",
+  "AI Vision Inspection",
+  "VEST ERP & Cloud Software"
 ];
 
 function TypewriterEffect() {
-  const [currentWord, setCurrentWord] = useState('');
+  const [currentWord, setCurrentWord] = useState(TYPEWRITER_WORDS[0]);
   const [isDeleting, setIsDeleting] = useState(false);
   const [loopNum, setLoopNum] = useState(0);
-  const [typingSpeed, setTypingSpeed] = useState(150);
+  const [typingSpeed, setTypingSpeed] = useState(120);
 
   useEffect(() => {
     const handleTyping = () => {
@@ -223,14 +221,14 @@ function TypewriterEffect() {
           : fullText.substring(0, currentWord.length + 1)
       );
 
-      setTypingSpeed(isDeleting ? 30 : 100);
+      setTypingSpeed(isDeleting ? 40 : 90);
 
       if (!isDeleting && currentWord === fullText) {
-        setTimeout(() => setIsDeleting(true), 2000);
+        setTimeout(() => setIsDeleting(true), 2400);
       } else if (isDeleting && currentWord === '') {
         setIsDeleting(false);
         setLoopNum((prev) => prev + 1);
-        setTypingSpeed(500);
+        setTypingSpeed(350);
       }
     };
 
@@ -239,9 +237,9 @@ function TypewriterEffect() {
   }, [currentWord, isDeleting, loopNum, typingSpeed]);
 
   return (
-    <span className="inline-block text-black font-bold min-w-[2ch]">
-      {currentWord}
-      <span className="animate-[pulse_1s_ease-in-out_infinite] font-light text-black">|</span>
+    <span className="inline-block text-[#E7651A] font-extrabold min-w-[2ch]">
+      {currentWord || '\u00A0'}
+      <span className="animate-[pulse_1s_ease-in-out_infinite] font-light text-[#E7651A]">|</span>
     </span>
   );
 }
@@ -261,37 +259,37 @@ export default function PricingPage() {
             {/* White glow behind text for readability */}
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,1)_10%,rgba(255,255,255,0.7)_50%,transparent_80%)] blur-3xl -z-10 scale-150 transform"></div>
 
-            <p className="text-[10px] sm:text-xs font-bold tracking-[0.15em] uppercase text-gray-500 mb-8">
-              Live Technical Support
+            <p className="text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase text-[#E7651A] mb-6">
+              Precision Engineering &amp; Live Consultation
             </p>
-            <h1 className="text-4xl sm:text-5xl md:text-[4rem] font-bold text-black tracking-tight leading-[1.1] mb-6">
-              Expert Diagnosis for Your <br className="hidden sm:block" /> <TypewriterEffect /> <br className="hidden sm:block" />
-              <span className="text-black font-bold">Live on Video, in Minutes.</span>
+            <h1 className="text-4xl sm:text-5xl md:text-[3.8rem] font-bold text-black tracking-tight leading-[1.15] mb-6">
+              Next-Gen Engineering &amp; Automation for Your <br className="hidden sm:block" />
+              <TypewriterEffect />
             </h1>
             <ShimmerText className="mt-6 text-slate-600 text-[15px] sm:text-lg font-medium max-w-2xl mx-auto leading-relaxed mb-10 text-center block">
-              Connect with certified engineers who physically repair these equipment every day — via video call. No shipping. No OEM wait. Diagnosis from India's most experienced industrial electronics facility. No app needed. Works on any device with a camera and browser.
+              Connect directly with certified LabVIEW architects, PLC programmers, and test automation specialists. From high-speed data acquisition and automated validation benches to turnkey factory automation and enterprise software — engineered to your exact specifications.
             </ShimmerText>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/book" className="w-full sm:w-auto">
                 <button className="w-full sm:w-auto btn-box-accent !rounded-none">
-                  <span>BOOK A SESSION</span>
+                  <span>BOOK A DEMO SESSION</span>
                 </button>
               </Link>
-              <a href="#pricing-plans" className="w-full sm:w-auto">
+              <Link href="/products" className="w-full sm:w-auto">
                 <button className="w-full sm:w-auto btn-box !rounded-none">
-                  <span>VIEW PLANS &amp; PRICING</span>
+                  <span>EXPLORE PRODUCTS</span>
                 </button>
-              </a>
+              </Link>
             </div>
-            <p className="mt-6 text-slate-500 text-[10px] sm:text-sm font-medium max-w-2xl mx-auto leading-relaxed mb-12">
-              No app needed. Works on any device with a camera and browser.
+            <p className="mt-6 text-slate-400 text-[11px] sm:text-xs font-semibold tracking-wider max-w-2xl mx-auto leading-relaxed mb-12 uppercase">
+              Custom Architectures • Real-Time Synchronization • Global Technical Support
             </p>
 
             {/* Animated Stats Section */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center max-w-4xl mx-auto pt-10 mt-10 border-t border-gray-200/50">
               <div>
                 <div className="text-3xl sm:text-4xl font-black text-[#0B2540]">
-                  <Counter end={32} suffix="+" />
+                  <Counter end={3} suffix="+" />
                 </div>
                 <div className="text-[10px] md:text-xs font-bold uppercase tracking-wider text-zinc-500 mt-2">
                   Years Experience
@@ -299,24 +297,24 @@ export default function PricingPage() {
               </div>
               <div>
                 <div className="text-3xl sm:text-4xl font-black text-[#0B2540]">
-                  <Counter end={180} suffix="+" />
+                  <Counter end={70} suffix="+" />
                 </div>
                 <div className="text-[10px] md:text-xs font-bold uppercase tracking-wider text-zinc-500 mt-2">
-                  Expert Engineers
+                  Projects Delivered
                 </div>
               </div>
               <div>
                 <div className="text-3xl sm:text-4xl font-black text-[#0B2540]">
-                  <Counter end={100000} suffix="+" />
+                  <Counter end={4} suffix="" />
                 </div>
                 <div className="text-[10px] md:text-xs font-bold uppercase tracking-wider text-zinc-500 mt-2">
-                  Equipment Repaired
+                  Global Offices &amp; Hubs
                 </div>
               </div>
               <div>
-                <div className="text-3xl sm:text-4xl font-black text-[#0B2540]">ISO 9001</div>
+                <div className="text-3xl sm:text-4xl font-black text-[#0B2540]">100%</div>
                 <div className="text-[10px] md:text-xs font-bold uppercase tracking-wider text-zinc-500 mt-2">
-                  Certified
+                  Quality Guaranteed
                 </div>
               </div>
             </div>
@@ -331,10 +329,10 @@ export default function PricingPage() {
           <span className="text-[10px] sm:text-xs font-bold tracking-[0.15em] uppercase text-gray-500 mb-4 mt-10 block">
             Pricing
           </span>
-          <h1 className="text-5xl sm:text-6xl md:text-[5.5rem] font-bold text-black tracking-tight leading-[1.05] mb-5">
+          <h2 className="text-5xl sm:text-6xl md:text-[5.5rem] font-bold text-black tracking-tight leading-[1.05] mb-5">
             Simple plans that <br className="hidden sm:block" />
-            <span className="text-black font-bold">grow with your shop</span>
-          </h1>
+            <span className="text-black font-bold">scale with your team</span>
+          </h2>
           <ShimmerText className="mt-4 text-slate-600 text-[15px] sm:text-base font-medium max-w-xl mx-auto leading-relaxed text-center block">
             All prices exclusive of 18% GST. Tax invoice provided. No hidden fees. Switch plans any time. Save up to 20% with yearly billing.
           </ShimmerText>

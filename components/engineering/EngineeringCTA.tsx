@@ -93,19 +93,6 @@ export default function EngineeringCTA() {
       {/* Content */}
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 sm:px-10 flex flex-col items-center text-center">
 
-        {/* Eyebrow */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#E7651A]/25 bg-[#e6f4f5] mb-10"
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#E7651A]" />
-          <span className="text-[11px] font-bold tracking-[0.12em] uppercase text-[#0B2340]">
-            Start a Project
-          </span>
-        </motion.div>
-
         {/* Heading */}
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
@@ -168,7 +155,7 @@ export default function EngineeringCTA() {
           className="mt-16 flex items-center gap-3 text-[11px] font-mono text-[#0B2340]/20 tracking-widest uppercase"
         >
           <div className="w-8 h-px bg-[#E7651A]/20" />
-          VEST Solutions — Engineering Division
+          VEST Innovations — Engineering Division
           <div className="w-8 h-px bg-[#E7651A]/20" />
         </motion.div>
       </div>

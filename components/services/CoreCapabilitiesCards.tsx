@@ -212,7 +212,7 @@ export default function CoreCapabilitiesCards() {
                 {/* 1. Full Bleed High-Resolution Photograph */}
                 <Image
                   src={cap.image}
-                  alt={`${cap.title} - VEST Solutions`}
+                  alt={`${cap.title} - VEST Innovations`}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
@@ -269,19 +269,6 @@ export default function CoreCapabilitiesCards() {
                     <p className="text-white text-xs sm:text-[13.5px] font-semibold leading-relaxed mb-3.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)]">
                       {cap.description}
                     </p>
-
-                    {/* Spec Tags */}
-                    <div className="flex flex-wrap gap-1.5 mb-3.5">
-                      {cap.specs.map((spec, sIdx) => (
-                        <span
-                          key={sIdx}
-                          className="px-2.5 py-1 rounded-md bg-white/25 backdrop-blur-md border border-white/30 text-white text-[11px] font-bold flex items-center gap-1.5 shadow-sm"
-                        >
-                          <CheckCircle2 className="w-3 h-3 text-white stroke-[2.5] shrink-0" />
-                          <span>{spec}</span>
-                        </span>
-                      ))}
-                    </div>
 
                     {/* Explore Link */}
                     <div className="inline-flex items-center gap-2 text-white font-extrabold text-xs uppercase tracking-wider group-hover:translate-x-1.5 transition-transform drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]">
