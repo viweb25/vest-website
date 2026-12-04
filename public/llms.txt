@@ -1,0 +1,48 @@
+# VEST Innovation
+
+> Engineering, industrial automation, LabVIEW automated test systems, AI machine vision, custom software, cloud, and digital solutions provider headquartered in Tambaram, Chennai, India, with an office in Ciudad Juárez, Mexico.
+
+## Company Overview
+- **Brand Name**: VEST Innovation
+- **Legal Entity**: VEST Innovations Private Limited
+- **Website**: https://vestinnovations.com/
+- **Headquarters**: Anthanathan Nagar, Mannivakkam (near Tambaram), Chennai, Tamil Nadu 600048, India
+- **Mexico Office**: Arroz #6734, Granjero, Ciudad Juárez, Chihuahua 32690, Mexico
+- **Primary Markets**: India (Chennai, Tamil Nadu, South India), Mexico, and global LabVIEW / National Instruments deployments
+- **Contact Email**: info@vestinnovations.com
+- **Phone (India)**: +91-88867-11810
+
+## Core Engineering & Automation Services
+- [All Services Directory](https://vestinnovations.com/services): Complete catalog across Systems & LabVIEW, Technology & Digital, and Engineering & Detailing.
+- [LabVIEW Engineering](https://vestinnovations.com/services/labview-engineering): Custom LabVIEW applications, DQMH & Actor Framework architectures, automated test systems (ATE), DAQ, and instrument control.
+- [Systems & Industrial Automation](https://vestinnovations.com/services/systems): PLC programming (Siemens, Allen-Bradley, Mitsubishi, Schneider, Omron), SCADA/HMI development, and LabVIEW + AI plant integration.
+- [AI Object Detection & Vision](https://vestinnovations.com/services/ai-object-detection): Real-time AI vision inspection systems integrated with cameras, LabVIEW, ONNX models, and PLC reject controls.
+- [Legacy LabVIEW Refactoring](https://vestinnovations.com/services/labview-legacy-refactoring): Code auditing, DQMH migration, and modernization to 64-bit LabVIEW.
+- [Automated Test Equipment (ATE)](https://vestinnovations.com/services/automated-test-equipment): End-of-Line (EOL) functional test stations and TestStand test sequencing.
+- [EV Battery Pack Test Benches](https://vestinnovations.com/services/ev-battery-pack-testing): BMS validation, regenerative cycling, and CAN-FD battery testing.
+- [Hardware-in-the-Loop (HIL) Simulators](https://vestinnovations.com/services/hardware-in-the-loop-hil): Real-time ECU validation on NI PXI and CompactRIO FPGA platforms.
+
+## Technology, Digital & Engineering Divisions
+- [Software Development](https://vestinnovations.com/services/technology/software-development): Custom web applications, APIs, databases, and VEST ERP.
+- [Website Development](https://vestinnovations.com/services/technology/website-development): High-performance websites built with modern TypeScript and React/Next.js stacks.
+- [Mobile App Development](https://vestinnovations.com/services/technology/mobile-app-development): Native and cross-platform Android & iOS applications.
+- [Cloud & AI Solutions](https://vestinnovations.com/services/technology/cloud-ai): Cloud telemetry, data pipelines, and anomaly-detection models.
+- [Digital Marketing](https://vestinnovations.com/services/technology/digital-marketing): Technical SEO and industrial B2B lead generation.
+- [Structural & Civil Engineering](https://vestinnovations.com/services/engineering): 3D steel detailing, miscellaneous steel, civil CAD layouts, and BOM documentation.
+
+## Products & Hardware Platforms
+- [Products Catalog](https://vestinnovations.com/products): NI modular hardware platforms and VEST Innovation software products.
+- [CompactDAQ](https://vestinnovations.com/products/compactdaq): Modular USB/Ethernet DAQ systems with C-Series sensor conditioning.
+- [CompactRIO](https://vestinnovations.com/products/compactrio): Embedded NI Linux Real-Time & FPGA control systems.
+- [PXI](https://vestinnovations.com/products/pxi): High-throughput automated PXI Express instrumentation chassis.
+- [RepairSync](https://vestinnovations.com/products/repairsync): All-in-one mobile repair shop SaaS for ticket tracking, WhatsApp updates, billing, payroll & stock.
+- [LabVIEW+ Suite](https://vestinnovations.com/products/labview-suite): Unified test development software integration.
+- [NI TestStand](https://vestinnovations.com/products/teststand): Automated test management and execution platform for sequencing, hardware integration, and reporting.
+- [VEST ERP](https://vestinnovations.com/products/erp): Modular enterprise business platform.
+
+## Resources & Company Pages
+- [Industries Served](https://vestinnovations.com/industries): Aerospace, Automotive & EV, Semiconductor, Energy, Medical, and Industrial Manufacturing.
+- [Projects Showcase](https://vestinnovations.com/projects): Delivered ATE, HIL, PLC/HMI, predictive maintenance, and AI vision systems.
+- [Technical FAQ](https://vestinnovations.com/faq): Engineering workflows, hardware protocols, and delivery models.
+- [Engineering Blog](https://vestinnovations.com/blogs): Articles on LabVIEW, DAQ, and AI automation.
+- [Book Consultation](https://vestinnovations.com/book) | [Contact](https://vestinnovations.com/contact)
