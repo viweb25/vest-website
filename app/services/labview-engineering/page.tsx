@@ -722,6 +722,7 @@ function VirtualInstrumentWaveform() {
 export default function LabVIEWEngineeringPage() {
   const { t } = useTranslation();
   useLenis();
+  const [openLabviewFaq, setOpenLabviewFaq] = useState<number | null>(0);
 
   return (
     <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-[#E7651A]/20 selection:text-[#0B2340]">
@@ -990,55 +991,99 @@ export default function LabVIEWEngineeringPage() {
         {/* ═════════════════════════════════════════════════════════════════════
             9. LABVIEW ENGINEERING FREQUENTLY ASKED QUESTIONS (Matches FAQPage JSON-LD)
         ═════════════════════════════════════════════════════════════════════ */}
-        <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto border-t border-slate-200">
-          <div className="mb-10 text-center">
-            <span className="inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-[#E7651A] mb-3">
-              Technical FAQ
-            </span>
-            <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#0B2340] tracking-tight">
-              LabVIEW Development &amp; ATE Questions
-            </h2>
-          </div>
-          <div className="space-y-4">
-            {[
-              {
-                q: 'Why hire VEST Innovations for LabVIEW development in India?',
-                a: 'Our Chennai engineering team architects clean DQMH, Actor Framework, and HAL/MAL LabVIEW applications across NI CompactDAQ, CompactRIO, PXI, and bench instruments.',
-              },
-              {
-                q: 'Do you build custom data acquisition (DAQ) systems?',
-                a: 'Yes. We design multi-channel CompactDAQ and PXI data acquisition systems for temperature, strain, vibration, current, voltage, and CAN-FD logging.',
-              },
-              {
-                q: 'Can you modernize legacy LabVIEW applications?',
-                a: 'Yes. We refactor legacy spaghetti code, resolve race conditions and memory leaks, and upgrade projects to modern 64-bit LabVIEW without production disruption.',
-              },
-              {
-                q: 'What third-party benchtop instruments can you automate?',
-                a: 'We automate Keysight, Tektronix, Chroma, Rohde & Schwarz, and Keithley instruments via SCPI, VISA, GPIB, LAN, and USB interfaces.',
-              },
-              {
-                q: 'Do you integrate TestStand alongside LabVIEW?',
-                a: 'Yes. We build LabVIEW+ Suite test executives combining NI TestStand parallel sequencing, database traceability, and automated PDF/ATML reports.',
-              },
-              {
-                q: 'Do you serve factories near Tambaram, Chennai and abroad?',
-                a: 'Yes. From our HQ near Tambaram, Chennai and our Ciudad Juárez, Mexico office, we support manufacturers across Tamil Nadu, India, and global deployments.',
-              },
-            ].map((item, idx) => (
-              <details
-                key={idx}
-                className="group rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs transition-all hover:border-slate-300"
-              >
-                <summary className="cursor-pointer list-none font-bold text-slate-900 text-base sm:text-lg flex items-center justify-between gap-4">
-                  <span>{item.q}</span>
-                  <span className="text-[#E7651A] font-black text-xl transition-transform group-open:rotate-45">+</span>
-                </summary>
-                <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
-                  {item.a}
-                </p>
-              </details>
-            ))}
+        <section className="py-20 md:py-28 bg-white relative overflow-hidden">
+          <div className="relative z-10 max-w-5xl mx-auto px-6 sm:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.6, ease: 'easeOut' }}
+              className="mb-12 md:mb-16"
+            >
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-black tracking-tight leading-[1.1] mb-4">
+                LabVIEW Development &amp; ATE Questions
+              </h2>
+              <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl font-normal">
+                Answers to common questions about LabVIEW frameworks, custom DAQ architectures, TestStand integration, and full source code handover.
+              </p>
+            </motion.div>
+
+            <div className="border-t border-neutral-300">
+              {[
+                {
+                  q: 'Why hire VEST Innovations for LabVIEW development in India?',
+                  a: 'Our Chennai engineering team architects clean DQMH, Actor Framework, and HAL/MAL LabVIEW applications across NI CompactDAQ, CompactRIO, PXI, and bench instruments.',
+                },
+                {
+                  q: 'Do you build custom data acquisition (DAQ) systems?',
+                  a: 'Yes. We design multi-channel CompactDAQ and PXI data acquisition systems for temperature, strain, vibration, current, voltage, and CAN-FD logging.',
+                },
+                {
+                  q: 'Can you modernize legacy LabVIEW applications?',
+                  a: 'Yes. We refactor legacy spaghetti code, resolve race conditions and memory leaks, and upgrade projects to modern 64-bit LabVIEW without production disruption.',
+                },
+                {
+                  q: 'What third-party benchtop instruments can you automate?',
+                  a: 'We automate Keysight, Tektronix, Chroma, Rohde & Schwarz, and Keithley instruments via SCPI, VISA, GPIB, LAN, and USB interfaces.',
+                },
+                {
+                  q: 'Do you integrate TestStand alongside LabVIEW?',
+                  a: 'Yes. We build LabVIEW+ Suite test executives combining NI TestStand parallel sequencing, database traceability, and automated PDF/ATML reports.',
+                },
+                {
+                  q: 'Do you serve factories near Tambaram, Chennai and abroad?',
+                  a: 'Yes. From our HQ near Tambaram, Chennai and our Ciudad Juárez, Mexico office, we support manufacturers across Tamil Nadu, India, and global deployments.',
+                },
+              ].map((item, idx) => {
+                const isOpen = openLabviewFaq === idx;
+                return (
+                  <div
+                    key={idx}
+                    className="border-b border-neutral-300 transition-colors"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenLabviewFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full py-6 sm:py-7 flex items-center justify-between text-left group select-none transition-colors"
+                    >
+                      <span className="text-base sm:text-lg md:text-xl font-normal text-neutral-900 group-hover:text-[#E7651A] transition-colors leading-snug pr-6">
+                        {item.q}
+                      </span>
+                      <span
+                        className={`shrink-0 transition-transform duration-300 ${
+                          isOpen ? 'rotate-90' : ''
+                        }`}
+                      >
+                        <svg
+                          className="w-2.5 h-2.5 fill-black group-hover:fill-[#E7651A] transition-colors"
+                          viewBox="0 0 10 10"
+                          aria-hidden="true"
+                        >
+                          <path d="M 0 10 L 10 0 L 10 10 Z" />
+                        </svg>
+                      </span>
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <p className="pb-7 pr-8 sm:pr-12 text-slate-600 text-[15px] sm:text-base leading-relaxed font-normal max-w-4xl">
+                            {item.a}
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </section>
 

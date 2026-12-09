@@ -249,15 +249,11 @@ export default function TechnologyCapabilities() {
                       </p>
 
                       {/* Image representing the UI */}
-                      <div className={`relative flex-1 min-h-[250px] hidden md:flex items-center justify-start mt-6 ${i === 0
-                          ? "w-[110%] max-w-[700px] lg:-ml-16 xl:-ml-24"
-                          : "w-full max-w-[550px] lg:-ml-4 xl:-ml-8"
-                        }`}>
+                      <div className="relative flex-1 min-h-[200px] sm:min-h-[250px] hidden md:flex items-center justify-start mt-6 w-full max-w-[540px]">
                         <img
                           src={cap.image || "/web.png"}
                           alt={`${cap.eyebrow} Showcase`}
-                          className={`w-full h-auto object-contain drop-shadow-2xl mix-blend-multiply dark:mix-blend-normal ${i === 0 ? "max-h-[450px] transform lg:scale-110 origin-left" : "max-h-[350px]"
-                            }`}
+                          className="w-full h-auto object-contain drop-shadow-2xl mix-blend-multiply dark:mix-blend-normal max-h-[380px]"
                         />
                       </div>
                     </div>
@@ -266,7 +262,7 @@ export default function TechnologyCapabilities() {
                     <div className="lg:w-[55%] flex flex-col h-full pt-2">
 
                       {/* STATS BAR (Matches width of right column) */}
-                      <div className="flex items-center justify-between border-b border-slate-200/60 pb-6 mb-6">
+                      <div className="grid grid-cols-2 sm:grid-cols-4 md:flex md:items-center md:justify-between gap-4 border-b border-slate-200/60 pb-6 mb-6">
                         {cap.stats.map((stat, idx) => (
                           <React.Fragment key={idx}>
                             <div className="flex flex-col gap-1">

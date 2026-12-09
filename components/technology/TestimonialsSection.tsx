@@ -10,43 +10,43 @@ const WEBSITE_APP_SHOWCASES = [
     src: '/VEST ERP Dashboard Overview.png',
     alt: 'VEST ERP Dashboard Overview',
     cardClass:
-      'top-0 left-[2%] xl:left-[5%] w-[418px] h-[235px] z-10 -rotate-2 origin-bottom-left shadow-black/5',
+      'top-0 left-[2%] xl:left-[5%] w-[min(56%,390px)] h-[215px] lg:h-[235px] z-10 -rotate-2 origin-bottom-left shadow-black/5',
   },
   {
     src: '/Timberpark Renovation Website Mockup.png',
     alt: 'Timberpark Renovation Website Mockup',
     cardClass:
-      'top-[135px] right-0 w-[360px] h-[240px] z-20 rotate-2 origin-bottom-right shadow-black/5',
+      'top-[135px] right-0 w-[min(52%,350px)] h-[220px] lg:h-[240px] z-20 rotate-2 origin-bottom-right shadow-black/5',
   },
   {
     src: '/VEST Global Cargo Hero Showcase.png',
     alt: 'VEST Global Cargo Hero Showcase',
     cardClass:
-      'top-[230px] left-[10%] xl:left-[13%] w-[360px] h-[240px] z-30 -rotate-1 origin-top-left shadow-black/5',
+      'top-[230px] left-[8%] xl:left-[12%] w-[min(52%,350px)] h-[220px] lg:h-[240px] z-30 -rotate-1 origin-top-left shadow-black/5',
   },
   {
     src: '/RK Builders Construction Hero Mockup.png',
     alt: 'RK Builders Construction Hero Mockup',
     cardClass:
-      'top-[375px] left-[28%] xl:left-[33%] w-[330px] h-[220px] z-40 rotate-1 origin-bottom-right shadow-black/10',
+      'top-[375px] left-[22%] xl:left-[30%] w-[min(48%,330px)] h-[205px] lg:h-[220px] z-40 rotate-1 origin-bottom-right shadow-black/10',
   },
   {
     src: '/VEST Travels_ Hidden Wonders.png',
     alt: 'VEST Travels Hidden Wonders',
     cardClass:
-      'top-[500px] left-[2%] xl:left-[5%] w-[384px] h-[256px] z-50 -rotate-1 origin-top-right shadow-black/10',
+      'top-[500px] left-[2%] xl:left-[5%] w-[min(54%,375px)] h-[230px] lg:h-[250px] z-50 -rotate-1 origin-top-right shadow-black/10',
   },
   {
     src: '/VEST Fresh Grocery Website Mockup.png',
     alt: 'VEST Fresh Grocery Website Mockup',
     cardClass:
-      'top-[540px] right-0 w-[470px] h-[235px] z-40 rotate-2 origin-top-right shadow-black/10',
+      'top-[540px] right-0 w-[min(60%,440px)] h-[215px] lg:h-[235px] z-40 rotate-2 origin-top-right shadow-black/10',
   },
   {
     src: '/VEST Living Furniture Showcase.png',
     alt: 'VEST Living Furniture Showcase',
     cardClass:
-      'top-[340px] right-0 left-[90%] w-[360px] h-[240px] z-[35] -rotate-2 origin-center shadow-black/5',
+      'top-[340px] right-0 w-[min(52%,350px)] h-[220px] lg:h-[240px] z-[35] -rotate-2 origin-center shadow-black/5',
   },
 ];
 
@@ -303,7 +303,7 @@ export function TestimonialsSection() {
               </div>
 
               {/* Card 7: Google Review (Mid Right Gap) */}
-              <div className="absolute top-[330px] right-0 left-[90%]  w-[320px] bg-white rounded-xl shadow-xl shadow-black/5 p-4 z-[35] transform -rotate-2 hover:rotate-0 hover:z-[60] transition-transform origin-center border border-gray-200">
+              <div className="absolute top-[330px] right-0 w-[min(48%,310px)] bg-white rounded-xl shadow-xl shadow-black/5 p-4 z-[35] transform -rotate-2 hover:rotate-0 hover:z-[60] transition-transform origin-center border border-gray-200">
                 <div className="flex items-center gap-2 mb-2">
                   <div className="flex text-[#fbbc05] text-sm">★★★★★</div>
                 </div>
@@ -385,7 +385,7 @@ export function TestimonialsSection() {
               </div>
 
               {/* Card 7: Data Charts Image (Mid Right Gap) */}
-              <div className="absolute top-[330px] right-0 left-[90%]  w-[340px] h-[200px] shadow-xl shadow-black/5 overflow-hidden z-[35] transform -rotate-2 hover:rotate-0 hover:z-[60] transition-transform origin-center rounded-2xl bg-white border border-gray-200">
+              <div className="absolute top-[330px] right-0 w-[min(50%,320px)] h-[200px] shadow-xl shadow-black/5 overflow-hidden z-[35] transform -rotate-2 hover:rotate-0 hover:z-[60] transition-transform origin-center rounded-2xl bg-white border border-gray-200">
                 <img
                   src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=600&q=80"
                   alt="Business Data Charts"

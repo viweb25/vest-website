@@ -17,7 +17,7 @@ export default function TechnologyHero() {
   return (
     <section
       ref={ref}
-      className="relative w-full aspect-[2.2/1] min-h-[70vh] flex items-center overflow-hidden bg-white"
+      className="relative w-full min-h-[480px] sm:min-h-[540px] lg:min-h-[min(82svh,760px)] flex items-center overflow-hidden bg-white"
     >
       {/* Background Image - re-using the sys banner or a similar aesthetic */}
       <div
@@ -52,7 +52,7 @@ export default function TechnologyHero() {
         </div>
       ))}
 
-      <div className="relative z-10 w-full px-4 md:px-8 lg:px-12 xl:px-16 pt-12 md:pt-20 flex flex-col items-start justify-center text-left">
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 xl:px-16 pt-24 pb-10 md:pt-28 md:pb-12 flex flex-col items-start justify-center text-left">
         <motion.div style={{ y: headingY, opacity: contentO }} className="flex flex-col items-start gap-8 max-w-[850px]">
           
           {/* Eyebrow */}

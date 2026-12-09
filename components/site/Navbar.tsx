@@ -69,7 +69,7 @@ const SYSTEMS_ITEMS_CONFIG = [
     titleKey: 'nav.systemsItems.plc.title',
     descKey: 'nav.systemsItems.plc.description',
     icon: Cpu,
-    href: '/services/systems',
+    href: '/services/systems/plc-automation',
   },
   {
     titleKey: 'nav.systemsItems.ai.title',
@@ -99,6 +99,9 @@ export default function Navbar() {
   const [isVisible, setIsVisible] = useState(true);
   const [mobileProfileOpen, setMobileProfileOpen] = useState(false);
   const [expandedMobileMenu, setExpandedMobileMenu] = useState<string | null>(null);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [hoveredDropdown, setHoveredDropdown] = useState<string | null>(null);
+  const desktopNavRef = useRef<HTMLUListElement>(null);
   const isHoveredRef = useRef(false);
   const isOpenRef = useRef(open);
   const { user, isAuthenticated, logout } = useAuth();
@@ -120,6 +123,27 @@ export default function Navbar() {
   }, [open]);
 
   useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (desktopNavRef.current && !desktopNavRef.current.contains(e.target as Node)) {
+        setOpenDropdown(null);
+        setHoveredDropdown(null);
+      }
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpenDropdown(null);
+        setHoveredDropdown(null);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, []);
+
+  useEffect(() => {
     const onScroll = () => {
       const currentScrollY = window.scrollY;
       setScrolled(currentScrollY > 40);
@@ -139,7 +163,8 @@ export default function Navbar() {
       else if (path.startsWith('/blogs')) current = 'blog';
       else if (path === '/products') current = 'products';
       else if (path.startsWith('/services/engineering') || path === '/engineering') current = 'engineering';
-      else if (path === '/services/labview-engineering' || path === '/labview-engineering' || path === '/labview-solutions') current = 'systems';
+      else if (path.startsWith('/services/technology')) current = 'technology';
+      else if (path.startsWith('/services/systems') || path === '/services/labview-engineering' || path === '/labview-engineering' || path === '/labview-solutions') current = 'systems';
 
       setActive(current);
     };
@@ -177,7 +202,7 @@ export default function Navbar() {
           scrolled ? 'max-h-0 opacity-0 py-0 border-transparent pointer-events-none' : 'max-h-14 opacity-100 py-2 sm:py-2.5'
         )}
       >
-        <div className="mx-auto max-w-[1300px] px-6 sm:px-8 flex items-center justify-between text-[13px] sm:text-[13.5px] font-medium tracking-wide">
+        <div className="mx-auto max-w-[1440px] px-6 sm:px-8 flex items-center justify-between text-[13px] sm:text-[13.5px] font-medium tracking-wide">
           {/* Left: Contact Info */}
           <div className="flex items-center gap-6 sm:gap-7">
             <a
@@ -216,10 +241,10 @@ export default function Navbar() {
       <div className={cn('w-full transition-all duration-300', scrolled ? 'py-1' : 'py-2')}>
         <nav
           className={cn(
-            'mx-2.5 sm:mx-6 md:mx-auto flex items-center justify-between px-3.5 sm:px-6 transition-all duration-300',
+            'relative mx-2.5 sm:mx-6 md:mx-auto flex items-center justify-between px-3.5 sm:px-6 transition-all duration-300',
             scrolled
-              ? 'max-w-[1300px] glass-strong py-2 md:py-1.5 border border-slate-200/80 rounded-2xl md:rounded-full shadow-md'
-              : 'max-w-[1300px] bg-white/98 md:bg-transparent backdrop-blur-xl md:backdrop-blur-none border border-slate-200/90 md:border-transparent py-2.5 md:py-1 rounded-2xl md:rounded-full shadow-sm md:shadow-none'
+              ? 'max-w-[1440px] glass-strong py-2 md:py-1.5 border border-slate-200/80 rounded-2xl md:rounded-full shadow-md'
+              : 'max-w-[1440px] bg-white/98 md:bg-transparent backdrop-blur-xl md:backdrop-blur-none border border-slate-200/90 md:border-transparent py-2.5 md:py-1 rounded-2xl md:rounded-full shadow-sm md:shadow-none'
           )}
         >
           {/* Brand Logo */}
@@ -243,31 +268,49 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <ul className="hidden lg:flex items-center gap-6 xl:gap-8 text-sm xl:text-base font-semibold text-[var(--ink-soft)]">
+          <ul ref={desktopNavRef} className="hidden lg:flex items-center gap-6 xl:gap-8 text-sm xl:text-base font-semibold text-[var(--ink-soft)]">
             {LINKS.map((l) => {
               const hasDropdown = l.id === 'technology' || l.id === 'systems';
               const dropdownItems = l.id === 'technology' ? TECH_ITEMS : SYSTEMS_ITEMS;
+              const isDropdownOpen = openDropdown === l.id || hoveredDropdown === l.id;
 
               return (
-                <li key={l.id} className={cn("relative", hasDropdown && "group")}>
+                <li
+                  key={l.id}
+                  className={cn(hasDropdown ? "static group" : "relative")}
+                  onMouseEnter={hasDropdown ? () => {
+                    setHoveredDropdown(l.id);
+                    if (openDropdown && openDropdown !== l.id) setOpenDropdown(null);
+                  } : undefined}
+                  onMouseLeave={hasDropdown ? () => setHoveredDropdown((prev) => (prev === l.id ? null : prev)) : undefined}
+                >
                   {hasDropdown ? (
                     <>
-                      <Link
-                        href={l.href || '#'}
-                        prefetch={true}
+                      <button
+                        type="button"
+                        aria-expanded={isDropdownOpen}
+                        aria-haspopup="true"
+                        onClick={() => {
+                          if (openDropdown === l.id) {
+                            setOpenDropdown(null);
+                            setHoveredDropdown(null);
+                          } else {
+                            setOpenDropdown(l.id);
+                          }
+                        }}
                         className={cn(
-                          'nav-link transition-colors hover:text-[var(--ink)] whitespace-nowrap flex items-center gap-1.5 py-2',
-                          active === l.id && 'is-active text-[var(--ink)] font-bold'
+                          'nav-link transition-colors hover:text-[var(--ink)] whitespace-nowrap flex items-center gap-1.5 py-2 cursor-pointer',
+                          (active === l.id || isDropdownOpen) && 'is-active text-[var(--ink)] font-bold'
                         )}
                       >
                         {l.label}
-                        <ChevronDown className="h-4 w-4 transition-transform duration-200 group-hover:-rotate-180 text-zinc-400 group-hover:text-[var(--ink)]" />
-                      </Link>
+                        <ChevronDown className={cn("h-4 w-4 transition-transform duration-200 text-zinc-400", isDropdownOpen && "-rotate-180 text-[var(--ink)]")} />
+                      </button>
 
                       {/* Mega Menu Dropdown */}
                       <div className={cn(
-                        "absolute top-[100%] pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 w-[950px] z-50",
-                        l.id === 'systems' ? "left-1/2 -translate-x-[25%]" : "left-1/2 -translate-x-1/2"
+                        "absolute top-[calc(100%-10px)] pt-6 left-1/2 -translate-x-1/2 transition-all duration-300 w-[min(calc(100vw-2rem),900px)] z-50",
+                        isDropdownOpen ? "opacity-100 visible pointer-events-auto" : "opacity-0 invisible pointer-events-none"
                       )}>
                         <div className="bg-white dark:bg-zinc-950 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-black/5 dark:border-white/10 p-5">
 
@@ -278,6 +321,10 @@ export default function Navbar() {
                                 key={idx}
                                 href={item.href}
                                 prefetch={true}
+                                onClick={() => {
+                                  setOpenDropdown(null);
+                                  setHoveredDropdown(null);
+                                }}
                                 className="flex items-start gap-3.5 p-3 rounded-[12px] hover:bg-black/5 dark:hover:bg-white/10 transition-colors group/item"
                               >
                                 <div className="bg-white dark:bg-zinc-900 p-2.5 rounded-[10px] border border-black/5 dark:border-white/10 shadow-sm shrink-0 group-hover/item:border-black/10 dark:group-hover/item:border-white/20 transition-colors flex items-center justify-center">
@@ -452,27 +499,21 @@ export default function Navbar() {
                       if (hasDropdown) {
                         return (
                           <div key={l.id} className="flex flex-col">
-                            <div className="flex items-center justify-between w-full">
-                              <Link
-                                href={l.href || '#'}
-                                prefetch={true}
-                                onClick={() => setOpen(false)}
+                            <button
+                              type="button"
+                              aria-expanded={isExpanded}
+                              onClick={() => setExpandedMobileMenu(isExpanded ? null : l.id)}
+                              className="flex items-center justify-between w-full text-left py-1 group"
+                            >
+                              <span
                                 className={cn(
                                   "text-[16px] font-extrabold uppercase tracking-tight transition-colors",
-                                  active === l.id ? "text-[#E7651A]" : "text-neutral-900 hover:text-[#E7651A]"
+                                  (active === l.id || isExpanded) ? "text-[#E7651A]" : "text-neutral-900 group-hover:text-[#E7651A]"
                                 )}
                               >
                                 {l.label}
-                              </Link>
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  setExpandedMobileMenu(isExpanded ? null : l.id);
-                                }}
-                                className="p-2 -mr-2 text-neutral-900 hover:text-[#E7651A] transition-colors flex items-center justify-center"
-                                aria-label={`Toggle ${l.label} submenu`}
-                              >
+                              </span>
+                              <span className="p-2 -mr-2 text-neutral-900 group-hover:text-[#E7651A] transition-colors flex items-center justify-center">
                                 <svg
                                   className={cn(
                                     "w-2.5 h-2.5 transition-transform duration-200 fill-current",
@@ -482,8 +523,8 @@ export default function Navbar() {
                                 >
                                   <path d="M8 5v14l11-7z" />
                                 </svg>
-                              </button>
-                            </div>
+                              </span>
+                            </button>
 
                             {/* Accordion Submenu */}
                             {isExpanded && (

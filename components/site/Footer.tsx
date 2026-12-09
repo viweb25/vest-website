@@ -56,10 +56,10 @@ export default function Footer() {
         {/* Ensure solid pure black background */}
         <div className="absolute inset-0 bg-black -z-10" />
 
-        <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
+        <div className="mx-auto max-w-[1440px] px-6 sm:px-10">
 
           {/* MAIN GRID */}
-          <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 md:gap-5 lg:gap-6 xl:gap-8 mb-20">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 lg:gap-8 mb-20">
 
             {/* Col 1: Brand & Follow */}
             <div className="flex flex-col">

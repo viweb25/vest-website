@@ -17,7 +17,7 @@ export default function TechnologyEcosystem() {
           className="text-center flex flex-col items-center"
         />
       </div>
-      <div className="relative w-full max-w-[1600px] mx-auto px-4 sm:px-8 -mt-4">
+      <div className="relative w-full max-w-[1440px] mx-auto px-4 sm:px-8 -mt-4">
         {/* Desktop View (>= 768px): Horizontal Banner */}
         <div className="hidden md:block w-full">
           <Image

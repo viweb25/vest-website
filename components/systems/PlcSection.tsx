@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
   ArrowRight, ArrowUpRight, Settings, Monitor, Cpu, Link2,
@@ -96,14 +97,14 @@ export default function PlcSection() {
             transition={{ delay: 0.3 }}
             className="flex flex-wrap items-center gap-x-6 gap-y-4"
           >
-            <button className="btn-box-accent !rounded-none">
+            <Link href="/contact?topic=PLC%20Automation" className="btn-box-accent !rounded-none group">
               <span>TALK TO AN EXPERT</span>
               <ArrowUpRight size={17} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </button>
-            <button className="btn-box !rounded-none">
+            </Link>
+            <Link href="/services/systems/plc-automation" className="btn-box !rounded-none group">
               <span>EXPLORE OUR SYSTEMS</span>
               <ArrowUpRight size={17} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </button>
+            </Link>
           </motion.div>
         </div>
 

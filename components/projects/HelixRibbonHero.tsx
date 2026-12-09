@@ -288,6 +288,7 @@ export default function HelixRibbonHero({
       gridH: 0,
       top: 0,
       g: 0,
+      bottomG: 15,
     };
 
     let cur = 0;
@@ -372,10 +373,10 @@ export default function HelixRibbonHero({
 
       // grid
       const scrollY = gridScroll(p);
-      const avail = Math.max(180, H - L.top - L.g);
+      const avail = Math.max(180, H - L.top - L.bottomG);
       const landY = Math.max(L.top, H * 0.35);
       const endY =
-        L.gridH <= avail ? L.top + (avail - L.gridH) / 2 : L.top;
+        L.gridH <= avail ? H - L.bottomG - L.gridH : L.top;
       const baseY = landY + (endY - landY) * scrollY;
       for (let i = 0; i < cards.length; i++) {
         const el = cards[i];
@@ -457,7 +458,7 @@ export default function HelixRibbonHero({
         const measuredHeader = globalHeader
           ? globalHeader.getBoundingClientRect().height
           : 0;
-        navH = Math.max(measuredHeader, mobile ? 68 : 96);
+        navH = Math.max(measuredHeader, mobile ? 68 : 74);
       }
 
       // helix geometry
@@ -554,27 +555,32 @@ export default function HelixRibbonHero({
         countEl.style.top = px(H / 2 + baseline2 - ch);
       }
 
-      // closing grid: clamp tile width so all rows fit safely below Navbar on every laptop height
+      // closing grid: widen horizontal fit (reduced side gaps) with crisp 15px bottom margin
       const cols = mobile ? 2 : 3;
-      const gx = mobile ? 12 : Math.round(g * 0.85);
-      const gy = mobile ? 16 : Math.round(g * 0.9);
-      const capRow = 26;
+      const sidePad = mobile
+        ? g
+        : Math.max(24, Math.round((W - 1440) / 2 + 24));
+      const bottomGap = mobile ? 15 : 24;
+      const gx = mobile ? 12 : 20;
+      const gy = mobile ? 14 : 16;
+      const capRow = mobile ? 24 : 22;
       const rows = Math.max(1, Math.ceil(tiles.length / cols));
-      L.top = navH + (mobile ? 10 : Math.round(g * 0.45));
-      const avail = Math.max(180, H - L.top - g);
-      const rawTw = (W - 2 * g - (cols - 1) * gx) / cols;
+      L.bottomG = bottomGap;
+      L.top = navH + (mobile ? 10 : 8);
+      const avail = Math.max(180, H - L.top - bottomGap);
+      const rawTw = (W - 2 * sidePad - (cols - 1) * gx) / cols;
       const maxTh = Math.max(
         76,
         (avail - (rows - 1) * gy - rows * capRow) / rows
       );
-      const clampedTw = Math.min(rawTw, maxTh * 1.5);
+      const targetTw = mobile ? Math.min(rawTw, maxTh * 1.5) : Math.min(rawTw, maxTh * 1.85);
       L.cols = cols;
-      L.tw = Math.max(110, clampedTw);
-      L.th = L.tw / 1.5;
+      L.tw = Math.max(110, targetTw);
+      L.th = mobile ? L.tw / 1.5 : Math.min(L.tw / 1.5, maxTh);
       L.gridH = rows * (L.th + capRow) + (rows - 1) * gy;
 
       const totalGridW = cols * L.tw + (cols - 1) * gx;
-      const startX = g + Math.max(0, (W - 2 * g - totalGridW) / 2);
+      const startX = sidePad + Math.max(0, (W - 2 * sidePad - totalGridW) / 2);
 
       L.slot = tiles.map((_, i) => ({
         x: startX + (i % cols) * (L.tw + gx),

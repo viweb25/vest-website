@@ -54,6 +54,14 @@ const SYSTEMS_PAGES: SitemapRouteItem[] = [
     changeFrequency: 'weekly',
   },
   {
+    title: 'PLC Programming & Industrial Automation',
+    href: '/services/systems/plc-automation',
+    description:
+      'IEC 61131-3 PLC logic, HMI/SCADA dashboards, control cabinets, and PLC-to-LabVIEW integration across Siemens, Allen-Bradley, Schneider, Omron, and Mitsubishi.',
+    priority: 0.9,
+    changeFrequency: 'weekly',
+  },
+  {
     title: 'LabVIEW Engineering',
     href: '/services/labview-engineering',
     description:

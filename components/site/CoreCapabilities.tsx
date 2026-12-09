@@ -217,8 +217,7 @@ export default function CoreCapabilities() {
 export const Header = () => {
   return (
     <div
-      className="max-w-7xl relative mx-auto py-10 md:py-40 px-4 sm:px-6 md:pl-[15vh] w-full left-0 top-0 mb-6 md:mb-[55px]"
-      style={{ paddingTop: "1vh" }}
+      className="max-w-[1440px] relative mx-auto pt-10 pb-8 md:pt-20 md:pb-24 px-4 sm:px-6 lg:px-12 w-full left-0 top-0 mb-6 md:mb-[55px]"
     >
       <SectionHeader
         title={<>NI MEASUREMENT<br />& DAQ MODULES</>}

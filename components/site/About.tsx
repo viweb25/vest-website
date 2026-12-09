@@ -74,8 +74,8 @@ export default function AboutAlpha() {
         />
       )}
 
-      <div className="flex flex-col md:flex-row flex-1">
-        <div className="w-full md:w-[55%] lg:w-7/12 relative z-10 flex flex-col justify-start pt-20 md:pt-20 lg:pt-1 pb-12 items-center md:items-start px-6 md:pl-12 lg:pl-16 xl:pl-24 md:pr-8 pointer-events-none">
+      <div className="flex flex-col md:flex-row flex-1 w-full max-w-[1440px] mx-auto">
+        <div className="w-full md:w-[55%] lg:w-7/12 relative z-10 flex flex-col justify-start pt-20 md:pt-20 lg:pt-16 pb-12 items-center md:items-start px-6 md:px-12 lg:px-16 pointer-events-none">
           <div className="w-full max-w-2xl 2xl:max-w-3xl">
             <SectionHeader
               dark
