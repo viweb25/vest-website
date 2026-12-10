@@ -62,7 +62,7 @@ export function DigitalMarketingHero() {
             </p>
 
             {/* Image representing the UI */}
-            <div className="relative flex-1 min-h-[250px] hidden md:flex items-center justify-start mt-6 w-full max-w-[550px] lg:-ml-4 xl:-ml-8">
+            <div className="relative flex-1 min-h-[200px] sm:min-h-[250px] flex items-center justify-center lg:justify-start mt-4 md:mt-6 w-full max-w-[540px]">
               <img
                 src={cap.image}
                 alt={`${cap.eyebrow} Showcase`}
@@ -77,7 +77,7 @@ export function DigitalMarketingHero() {
           {/* RIGHT COLUMN: SERVICES GRID & TRUSTPILOT */}
           <div className="lg:w-[55%] flex flex-col h-full pt-2">
             {/* STATS BAR */}
-            <div className="flex items-center justify-between border-b border-slate-200/60 pb-6 mb-6">
+            <div className="grid grid-cols-2 sm:grid-cols-4 md:flex md:items-center md:justify-between gap-4 border-b border-slate-200/60 pb-6 mb-6">
               {cap.stats.map((stat, idx) => (
                 <React.Fragment key={idx}>
                   <div className="flex flex-col gap-1">

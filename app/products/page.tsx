@@ -225,7 +225,7 @@ export default function ProductsPage() {
     <div className="min-h-screen bg-white text-slate-900 font-sans">
       <Navbar />
 
-      <main className="container mx-auto px-6 py-24 md:py-32">
+      <main className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-24 md:py-32">
         {/* Header */}
         <h1 className="text-5xl md:text-7xl font-semibold tracking-tight mb-8 sm:mb-10">
           {t('products.pageTitle')}
@@ -383,7 +383,7 @@ export default function ProductsPage() {
             {t('products.noResults')}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-16">
             {filteredProducts.map((product) => (
               <div key={product.id} className="group cursor-pointer transform transition-transform duration-300 hover:-translate-y-4 relative z-0 hover:z-10">
                 {/* Image Container */}

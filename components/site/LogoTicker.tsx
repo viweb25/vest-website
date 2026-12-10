@@ -4,14 +4,45 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import UniqueLaurelBranch from '@/components/site/UniqueLaurelBranch';
 
-const logos = [
-  { name: 'Logo 1', icon: <img src="/1.png" alt="VEST Innovations Client Partner 1" loading="lazy" className="h-9 sm:h-12 md:h-16 w-auto object-contain max-w-[100px] sm:max-w-none" /> },
-  { name: 'Logo 2', icon: <img src="/2.png" alt="VEST Innovations Client Partner 2" loading="lazy" className="h-9 sm:h-12 md:h-16 w-auto object-contain max-w-[100px] sm:max-w-none" /> },
-  { name: 'Logo 3', icon: <img src="/3.webp" alt="VEST Innovations Client Partner 3" loading="lazy" className="h-9 sm:h-12 md:h-16 w-auto object-contain max-w-[100px] sm:max-w-none" /> },
-  { name: 'Logo 4', icon: <img src="/4.png" alt="VEST Innovations Client Partner 4" loading="lazy" className="h-9 sm:h-12 md:h-16 w-auto object-contain max-w-[100px] sm:max-w-none" /> },
-  { name: 'Logo 5', icon: <img src="/5.png" alt="VEST Innovations Client Partner 5" loading="lazy" className="h-9 sm:h-12 md:h-16 w-auto object-contain max-w-[100px] sm:max-w-none" /> },
-  { name: 'Napcen', icon: <img src="/Napcen-logo.webp" alt="Napcen — VEST Innovations Industrial Client" loading="lazy" className="h-9 sm:h-12 md:h-16 w-auto object-contain max-w-[100px] sm:max-w-none" /> },
+const clientLogoFiles = [
+  { name: 'Alstom', file: 'ALSTOM Logo with Red Circular Emblem.png' },
+  { name: 'Apollo Tyres', file: 'Apollo Tyres Purple Logo.png' },
+  { name: 'ZF', file: 'Bold Blue ZF Circular Logo.png' },
+  { name: 'Sona Comstar', file: 'Bold Geometric SONA COMSTAR Logo.png' },
+  { name: 'Caparo', file: 'CAPARO Retro Capsule Logo.png' },
+  { name: 'Delphi-TVS Technologies', file: 'Delphi-TVS Technologies Lion Logo.png' },
+  { name: 'UCAL', file: 'Green Circular Arrows with UCAL Logo.png' },
+  { name: 'IG Defence', file: 'IG Defence_ Precision in Flight.png' },
+  { name: 'Lucas TVS', file: 'Lucas TVS Driven Lion Logo.png' },
+  { name: 'L&T', file: 'Minimalist Blue LT Circular Logo.png' },
+  { name: 'Napcen', file: 'Napcen Green Emblem Logo.png' },
+  { name: 'OPmobility', file: 'OPmobility Blue Wordmark.png' },
+  { name: 'Poclain Hydraulics', file: 'Poclain Hydraulics Blue Logo.png' },
+  { name: 'Rane', file: 'Rane Blue and Gray Logo.png' },
+  { name: 'RICO Auto Industries', file: 'RICO Auto Industries Logo.png' },
+  { name: 'Royal Enfield', file: 'Royal Enfield Red Wordmark.png' },
+  { name: 'Sanmar', file: 'Sanmar Blue Triangle Logo.png' },
+  { name: 'Solar', file: 'Solar S® Ribbon Logo.png' },
+  { name: 'TSF Brakes India', file: 'TSF Brakes India Logo.png' },
+  { name: 'VVDN Technologies', file: 'VVDN Technologies Blue Ribbon Logo.png' },
+  { name: 'Wheels India Limited', file: 'Wheels India Limited Blue Logo.png' },
+  { name: 'ZF India', file: 'ZF India Blue Wordmark.png' },
 ];
+
+const logos = clientLogoFiles.map(({ name, file }) => ({
+  name,
+  icon: (
+    <img
+      src={encodeURI(`/client logos/${file}`)}
+      alt={`${name} — VEST Innovations Client`}
+      loading="lazy"
+      className="h-10 sm:h-12 md:h-14 w-auto object-contain max-w-[140px] sm:max-w-[180px] mix-blend-multiply"
+    />
+  ),
+}));
+
+const firstRowLogos = logos.slice(0, Math.ceil(logos.length / 2));
+const secondRowLogos = logos.slice(Math.ceil(logos.length / 2));
 
 export default function LogoTicker() {
   return (
@@ -60,11 +91,11 @@ export default function LogoTicker() {
               animate={{ x: ['0%', '-50%'] }}
               transition={{
                 ease: 'linear',
-                duration: 30,
+                duration: 42,
                 repeat: Infinity,
               }}
             >
-              {[...logos, ...logos].map((logo, idx) => (
+              {[...firstRowLogos, ...firstRowLogos].map((logo, idx) => (
                 <div
                   key={`row1-${idx}`}
                   className="flex flex-col md:flex-row items-center gap-3 text-slate-400 opacity-60 hover:opacity-100 hover:text-black transition-all duration-300 shrink-0 grayscale hover:grayscale-0"
@@ -80,11 +111,11 @@ export default function LogoTicker() {
               animate={{ x: ['-50%', '0%'] }}
               transition={{
                 ease: 'linear',
-                duration: 32,
+                duration: 46,
                 repeat: Infinity,
               }}
             >
-              {[...[...logos].reverse(), ...[...logos].reverse()].map((logo, idx) => (
+              {[...secondRowLogos, ...secondRowLogos].map((logo, idx) => (
                 <div
                   key={`row2-${idx}`}
                   className="flex flex-col md:flex-row items-center gap-3 text-slate-400 opacity-60 hover:opacity-100 hover:text-black transition-all duration-300 shrink-0 grayscale hover:grayscale-0"

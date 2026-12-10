@@ -89,7 +89,8 @@ export default function HowItWorksSlider({ data }: HowItWorksSliderProps) {
     setCanScrollLeft(el.scrollLeft > 20);
     setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 20);
 
-    const cardWidth = 400 + 24; // card width + gap
+    const firstCard = el.querySelector(':scope > div') as HTMLElement | null;
+    const cardWidth = firstCard ? firstCard.offsetWidth + 24 : 424;
     const index = Math.round(el.scrollLeft / cardWidth);
     setActiveIdx(Math.min(Math.max(index, 0), data.steps.length - 1));
   };

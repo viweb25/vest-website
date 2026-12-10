@@ -69,7 +69,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative w-full bg-white text-slate-900 overflow-hidden pt-28 sm:pt-32 lg:pt-32 pb-8 lg:pb-12 min-h-[90vh] lg:min-h-[calc(100vh-16px)] flex items-center"
+      className="relative w-full bg-white text-slate-900 overflow-hidden pt-28 sm:pt-32 lg:pt-32 pb-8 lg:pb-12 min-h-[85svh] lg:min-h-[min(calc(100svh-16px),860px)] flex items-center"
     >
       {/* Background Soft Glow & Curved Technological Waves (Matching Reference Image) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden -z-0">
@@ -107,7 +107,7 @@ export default function Hero() {
       </div>
 
       {/* Main Container */}
-      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-8 lg:pl-12 xl:pl-16 lg:pr-4 xl:pr-6 py-4">
+      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-8 lg:px-12 xl:px-14 py-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-6 xl:gap-8">
 
           {/* ================= LEFT COLUMN: Headline, Intro & Actions (~45%) ================= */}
@@ -166,15 +166,15 @@ export default function Hero() {
             {/* Glowing Floor Pedestal Reflection under platforms (Shifted right with graphic) */}
             <div className="absolute -bottom-4 sm:-bottom-11 left-1/2 lg:left-[58%] -translate-x-1/2 w-80 sm:w-[460px] lg:w-[580px] h-24 sm:h-28 bg-[#E7651A]/20 rounded-full blur-2xl sm:blur-3xl pointer-events-none" />
 
-            <div className="relative w-[104%] sm:w-full mx-auto sm:mx-0 lg:w-[108%] xl:w-[112%] 2xl:w-[116%] lg:-mr-4 xl:-mr-8 2xl:-mr-12 lg:translate-x-3 xl:translate-x-6 2xl:translate-x-8 flex items-center justify-center lg:justify-end">
-              <div className="relative w-full max-w-[440px] sm:max-w-none flex items-center justify-center lg:justify-end -translate-x-[2px]">
+            <div className="relative w-full mx-auto lg:mx-0 flex items-center justify-center lg:justify-end">
+              <div className="relative w-full max-w-[440px] sm:max-w-none flex items-center justify-center lg:justify-end">
                 <Image
                   src="/Industrial Technology Automation Ecosystem.png"
                   alt="Isometric IIoT Factory Ecosystem - VEST Innovations"
                   width={1536}
                   height={1024}
                   priority
-                  className="w-full h-auto max-h-[400px] sm:max-h-[520px] lg:max-h-[580px] xl:max-h-[640px] 2xl:max-h-[690px] object-contain lg:object-right select-none pointer-events-none drop-shadow-[0_20px_40px_rgba(11,35,64,0.1)] scale-100 lg:scale-[1.0] xl:scale-[1.02] origin-center lg:origin-right"
+                  className="w-full h-auto max-h-[380px] sm:max-h-[480px] lg:max-h-[540px] xl:max-h-[600px] 2xl:max-h-[640px] object-contain lg:object-right select-none pointer-events-none drop-shadow-[0_20px_40px_rgba(11,35,64,0.1)]"
                 />
               </div>
             </div>
@@ -193,7 +193,7 @@ export default function Hero() {
           <div
             ref={productSliderRef}
             onScroll={handleProductScroll}
-            className="flex md:grid md:grid-cols-3 gap-5 sm:gap-6 md:gap-8 max-w-[1240px] mx-auto overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-smooth -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-auto md:px-0 no-scrollbar pb-3 pt-1"
+            className="flex md:grid md:grid-cols-3 gap-5 sm:gap-6 md:gap-8 w-full overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-smooth -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 no-scrollbar pb-3 pt-1"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {featuredProducts.map((prod) => (

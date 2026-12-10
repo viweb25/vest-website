@@ -13,27 +13,62 @@ import { PROJECT_DISCIPLINES, PROJECTS_DATA } from "@/data/projectsData";
 import { cn } from "@/lib/utils";
 
 const HELIX_PROJECTS: HelixProject[] = [
-  ...PROJECTS_DATA.map((p) => ({
+  {
+    src: "/VEST ERP Dashboard Overview.png",
+    title: "VEST ERP Platform",
+    subtitle: "Enterprise SaaS & ERP",
+    href: "/projects/10",
+    alt: "VEST ERP modular enterprise dashboard and mobile analytics interface",
+  },
+  {
+    src: "/Timberpark Renovation Website Mockup.png",
+    title: "Timberpark Renovations",
+    subtitle: "Web Design & Development",
+    href: "/services/technology/website-development",
+    alt: "Timberpark Renovation responsive desktop and mobile website mockup by VEST Innovations",
+  },
+  {
+    src: "/VEST Global Cargo Hero Showcase.png",
+    title: "VEST Global Cargo",
+    subtitle: "Logistics Web Platform",
+    href: "/services/technology/website-development",
+    alt: "VEST Global Cargo logistics and freight transport responsive website showcase",
+  },
+  {
+    src: "/RK Builders Construction Hero Mockup.png",
+    title: "RK Builders & Infrastructure",
+    subtitle: "Construction Web Portal",
+    href: "/services/technology/website-development",
+    alt: "RK Builders residential and commercial construction website mockup",
+  },
+  {
+    src: "/VEST Living Furniture Showcase.png",
+    title: "VEST Living Storefront",
+    subtitle: "eCommerce Platform",
+    href: "/services/technology/website-development",
+    alt: "VEST Living luxury furniture eCommerce web and mobile store mockup",
+  },
+  {
+    src: "/VEST Travels_ Hidden Wonders.png",
+    title: "VEST Travels Portal",
+    subtitle: "Travel & Booking Web App",
+    href: "/services/technology/website-development",
+    alt: "VEST Travels Discover the World's Hidden Wonders responsive travel platform",
+  },
+  {
+    src: "/VEST Fresh Grocery Website Mockup.png",
+    title: "VEST Fresh Grocery",
+    subtitle: "Mobile & Web Commerce",
+    href: "/services/technology/mobile-app-development",
+    alt: "VEST Fresh online grocery web and mobile application mockup",
+  },
+  ...PROJECTS_DATA.slice(0, 5).map((p) => ({
     src: p.src,
     title: p.title,
     subtitle: p.discipline,
     href: p.href,
     alt: p.alt,
   })),
-  {
-    src: "/EV Battery and Powertrain Test Bench.png",
-    title: "EV Battery & Powertrain Validation",
-    subtitle: "LabVIEW & Test Automation",
-    href: "/services/labview-engineering",
-    alt: "EV battery and powertrain automated validation bench by VEST Innovations",
-  },
-  {
-    src: "/Industrial SCADA Control System Collage.png",
-    title: "Plant-Wide SCADA Telemetry",
-    subtitle: "PLC & Automation",
-    href: "/services/systems",
-    alt: "Plant-wide SCADA control system and telemetry dashboard by VEST Innovations",
-  },
 ];
 
 export default function ProjectsPage() {
@@ -66,6 +101,7 @@ export default function ProjectsPage() {
           showInternalNav={false}
           screens={4.4}
         />
+        <div className="h-4 md:h-10 bg-white" aria-hidden="true" />
 
         {/* Complete Crawl-Friendly & Filterable Case Studies Directory */}
         {/* <section

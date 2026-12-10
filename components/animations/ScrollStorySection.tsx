@@ -407,7 +407,7 @@ export default function ScrollStorySection() {
       {/* Pinned Container */}
       <div
         ref={stickyRef}
-        className="left-0 w-full h-screen overflow-hidden"
+        className="left-0 w-full h-[100svh] overflow-hidden"
       >
         {/* Background layer */}
         <div
@@ -445,7 +445,7 @@ export default function ScrollStorySection() {
             <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#E7651A] mb-3 sm:mb-6">
               [ OUR EXPERTISE ]
             </p>
-            <h2 className="display text-[clamp(2.5rem,7vw,8rem)] font-bold tracking-[-0.03em] leading-[0.95] mb-4 sm:mb-8 text-[#0B2340]">
+            <h2 className="display text-[clamp(2.5rem,5.5vw,6.25rem)] font-bold tracking-[-0.03em] leading-[0.95] mb-4 sm:mb-8 text-[#0B2340]">
               Core Services<span className="text-[#E7651A]">.</span>
             </h2>
             <p className="text-[clamp(0.95rem,1.8vw,1.45rem)] font-medium max-w-2xl opacity-80 text-balance leading-relaxed text-[#536578]">
@@ -464,15 +464,16 @@ export default function ScrollStorySection() {
               className="absolute inset-0 flex flex-col items-center justify-center opacity-0 overflow-hidden select-none"
             >
               {/* ── DESKTOP VIEW (>= 768px): Original Layout with Blueprint Watermark ── */}
-              <div className="hidden md:flex w-full h-full relative items-center justify-between">
+              <div className="hidden md:flex w-full h-full relative items-center justify-center">
+                <div className="relative w-full max-w-[1440px] mx-auto h-full flex items-center justify-between px-8 sm:px-12 lg:px-16">
                 {/* Background Blueprint Sketch Illustration */}
-                <div className="absolute inset-y-0 right-0 w-full md:w-3/5 lg:w-1/2 flex items-center justify-end pr-6 sm:pr-14 lg:pr-24 pointer-events-none -z-10 overflow-hidden select-none">
+                <div className="absolute inset-y-0 right-0 w-full md:w-3/5 lg:w-1/2 flex items-center justify-end pr-6 sm:pr-10 lg:pr-14 pointer-events-none -z-10 overflow-hidden select-none">
                   {phase.watermark && (
-                    <div className="w-full h-full flex items-center justify-center lg:justify-end pr-0 lg:pr-6 pointer-events-none">
+                    <div className="w-full h-full flex items-center justify-center lg:justify-end pr-0 lg:pr-4 pointer-events-none">
                       <img
                         src={phase.watermark}
                         alt={`${phase.title} Showcase`}
-                        className="w-[90%] max-w-[680px] lg:max-w-[800px] max-h-[78vh] object-contain opacity-[0.92] mix-blend-multiply select-none pointer-events-none [mask-image:radial-gradient(ellipse_at_center,black_75%,transparent_100%)] transition-opacity duration-500"
+                        className="w-[90%] max-w-[640px] lg:max-w-[740px] max-h-[72svh] object-contain opacity-[0.92] mix-blend-multiply select-none pointer-events-none [mask-image:radial-gradient(ellipse_at_center,black_75%,transparent_100%)] transition-opacity duration-500"
                         loading="lazy"
                       />
                     </div>
@@ -480,8 +481,8 @@ export default function ScrollStorySection() {
                 </div>
 
                 {/* Foreground Content */}
-                <div className="max-w-4xl w-full px-8 sm:px-16 lg:px-32 flex flex-col items-start text-left pt-16 sm:pt-10">
-                  <h3 className="display text-[clamp(2.5rem,6vw,5.5rem)] font-extrabold tracking-[-0.03em] leading-[0.9] text-[#0B2340]">
+                <div className="max-w-3xl lg:max-w-4xl w-full flex flex-col items-start text-left pt-14 sm:pt-12 lg:pt-16">
+                  <h3 className="display text-[clamp(2.35rem,4.8vw,4.75rem)] font-extrabold tracking-[-0.03em] leading-[0.92] text-[#0B2340]">
                     {phase.title.endsWith('.') ? (
                       <>
                         {phase.title.slice(0, -1)}
@@ -516,6 +517,7 @@ export default function ScrollStorySection() {
                       <ArrowUpRight className="w-5 h-5 text-[#0B2340] group-hover:text-[#E7651A] transform translate-y-0 translate-x-0 group-hover:-translate-y-1 group-hover:translate-x-1 transition-all duration-300" />
                     </Link>
                   )}
+                </div>
                 </div>
               </div>
 

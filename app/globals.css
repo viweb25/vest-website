@@ -101,6 +101,7 @@
     text-rendering: optimizeLegibility;
     scroll-behavior: auto;
     color-scheme: light;
+    overflow-x: clip;
     scrollbar-width: none;
     -ms-overflow-style: none;
   }
