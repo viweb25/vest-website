@@ -137,7 +137,7 @@ const CORE_CAPABILITIES = [
     badge: 'SCADA & PLC',
     index: '05',
     title: 'Industrial Automation',
-    image: '/Industrial Automation Test Cell Dashboard (1).png',
+    image: '/Industrial Automation Control Station.png',
     description:
       'Robust control systems, SCADA connectivity, PLC communication, and pneumatic or robotic testing cells.',
     specs: ['Siemens & Allen-Bradley PLCs', 'Modbus TCP / RTU & OPC UA', 'EtherNet/IP & PROFINET', 'Operator Touchscreen HMIs']
@@ -161,7 +161,7 @@ const CORE_CAPABILITIES = [
     badge: 'LIFECYCLE',
     index: '07',
     title: 'Legacy Code Refactoring & Migration',
-    image: '/Legacy to Modern LabVIEW Code Migration (2).png',
+    image: '/Laptop LabVIEW Industrial Test Controller.png',
     description:
       'Modernizing monolithic or obsolete LabVIEW codebases into clean, modular, maintainable architectures.',
     specs: ['Spaghetti Code Refactoring', 'Race Condition Elimination', 'LabVIEW 2024+ Upgrades', 'Automated Regression Suites']
@@ -745,22 +745,32 @@ export default function LabVIEWEngineeringPage() {
         />
 
         {/* ═════════════════════════════════════════════════════════════════════
-            2. PROVEN COMPETENCIES - CORE ENGINEERING CAPABILITIES CARDS
-        ═════════════════════════════════════════════════════════════════════ */}
-        <CoreCapabilitiesCards />
-
-        {/* ═════════════════════════════════════════════════════════════════════
-            3. WHY CHOOSE LABVIEW? (ENGINEERING INTELLIGENCE & ECOSYSTEM)
+            2. WHY CHOOSE LABVIEW? (ENGINEERING INTELLIGENCE & ECOSYSTEM)
         ═════════════════════════════════════════════════════════════════════ */}
         <WhyChooseLabviewBanner />
 
         {/* ═════════════════════════════════════════════════════════════════════
-            3.1 COMPREHENSIVE LABVIEW ENGINEERING SERVICES (9 CORE CAPABILITIES)
+            3. PROVEN COMPETENCIES - CORE ENGINEERING CAPABILITIES CARDS
+        ═════════════════════════════════════════════════════════════════════ */}
+        <CoreCapabilitiesCards />
+
+        {/* ═════════════════════════════════════════════════════════════════════
+            4. COMPREHENSIVE LABVIEW ENGINEERING SERVICES (9 CORE CAPABILITIES)
         ═════════════════════════════════════════════════════════════════════ */}
         <ComprehensiveEngineeringServices />
 
         {/* ═════════════════════════════════════════════════════════════════════
-            4. ARCHITECTURAL INTEGRITY: RISKS OF UNSTRUCTURED CODE (PDF Page 5-7)
+            5. HARDWARE PLATFORM SELECTION GUIDE
+        ═════════════════════════════════════════════════════════════════════ */}
+        <HardwareSelectionGuide />
+
+        {/* ═════════════════════════════════════════════════════════════════════
+            6. INTELLIGENT AI TESTING SUITE (PDF Page 14-15)
+        ═════════════════════════════════════════════════════════════════════ */}
+        <SmartTestSystemsSection />
+
+        {/* ═════════════════════════════════════════════════════════════════════
+            7. ARCHITECTURAL INTEGRITY: RISKS OF UNSTRUCTURED CODE (PDF Page 5-7)
         ═════════════════════════════════════════════════════════════════════ */}
         <section className="py-24 bg-white relative isolate overflow-hidden">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
@@ -818,94 +828,6 @@ export default function LabVIEWEngineeringPage() {
                   </div>
                 </motion.div>
               ))}
-            </div>
-
-          </div>
-        </section>
-
-        {/* ═════════════════════════════════════════════════════════════════════
-            5. CORE ENGINEERING DOMAIN SOLUTIONS (PDF Page 7-9)
-        ═════════════════════════════════════════════════════════════════════ */}
-        <section id="solutions" className="py-24 bg-white relative isolate overflow-hidden">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="mb-14 max-w-4xl"
-            >
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-[#0B2340] leading-[1.05] tracking-tight mb-4">
-                <span className="text-[#E7651A]">Core</span> Engineering Solutions for High-Precision Applications
-              </h2>
-
-              <p className="text-[#536578] text-base sm:text-lg mb-8 max-w-2xl leading-relaxed font-normal">
-                Targeted, turnkey test automation, automated EOL validation, and industrial control architectures engineered for deterministic performance, high throughput, and mission-critical reliability.
-              </p>
-            </motion.div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {DOMAIN_SOLUTIONS.map((sol, idx) => {
-                const Icon = sol.icon;
-                return (
-                  <motion.div
-                    key={idx}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-40px' }}
-                    transition={{ duration: 0.5, delay: idx * 0.08 }}
-                    className="relative bg-white rounded-3xl overflow-hidden shadow-[0_4px_20px_-4px_rgba(11,35,64,0.06)] hover:shadow-[0_16px_36px_-6px_rgba(11,35,64,0.12)] border border-[#0B2340]/10 hover:border-[#E7651A]/50 transition-all duration-300 min-h-[330px] group flex"
-                  >
-                    {/* Background Image Container */}
-                    <div className="absolute inset-0 right-0 w-full h-full z-0 bg-white">
-                      <Image
-                        src={sol.image}
-                        alt={sol.title}
-                        fill
-                        className="object-cover object-right group-hover:scale-105 transition-transform duration-700"
-                      />
-                    </div>
-
-                    {/* Curved White Overlay with Smooth Transition */}
-                    <div className="absolute inset-0 w-[70%] sm:w-[68%] h-full z-10 pointer-events-none">
-                      <svg
-                        className="w-full h-full drop-shadow-[4px_0_8px_rgba(0,0,0,0.06)]"
-                        preserveAspectRatio="none"
-                        viewBox="0 0 100 100"
-                      >
-                        <path
-                          d="M0,0 L75,0 C75,35 100,55 100,100 L0,100 Z"
-                          fill="white"
-                        />
-                      </svg>
-                    </div>
-
-                    {/* Content Layer */}
-                    <div className="relative z-20 w-[62%] sm:w-[58%] p-6 sm:p-7 flex flex-col justify-between">
-                      <div>
-                        <div className="w-8 h-8 rounded-lg bg-[#E7651A]/10 text-[#E7651A] flex items-center justify-center shrink-0 mb-3">
-                          <Icon size={16} />
-                        </div>
-                        <h3 className="text-lg sm:text-xl font-bold text-[#0B2340] leading-tight mb-2.5 group-hover:text-[#E7651A] transition-colors">
-                          {sol.title}
-                        </h3>
-                        <p className="text-[#536578] text-xs sm:text-[13px] leading-relaxed line-clamp-4">
-                          {sol.desc}
-                        </p>
-                      </div>
-
-                      <Link
-                        href={`/services/${sol.slug || 'automated-test-systems'}`}
-                        className="inline-flex items-center text-xs font-semibold text-[#0B2340] hover:text-[#E7651A] transition-colors mt-4 group/btn"
-                      >
-                        Explore Architecture &amp; Capabilities
-                        <ArrowRight size={14} className="ml-1.5 text-[#E7651A] transition-transform group-hover/btn:translate-x-1" />
-                      </Link>
-                    </div>
-                  </motion.div>
-                );
-              })}
             </div>
 
           </div>
@@ -979,17 +901,7 @@ export default function LabVIEWEngineeringPage() {
         </section> */}
 
         {/* ═════════════════════════════════════════════════════════════════════
-            7. HARDWARE PLATFORM SELECTION GUIDE
-        ═════════════════════════════════════════════════════════════════════ */}
-        <HardwareSelectionGuide />
-
-        {/* ═════════════════════════════════════════════════════════════════════
-            8. INTELLIGENT AI TESTING SUITE (PDF Page 14-15)
-        ═════════════════════════════════════════════════════════════════════ */}
-        <SmartTestSystemsSection />
-
-        {/* ═════════════════════════════════════════════════════════════════════
-            9. LABVIEW ENGINEERING FREQUENTLY ASKED QUESTIONS (Matches FAQPage JSON-LD)
+            8. LABVIEW ENGINEERING FREQUENTLY ASKED QUESTIONS (Matches FAQPage JSON-LD)
         ═════════════════════════════════════════════════════════════════════ */}
         <section className="py-20 md:py-28 bg-white relative overflow-hidden">
           <div className="relative z-10 max-w-5xl mx-auto px-6 sm:px-8">

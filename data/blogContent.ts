@@ -225,6 +225,6 @@ Engineering is not merely about writing lines of code; it is about solving human
     date: "NOV 15, 2026",
     isoDate: "2026-11-15",
     readTime: "10 MIN READ",
-    coverImage: "/Industrial Automation Test Cell Dashboard (1).png",
+    coverImage: "/Industrial Automation Control Station.png",
   },
 };

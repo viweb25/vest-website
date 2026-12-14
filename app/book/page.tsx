@@ -16,6 +16,7 @@ import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import { useAuth } from "@/providers/AuthProvider";
 import { LoginModal } from "@/components/site/LoginModal";
 import api from "@/lib/api";
+import { trackBookDemoSubmit } from "@/lib/analytics";
 
 type FormData = {
   primaryService: string;
@@ -616,6 +617,11 @@ export default function BookSessionPage() {
 
       if (res.data.success) {
         const link = res.data.data?.meetingLink || res.data.data?.requirement?.meetingLink || 'https://meet.google.com/qmv-vzxb-wkp';
+        trackBookDemoSubmit({
+          primaryService: data.primaryService,
+          industry: data.industry,
+          solution: data.solution,
+        });
         setMeetingLink(link);
         setIsSubmitted(true);
       } else {

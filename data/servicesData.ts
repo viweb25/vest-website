@@ -5490,7 +5490,7 @@ export const SERVICES_DATA: Record<string, ServicePageData> = {
       "headingAccent": "In-House Custom Scripts",
       "lead": "Why leading test engineering organizations transition from ad-hoc Python/C# scripts to standardized NI TestStand frameworks.",
       "leftTitle": "In-House Custom Test Scripts",
-      "leftImage": "/Legacy to Modern LabVIEW Code Migration (2).png",
+      "leftImage": "/Smart Refactoring_ LabVIEW Legacy to Modular.png",
       "leftBullets": [
         "Tightly coupled sequencing, instrument communication, and UI code",
         "No standard multi-socket execution; parallel testing requires complex threading code",

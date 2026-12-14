@@ -1,14 +1,16 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from '@/components/site/Navbar';
 import Footer from '@/components/site/Footer';
 import { useLenis } from '@/hooks/use-lenis';
 import {
+  ArrowRight,
   ArrowUpRight,
   CheckCircle2,
+  ChevronLeft,
   ChevronRight,
   Monitor,
   Network,
@@ -118,7 +120,7 @@ const PLATFORMS = [
     series: 'S7-1200 · S7-1500 · ET 200SP',
     toolchain: 'TIA Portal · WinCC',
     bus: 'PROFINET / PROFIBUS',
-    image: '/images/plc/siemens-s7-1500.jpg',
+    image: '/images/plc/siemens-s7-1500-white.jpg',
     imageAlt: 'Siemens SIMATIC S7-1500 PLC rack with ET 200SP I/O modules and SIMATIC TP700 HMI',
   },
   {
@@ -127,7 +129,7 @@ const PLATFORMS = [
     series: 'ControlLogix · CompactLogix',
     toolchain: 'Studio 5000 · FactoryTalk',
     bus: 'EtherNet/IP / CIP',
-    image: '/images/plc/allen-bradley-controllogix.jpg',
+    image: '/images/plc/allen-bradley-controllogix-white.jpg',
     imageAlt: 'Allen-Bradley ControlLogix modular PLC chassis with EtherNet/IP modules and FactoryTalk HMI',
   },
   {
@@ -136,7 +138,7 @@ const PLATFORMS = [
     series: 'Modicon M340 · M580 · M241',
     toolchain: 'EcoStruxure Control Expert',
     bus: 'Modbus TCP / OPC UA',
-    image: '/images/plc/schneider-modicon-m580.jpg',
+    image: '/images/plc/schneider-modicon-m580-white.jpg',
     imageAlt: 'Schneider Electric Modicon M580 PLC controller rack and Magelis telemetry HMI',
   },
   {
@@ -145,7 +147,7 @@ const PLATFORMS = [
     series: 'Sysmac NX · NJ Series',
     toolchain: 'Sysmac Studio',
     bus: 'EtherCAT / EtherNet/IP',
-    image: '/images/plc/omron-sysmac-nx.jpg',
+    image: '/images/plc/omron-sysmac-nx-white.jpg',
     imageAlt: 'Omron Sysmac NJ / NX controller rack with slice I/O modules and Sysmac Studio display',
   },
   {
@@ -154,7 +156,7 @@ const PLATFORMS = [
     series: 'MELSEC iQ-R · iQ-F · Q-Series',
     toolchain: 'GX Works3 · GOT2000',
     bus: 'CC-Link IE / SLMP',
-    image: '/images/plc/mitsubishi-melsec-iqr.jpg',
+    image: '/images/plc/mitsubishi-melsec-iqr-white.jpg',
     imageAlt: 'Mitsubishi Electric MELSEC iQ-R modular PLC rack and GOT2000 HMI terminal',
   },
 ];
@@ -256,12 +258,18 @@ const FAQS = [
 
 export default function PlcAutomationPage() {
   useLenis();
-  const [activePlatform, setActivePlatform] = useState<string>('01');
   const [activePillar, setActivePillar] = useState<string>('logic');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const platformSliderRef = useRef<HTMLDivElement | null>(null);
 
-  const selectedPlatform =
-    PLATFORMS.find((p) => p.code === activePlatform) ?? PLATFORMS[0];
+  const slidePlatforms = (direction: 'prev' | 'next') => {
+    const el = platformSliderRef.current;
+    if (!el) return;
+    const firstCard = el.firstElementChild as HTMLElement | null;
+    const step = firstCard ? firstCard.offsetWidth + 24 : 380;
+    el.scrollBy({ left: direction === 'next' ? step : -step, behavior: 'smooth' });
+  };
+
   const selectedPillar =
     PLC_PILLARS.find((p) => p.id === activePillar) ?? PLC_PILLARS[0];
 
@@ -373,129 +381,123 @@ export default function PlcAutomationPage() {
         </section>
 
         {/* ═════════════════════════════════════════════════════════════════
-            2. SUPPORTED PLC PLATFORMS SHOWCASE (CLEAN WHITE + HAIRLINE ROWS)
+            2. SUPPORTED PLC PLATFORMS SHOWCASE (1-ROW SLIDER · WHITE BG · ORANGE CARDS)
         ═════════════════════════════════════════════════════════════════ */}
-        <section className="py-16 sm:py-20 bg-white">
+        <section className="py-16 sm:py-24 bg-white text-[#0B2340]">
           <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black tracking-[-0.03em] leading-[1.06] text-[#0B2340]">
-                <span className="text-[#E7651A]">PLC &amp; SCADA</span> Platforms We{' '}
-                <br className="hidden sm:inline" />
-                Engineer
-              </h2>
-              <p className="text-xs sm:text-sm text-[#536578] max-w-sm leading-relaxed">
-                Platform names indicate ecosystems our engineers program and integrate in production environments.
-              </p>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
+              <div>
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black tracking-[-0.03em] leading-[1.06] text-[#0B2340]">
+                  <span className="text-[#E7651A]">PLC &amp; SCADA</span> Platforms
+                  <br />
+                  We Engineer
+                </h2>
+                <p className="mt-3 text-xs sm:text-sm text-[#536578] max-w-md leading-relaxed">
+                  Platform names indicate ecosystems our engineers program, commission, and integrate in production environments.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-3 shrink-0">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => slidePlatforms('prev')}
+                    aria-label="Previous platforms"
+                    className="w-10 h-10 rounded-full border border-[#0B2340]/20 bg-white text-[#0B2340] flex items-center justify-center transition-colors active:scale-95"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => slidePlatforms('next')}
+                    aria-label="Next platforms"
+                    className="w-10 h-10 rounded-full border border-[#0B2340]/20 bg-white text-[#0B2340] flex items-center justify-center transition-colors active:scale-95"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <Link
+                  href="/book?service=PLC%20Automation"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#0B2340] px-6 py-3 text-xs sm:text-sm font-bold text-white shrink-0 w-fit shadow-md"
+                >
+                  <span>View All Systems</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              {/* Left Crisp Hairline Vendor Selector List */}
-              <div className="lg:col-span-5 border-t border-slate-200">
-                {PLATFORMS.map((p) => {
-                  const isActive = p.code === activePlatform;
-                  return (
-                    <button
-                      key={p.code}
-                      type="button"
-                      onClick={() => setActivePlatform(p.code)}
-                      className={`w-full py-5 px-4 text-left border-b border-slate-200 border-l-2 transition-all duration-200 flex items-center justify-between gap-4 ${
-                        isActive
-                          ? 'border-l-[#E7651A] bg-orange-50/35'
-                          : 'border-l-transparent bg-white hover:bg-slate-50/70'
-                      }`}
-                    >
-                      <div className="flex items-center gap-4 min-w-0">
-                        <span
-                          className={`text-xs font-mono font-bold shrink-0 ${
-                            isActive ? 'text-[#E7651A]' : 'text-slate-400'
-                          }`}
-                        >
+            <div
+              ref={platformSliderRef}
+              className="flex flex-nowrap gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-2"
+              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+            >
+              {PLATFORMS.map((p, idx) => {
+                const isInfoTop = idx % 2 === 1;
+
+                const imageBlock = (
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-white border border-white/25 p-2">
+                    <img
+                      src={p.image}
+                      alt={p.imageAlt}
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                );
+
+                const infoBlock = (
+                  <div className="rounded-2xl border border-white/30 bg-black/15 p-5 sm:p-6 flex flex-col justify-between flex-1">
+                    <div>
+                      <div className="flex items-center justify-between gap-3">
+                        <h3 className="text-lg sm:text-xl font-black text-white tracking-tight">
+                          {p.vendor}
+                        </h3>
+                        <span className="font-mono text-xs font-bold text-white/90 shrink-0">
                           {p.code}
                         </span>
-                        <div className="min-w-0">
-                          <span
-                            className={`block text-base sm:text-lg font-bold tracking-tight truncate transition-colors ${
-                              isActive ? 'text-[#E7651A]' : 'text-[#0B2340]'
-                            }`}
-                          >
-                            {p.vendor}
-                          </span>
-                          <span className="block text-xs font-mono text-[#536578] truncate mt-0.5">
-                            {p.series}
-                          </span>
-                        </div>
                       </div>
-                      <ChevronRight
-                        className={`w-4 h-4 shrink-0 transition-transform ${
-                          isActive
-                            ? 'text-[#E7651A] translate-x-0.5'
-                            : 'text-slate-300'
-                        }`}
-                      />
-                    </button>
-                  );
-                })}
-              </div>
 
-              {/* Right Bright White Architectural Hardware Showcase */}
-              <div className="lg:col-span-7">
-                <div className="relative rounded-2xl bg-white border border-slate-200/90 shadow-[0_14px_40px_-14px_rgba(11,35,64,0.08)] p-7 sm:p-9 flex flex-col justify-between overflow-hidden">
-                  {/* Top Header */}
-                  <div className="pb-5 border-b border-slate-100 flex items-start justify-between gap-4">
-                    <div>
-                      <h3 className="text-2xl sm:text-3xl font-black text-[#0B2340] tracking-tight">
-                        {selectedPlatform.vendor}
-                      </h3>
-                      <p className="text-xs font-mono text-[#536578] mt-1">
-                        {selectedPlatform.series}
+                      <div className="border-t border-white/25 my-3.5" />
+
+                      <p className="text-xs sm:text-sm font-medium leading-relaxed text-white/95">
+                        {p.series}
+                      </p>
+                      <p className="text-[11px] font-mono mt-1.5 text-white/85">
+                        {p.toolchain} · {p.bus}
                       </p>
                     </div>
-                    <span className="font-display text-4xl font-black leading-none text-slate-200 select-none">
-                      {selectedPlatform.code}
-                    </span>
-                  </div>
 
-                  {/* Framed Widescreen Hardware Studio Viewport */}
-                  <div className="my-5 rounded-xl overflow-hidden bg-[#04142B] aspect-[16/9]">
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={selectedPlatform.code}
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.22 }}
-                        className="w-full h-full"
+                    <div className="mt-5 pt-1">
+                      <Link
+                        href="/book?service=PLC%20Automation"
+                        className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white"
                       >
-                        <img
-                          src={selectedPlatform.image}
-                          alt={selectedPlatform.imageAlt}
-                          className="w-full h-full object-cover"
-                        />
-                      </motion.div>
-                    </AnimatePresence>
+                        <span>Learn more</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
                   </div>
+                );
 
-                  {/* Bottom Hairline Spec Row */}
-                  <div className="pt-5 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-slate-400 mb-1">
-                        SOFTWARE
-                      </p>
-                      <p className="text-sm font-mono font-bold text-[#E7651A]">
-                        {selectedPlatform.toolchain}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-slate-400 mb-1">
-                        PROTOCOLS
-                      </p>
-                      <p className="text-sm font-mono font-semibold text-[#0B2340]">
-                        {selectedPlatform.bus}
-                      </p>
-                    </div>
+                return (
+                  <div
+                    key={p.code}
+                    className="w-[85%] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] shrink-0 snap-start rounded-3xl p-4 sm:p-5 flex flex-col gap-4 border border-[#E7651A] bg-[#E7651A] text-left shadow-[0_18px_42px_-14px_rgba(231,101,26,0.35)]"
+                  >
+                    {isInfoTop ? (
+                      <>
+                        {infoBlock}
+                        {imageBlock}
+                      </>
+                    ) : (
+                      <>
+                        {imageBlock}
+                        {infoBlock}
+                      </>
+                    )}
                   </div>
-                </div>
-              </div>
+                );
+              })}
             </div>
           </div>
         </section>

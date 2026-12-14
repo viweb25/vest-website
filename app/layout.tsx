@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { AuthProvider } from '@/providers/AuthProvider';
 import { I18nProvider } from '@/providers/I18nProvider';
 import LogoSplash from '@/components/site/LogoSplash';
+import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
 import { JsonLd, buildLocalBusinessSchemas } from '@/components/seo/JsonLd';
 import { SITE_URL } from '@/data/sitemapData';
 import dynamic from 'next/dynamic';
@@ -82,20 +83,7 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-white text-[var(--ink)] antialiased">
-        {/* Google Analytics placeholder — set NEXT_PUBLIC_GA_ID to enable */}
-        {process.env.NEXT_PUBLIC_GA_ID && (
-          <>
-            <script
-              async
-              src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
-            />
-            <script
-              dangerouslySetInnerHTML={{
-                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${process.env.NEXT_PUBLIC_GA_ID}');`,
-              }}
-            />
-          </>
-        )}
+        <GoogleAnalytics />
 
         {/* Global Interactive Background System */}
         {/* <InteractiveDotGrid /> */}

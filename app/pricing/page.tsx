@@ -252,7 +252,7 @@ export default function PricingPage() {
       <Navbar />
       {/* HERO SECTION */}
       <section 
-        className="relative pt-14 pb-16 sm:pt-24 sm:pb-10 min-h-screen flex flex-col justify-start"
+        className="relative pt-28 pb-16 sm:pt-32 md:pt-36 sm:pb-12 min-h-screen flex flex-col justify-start"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8 relative z-10 w-full">
           <div className="text-center max-w-4xl mx-auto relative">

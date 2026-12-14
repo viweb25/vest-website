@@ -107,7 +107,7 @@ export const CORE_CAPABILITIES: CapabilityItem[] = [
     badge: 'SCADA & PLC',
     index: '05',
     title: 'Industrial Automation',
-    image: '/Industrial Automation Test Cell Dashboard (1).png',
+    image: '/Industrial Automation Control Station.png',
     description:
       'Robust control systems, SCADA connectivity, PLC communication, and pneumatic or robotic testing cells.',
     specs: [
@@ -141,7 +141,7 @@ export const CORE_CAPABILITIES: CapabilityItem[] = [
     badge: 'LIFECYCLE',
     index: '07',
     title: 'Legacy Code Refactoring & Migration',
-    image: '/Legacy to Modern LabVIEW Code Migration (2).png',
+    image: '/Laptop LabVIEW Industrial Test Controller.png',
     description:
       'Modernizing monolithic or obsolete LabVIEW codebases into clean, modular, maintainable architectures.',
     specs: [

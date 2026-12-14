@@ -4,6 +4,7 @@ import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { trackContactFormSubmit } from "@/lib/analytics";
 
 const SUBJECTS = [
   "Repair Quote Request",
@@ -67,6 +68,7 @@ export default function ContactForm() {
     // Simulate API call
     setTimeout(() => {
       setStatus("success");
+      trackContactFormSubmit({ subjectCategory: formData.subject });
     }, 1500);
   };
 
