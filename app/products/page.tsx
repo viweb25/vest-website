@@ -8,6 +8,7 @@ import Navbar from '@/components/site/Navbar'
 import Footer from '@/components/site/Footer'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { cn } from '@/lib/utils'
+import { trackProductInteraction } from '@/lib/analytics'
 
 const productsData = [
   {
@@ -208,6 +209,13 @@ export default function ProductsPage() {
 
   const toggleBookmark = (e: React.MouseEvent, id: string) => {
     e.stopPropagation();
+    const product = productsData.find((p) => p.id === id);
+    trackProductInteraction({
+      action: 'bookmark',
+      productId: id,
+      productName: product?.title,
+      category: product?.tags.includes('Hardware') ? 'Hardware' : 'Software',
+    });
     setBookmarks((prev) => {
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
@@ -294,7 +302,11 @@ export default function ProductsPage() {
                   <button
                     type="button"
                     onClick={() => {
-                      setSelectedCategory((prev) => (prev === 'Hardware' ? 'All' : 'Hardware'));
+                      setSelectedCategory((prev) => {
+                        const next = prev === 'Hardware' ? 'All' : 'Hardware';
+                        trackProductInteraction({ action: 'filter_category', category: next });
+                        return next;
+                      });
                       setFilterOpen(false);
                     }}
                     className={cn(
@@ -317,7 +329,11 @@ export default function ProductsPage() {
                   <button
                     type="button"
                     onClick={() => {
-                      setSelectedCategory((prev) => (prev === 'Software' ? 'All' : 'Software'));
+                      setSelectedCategory((prev) => {
+                        const next = prev === 'Software' ? 'All' : 'Software';
+                        trackProductInteraction({ action: 'filter_category', category: next });
+                        return next;
+                      });
                       setFilterOpen(false);
                     }}
                     className={cn(
@@ -387,7 +403,18 @@ export default function ProductsPage() {
             {filteredProducts.map((product) => (
               <div key={product.id} className="group cursor-pointer transform transition-transform duration-300 hover:-translate-y-4 relative z-0 hover:z-10">
                 {/* Image Container */}
-                <Link href={`/products/${product.id}`} className="block relative aspect-[16/10] rounded-[1.5rem] overflow-hidden bg-white mb-4 border border-slate-200/60 shadow-sm transition-shadow duration-150 group-hover:shadow-xl">
+                <Link
+                  href={`/products/${product.id}`}
+                  onClick={() =>
+                    trackProductInteraction({
+                      action: 'click_card',
+                      productId: product.id,
+                      productName: product.title,
+                      category: product.tags.includes('Hardware') ? 'Hardware' : 'Software',
+                    })
+                  }
+                  className="block relative aspect-[16/10] rounded-[1.5rem] overflow-hidden bg-white mb-4 border border-slate-200/60 shadow-sm transition-shadow duration-150 group-hover:shadow-xl"
+                >
 
                   {/* Custom corner borders to match the original VEST design */}
                   <div className="absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-[#168a9f] z-10 opacity-40 group-hover:opacity-100 transition-opacity" />

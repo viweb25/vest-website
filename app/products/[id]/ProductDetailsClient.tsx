@@ -8,6 +8,7 @@ import Navbar from '@/components/site/Navbar';
 import Footer from '@/components/site/Footer';
 import { Check, Activity, ShieldCheck, Zap, ArrowRight, ArrowUpRight, Layers, Sliders, Globe, Cpu, Boxes } from 'lucide-react';
 import ProductConsultationModal from '@/components/products/ProductConsultationModal';
+import { trackProductInteraction } from '@/lib/analytics';
 
 const getProductData = (id: string) => {
   const allProducts = [
@@ -1993,6 +1994,15 @@ export default function ProductDetailsPage({ params }: { params: { id: string } 
   const product = getProductData(params.id);
   const localizedTitle = t(`products.items.${product.id}.title`, product.title);
   const [isConsultationOpen, setIsConsultationOpen] = useState(false);
+
+  useEffect(() => {
+    trackProductInteraction({
+      action: 'view_product',
+      productId: product.id,
+      productName: product.title,
+      category: product.category,
+    });
+  }, [product.id, product.title, product.category]);
   const containerRef = useRef<HTMLDivElement>(null);
   const rightColumnRef = useRef<HTMLDivElement>(null);
   const descRef = useRef<HTMLDivElement>(null);
