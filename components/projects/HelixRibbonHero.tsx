@@ -3,6 +3,8 @@
 import * as React from "react";
 import Link from "next/link";
 
+
+
 /**
  * HelixRibbonHero — adapted for VEST Innovations using the site's official
  * color palette (#FFFFFF, #F4F6F8, #0B2340, #536578, #E7651A), Next.js Links,
@@ -755,9 +757,9 @@ export default function HelixRibbonHero({
               </span>
               {restWords
                 ? letters(
-                    restWords.trimStart(),
-                    0.08 + (firstWord.length + 1) * 0.045
-                  )
+                  restWords.trimStart(),
+                  0.08 + (firstWord.length + 1) * 0.045
+                )
                 : null}
               <span className="sr-only"> {name} — VEST Innovations Case Studies</span>
             </h1>

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Star, CheckCircle, ArrowUpRight } from 'lucide-react';
+import { Star, ArrowUpRight } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { FlowSection } from '../ui/story-scroll';
 
@@ -46,7 +46,7 @@ const WEBSITE_APP_SHOWCASES = [
     src: '/VEST Living Furniture Showcase.png',
     alt: 'VEST Living Furniture Showcase',
     cardClass:
-      'top-[340px] right-0 w-[min(52%,350px)] h-[220px] lg:h-[240px] z-[35] -rotate-2 origin-center shadow-black/5',
+      'top-[340px] right-0 w-[360px] h-[240px] z-[35] -rotate-2 origin-center shadow-black/5',
   },
 ];
 
@@ -303,7 +303,7 @@ export function TestimonialsSection() {
               </div>
 
               {/* Card 7: Google Review (Mid Right Gap) */}
-              <div className="absolute top-[330px] right-0 w-[min(48%,310px)] bg-white rounded-xl shadow-xl shadow-black/5 p-4 z-[35] transform -rotate-2 hover:rotate-0 hover:z-[60] transition-transform origin-center border border-gray-200">
+              <div className="absolute top-[330px] right-0 w-[320px] bg-white rounded-xl shadow-xl shadow-black/5 p-4 z-[35] transform -rotate-2 hover:rotate-0 hover:z-[60] transition-transform origin-center border border-gray-200">
                 <div className="flex items-center gap-2 mb-2">
                   <div className="flex text-[#fbbc05] text-sm">★★★★★</div>
                 </div>
@@ -385,7 +385,7 @@ export function TestimonialsSection() {
               </div>
 
               {/* Card 7: Data Charts Image (Mid Right Gap) */}
-              <div className="absolute top-[330px] right-0 w-[min(50%,320px)] h-[200px] shadow-xl shadow-black/5 overflow-hidden z-[35] transform -rotate-2 hover:rotate-0 hover:z-[60] transition-transform origin-center rounded-2xl bg-white border border-gray-200">
+              <div className="absolute top-[330px] right-0 w-[340px] h-[200px] shadow-xl shadow-black/5 overflow-hidden z-[35] transform -rotate-2 hover:rotate-0 hover:z-[60] transition-transform origin-center rounded-2xl bg-white border border-gray-200">
                 <img
                   src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=600&q=80"
                   alt="Business Data Charts"
@@ -394,7 +394,6 @@ export function TestimonialsSection() {
               </div>
             </div>
           )}
-
 
           {/* Mobile version of cards (simple stack) */}
           <div className="sm:hidden flex flex-col gap-6 w-full">
@@ -429,7 +428,7 @@ export function TestimonialsSection() {
           <h3 className="text-2xl md:text-3xl font-medium text-gray-800 max-w-md">
             Want a message like this in your inbox?
           </h3>
-          <button className="inline-flex items-center justify-center gap-2 border-1.5 border-[#0B2340] hover:border-[#E7651A] bg-transparent hover:bg-transparent text-[#0B2340] hover:text-[#E7651A] font-extrabold text-xs sm:text-sm uppercase tracking-[0.12em] rounded-none py-3.5 px-7 transition-all w-full sm:w-auto text-center shrink-0 shadow-none group">
+          <button className="inline-flex items-center justify-center gap-2 border border-[#0B2340] hover:border-[#E7651A] bg-transparent hover:bg-transparent text-[#0B2340] hover:text-[#E7651A] font-extrabold text-xs sm:text-sm uppercase tracking-[0.12em] rounded-none py-3.5 px-7 transition-all w-full sm:w-auto text-center shrink-0 shadow-none group">
             Book your free consultation
             <ArrowUpRight className="w-4 h-4 text-[#0B2340] group-hover:text-[#E7651A] transition-colors" />
           </button>
