@@ -453,7 +453,7 @@ export default function PlcSatProcessSection() {
     hoveredStepNum !== null ? WORKFLOW_STEPS[hoveredStepNum - 1] : null;
 
   return (
-    <section className="plc-sat-twin py-16 sm:py-20 bg-white">
+    <section className="plc-sat-twin py-16 sm:py-20 lg:min-h-[100dvh] lg:flex lg:items-center bg-white">
       <style jsx>{`
         @keyframes conduitDash {
           to {
@@ -476,7 +476,7 @@ export default function PlcSatProcessSection() {
         }
       `}</style>
 
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
+      <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
         {/* Section Heading */}
         <div className="max-w-2xl mb-10">
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black tracking-[-0.03em] leading-[1.08] text-[#0B2340]">
@@ -486,9 +486,9 @@ export default function PlcSatProcessSection() {
         </div>
 
         {/* Main Split Layout: Larger Isometric Twin + Sequence Steps */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1.65fr_1fr] gap-6 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 xl:grid-cols-[1.65fr_1fr] gap-6 lg:gap-8 items-center">
           {/* Left: Interactive Isometric SVG Twin */}
-          <div className="rounded-3xl bg-white flex flex-col justify-center">
+          <div className="lg:col-span-7 xl:col-span-1 rounded-3xl bg-white flex flex-col justify-center">
             <div
               ref={stageWrapperRef}
               className="relative w-full overflow-hidden rounded-2xl bg-white"
@@ -1271,7 +1271,7 @@ export default function PlcSatProcessSection() {
                       }}
                     >
                       <span
-                        className={`px-2.5 py-0.5 rounded-md border shadow-sm text-[10px] sm:text-[11px] font-mono font-bold leading-tight whitespace-nowrap transition-all ${
+                        className={`hidden sm:inline-block px-2 md:px-2.5 py-0.5 rounded-md border shadow-sm text-[9.5px] md:text-[10.5px] xl:text-[11px] font-mono font-bold leading-tight whitespace-nowrap transition-all ${
                           isActive
                             ? 'bg-[#0B2340] text-white border-[#E7651A] -translate-y-0.5'
                             : 'bg-white/95 text-[#0B2340] border-[#0B2340]/15'
@@ -1282,7 +1282,7 @@ export default function PlcSatProcessSection() {
                       <button
                         type="button"
                         aria-label={step.title}
-                        className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full font-mono text-xs sm:text-sm font-extrabold border-2 border-white shadow-lg flex items-center justify-center cursor-pointer transition-all focus:outline-none ${
+                        className={`w-6 h-6 sm:w-8 sm:h-8 xl:w-9 xl:h-9 rounded-full font-mono text-[10px] sm:text-xs xl:text-sm font-extrabold border-2 border-white shadow-lg flex items-center justify-center cursor-pointer transition-all focus:outline-none ${
                           isActive
                             ? 'bg-[#E7651A] text-white scale-110 ring-4 ring-[#E7651A]/25'
                             : 'bg-[#0B2340] text-white hover:bg-[#E7651A]'
@@ -1295,13 +1295,13 @@ export default function PlcSatProcessSection() {
                 })}
               </div>
 
-              {/* Floating Hover / Focus Step Content Popover */}
+              {/* Floating Hover / Focus Step Content Popover (sm+ viewports) */}
               {hoveredStep && popoverPos && (
                 <div
                   ref={popoverRef}
                   role="tooltip"
                   aria-live="polite"
-                  className="absolute z-30 rounded-2xl bg-white/98 backdrop-blur-md border border-[#E7651A]/35 shadow-2xl p-3.5 sm:p-4 text-left pointer-events-none"
+                  className="hidden sm:block absolute z-30 rounded-2xl bg-white/98 backdrop-blur-md border border-[#E7651A]/35 shadow-2xl p-3.5 sm:p-4 text-left pointer-events-none"
                   style={{
                     left: `${popoverPos.left}px`,
                     top: `${popoverPos.top}px`,
@@ -1325,10 +1325,25 @@ export default function PlcSatProcessSection() {
                 </div>
               )}
             </div>
+
+            {/* Compact active step readout on small phones (< sm) */}
+            <div className="sm:hidden mt-3 rounded-2xl bg-[#FFF6EC] border border-[#E7651A]/20 px-4 py-3">
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#E7651A]">
+                  {WORKFLOW_STEPS[activeStepNum - 1].code} · {WORKFLOW_STEPS[activeStepNum - 1].pillLabel}
+                </span>
+                <span className="text-[10px] font-mono text-[#536578] truncate">
+                  {WORKFLOW_STEPS[activeStepNum - 1].subtitle}
+                </span>
+              </div>
+              <p className="text-xs font-bold text-[#0B2340]">
+                {WORKFLOW_STEPS[activeStepNum - 1].title}
+              </p>
+            </div>
           </div>
 
           {/* Right: Sequence Steps (1-6) Panel */}
-          <aside className="rounded-3xl bg-white p-2 sm:p-4 flex flex-col justify-center">
+          <aside className="lg:col-span-5 xl:col-span-1 rounded-3xl bg-white p-1 sm:p-4 flex flex-col justify-center">
             <div
               className="space-y-1.5"
               role="list"

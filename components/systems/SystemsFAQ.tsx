@@ -39,7 +39,7 @@ export default function SystemsFAQ() {
 
   return (
     <section className="py-20 md:py-32 bg-white relative overflow-hidden border-t border-slate-200">
-      <div className="relative z-10 max-w-5xl mx-auto px-6 sm:px-8">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12 xl:px-16">
         
         {/* Section Header */}
         <motion.div

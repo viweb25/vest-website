@@ -41,7 +41,6 @@ const MOSAIC_TILES: MosaicTile[] = [
 
 interface PlcLayerData {
   id: string;
-  protocol: string;
   title: string;
   summary: string;
   image: string;
@@ -55,7 +54,6 @@ interface PlcLayerData {
 const PLC_LAYERS: PlcLayerData[] = [
   {
     id: '01',
-    protocol: 'IEC 61131-3 · DETERMINISTIC SCAN',
     title: 'PLC Logic & Sequence Control',
     summary:
       'Structured Ladder Diagram (LD), Structured Text (ST), and Sequential Function Charts (SFC) engineered for high-speed assembly, indexing, and continuous process loops without race conditions.',
@@ -77,7 +75,6 @@ const PLC_LAYERS: PlcLayerData[] = [
   },
   {
     id: '02',
-    protocol: 'OPERATOR VISIBILITY & TRACEABILITY',
     title: 'HMI & Plant SCADA Systems',
     summary:
       'High-clarity touchscreen HMIs and multi-line SCADA consoles built for zero operator ambiguity—delivering live OEE metrics, recipe selection, alarm acknowledgment, and SQL historian logging.',
@@ -99,7 +96,6 @@ const PLC_LAYERS: PlcLayerData[] = [
   },
   {
     id: '03',
-    protocol: 'OPC UA · PROFINET · MODBUS TCP',
     title: 'PLC + LabVIEW Hybrid Cells',
     summary:
       'Combine rugged factory-floor PLCs for actuators, clamping, and safety relays with NI LabVIEW / TestStand for microsecond DAQ waveform capture, automated test limits, and PASS/FAIL reporting.',
@@ -121,7 +117,6 @@ const PLC_LAYERS: PlcLayerData[] = [
   },
   {
     id: '04',
-    protocol: 'UL / CE LAYOUT · FAIL-SAFE INTERLOCKS',
     title: 'Control Cabinets & Safety',
     summary:
       'End-to-end electrical panel engineering from E-CAD wiring schematics and DIN-rail power distribution to E-Stop safety relays, thermal derating, and point-to-point loop commissioning.',
@@ -146,10 +141,11 @@ const PLC_LAYERS: PlcLayerData[] = [
 export default function PlcArchitectureSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const scrollTrackRef = useRef<HTMLElement>(null);
+  const touchStartXRef = useRef<number | null>(null);
 
   const handleScroll = useCallback(() => {
     const track = scrollTrackRef.current;
-    if (!track) return;
+    if (!track || window.innerWidth < 1024) return;
 
     const rect = track.getBoundingClientRect();
     const maxScrollable = track.offsetHeight - window.innerHeight;
@@ -168,7 +164,7 @@ export default function PlcArchitectureSection() {
   const scrollToLayer = useCallback((targetIdx: number) => {
     const track = scrollTrackRef.current;
     const clamped = Math.max(0, Math.min(PLC_LAYERS.length - 1, targetIdx));
-    if (!track) {
+    if (!track || window.innerWidth < 1024) {
       setActiveIndex(clamped);
       return;
     }
@@ -231,7 +227,22 @@ export default function PlcArchitectureSection() {
       ref={scrollTrackRef}
       id="plc-architecture"
       aria-label="Explore Every Layer of Our PLC Systems"
-      className="relative w-full bg-white h-[360vh] lg:h-[400vh]"
+      className="relative w-full bg-white py-12 sm:py-16 lg:py-0 lg:h-[400vh]"
+      onTouchStart={(e) => {
+        touchStartXRef.current = e.touches[0]?.clientX ?? null;
+      }}
+      onTouchEnd={(e) => {
+        const startX = touchStartXRef.current;
+        const endX = e.changedTouches[0]?.clientX;
+        touchStartXRef.current = null;
+        if (startX === null || endX === undefined || window.innerWidth >= 1024) {
+          return;
+        }
+        const dx = endX - startX;
+        if (Math.abs(dx) > 48) {
+          scrollToLayer(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+        }
+      }}
     >
       <style jsx>{`
         .mosaic-layer {
@@ -305,16 +316,16 @@ export default function PlcArchitectureSection() {
         }
       `}</style>
 
-      {/* Sticky Full-Viewport Stage */}
-      <div className="sticky top-0 min-h-screen lg:h-screen w-full overflow-hidden bg-white flex flex-col justify-between pb-8 sm:pb-12">
-        {/* Top Bar: Section Heading + Step Pills (01 - 04) */}
-        <div className="w-full max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 pt-20 sm:pt-24 flex flex-col sm:flex-row sm:items-end justify-between gap-4 z-30">
+      {/* Sticky Full-Viewport Stage on Desktop, Natural Flow on Mobile/Tablet */}
+      <div className="lg:sticky lg:top-0 lg:h-[100dvh] w-full overflow-x-clip lg:overflow-y-auto bg-white flex flex-col justify-between pb-2 lg:pb-8 [@media(min-height:820px)]:lg:pb-12">
+        {/* Top Bar: Section Heading + Arrow Navigation */}
+        <div className="w-full max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 pt-2 lg:pt-20 [@media(min-height:820px)]:lg:pt-24 flex flex-col sm:flex-row sm:items-end justify-between gap-4 z-30">
           <div>
-            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black tracking-[-0.03em] leading-[1.08] text-[#0B2340]">
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl xl:text-[2.75rem] font-black tracking-[-0.03em] leading-[1.08] text-[#0B2340]">
               Explore Every Layer of{' '}
               <span className="text-[#E7651A]">Our PLC Systems</span>
             </h2>
-            <p className="text-xs sm:text-sm text-[#536578] mt-1 max-w-xl">
+            <p className="text-xs sm:text-sm xl:text-base text-[#536578] mt-1 max-w-2xl">
               Select an automation subsystem to inspect our architecture
               deliverables, protocols, and hardware integration model.
             </p>
@@ -322,8 +333,11 @@ export default function PlcArchitectureSection() {
 
           <div
             aria-label="Architecture Layer Navigation"
-            className="flex items-center gap-2 shrink-0"
+            className="flex items-center gap-2 self-start sm:self-auto shrink-0"
           >
+            <span className="lg:hidden mr-1 text-xs font-mono font-bold text-[#0B2340]/70">
+              {String(activeIndex + 1).padStart(2, '0')} / 04
+            </span>
             <button
               type="button"
               onClick={() => scrollToLayer(activeIndex - 1)}
@@ -346,10 +360,10 @@ export default function PlcArchitectureSection() {
         </div>
 
         {/* Main Split-Screen Stage */}
-        <div className="flex-1 w-full max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-12">
+        <div className="flex-1 w-full max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 py-6 sm:py-8 lg:py-4 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12 xl:gap-16">
           {/* LEFT SIDE: Geometric White-Bordered Tile Mosaic Mask with Real Hardware Images */}
-          <div className="lg:col-span-6 relative h-[320px] sm:h-[420px] lg:h-[520px] w-full flex items-center justify-center">
-            <div className="relative h-full max-w-full aspect-square mx-auto select-none">
+          <div className="lg:col-span-6 relative w-full flex items-center justify-center">
+            <div className="relative w-full max-w-[340px] sm:max-w-[440px] lg:max-w-none lg:h-[clamp(320px,54vh,640px)] xl:h-[clamp(380px,60vh,680px)] lg:w-auto aspect-square mx-auto select-none">
               {PLC_LAYERS.map((layer, layerIdx) => {
                 const stateClass =
                   layerIdx === activeIndex
@@ -409,16 +423,16 @@ export default function PlcArchitectureSection() {
             </div>
           </div>
 
-          {/* RIGHT SIDE: Real Content, Metrics, Deliverables & Pill CTA */}
-          <div className="lg:col-span-6 relative flex items-center min-h-[340px] sm:min-h-[380px] lg:min-h-[430px]">
+          {/* RIGHT SIDE: Real Content, Metrics & Deliverables */}
+          <div className="lg:col-span-6 relative flex items-center lg:min-h-[clamp(340px,46vh,430px)]">
             <div className="relative w-full">
               {PLC_LAYERS.map((layer, idx) => {
                 const stateClass =
                   idx === activeIndex
-                    ? 'is-active relative'
+                    ? 'is-active relative block'
                     : idx < activeIndex
-                      ? 'is-hidden-up absolute inset-x-0 top-1/2 -translate-y-1/2'
-                      : 'is-hidden-down absolute inset-x-0 top-1/2 -translate-y-1/2';
+                      ? 'is-hidden-up hidden lg:block lg:absolute lg:inset-x-0 lg:top-1/2 lg:-translate-y-1/2'
+                      : 'is-hidden-down hidden lg:block lg:absolute lg:inset-x-0 lg:top-1/2 lg:-translate-y-1/2';
 
                 return (
                   <div
@@ -426,21 +440,17 @@ export default function PlcArchitectureSection() {
                     aria-hidden={idx !== activeIndex}
                     className={`copy-slide ${stateClass}`}
                   >
-                    <div className="max-w-[580px] mx-auto lg:mx-0">
-                      <p className="text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-[#E7651A] mb-2">
-                        {layer.protocol}
-                      </p>
-
-                      <h3 className="font-display text-2xl sm:text-3xl lg:text-[2.25rem] font-black tracking-tight text-[#0B2340] leading-[1.12]">
+                    <div className="max-w-[580px] xl:max-w-[660px] 2xl:max-w-[740px] mx-auto lg:mx-0">
+                      <h3 className="font-display text-2xl sm:text-3xl lg:text-[2.25rem] xl:text-[2.65rem] font-black tracking-tight text-[#0B2340] leading-[1.12]">
                         {layer.title}
                       </h3>
 
-                      <p className="mt-3 text-xs sm:text-sm lg:text-[15px] text-[#536578] leading-relaxed">
+                      <p className="mt-3 text-xs sm:text-sm lg:text-[15px] xl:text-base text-[#536578] leading-relaxed">
                         {layer.summary}
                       </p>
 
                       {/* 2 Key Metric Boxes */}
-                      <div className="mt-4 grid grid-cols-2 gap-3">
+                      <div className="mt-4 grid grid-cols-1 min-[380px]:grid-cols-2 gap-3">
                         {layer.metrics.map((m) => (
                           <div
                             key={m.label}

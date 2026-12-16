@@ -109,9 +109,9 @@ export default function PlcAutomationPage() {
         ═════════════════════════════════════════════════════════════════ */}
         <section
           ref={heroRef}
-          className="relative pt-28 sm:pt-32 lg:pt-36 pb-16 lg:pb-24 bg-white overflow-x-clip"
+          className="relative pt-28 sm:pt-32 lg:pt-24 pb-16 lg:pb-20 lg:min-h-[100dvh] lg:flex lg:items-center bg-white overflow-x-clip"
         >
-          <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
+          <div className="w-full max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               {/* Left Copy */}
               <div className="lg:col-span-6">
@@ -148,7 +148,7 @@ export default function PlcAutomationPage() {
 
                 <h1
                   aria-label="PLC Programming & Industrial Control."
-                  className="font-display text-4xl sm:text-5xl lg:text-[4rem] font-black text-[#0B2340] leading-[1.04] tracking-[-0.03em] mb-5"
+                  className="font-display text-3xl min-[400px]:text-4xl sm:text-5xl lg:text-[4rem] xl:text-[4.5rem] 2xl:text-[5rem] font-black text-[#0B2340] leading-[1.04] tracking-[-0.03em] mb-5"
                 >
                   <motion.span
                     aria-hidden="true"
@@ -196,7 +196,7 @@ export default function PlcAutomationPage() {
                   </div>
 
                   {/* Spec Strip */}
-                  <div className="mt-10 pt-6 border-t border-slate-200 grid grid-cols-3 gap-4 max-w-lg">
+                  <div className="mt-10 pt-6 border-t border-slate-200 grid grid-cols-1 min-[420px]:grid-cols-3 gap-4 max-w-lg">
                     <div>
                       <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">
                         Standards
@@ -256,8 +256,8 @@ export default function PlcAutomationPage() {
         {/* ═════════════════════════════════════════════════════════════════
             6. FAQ
         ═════════════════════════════════════════════════════════════════ */}
-        <section className="py-20 md:py-32 bg-white relative overflow-hidden">
-          <div className="relative z-10 max-w-5xl mx-auto px-6 sm:px-8">
+        <section className="py-20 md:py-28 bg-white relative overflow-hidden">
+          <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}

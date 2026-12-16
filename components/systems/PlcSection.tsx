@@ -17,8 +17,8 @@ export default function PlcSection() {
       {/* ═════════════════════════════════════════════════════════════════
           1. HERO SECTION (WHITE BACKGROUND + LOGO COLORS + 3D CONSOLE)
       ═════════════════════════════════════════════════════════════════ */}
-      <section className="relative pt-12 sm:pt-16 lg:pt-20 pb-16 sm:pb-20 bg-white overflow-hidden">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
+      <section className="relative pt-12 sm:pt-16 lg:pt-20 pb-16 sm:pb-20 lg:min-h-[100dvh] lg:flex lg:items-center bg-white overflow-hidden">
+        <div className="w-full max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             {/* Left Copy */}
             <motion.div
@@ -34,7 +34,7 @@ export default function PlcSection() {
                 </span>
               </div>
 
-              <h2 className="font-display text-4xl sm:text-5xl lg:text-[3.75rem] font-black text-[#0B2340] leading-[1.06] tracking-[-0.03em] mb-5">
+              <h2 className="font-display text-3xl min-[400px]:text-4xl sm:text-5xl lg:text-[3.75rem] xl:text-[4.25rem] 2xl:text-[4.75rem] font-black text-[#0B2340] leading-[1.06] tracking-[-0.03em] mb-5">
                 PLC Programming &amp;{' '}
                 <span className="block text-[#E7651A]">
                   Industrial Control.
@@ -64,7 +64,7 @@ export default function PlcSection() {
               </div>
 
               {/* Spec Strip */}
-              <div className="mt-10 pt-6 border-t border-slate-200 grid grid-cols-3 gap-4 max-w-lg">
+              <div className="mt-10 pt-6 border-t border-slate-200 grid grid-cols-1 min-[420px]:grid-cols-3 gap-4 max-w-lg">
                 <div>
                   <p className="text-[10px] font-mono uppercase tracking-wider text-[#536578] mb-1">
                     Standards

@@ -11,7 +11,7 @@ import { ArrowRight } from 'lucide-react';
  */
 export function PlcHeroConsole() {
     return (
-        <div className="relative w-full max-w-[640px] mx-auto min-h-[420px] sm:min-h-[470px] flex items-center justify-center select-none">
+        <div className="relative w-full max-w-[640px] 2xl:max-w-[760px] mx-auto min-h-[340px] min-[420px]:min-h-[400px] sm:min-h-[470px] 2xl:min-h-[540px] flex items-center justify-center select-none overflow-hidden sm:overflow-visible">
             {/* Subtle brand orange & navy ambient halo behind the 3D console */}
             <div
                 aria-hidden="true"
@@ -219,15 +219,15 @@ export function PlcHeroConsole() {
                 initial={{ opacity: 0, x: 14, y: -10 }}
                 animate={{ opacity: 1, x: 0, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.2 }}
-                className="absolute right-0 sm:right-2 top-2 sm:top-5 z-20 rounded-xl border border-[#0B2340]/12 bg-white/95 backdrop-blur-xl px-3.5 sm:px-4 py-3 sm:py-3.5 shadow-[0_18px_40px_-10px_rgba(11,35,64,0.14)] w-[166px] sm:w-[205px]"
+                className="hidden min-[360px]:block absolute right-1 sm:right-2 top-1 sm:top-5 z-20 rounded-xl border border-[#0B2340]/12 bg-white/95 backdrop-blur-xl px-2.5 min-[420px]:px-3.5 sm:px-4 py-2 min-[420px]:py-3 sm:py-3.5 shadow-[0_18px_40px_-10px_rgba(11,35,64,0.14)] w-[138px] min-[420px]:w-[166px] sm:w-[205px]"
             >
-                <p className="text-xl sm:text-[26px] font-black text-[#0B2340] leading-none tracking-tight">
+                <p className="text-base min-[420px]:text-xl sm:text-[26px] font-black text-[#0B2340] leading-none tracking-tight">
                     99.9%
                 </p>
-                <p className="text-[10.5px] sm:text-[11px] font-semibold text-[#E7651A] mt-1">
+                <p className="text-[9.5px] min-[420px]:text-[10.5px] sm:text-[11px] font-semibold text-[#E7651A] mt-1">
                     Deterministic Control
                 </p>
-                <div className="mt-2 sm:mt-2.5 pt-2 border-t border-[#0B2340]/10 space-y-1">
+                <div className="hidden min-[420px]:block mt-2 sm:mt-2.5 pt-2 border-t border-[#0B2340]/10 space-y-1">
                     <p className="text-[10px] sm:text-[10.5px] font-mono text-[#0B2340]/75">
                         IEC 61131-3 · PackML
                     </p>
@@ -242,18 +242,18 @@ export function PlcHeroConsole() {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.3 }}
-                className="absolute left-0 sm:left-6 bottom-16 sm:bottom-9 z-20 rounded-xl border border-[#0B2340]/12 bg-white/95 backdrop-blur-xl px-3 sm:px-4 py-2.5 sm:py-3 shadow-[0_18px_40px_-10px_rgba(11,35,64,0.14)] w-[156px] sm:w-[210px]"
+                className="hidden min-[400px]:block absolute left-1 sm:left-6 bottom-20 min-[480px]:bottom-16 sm:bottom-9 z-20 rounded-xl border border-[#0B2340]/12 bg-white/95 backdrop-blur-xl px-2.5 min-[420px]:px-3 sm:px-4 py-2 min-[420px]:py-2.5 sm:py-3 shadow-[0_18px_40px_-10px_rgba(11,35,64,0.14)] w-[142px] min-[420px]:w-[156px] sm:w-[210px]"
             >
-                <p className="text-[11px] sm:text-xs font-bold text-[#0B2340] tracking-tight">
+                <p className="text-[10.5px] min-[420px]:text-[11px] sm:text-xs font-bold text-[#0B2340] tracking-tight">
                     PLC Scan Engine
                 </p>
                 <div className="mt-1.5 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#FFF5EE] border border-[#E7651A]/30">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#E7651A] animate-pulse" />
-                    <span className="text-[10px] font-semibold text-[#E7651A]">
+                    <span className="text-[9.5px] min-[420px]:text-[10px] font-semibold text-[#E7651A]">
                         Active
                     </span>
                 </div>
-                <p className="text-[10px] sm:text-[10.5px] text-[#0B2340]/70 mt-2 truncate">
+                <p className="text-[9.5px] min-[420px]:text-[10px] sm:text-[10.5px] text-[#0B2340]/70 mt-1.5 sm:mt-2 truncate">
                     Monitoring I/O &amp; Interlocks...
                 </p>
             </motion.div>
@@ -263,7 +263,7 @@ export function PlcHeroConsole() {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.4 }}
-                className="absolute right-0 sm:right-2 bottom-1 sm:bottom-5 z-20 rounded-xl border border-[#0B2340]/12 bg-white/95 backdrop-blur-xl px-3 sm:px-4 py-3 sm:py-3.5 shadow-[0_18px_40px_-10px_rgba(11,35,64,0.14)] w-[180px] sm:w-[238px]"
+                className="absolute right-1 sm:right-2 bottom-1 sm:bottom-5 z-20 rounded-xl border border-[#0B2340]/12 bg-white/95 backdrop-blur-xl px-2.5 min-[420px]:px-3 sm:px-4 py-2.5 min-[420px]:py-3 sm:py-3.5 shadow-[0_18px_40px_-10px_rgba(11,35,64,0.14)] w-[164px] min-[420px]:w-[180px] sm:w-[238px]"
             >
                 <p className="text-[11.5px] sm:text-[13px] font-bold text-[#0B2340] leading-snug">
                     Automate Your Operations

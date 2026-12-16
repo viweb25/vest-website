@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 export interface PlcPlatformEntry {
   code: string;
@@ -89,11 +89,19 @@ export const PLC_PLATFORMS_LIST: PlcPlatformEntry[] = [
  * matching VEST's White (#FFFFFF), Navy (#0B2340), and Orange (#E7651A) palette.
  */
 export default function PlcPlatformsSection() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <section className="py-16 sm:py-20 lg:py-24 bg-white">
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+    <section className="py-16 sm:py-20 lg:py-24 bg-white overflow-x-clip">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
         {/* Section Heading */}
-        <div className="max-w-3xl mb-12 sm:mb-16">
+        <motion.div
+          initial={{ opacity: 0, x: shouldReduceMotion ? 0 : -48 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-3xl mb-12 sm:mb-16"
+        >
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black tracking-[-0.03em] leading-[1.08] text-[#0B2340]">
             PLC &amp; SCADA Platforms We Engineer
           </h2>
@@ -101,24 +109,26 @@ export default function PlcPlatformsSection() {
             Platform names indicate ecosystems our engineers program and
             integrate in production environments.
           </p>
-          <div className="w-12 h-[2.5px] bg-[#E7651A] rounded-full mt-5" />
-        </div>
+        </motion.div>
 
         {/* Alternating 01–05 Rows */}
-        <div className="space-y-12 sm:space-y-16 lg:space-y-20">
+        <div className="space-y-10 sm:space-y-14 lg:space-y-20">
           {PLC_PLATFORMS_LIST.map((platform, idx) => {
             const imageOnRight = idx % 2 === 1;
+            const imageInitialX = shouldReduceMotion ? 0 : imageOnRight ? 72 : -72;
+            const copyInitialX = shouldReduceMotion ? 0 : imageOnRight ? -72 : 72;
+
             return (
-              <motion.article
+              <article
                 key={platform.code}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                className="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center"
+                className="group grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-14 xl:gap-20 items-center"
               >
                 {/* Framed Hardware Visual */}
-                <div
+                <motion.div
+                  initial={{ opacity: 0, x: imageInitialX }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                   className={`lg:col-span-6 order-1 ${
                     imageOnRight ? 'lg:order-2' : 'lg:order-1'
                   }`}
@@ -134,10 +144,14 @@ export default function PlcPlatformsSection() {
                       />
                     </div>
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Spec & Description Block */}
-                <div
+                <motion.div
+                  initial={{ opacity: 0, x: copyInitialX }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
                   className={`relative overflow-hidden lg:col-span-6 order-2 pt-2 ${
                     imageOnRight ? 'lg:order-1' : 'lg:order-2'
                   }`}
@@ -178,8 +192,8 @@ export default function PlcPlatformsSection() {
                   <p className="mt-4 text-xs sm:text-sm text-[#536578] leading-relaxed max-w-xl">
                     {platform.description}
                   </p>
-                </div>
-              </motion.article>
+                </motion.div>
+              </article>
             );
           })}
         </div>

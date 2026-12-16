@@ -69,7 +69,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative w-full bg-white text-slate-900 overflow-hidden pt-28 sm:pt-32 lg:pt-32 pb-8 lg:pb-12 min-h-[85svh] lg:min-h-[min(calc(100svh-16px),860px)] flex items-center"
+      className="relative w-full bg-white text-slate-900 overflow-hidden pt-28 sm:pt-32 lg:pt-28 pb-8 lg:pb-10 min-h-[85svh] lg:min-h-[100dvh] flex items-center"
     >
       {/* Background Soft Glow & Curved Technological Waves (Matching Reference Image) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden -z-0">
@@ -107,7 +107,7 @@ export default function Hero() {
       </div>
 
       {/* Main Container */}
-      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-8 lg:px-12 xl:px-14 py-4">
+      <div className="relative z-10 max-w-[1840px] w-full mx-auto px-6 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 py-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-6 xl:gap-8">
 
           {/* ================= LEFT COLUMN: Headline, Intro & Actions (~45%) ================= */}
@@ -174,7 +174,7 @@ export default function Hero() {
                   width={1536}
                   height={1024}
                   priority
-                  className="w-full h-auto max-h-[380px] sm:max-h-[480px] lg:max-h-[540px] xl:max-h-[600px] 2xl:max-h-[640px] object-contain lg:object-right select-none pointer-events-none drop-shadow-[0_20px_40px_rgba(11,35,64,0.1)]"
+                  className="w-full h-auto max-h-[380px] sm:max-h-[480px] lg:max-h-[540px] xl:max-h-[620px] 2xl:max-h-[700px] object-contain lg:object-right select-none pointer-events-none drop-shadow-[0_20px_40px_rgba(11,35,64,0.1)]"
                 />
               </div>
             </div>
