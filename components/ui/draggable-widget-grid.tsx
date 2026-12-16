@@ -660,22 +660,29 @@ export function DraggableWidgetGrid({
 	const hintId = useId()
 	const minColumns = Math.min(2, Math.max(1, maxColumns))
 
-	const [metrics, setMetrics] = useState({ unit: 0, columns: 0 })
+	const [metrics, setMetrics] = useState({ unit: 0, rowHeight: 0, columns: 0 })
 	useIsoLayoutEffect(() => {
 		const el = grid.current
 		if (!el) return
 		const measure = () => {
 			const width = el.getBoundingClientRect().width
 			if (width < 1) return
-			const columns = Math.max(
-				minColumns,
-				Math.min(maxColumns, Math.round(width / cellSize)),
-			)
+			const columns =
+				width < 520
+					? 1
+					: Math.max(
+							minColumns,
+							Math.min(maxColumns, Math.round(width / cellSize)),
+						)
 			const unit = (width - gap * (columns - 1)) / columns
+			const rowHeight =
+				columns === 1 ? Math.max(200, Math.round(cellSize * 0.95)) : Math.round(unit)
 			setMetrics((was) =>
-				was.columns === columns && Math.abs(was.unit - unit) < 0.5
+				was.columns === columns &&
+				Math.abs(was.unit - unit) < 0.5 &&
+				was.rowHeight === rowHeight
 					? was
-					: { unit, columns },
+					: { unit, rowHeight, columns },
 			)
 		}
 		measure()
@@ -704,10 +711,10 @@ export function DraggableWidgetGrid({
 	const toSlot = useCallback(
 		(box: Box): Slot => {
 			const el = grid.current
-			const { unit } = latest.current.metrics
+			const { unit, rowHeight } = latest.current.metrics
 			const rect = el?.getBoundingClientRect()
 			const colStep = unit + gap
-			const rowStep = Math.round(unit) + gap
+			const rowStep = (rowHeight || Math.round(unit)) + gap
 			const left = (rect?.left ?? 0) + box.col * colStep
 			const top = (rect?.top ?? 0) + box.row * rowStep
 			return {
@@ -899,8 +906,8 @@ export function DraggableWidgetGrid({
 						gap,
 						gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
 						// Square cells: row height equals column width.
-						gridAutoRows: metrics.unit
-							? `${Math.round(metrics.unit)}px`
+						gridAutoRows: metrics.rowHeight
+							? `${metrics.rowHeight}px`
 							: `minmax(${cellSize * 0.75}px, auto)`,
 					}}>
 					{domOrder.current.map((id) => {

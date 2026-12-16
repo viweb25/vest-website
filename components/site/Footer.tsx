@@ -1,10 +1,8 @@
 'use client';
 
-import { useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
-import { useInView } from 'framer-motion';
 import VestWordmark from '@/components/site/VestWordmark';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
@@ -18,7 +16,6 @@ const FuzzyCritters = dynamic(() => import('@/components/ui/FuzzyCritters'), {
   ssr: false,
 });
 import {
-  ArrowRight,
   LayoutGrid,
   FileText,
   BookOpen,
@@ -41,18 +38,14 @@ import {
   Factory,
   HelpCircle
 } from 'lucide-react';
-import { ScrambleText, ScrambleContext } from '@/components/ui/scramble-text';
 import { useTranslation } from 'react-i18next';
 
 export default function Footer() {
   const { t } = useTranslation();
   const currentYear = new Date().getFullYear();
-  const footerRef = useRef(null);
-  const isInView = useInView(footerRef, { once: true, amount: 0.1 });
 
   return (
-    <footer ref={footerRef} className="relative border-t border-white/10 bg-black pt-20 pb-8 text-[#A0AEC0] overflow-hidden">
-      <ScrambleContext.Provider value={isInView}>
+    <footer className="relative border-t border-white/10 bg-black pt-20 pb-8 text-[#A0AEC0] overflow-hidden">
         {/* Ensure solid pure black background */}
         <div className="absolute inset-0 bg-black -z-10" />
 
@@ -83,15 +76,13 @@ export default function Footer() {
 
               {/* Description */}
               <p className="text-[13.5px] leading-relaxed text-[#8DABC8] max-w-sm mb-7">
-                <ScrambleText>
-                  {t('footer.tagline')}
-                </ScrambleText>
+                {t('footer.tagline')}
               </p>
 
               {/* Follow Us */}
               <div>
                 <h5 className="text-[11px] font-bold tracking-widest text-[#8DABC8] uppercase mb-3.5">
-                  <ScrambleText>{t('footer.followUs')}</ScrambleText>
+                  {t('footer.followUs')}
                 </h5>
                 <div className="flex items-center gap-3">
                   <a
@@ -137,7 +128,7 @@ export default function Footer() {
             {/* Col 2: Core Expertise */}
             <div>
               <h4 className="text-white font-bold text-base tracking-tight mb-2">
-                <ScrambleText>{t('footer.coreExpertise')}</ScrambleText>
+                {t('footer.coreExpertise')}
               </h4>
               <div className="w-12 h-0.5 bg-[#E7651A] rounded-full mb-5" />
               <div className="flex flex-col gap-y-3.5">
@@ -146,56 +137,56 @@ export default function Footer() {
                   className="flex items-center gap-2.5 text-slate-300 hover:text-[#E7651A] transition-colors group text-[13px] xl:text-[13.5px] font-medium"
                 >
                   <Gauge size={17} className="text-[#8DABC8] group-hover:text-[#E7651A] transition-colors shrink-0" />
-                  <ScrambleText>{t('footer.links.labview')}</ScrambleText>
+                  {t('footer.links.labview')}
                 </a>
                 <a
                   href="/services/systems"
                   className="flex items-center gap-2.5 text-slate-300 hover:text-[#E7651A] transition-colors group text-[13px] xl:text-[13.5px] font-medium"
                 >
                   <Cpu size={17} className="text-[#8DABC8] group-hover:text-[#E7651A] transition-colors shrink-0" />
-                  <ScrambleText>{t('footer.links.plc')}</ScrambleText>
+                  {t('footer.links.plc')}
                 </a>
                 <a
                   href="/services/systems"
                   className="flex items-center gap-2.5 text-slate-300 hover:text-[#E7651A] transition-colors group text-[13px] xl:text-[13.5px] font-medium"
                 >
                   <Sparkles size={17} className="text-[#8DABC8] group-hover:text-[#E7651A] transition-colors shrink-0" />
-                  <ScrambleText>{t('footer.links.ai')}</ScrambleText>
+                  {t('footer.links.ai')}
                 </a>
                 <a
                   href="/services/technology/website-development"
                   className="flex items-center gap-2.5 text-slate-300 hover:text-[#E7651A] transition-colors group text-[13px] xl:text-[13.5px] font-medium"
                 >
                   <Globe size={17} className="text-[#8DABC8] group-hover:text-[#E7651A] transition-colors shrink-0" />
-                  <ScrambleText>{t('footer.links.web')}</ScrambleText>
+                  {t('footer.links.web')}
                 </a>
                 <a
                   href="/services/technology/software-development"
                   className="flex items-center gap-2.5 text-slate-300 hover:text-[#E7651A] transition-colors group text-[13px] xl:text-[13.5px] font-medium"
                 >
                   <Code size={17} className="text-[#8DABC8] group-hover:text-[#E7651A] transition-colors shrink-0" />
-                  <ScrambleText>{t('footer.links.software')}</ScrambleText>
+                  {t('footer.links.software')}
                 </a>
                 <a
                   href="/services/technology/mobile-app-development"
                   className="flex items-center gap-2.5 text-slate-300 hover:text-[#E7651A] transition-colors group text-[13px] xl:text-[13.5px] font-medium"
                 >
                   <Smartphone size={17} className="text-[#8DABC8] group-hover:text-[#E7651A] transition-colors shrink-0" />
-                  <ScrambleText>{t('footer.links.mobile')}</ScrambleText>
+                  {t('footer.links.mobile')}
                 </a>
                 <a
                   href="/services/technology/cloud-ai"
                   className="flex items-center gap-2.5 text-slate-300 hover:text-[#E7651A] transition-colors group text-[13px] xl:text-[13.5px] font-medium"
                 >
                   <Cloud size={17} className="text-[#8DABC8] group-hover:text-[#E7651A] transition-colors shrink-0" />
-                  <ScrambleText>{t('footer.links.cloud')}</ScrambleText>
+                  {t('footer.links.cloud')}
                 </a>
                 <a
                   href="/services/technology/digital-marketing"
                   className="flex items-center gap-2.5 text-slate-300 hover:text-[#E7651A] transition-colors group text-[13px] xl:text-[13.5px] font-medium"
                 >
                   <TrendingUp size={17} className="text-[#8DABC8] group-hover:text-[#E7651A] transition-colors shrink-0" />
-                  <ScrambleText>{t('footer.links.marketing')}</ScrambleText>
+                  {t('footer.links.marketing')}
                 </a>
               </div>
             </div>
@@ -203,7 +194,7 @@ export default function Footer() {
             {/* Col 3: Company */}
             <div>
               <h4 className="text-white font-bold text-base tracking-tight mb-2">
-                <ScrambleText>{t('footer.company')}</ScrambleText>
+                {t('footer.company')}
               </h4>
               <div className="w-12 h-0.5 bg-[#E7651A] rounded-full mb-5" />
               <div className="flex flex-col gap-y-3.5">
@@ -212,42 +203,42 @@ export default function Footer() {
                   className="flex items-center gap-2.5 text-slate-300 hover:text-[#E7651A] transition-colors group text-[13px] xl:text-[13.5px] font-medium"
                 >
                   <LayoutGrid size={17} className="text-[#8DABC8] group-hover:text-[#E7651A] transition-colors shrink-0" />
-                  <ScrambleText>{t('footer.links.services')}</ScrambleText>
+                  {t('footer.links.services')}
                 </Link>
                 <a
                   href="/case-studies"
                   className="flex items-center gap-2.5 text-slate-300 hover:text-[#E7651A] transition-colors group text-[13px] xl:text-[13.5px] font-medium"
                 >
                   <FileText size={17} className="text-[#8DABC8] group-hover:text-[#E7651A] transition-colors shrink-0" />
-                  <ScrambleText>{t('footer.links.caseStudies')}</ScrambleText>
+                  {t('footer.links.caseStudies')}
                 </a>
                 <a
                   href="/blogs"
                   className="flex items-center gap-2.5 text-slate-300 hover:text-[#E7651A] transition-colors group text-[13px] xl:text-[13.5px] font-medium"
                 >
                   <BookOpen size={17} className="text-[#8DABC8] group-hover:text-[#E7651A] transition-colors shrink-0" />
-                  <ScrambleText>{t('footer.links.blog')}</ScrambleText>
+                  {t('footer.links.blog')}
                 </a>
                 <a
                   href="/careers"
                   className="flex items-center gap-2.5 text-slate-300 hover:text-[#E7651A] transition-colors group text-[13px] xl:text-[13.5px] font-medium"
                 >
                   <Users size={17} className="text-[#8DABC8] group-hover:text-[#E7651A] transition-colors shrink-0" />
-                  <ScrambleText>{t('footer.links.careers')}</ScrambleText>
+                  {t('footer.links.careers')}
                 </a>
                 <a
                   href="/about"
                   className="flex items-center gap-2.5 text-slate-300 hover:text-[#E7651A] transition-colors group text-[13px] xl:text-[13.5px] font-medium"
                 >
                   <Info size={17} className="text-[#8DABC8] group-hover:text-[#E7651A] transition-colors shrink-0" />
-                  <ScrambleText>{t('footer.links.about')}</ScrambleText>
+                  {t('footer.links.about')}
                 </a>
                 <a
                   href="/contact"
                   className="flex items-center gap-2.5 text-slate-300 hover:text-[#E7651A] transition-colors group text-[13px] xl:text-[13.5px] font-medium"
                 >
                   <Mail size={17} className="text-[#8DABC8] group-hover:text-[#E7651A] transition-colors shrink-0" />
-                  <ScrambleText>{t('footer.links.contact')}</ScrambleText>
+                  {t('footer.links.contact')}
                 </a>
               </div>
             </div>
@@ -255,7 +246,7 @@ export default function Footer() {
             {/* Col 4: Quick Links */}
             <div>
               <h4 className="text-white font-bold text-base tracking-tight mb-2">
-                <ScrambleText>{t('footer.quickLinks')}</ScrambleText>
+                {t('footer.quickLinks')}
               </h4>
               <div className="w-12 h-0.5 bg-[#E7651A] rounded-full mb-5" />
               <div className="flex flex-col gap-y-3.5">
@@ -264,28 +255,28 @@ export default function Footer() {
                   className="flex items-center gap-2.5 text-[#E7651A] hover:text-[#FF8A3D] transition-colors group text-[13px] xl:text-[13.5px] font-bold"
                 >
                   <Calendar size={17} className="text-[#E7651A] group-hover:text-[#FF8A3D] transition-colors shrink-0" />
-                  <ScrambleText>{t('footer.links.bookDemo')}</ScrambleText>
+                  {t('footer.links.bookDemo')}
                 </a>
                 <a
                   href="/products"
                   className="flex items-center gap-2.5 text-slate-300 hover:text-[#E7651A] transition-colors group text-[13px] xl:text-[13.5px] font-medium"
                 >
                   <Boxes size={17} className="text-[#8DABC8] group-hover:text-[#E7651A] transition-colors shrink-0" />
-                  <ScrambleText>{t('footer.links.products')}</ScrambleText>
+                  {t('footer.links.products')}
                 </a>
                 <a
                   href="/industries"
                   className="flex items-center gap-2.5 text-slate-300 hover:text-[#E7651A] transition-colors group text-[13px] xl:text-[13.5px] font-medium"
                 >
                   <Factory size={17} className="text-[#8DABC8] group-hover:text-[#E7651A] transition-colors shrink-0" />
-                  <ScrambleText>{t('footer.links.industries')}</ScrambleText>
+                  {t('footer.links.industries')}
                 </a>
                 <a
                   href="/faq"
                   className="flex items-center gap-2.5 text-slate-300 hover:text-[#E7651A] transition-colors group text-[13px] xl:text-[13.5px] font-medium"
                 >
                   <HelpCircle size={17} className="text-[#8DABC8] group-hover:text-[#E7651A] transition-colors shrink-0" />
-                  <ScrambleText>{t('footer.links.faq')}</ScrambleText>
+                  {t('footer.links.faq')}
                 </a>
               </div>
             </div>
@@ -293,7 +284,7 @@ export default function Footer() {
             {/* Col 5: Products */}
             <div>
               <h4 className="text-white font-bold text-base tracking-tight mb-2">
-                <ScrambleText>{t('footer.products')}</ScrambleText>
+                {t('footer.products')}
               </h4>
               <div className="w-12 h-0.5 bg-[#E7651A] rounded-full mb-5" />
               <div className="flex flex-col gap-y-3.5 mb-6">
@@ -302,28 +293,28 @@ export default function Footer() {
                   className="flex items-center gap-2.5 text-slate-300 hover:text-[#E7651A] transition-colors group text-[13px] xl:text-[13.5px] font-medium"
                 >
                   <Package size={16} className="text-[#8DABC8] group-hover:text-[#E7651A] transition-colors shrink-0" />
-                  <ScrambleText>CompactDAQ</ScrambleText>
+                  CompactDAQ
                 </a>
                 <a
                   href="/products/compactrio"
                   className="flex items-center gap-2.5 text-slate-300 hover:text-[#E7651A] transition-colors group text-[13px] xl:text-[13.5px] font-medium"
                 >
                   <Cpu size={16} className="text-[#8DABC8] group-hover:text-[#E7651A] transition-colors shrink-0" />
-                  <ScrambleText>CompactRIO</ScrambleText>
+                  CompactRIO
                 </a>
                 <a
                   href="/products/pxi"
                   className="flex items-center gap-2.5 text-slate-300 hover:text-[#E7651A] transition-colors group text-[13px] xl:text-[13.5px] font-medium"
                 >
                   <Layers size={16} className="text-[#8DABC8] group-hover:text-[#E7651A] transition-colors shrink-0" />
-                  <ScrambleText>PXI</ScrambleText>
+                  PXI
                 </a>
                 <a
                   href="/services/technology"
                   className="flex items-center gap-2.5 text-slate-300 hover:text-[#E7651A] transition-colors group text-[13px] xl:text-[13.5px] font-medium"
                 >
                   <Sparkles size={16} className="text-[#8DABC8] group-hover:text-[#E7651A] transition-colors shrink-0" />
-                  <ScrambleText>{t('footer.links.aiVision')}</ScrambleText>
+                  {t('footer.links.aiVision')}
                 </a>
               </div>
 
@@ -350,7 +341,7 @@ export default function Footer() {
             <div className="flex items-center gap-2.5 mb-8">
               <MapPin size={16} className="text-[#E7651A]" />
               <h4 className="text-white font-bold text-xs uppercase tracking-[0.2em]">
-                <ScrambleText>{t('footer.globalOffices')}</ScrambleText>
+                {t('footer.globalOffices')}
               </h4>
             </div>
 
@@ -358,63 +349,63 @@ export default function Footer() {
               {/* India */}
               <div className="flex flex-col">
                 <h5 className="text-white font-bold text-base tracking-tight mb-2.5">
-                  <ScrambleText>India</ScrambleText>
+                  India
                 </h5>
                 <div className="flex flex-wrap items-center gap-2 mb-3">
                   <span className="px-2.5 py-0.5 rounded bg-white/15 text-white text-[11px] font-semibold border border-white/10">
-                    <ScrambleText>Primary</ScrambleText>
+                    Primary
                   </span>
                   <span className="px-2.5 py-0.5 rounded bg-white/10 text-slate-300 text-[11px] font-medium border border-white/5">
-                    <ScrambleText>VEST Innovations — India Office</ScrambleText>
+                    VEST Innovations — India Office
                   </span>
                 </div>
                 <p className="text-[13px] leading-relaxed text-[#8DABC8]">
-                  <ScrambleText>Anthanathan Nagar, Mannivakkam, Chennai, Tamilnadu 600048</ScrambleText>
+                  Anthanathan Nagar, Mannivakkam, Chennai, Tamilnadu 600048
                 </p>
               </div>
 
               {/* Mexico */}
               <div className="flex flex-col">
                 <h5 className="text-white font-bold text-base tracking-tight mb-2.5">
-                  <ScrambleText>Mexico</ScrambleText>
+                  Mexico
                 </h5>
                 <div className="flex flex-wrap items-center gap-2 mb-3">
                   <span className="px-2.5 py-0.5 rounded bg-white/10 text-slate-300 text-[11px] font-medium border border-white/5">
-                    <ScrambleText>VEST Innovations — Mexico Office</ScrambleText>
+                    VEST Innovations — Mexico Office
                   </span>
                 </div>
                 <p className="text-[13px] leading-relaxed text-[#8DABC8]">
-                  <ScrambleText>Arroz #6734, Granjero, Ciudad Juárez, Chihuahua 32690</ScrambleText>
+                  Arroz #6734, Granjero, Ciudad Juárez, Chihuahua 32690
                 </p>
               </div>
 
               {/* Canada */}
               <div className="flex flex-col">
                 <h5 className="text-white font-bold text-base tracking-tight mb-2.5">
-                  <ScrambleText>Canada</ScrambleText>
+                  Canada
                 </h5>
                 <div className="flex flex-wrap items-center gap-2 mb-3">
                   <span className="px-2.5 py-0.5 rounded bg-white/10 text-slate-300 text-[11px] font-medium border border-white/5">
-                    <ScrambleText>VEST Innovations — Canada Office</ScrambleText>
+                    VEST Innovations — Canada Office
                   </span>
                 </div>
                 <p className="text-[13px] leading-relaxed text-[#8DABC8]">
-                  <ScrambleText>2600B John St, Markham, Ontario (ON) L3R 3W3</ScrambleText>
+                  2600B John St, Markham, Ontario (ON) L3R 3W3
                 </p>
               </div>
 
               {/* United States */}
               <div className="flex flex-col">
                 <h5 className="text-white font-bold text-base tracking-tight mb-2.5">
-                  <ScrambleText>United States</ScrambleText>
+                  United States
                 </h5>
                 <div className="flex flex-wrap items-center gap-2 mb-3">
                   <span className="px-2.5 py-0.5 rounded bg-white/10 text-slate-300 text-[11px] font-medium border border-white/5">
-                    <ScrambleText>VEST Innovations — US Office</ScrambleText>
+                    VEST Innovations — US Office
                   </span>
                 </div>
                 <p className="text-[13px] leading-relaxed text-[#8DABC8]">
-                  <ScrambleText>7080 Columbia Gateway Dr, Columbia, Maryland (MD) 21046-2132</ScrambleText>
+                  7080 Columbia Gateway Dr, Columbia, Maryland (MD) 21046-2132
                 </p>
               </div>
             </div>
@@ -423,14 +414,14 @@ export default function Footer() {
           {/* COPYRIGHT & LEGAL */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 text-[10px] text-[#8DABC8]">
             <div>
-              <ScrambleText>{t('footer.legal.copyright', { year: currentYear })}</ScrambleText>
+              {t('footer.legal.copyright', { year: currentYear })}
             </div>
             <div className="flex flex-wrap items-center gap-6">
-              <Link href="/privacy-policy" className="hover:text-[#E7651A] transition-colors"><ScrambleText>{t('footer.legal.privacy')}</ScrambleText></Link>
-              <Link href="/terms-and-conditions" className="hover:text-[#E7651A] transition-colors"><ScrambleText>{t('footer.legal.terms')}</ScrambleText></Link>
-              <Link href="/return-policy" className="hover:text-[#E7651A] transition-colors"><ScrambleText>{t('footer.legal.returnPolicy')}</ScrambleText></Link>
-              <Link href="/cookies" className="hover:text-[#E7651A] transition-colors"><ScrambleText>{t('footer.legal.cookies')}</ScrambleText></Link>
-              <Link href="/sitemap" className="hover:text-[#E7651A] transition-colors"><ScrambleText>{t('footer.legal.sitemap')}</ScrambleText></Link>
+              <Link href="/privacy-policy" className="hover:text-[#E7651A] transition-colors">{t('footer.legal.privacy')}</Link>
+              <Link href="/terms-and-conditions" className="hover:text-[#E7651A] transition-colors">{t('footer.legal.terms')}</Link>
+              <Link href="/return-policy" className="hover:text-[#E7651A] transition-colors">{t('footer.legal.returnPolicy')}</Link>
+              <Link href="/cookies" className="hover:text-[#E7651A] transition-colors">{t('footer.legal.cookies')}</Link>
+              <Link href="/sitemap" className="hover:text-[#E7651A] transition-colors">{t('footer.legal.sitemap')}</Link>
             </div>
           </div>
 
@@ -438,7 +429,6 @@ export default function Footer() {
 
         {/* FUZZY CRITTERS INTERACTIVE ANIMATION */}
         <FuzzyCritters wordmark="VEST INNOVATIONS" />
-      </ScrambleContext.Provider>
     </footer>
   );
 }

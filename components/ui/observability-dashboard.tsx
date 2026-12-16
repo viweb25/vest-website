@@ -879,11 +879,11 @@ function Shell({
 	icon?: ReactNode
 }) {
 	return (
-		<section className="@container flex h-full flex-col gap-4 p-4 sm:p-[22px]">
-			<header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-[14px] leading-none">
-				<div className="flex items-center gap-2.5">
-					{icon}
-					<h3 className="truncate text-[15px] font-extrabold text-black dark:text-white uppercase tracking-wide">
+		<section className="@container flex h-full flex-col gap-3 sm:gap-4 p-4 sm:p-[22px]">
+			<header className="flex items-center justify-between gap-x-2 text-[14px] leading-none">
+				<div className="flex flex-1 min-w-0 items-center gap-2 sm:gap-2.5">
+					{icon && <span className="shrink-0">{icon}</span>}
+					<h3 className="truncate text-[14px] sm:text-[15px] font-extrabold text-black dark:text-white uppercase tracking-wide leading-tight">
 						{title}
 					</h3>
 				</div>
