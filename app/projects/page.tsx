@@ -6,6 +6,8 @@ import Image from "next/image";
 import { ArrowUpRight, ArrowRight, Layers } from "lucide-react";
 import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
+import Future from '@/components/about/Future';
+
 import HelixRibbonHero, {
   type HelixProject,
 } from "@/components/projects/HelixRibbonHero";
@@ -268,6 +270,7 @@ export default function ProjectsPage() {
             </div>
           </div>
         </section> */}
+        <Future />
       </main>
 
       <Footer />

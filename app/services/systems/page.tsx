@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import Navbar from '@/components/site/Navbar';
@@ -21,6 +21,36 @@ export default function SystemsPage() {
   // Initialize Lenis smooth scrolling for this page
   useLenis();
   const [activeTab, setActiveTab] = useState('labview');
+
+  useEffect(() => {
+    const syncTabFromUrl = () => {
+      const tab = new URLSearchParams(window.location.search).get('tab');
+      if (tab === 'labview' || tab === 'plc' || tab === 'ai') {
+        setActiveTab(tab);
+      }
+    };
+    const onTabSelect = (e: Event) => {
+      const tab = (e as CustomEvent<string>).detail;
+      if (tab === 'labview' || tab === 'plc' || tab === 'ai') {
+        setActiveTab(tab);
+      }
+    };
+    syncTabFromUrl();
+    window.addEventListener('popstate', syncTabFromUrl);
+    window.addEventListener('systems-tab-select', onTabSelect);
+    return () => {
+      window.removeEventListener('popstate', syncTabFromUrl);
+      window.removeEventListener('systems-tab-select', onTabSelect);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (activeTab === 'ai' && window.location.hash === '#ai') {
+      requestAnimationFrame(() => {
+        document.getElementById('ai')?.scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+  }, [activeTab]);
 
   return (
     <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-[#E7651A]/20 selection:text-[#0B2340]">

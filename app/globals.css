@@ -3568,3 +3568,17 @@ body.has-custom-cursor [role="button"] {
     animation-delay: 0s !important;
   }
 }
+
+/* 16:9 Widescreen Fullscreen Container Adaptation */
+@media (min-width: 1440px), (min-width: 1280px) and (min-aspect-ratio: 16/10) {
+  .max-w-7xl,
+  .max-w-\[1200px\],
+  .max-w-\[1240px\],
+  .max-w-\[1300px\],
+  .max-w-\[1320px\],
+  .max-w-\[1360px\],
+  .max-w-\[1400px\],
+  .max-w-\[1440px\] {
+    max-width: min(94vw, 1840px) !important;
+  }
+}

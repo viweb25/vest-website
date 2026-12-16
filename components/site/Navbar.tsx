@@ -15,8 +15,10 @@ import VestWordmark from '@/components/site/VestWordmark';
 import LanguageSwitcher from '@/components/site/LanguageSwitcher';
 import { useTranslation } from 'react-i18next';
 
-const BASE_LINKS = [
-  { id: 'systems', labelKey: 'nav.systems', href: '/services/systems' },
+const BASE_LINKS: { id: string; labelKey: string; defaultLabel?: string; href?: string }[] = [
+  { id: 'labview', labelKey: 'nav.labview', defaultLabel: 'LabVIEW Engineering', href: '/services/labview-engineering' },
+  { id: 'plc', labelKey: 'nav.plc', defaultLabel: 'PLC Programming', href: '/services/systems/plc-automation' },
+  { id: 'labview-ai', labelKey: 'nav.labviewAi', defaultLabel: 'LabVIEW + AI', href: '/services/systems?tab=ai#ai' },
   { id: 'technology', labelKey: 'nav.technology', href: '/services/technology' },
   { id: 'products', labelKey: 'nav.products', href: '/products' },
   { id: 'projects', labelKey: 'nav.projects', href: '/projects' },
@@ -58,36 +60,13 @@ const TECH_ITEMS_CONFIG = [
   },
 ];
 
-const SYSTEMS_ITEMS_CONFIG = [
-  {
-    titleKey: 'nav.systemsItems.labview.title',
-    descKey: 'nav.systemsItems.labview.description',
-    icon: Code,
-    href: '/services/labview-engineering',
-  },
-  {
-    titleKey: 'nav.systemsItems.plc.title',
-    descKey: 'nav.systemsItems.plc.description',
-    icon: Cpu,
-    href: '/services/systems/plc-automation',
-  },
-  {
-    titleKey: 'nav.systemsItems.ai.title',
-    descKey: 'nav.systemsItems.ai.description',
-    icon: TrendingUp,
-    href: '/services/systems',
-  },
-];
-
 export default function Navbar() {
   const { t } = useTranslation();
-  const LINKS = BASE_LINKS.map((l) => ({ ...l, label: t(l.labelKey) }));
-  const TECH_ITEMS = TECH_ITEMS_CONFIG.map((item) => ({
-    ...item,
-    title: t(item.titleKey),
-    description: t(item.descKey),
+  const LINKS = BASE_LINKS.map((l) => ({
+    ...l,
+    label: l.defaultLabel ? t(l.labelKey, { defaultValue: l.defaultLabel }) : t(l.labelKey),
   }));
-  const SYSTEMS_ITEMS = SYSTEMS_ITEMS_CONFIG.map((item) => ({
+  const TECH_ITEMS = TECH_ITEMS_CONFIG.map((item) => ({
     ...item,
     title: t(item.titleKey),
     description: t(item.descKey),
@@ -164,7 +143,14 @@ export default function Navbar() {
       else if (path === '/products') current = 'products';
       else if (path.startsWith('/services/engineering') || path === '/engineering') current = 'engineering';
       else if (path.startsWith('/services/technology')) current = 'technology';
-      else if (path.startsWith('/services/systems') || path === '/services/labview-engineering' || path === '/labview-engineering' || path === '/labview-solutions') current = 'systems';
+      else if (path === '/services/labview-engineering' || path === '/labview-engineering' || path === '/labview-solutions') current = 'labview';
+      else if (path.startsWith('/services/systems/plc-automation')) current = 'plc';
+      else if (path.startsWith('/services/systems')) {
+        const tabParam = new URLSearchParams(window.location.search).get('tab');
+        if (tabParam === 'plc') current = 'plc';
+        else if (tabParam === 'labview') current = 'labview';
+        else current = 'labview-ai';
+      }
 
       setActive(current);
     };
@@ -268,10 +254,10 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <ul ref={desktopNavRef} className="hidden lg:flex items-center gap-6 xl:gap-8 text-sm xl:text-base font-semibold text-[var(--ink-soft)]">
+          <ul ref={desktopNavRef} className="hidden lg:flex items-center gap-2.5 xl:gap-4 2xl:gap-6 text-[12px] xl:text-[13.5px] 2xl:text-[14.5px] font-semibold text-[var(--ink-soft)]">
             {LINKS.map((l) => {
-              const hasDropdown = l.id === 'technology' || l.id === 'systems';
-              const dropdownItems = l.id === 'technology' ? TECH_ITEMS : SYSTEMS_ITEMS;
+              const hasDropdown = l.id === 'technology';
+              const dropdownItems = TECH_ITEMS;
               const isDropdownOpen = openDropdown === l.id || hoveredDropdown === l.id;
 
               return (
@@ -349,6 +335,11 @@ export default function Navbar() {
                     <Link
                       href={l.href}
                       prefetch={true}
+                      onClick={() => {
+                        if (l.id === 'labview-ai') {
+                          window.dispatchEvent(new CustomEvent('systems-tab-select', { detail: 'ai' }));
+                        }
+                      }}
                       className={cn(
                         'nav-link transition-colors text-[#0B2340] hover:text-[#E7651A] whitespace-nowrap font-medium',
                         active === l.id && 'is-active text-[#E7651A] font-bold'
@@ -492,8 +483,8 @@ export default function Navbar() {
 
                     {/* Dynamic Links */}
                     {LINKS.map((l) => {
-                      const hasDropdown = l.id === 'technology' || l.id === 'systems';
-                      const dropdownItems = l.id === 'technology' ? TECH_ITEMS : SYSTEMS_ITEMS;
+                      const hasDropdown = l.id === 'technology';
+                      const dropdownItems = TECH_ITEMS;
                       const isExpanded = expandedMobileMenu === l.id;
 
                       if (hasDropdown) {
