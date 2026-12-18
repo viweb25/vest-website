@@ -18,11 +18,11 @@ export default function TechnologyCTA() {
             </p>
 
             <h2 className="text-[clamp(3rem,5vw,5rem)] font-bold tracking-tight leading-[1.05] text-white mb-8 max-w-2xl">
-              Ready for<br />cleaner air?
+              Ready to build your<br />digital future?
             </h2>
 
             <p className="text-lg text-slate-400 leading-relaxed max-w-lg mb-14">
-              Start a technical discussion with NAPCEN engineers. We analyze your process to provide the most effective pollution control solution.
+              Start a technical discussion with VEST Innovations engineers. We architect and deliver scalable websites, software, mobile apps, cloud &amp; AI, and digital growth solutions.
             </p>
 
             {/* Contact Details Grid */}
@@ -63,8 +63,8 @@ export default function TechnologyCTA() {
                 <div className="flex flex-col">
                   <span className="text-[10px] font-bold tracking-widest uppercase text-slate-500 mb-1">HQ & Operations</span>
                   <span className="text-[13px] font-bold text-white leading-relaxed">
-                    Fortune House, Tambaram,<br />
-                    Tamil Nadu - 600063, India
+                    Anthanathan Nagar, Mannivakkam,<br />
+                    Chennai, Tamil Nadu - 600048, India
                   </span>
                 </div>
               </div>
@@ -83,7 +83,7 @@ export default function TechnologyCTA() {
               </h3>
 
               <p className="text-slate-400 text-[15px] leading-relaxed mb-12">
-                Provide your process specifications, and our engineers will evaluate the requirements for a customized solution.
+                Share your project requirements, and our engineering team will prepare a tailored architecture and delivery proposal.
               </p>
 
               <Link

@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { Menu, X, Globe, Code, Smartphone, Cpu, TrendingUp, ChevronDown, HardHat, Layers, FileText, Database, User, ArrowUpRight, Phone, Mail } from 'lucide-react';
+import { Menu, X, User, ArrowUpRight, Phone, Mail } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
@@ -27,49 +27,11 @@ const BASE_LINKS: { id: string; labelKey: string; defaultLabel?: string; href?: 
   { id: 'contact', labelKey: 'nav.contact', href: '/contact' },
 ];
 
-const TECH_ITEMS_CONFIG = [
-  {
-    titleKey: 'nav.techItems.web.title',
-    descKey: 'nav.techItems.web.description',
-    icon: Globe,
-    href: '/services/technology/website-development',
-  },
-  {
-    titleKey: 'nav.techItems.software.title',
-    descKey: 'nav.techItems.software.description',
-    icon: Code,
-    href: '/services/technology/software-development',
-  },
-  {
-    titleKey: 'nav.techItems.mobile.title',
-    descKey: 'nav.techItems.mobile.description',
-    icon: Smartphone,
-    href: '/services/technology/mobile-app-development',
-  },
-  {
-    titleKey: 'nav.techItems.cloud.title',
-    descKey: 'nav.techItems.cloud.description',
-    icon: Cpu,
-    href: '/services/technology/cloud-ai',
-  },
-  {
-    titleKey: 'nav.techItems.marketing.title',
-    descKey: 'nav.techItems.marketing.description',
-    icon: TrendingUp,
-    href: '/services/technology/digital-marketing',
-  },
-];
-
 export default function Navbar() {
   const { t } = useTranslation();
   const LINKS = BASE_LINKS.map((l) => ({
     ...l,
     label: l.defaultLabel ? t(l.labelKey, { defaultValue: l.defaultLabel }) : t(l.labelKey),
-  }));
-  const TECH_ITEMS = TECH_ITEMS_CONFIG.map((item) => ({
-    ...item,
-    title: t(item.titleKey),
-    description: t(item.descKey),
   }));
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('home');
@@ -77,9 +39,6 @@ export default function Navbar() {
   const [mounted, setMounted] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [mobileProfileOpen, setMobileProfileOpen] = useState(false);
-  const [expandedMobileMenu, setExpandedMobileMenu] = useState<string | null>(null);
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
-  const [hoveredDropdown, setHoveredDropdown] = useState<string | null>(null);
   const desktopNavRef = useRef<HTMLUListElement>(null);
   const isHoveredRef = useRef(false);
   const isOpenRef = useRef(open);
@@ -100,27 +59,6 @@ export default function Navbar() {
       document.body.style.overflow = '';
     };
   }, [open]);
-
-  useEffect(() => {
-    const handleOutside = (e: MouseEvent) => {
-      if (desktopNavRef.current && !desktopNavRef.current.contains(e.target as Node)) {
-        setOpenDropdown(null);
-        setHoveredDropdown(null);
-      }
-    };
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setOpenDropdown(null);
-        setHoveredDropdown(null);
-      }
-    };
-    document.addEventListener('mousedown', handleOutside);
-    document.addEventListener('keydown', handleKey);
-    return () => {
-      document.removeEventListener('mousedown', handleOutside);
-      document.removeEventListener('keydown', handleKey);
-    };
-  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -227,10 +165,10 @@ export default function Navbar() {
       <div className={cn('w-full transition-all duration-300', scrolled ? 'py-1' : 'py-2')}>
         <nav
           className={cn(
-            'relative mx-2.5 sm:mx-6 md:mx-auto flex items-center justify-between px-3.5 sm:px-6 transition-all duration-300',
+            'relative mx-2.5 sm:mx-6 md:mx-auto flex items-center justify-between lg:gap-4 xl:gap-6 2xl:gap-8 px-3.5 sm:px-6 transition-all duration-300',
             scrolled
-              ? 'max-w-[1440px] glass-strong py-2 md:py-1.5 border border-slate-200/80 rounded-2xl md:rounded-full shadow-md'
-              : 'max-w-[1440px] bg-white/98 md:bg-transparent backdrop-blur-xl md:backdrop-blur-none border border-slate-200/90 md:border-transparent py-2.5 md:py-1 rounded-2xl md:rounded-full shadow-sm md:shadow-none'
+              ? 'max-w-[1440px] glass-strong py-2 md:py-2 border border-slate-200/80 rounded-2xl md:rounded-full shadow-md'
+              : 'max-w-[1440px] bg-white/98 md:bg-transparent backdrop-blur-xl md:backdrop-blur-none border border-slate-200/90 md:border-transparent py-2.5 md:py-1.5 rounded-2xl md:rounded-full shadow-sm md:shadow-none'
           )}
         >
           {/* Brand Logo */}
@@ -244,131 +182,56 @@ export default function Navbar() {
               alt="VEST Innovations Logo"
               width={44}
               height={44}
-              className="h-[34px] w-[34px] sm:h-9 sm:w-9 lg:h-10 lg:w-10 object-contain rounded-lg shadow-sm"
+              className="h-[36px] w-[36px] sm:h-[38px] sm:w-[38px] lg:h-[42px] lg:w-[42px] object-contain rounded-lg shadow-sm"
               priority
             />
             <VestWordmark
               variant="navy"
-              className="h-[22px] sm:h-[24px] lg:h-[26px] w-auto"
+              className="h-[24px] sm:h-[26px] lg:h-[28px] w-auto"
             />
           </Link>
 
           {/* Desktop Navigation Links */}
-          <ul ref={desktopNavRef} className="hidden lg:flex items-center gap-2.5 xl:gap-4 2xl:gap-6 text-[12px] xl:text-[13.5px] 2xl:text-[14.5px] font-semibold text-[var(--ink-soft)]">
-            {LINKS.map((l) => {
-              const hasDropdown = l.id === 'technology';
-              const dropdownItems = TECH_ITEMS;
-              const isDropdownOpen = openDropdown === l.id || hoveredDropdown === l.id;
-
-              return (
-                <li
-                  key={l.id}
-                  className={cn(hasDropdown ? "static group" : "relative")}
-                  onMouseEnter={hasDropdown ? () => {
-                    setHoveredDropdown(l.id);
-                    if (openDropdown && openDropdown !== l.id) setOpenDropdown(null);
-                  } : undefined}
-                  onMouseLeave={hasDropdown ? () => setHoveredDropdown((prev) => (prev === l.id ? null : prev)) : undefined}
-                >
-                  {hasDropdown ? (
-                    <>
-                      <button
-                        type="button"
-                        aria-expanded={isDropdownOpen}
-                        aria-haspopup="true"
-                        onClick={() => {
-                          if (openDropdown === l.id) {
-                            setOpenDropdown(null);
-                            setHoveredDropdown(null);
-                          } else {
-                            setOpenDropdown(l.id);
-                          }
-                        }}
-                        className={cn(
-                          'nav-link transition-colors hover:text-[var(--ink)] whitespace-nowrap flex items-center gap-1.5 py-2 cursor-pointer',
-                          (active === l.id || isDropdownOpen) && 'is-active text-[var(--ink)] font-bold'
-                        )}
-                      >
-                        {l.label}
-                        <ChevronDown className={cn("h-4 w-4 transition-transform duration-200 text-zinc-400", isDropdownOpen && "-rotate-180 text-[var(--ink)]")} />
-                      </button>
-
-                      {/* Mega Menu Dropdown */}
-                      <div className={cn(
-                        "absolute top-[calc(100%-10px)] pt-6 left-1/2 -translate-x-1/2 transition-all duration-300 w-[min(calc(100vw-2rem),900px)] z-50",
-                        isDropdownOpen ? "opacity-100 visible pointer-events-auto" : "opacity-0 invisible pointer-events-none"
-                      )}>
-                        <div className="bg-white dark:bg-zinc-950 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-black/5 dark:border-white/10 p-5">
-
-                          {/* Grid Items */}
-                          <div className="grid grid-cols-3 gap-x-4 gap-y-3">
-                            {dropdownItems.map((item, idx) => (
-                              <Link
-                                key={idx}
-                                href={item.href}
-                                prefetch={true}
-                                onClick={() => {
-                                  setOpenDropdown(null);
-                                  setHoveredDropdown(null);
-                                }}
-                                className="flex items-start gap-3.5 p-3 rounded-[12px] hover:bg-black/5 dark:hover:bg-white/10 transition-colors group/item"
-                              >
-                                <div className="bg-white dark:bg-zinc-900 p-2.5 rounded-[10px] border border-black/5 dark:border-white/10 shadow-sm shrink-0 group-hover/item:border-black/10 dark:group-hover/item:border-white/20 transition-colors flex items-center justify-center">
-                                  <item.icon className="w-5 h-5 text-zinc-700 dark:text-zinc-300 group-hover/item:text-black dark:group-hover/item:text-white transition-colors" />
-                                </div>
-                                <div className="mt-0.5">
-                                  <h4 className="font-semibold text-zinc-900 dark:text-zinc-100 text-[14px] mb-1 tracking-tight">
-                                    {item.title}
-                                  </h4>
-                                  <p className="text-[13px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                                    {item.description}
-                                  </p>
-                                </div>
-                              </Link>
-                            ))}
-                          </div>
-
-                        </div>
-                      </div>
-                    </>
-                  ) : l.href ? (
-                    <Link
-                      href={l.href}
-                      prefetch={true}
-                      onClick={() => {
-                        if (l.id === 'labview-ai') {
-                          window.dispatchEvent(new CustomEvent('systems-tab-select', { detail: 'ai' }));
-                        }
-                      }}
-                      className={cn(
-                        'nav-link transition-colors text-[#0B2340] hover:text-[#E7651A] whitespace-nowrap font-medium',
-                        active === l.id && 'is-active text-[#E7651A] font-bold'
-                      )}
-                    >
-                      {l.label}
-                    </Link>
-                  ) : (
-                    <button
-                      onClick={() => go(l.id)}
-                      className={cn(
-                        'nav-link transition-colors text-[#0B2340] hover:text-[#E7651A] whitespace-nowrap font-medium',
-                        active === l.id && 'is-active text-[#E7651A] font-bold'
-                      )}
-                    >
-                      {l.label}
-                    </button>
-                  )}
-                </li>
-              );
-            })}
+          <ul ref={desktopNavRef} className="hidden lg:flex items-center gap-2 xl:gap-3 2xl:gap-5 text-[13px] xl:text-[15px] 2xl:text-[16px] font-semibold text-[var(--ink-soft)]">
+            {LINKS.map((l) => (
+              <li key={l.id} className="relative">
+                {l.href ? (
+                  <Link
+                    href={l.href}
+                    prefetch={true}
+                    onClick={() => {
+                      if (l.id === 'labview-ai') {
+                        window.dispatchEvent(new CustomEvent('systems-tab-select', { detail: 'ai' }));
+                      }
+                    }}
+                    className={cn(
+                      'nav-link transition-colors text-[#0B2340] hover:text-[#E7651A] whitespace-nowrap font-medium',
+                      active === l.id && 'is-active text-[#E7651A] font-bold'
+                    )}
+                  >
+                    {l.label}
+                  </Link>
+                ) : (
+                  <button
+                    onClick={() => go(l.id)}
+                    className={cn(
+                      'nav-link transition-colors text-[#0B2340] hover:text-[#E7651A] whitespace-nowrap font-medium',
+                      active === l.id && 'is-active text-[#E7651A] font-bold'
+                    )}
+                  >
+                    {l.label}
+                  </button>
+                )}
+              </li>
+            ))}
           </ul>
 
           {/* Desktop Actions */}
-          <div className="hidden lg:flex items-center gap-3 ml-2 lg:ml-4">
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
             <Link
               href="/pricing"
               prefetch={true}
-              className="whitespace-nowrap bg-transparent hover:bg-transparent text-[#0B2340] hover:text-[#E7651A] border-1.5 border-[#0B2340] hover:border-[#E7651A] px-5 xl:px-6 py-2.5 text-xs xl:text-sm font-extrabold uppercase tracking-[0.12em] rounded-none transition-all inline-flex items-center gap-2 text-center shadow-none active:scale-95 group"
+              className="whitespace-nowrap bg-transparent hover:bg-transparent text-[#0B2340] hover:text-[#E7651A] border-1.5 border-[#0B2340] hover:border-[#E7651A] px-4 xl:px-5 py-2.5 text-xs xl:text-[14px] font-extrabold uppercase tracking-[0.12em] rounded-none transition-all inline-flex items-center gap-2 text-center shadow-none active:scale-95 group"
             >
               <span>{t('nav.bookDemo')}</span>
               <ArrowUpRight className="size-3.5 text-[#0B2340] group-hover:text-[#E7651A] transition-colors" strokeWidth={2.5} />
@@ -482,90 +345,33 @@ export default function Navbar() {
                     </div>
 
                     {/* Dynamic Links */}
-                    {LINKS.map((l) => {
-                      const hasDropdown = l.id === 'technology';
-                      const dropdownItems = TECH_ITEMS;
-                      const isExpanded = expandedMobileMenu === l.id;
-
-                      if (hasDropdown) {
-                        return (
-                          <div key={l.id} className="flex flex-col">
-                            <button
-                              type="button"
-                              aria-expanded={isExpanded}
-                              onClick={() => setExpandedMobileMenu(isExpanded ? null : l.id)}
-                              className="flex items-center justify-between w-full text-left py-1 group"
-                            >
-                              <span
-                                className={cn(
-                                  "text-[16px] font-extrabold uppercase tracking-tight transition-colors",
-                                  (active === l.id || isExpanded) ? "text-[#E7651A]" : "text-neutral-900 group-hover:text-[#E7651A]"
-                                )}
-                              >
-                                {l.label}
-                              </span>
-                              <span className="p-2 -mr-2 text-neutral-900 group-hover:text-[#E7651A] transition-colors flex items-center justify-center">
-                                <svg
-                                  className={cn(
-                                    "w-2.5 h-2.5 transition-transform duration-200 fill-current",
-                                    isExpanded ? "rotate-90 text-[#E7651A]" : "text-neutral-900"
-                                  )}
-                                  viewBox="0 0 24 24"
-                                >
-                                  <path d="M8 5v14l11-7z" />
-                                </svg>
-                              </span>
-                            </button>
-
-                            {/* Accordion Submenu */}
-                            {isExpanded && (
-                              <div className="pl-3 py-1 flex flex-col gap-2 border-l-2 border-[#E7651A]/40 my-1.5 animate-in fade-in slide-in-from-top-1 duration-150">
-                                {dropdownItems.map((item, idx) => (
-                                  <Link
-                                    key={idx}
-                                    href={item.href}
-                                    prefetch={true}
-                                    onClick={() => setOpen(false)}
-                                    className="text-[13.5px] font-semibold text-neutral-600 hover:text-[#E7651A] transition-colors py-1 flex items-center gap-2"
-                                  >
-                                    <span className="w-1.5 h-1.5 rounded-full bg-neutral-300 shrink-0" />
-                                    <span>{item.title}</span>
-                                  </Link>
-                                ))}
-                              </div>
+                    {LINKS.map((l) => (
+                      <div key={l.id}>
+                        {l.href ? (
+                          <Link
+                            href={l.href}
+                            prefetch={true}
+                            onClick={() => setOpen(false)}
+                            className={cn(
+                              "block text-[16px] font-extrabold uppercase tracking-tight transition-colors",
+                              active === l.id ? "text-[#E7651A]" : "text-neutral-900 hover:text-[#E7651A]"
                             )}
-                          </div>
-                        );
-                      }
-
-                      return (
-                        <div key={l.id}>
-                          {l.href ? (
-                            <Link
-                              href={l.href}
-                              prefetch={true}
-                              onClick={() => setOpen(false)}
-                              className={cn(
-                                "block text-[16px] font-extrabold uppercase tracking-tight transition-colors",
-                                active === l.id ? "text-[#E7651A]" : "text-neutral-900 hover:text-[#E7651A]"
-                              )}
-                            >
-                              {l.label}
-                            </Link>
-                          ) : (
-                            <button
-                              onClick={() => go(l.id)}
-                              className={cn(
-                                "block text-left text-[16px] font-extrabold uppercase tracking-tight transition-colors",
-                                active === l.id ? "text-[#E7651A]" : "text-neutral-900 hover:text-[#E7651A]"
-                              )}
-                            >
-                              {l.label}
-                            </button>
-                          )}
-                        </div>
-                      );
-                    })}
+                          >
+                            {l.label}
+                          </Link>
+                        ) : (
+                          <button
+                            onClick={() => go(l.id)}
+                            className={cn(
+                              "block text-left text-[16px] font-extrabold uppercase tracking-tight transition-colors",
+                              active === l.id ? "text-[#E7651A]" : "text-neutral-900 hover:text-[#E7651A]"
+                            )}
+                          >
+                            {l.label}
+                          </button>
+                        )}
+                      </div>
+                    ))}
                   </nav>
 
                   {/* Thin Divider Line */}
