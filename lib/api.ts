@@ -34,8 +34,25 @@ api.interceptors.response.use(
   (response) => response,
   async (error) => {
     const originalRequest = error.config;
+    const requestUrl = String(originalRequest?.url || '');
 
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    // Never attempt session token refresh on credential/auth endpoints;
+    // preserve the real backend error (e.g. "Invalid credentials" or "verify your email").
+    const isAuthEndpoint =
+      requestUrl.includes('/auth/login') ||
+      requestUrl.includes('/auth/register') ||
+      requestUrl.includes('/auth/refresh') ||
+      requestUrl.includes('/auth/forgot-password') ||
+      requestUrl.includes('/auth/reset-password') ||
+      requestUrl.includes('/auth/verify-email') ||
+      requestUrl.includes('/auth/resend-verification');
+
+    if (
+      error.response?.status === 401 &&
+      originalRequest &&
+      !originalRequest._retry &&
+      !isAuthEndpoint
+    ) {
       if (isRefreshing) {
         return new Promise(function(resolve, reject) {
           failedQueue.push({ resolve, reject });
@@ -59,13 +76,13 @@ api.interceptors.response.use(
         );
         processQueue(null);
         return api(originalRequest);
-      } catch (err) {
-        processQueue(err, null);
+      } catch (refreshErr) {
+        processQueue(refreshErr, null);
         // Dispatch an event so AuthProvider can logout
         if (typeof window !== 'undefined') {
             window.dispatchEvent(new Event('auth:unauthorized'));
         }
-        return Promise.reject(err);
+        return Promise.reject(error);
       } finally {
         isRefreshing = false;
       }

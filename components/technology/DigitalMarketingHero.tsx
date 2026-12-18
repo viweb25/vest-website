@@ -35,18 +35,33 @@ const cap = {
   ]
 };
 
-export function DigitalMarketingHero() {
+type SectionProps = {
+  id?: string;
+  embedded?: boolean;
+  altBg?: boolean;
+};
+
+export function DigitalMarketingHero({ id, embedded = false, altBg = false }: SectionProps = {}) {
   const currentAccent = 'text-[#E7651A]';
   const currentHoverAccent = 'hover:text-[#E7651A]';
   const currentHoverBorder = 'hover:border-[#E7651A]';
 
   return (
-    <section className="pt-24 pb-12 md:pt-28 md:pb-16 bg-white relative overflow-hidden flex items-center">
+    <section
+      id={id}
+      className={`${
+        embedded
+          ? `scroll-mt-24 py-14 md:py-20 border-t border-slate-200/70 ${altBg ? 'bg-slate-50/70' : 'bg-white'}`
+          : 'pt-24 pb-12 md:pt-28 md:pb-16 bg-white'
+      } relative overflow-hidden flex items-center`}
+    >
       <div className="max-w-[1400px] mx-auto w-full px-4 md:px-8 xl:px-12 flex flex-col pointer-events-auto">
         <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          initial={{ opacity: 0, y: 24 }}
+          {...(embedded
+            ? { whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.1 } }
+            : { animate: { opacity: 1, y: 0 } })}
+          transition={{ duration: 0.65, ease: "easeOut" }}
           className="flex flex-col lg:flex-row gap-12 flex-1 min-h-0"
         >
           {/* LEFT COLUMN: TITLE & COLLAGE */}

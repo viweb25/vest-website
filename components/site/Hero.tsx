@@ -69,7 +69,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative w-full bg-white text-slate-900 overflow-hidden pt-28 sm:pt-32 lg:pt-28 pb-8 lg:pb-10 min-h-[85svh] lg:min-h-[100dvh] flex items-center"
+      className="relative w-full bg-white text-slate-900 overflow-hidden pt-32 sm:pt-36 lg:pt-36 xl:pt-40 pb-8 lg:pb-10 min-h-[85svh] lg:min-h-[100dvh] flex items-center"
     >
       {/* Background Soft Glow & Curved Technological Waves (Matching Reference Image) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden -z-0">
@@ -164,17 +164,17 @@ export default function Hero() {
             className="lg:col-span-7 xl:col-span-7 relative flex items-center justify-center lg:justify-end my-4 sm:my-6 lg:my-0 z-10 overflow-visible w-full"
           >
             {/* Glowing Floor Pedestal Reflection under platforms (Shifted right with graphic) */}
-            <div className="absolute -bottom-4 sm:-bottom-11 left-1/2 lg:left-[58%] -translate-x-1/2 w-80 sm:w-[460px] lg:w-[580px] h-24 sm:h-28 bg-[#E7651A]/20 rounded-full blur-2xl sm:blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-4 sm:-bottom-11 left-1/2 lg:left-[64%] -translate-x-1/2 w-80 sm:w-[460px] lg:w-[580px] h-24 sm:h-28 bg-[#E7651A]/20 rounded-full blur-2xl sm:blur-3xl pointer-events-none" />
 
             <div className="relative w-full mx-auto lg:mx-0 flex items-center justify-center lg:justify-end">
-              <div className="relative w-full max-w-[440px] sm:max-w-none flex items-center justify-center lg:justify-end">
+              <div className="relative w-full max-w-[520px] sm:max-w-none flex items-center justify-center lg:justify-end">
                 <Image
                   src="/Industrial Technology Automation Ecosystem.png"
                   alt="Isometric IIoT Factory Ecosystem - VEST Innovations"
                   width={1536}
                   height={1024}
                   priority
-                  className="w-full h-auto max-h-[380px] sm:max-h-[480px] lg:max-h-[540px] xl:max-h-[620px] 2xl:max-h-[700px] object-contain lg:object-right select-none pointer-events-none drop-shadow-[0_20px_40px_rgba(11,35,64,0.1)]"
+                  className="w-full lg:w-[108%] xl:w-[112%] lg:max-w-none lg:-mr-8 xl:-mr-12 2xl:-mr-14 lg:translate-x-3 xl:translate-x-4 h-auto max-h-[440px] sm:max-h-[560px] lg:max-h-[640px] xl:max-h-[760px] 2xl:max-h-[840px] object-contain lg:object-right select-none pointer-events-none drop-shadow-[0_20px_40px_rgba(11,35,64,0.1)]"
                 />
               </div>
             </div>

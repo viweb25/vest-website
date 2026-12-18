@@ -29,7 +29,7 @@ interface AuthContextType {
   isAuthenticated: boolean;
   isLoading: boolean;
   login: (data: { email: string; password: string }) => Promise<void>;
-  register: (data: { email: string; password: string; confirmPassword?: string }) => Promise<any>;
+  register: (data: { name?: string; email: string; password: string; confirmPassword?: string }) => Promise<any>;
   resendVerification: (email: string) => Promise<any>;
   changeEmail: (newEmail: string, password?: string) => Promise<any>;
   logout: () => Promise<void>;
@@ -133,10 +133,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const register = async (data: { email: string; password: string; confirmPassword?: string }) => {
+  const register = async (data: { name?: string; email: string; password: string; confirmPassword?: string }) => {
     setIsLoading(true);
     try {
       const res = await api.post('/auth/register', {
+        ...(data.name?.trim() ? { name: data.name.trim() } : {}),
         email: data.email,
         password: data.password,
         confirmPassword: data.confirmPassword || data.password,

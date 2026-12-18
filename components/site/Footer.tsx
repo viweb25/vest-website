@@ -154,35 +154,35 @@ export default function Footer() {
                   {t('footer.links.ai')}
                 </a>
                 <a
-                  href="/services/technology/website-development"
+                  href="/services/technology#website-development"
                   className="flex items-center gap-2.5 text-slate-300 hover:text-[#E7651A] transition-colors group text-[13px] xl:text-[13.5px] font-medium"
                 >
                   <Globe size={17} className="text-[#8DABC8] group-hover:text-[#E7651A] transition-colors shrink-0" />
                   {t('footer.links.web')}
                 </a>
                 <a
-                  href="/services/technology/software-development"
+                  href="/services/technology#software-development"
                   className="flex items-center gap-2.5 text-slate-300 hover:text-[#E7651A] transition-colors group text-[13px] xl:text-[13.5px] font-medium"
                 >
                   <Code size={17} className="text-[#8DABC8] group-hover:text-[#E7651A] transition-colors shrink-0" />
                   {t('footer.links.software')}
                 </a>
                 <a
-                  href="/services/technology/mobile-app-development"
+                  href="/services/technology#mobile-app-development"
                   className="flex items-center gap-2.5 text-slate-300 hover:text-[#E7651A] transition-colors group text-[13px] xl:text-[13.5px] font-medium"
                 >
                   <Smartphone size={17} className="text-[#8DABC8] group-hover:text-[#E7651A] transition-colors shrink-0" />
                   {t('footer.links.mobile')}
                 </a>
                 <a
-                  href="/services/technology/cloud-ai"
+                  href="/services/technology#cloud-ai"
                   className="flex items-center gap-2.5 text-slate-300 hover:text-[#E7651A] transition-colors group text-[13px] xl:text-[13.5px] font-medium"
                 >
                   <Cloud size={17} className="text-[#8DABC8] group-hover:text-[#E7651A] transition-colors shrink-0" />
                   {t('footer.links.cloud')}
                 </a>
                 <a
-                  href="/services/technology/digital-marketing"
+                  href="/services/technology#digital-marketing"
                   className="flex items-center gap-2.5 text-slate-300 hover:text-[#E7651A] transition-colors group text-[13px] xl:text-[13.5px] font-medium"
                 >
                   <TrendingUp size={17} className="text-[#8DABC8] group-hover:text-[#E7651A] transition-colors shrink-0" />
