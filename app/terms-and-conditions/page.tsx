@@ -347,7 +347,7 @@ export default function TermsAndConditionsPage() {
 
                   <div className="space-y-1.5 text-sm text-zinc-700">
                     <p className="font-bold text-zinc-900">VEST Innovations Private Limited</p>
-                    <p>Anthanathan Nagar, Mannivakkam, Chennai, Tamil Nadu 600048, India</p>
+                    <p>G1, No. 10 Bharathi Street, Srinivasa Nagar, New Perungalathur, Chennai, Tamil Nadu 600063, IN</p>
                     <p>
                       Email:{' '}
                       <a href="mailto:admin@vestinnovations.com" className="text-[#E7651A] font-semibold hover:underline">

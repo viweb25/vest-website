@@ -360,7 +360,7 @@ export default function Footer() {
                   </span>
                 </div>
                 <p className="text-[13px] leading-relaxed text-[#8DABC8]">
-                  Anthanathan Nagar, Mannivakkam, Chennai, Tamilnadu 600048
+                  G1, No. 10 Bharathi Street, Srinivasa Nagar, New Perungalathur, Chennai, Tamil Nadu 600063, IN
                 </p>
               </div>
 

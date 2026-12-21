@@ -18,7 +18,7 @@ import { useTranslation } from 'react-i18next';
 const BASE_LINKS: { id: string; labelKey: string; defaultLabel?: string; href?: string }[] = [
   { id: 'labview', labelKey: 'nav.labview', defaultLabel: 'LabVIEW Engineering', href: '/services/labview-engineering' },
   { id: 'plc', labelKey: 'nav.plc', defaultLabel: 'PLC Programming', href: '/services/systems/plc-automation' },
-  { id: 'labview-ai', labelKey: 'nav.labviewAi', defaultLabel: 'LabVIEW + AI', href: '/services/systems?tab=ai#ai' },
+  { id: 'labview-ai', labelKey: 'nav.labviewAi', defaultLabel: 'LabVIEW + AI', href: '/services/systems' },
   { id: 'technology', labelKey: 'nav.technology', href: '/services/technology' },
   { id: 'products', labelKey: 'nav.products', href: '/products' },
   { id: 'projects', labelKey: 'nav.projects', href: '/projects' },
@@ -83,12 +83,7 @@ export default function Navbar() {
       else if (path.startsWith('/services/technology')) current = 'technology';
       else if (path === '/services/labview-engineering' || path === '/labview-engineering' || path === '/labview-solutions') current = 'labview';
       else if (path.startsWith('/services/systems/plc-automation')) current = 'plc';
-      else if (path.startsWith('/services/systems')) {
-        const tabParam = new URLSearchParams(window.location.search).get('tab');
-        if (tabParam === 'plc') current = 'plc';
-        else if (tabParam === 'labview') current = 'labview';
-        else current = 'labview-ai';
-      }
+      else if (path.startsWith('/services/systems')) current = 'labview-ai';
 
       setActive(current);
     };
@@ -192,7 +187,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <ul ref={desktopNavRef} className="hidden lg:flex items-center gap-2 xl:gap-3 2xl:gap-5 text-[13px] xl:text-[15px] 2xl:text-[16px] font-semibold text-[var(--ink-soft)]">
+          <ul ref={desktopNavRef} className="hidden lg:flex items-center gap-2.5 xl:gap-4 2xl:gap-6 text-[12px] xl:text-[13.5px] 2xl:text-[14.5px] font-semibold text-[var(--ink-soft)]">
             {LINKS.map((l) => (
               <li key={l.id} className="relative">
                 {l.href ? (

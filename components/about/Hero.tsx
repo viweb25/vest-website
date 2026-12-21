@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowRight, ChevronRight } from 'lucide-react';
+import { SplitScrollLines } from '@/components/animations/SplitScrollHeadline';
 
 const CUBE_SLIDES = [
   {
@@ -38,6 +39,7 @@ const CUBE_SLIDES = [
 ];
 
 export default function Hero() {
+  const heroRef = useRef<HTMLElement | null>(null);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAutoPlay, setIsAutoPlay] = useState(true);
 
@@ -51,17 +53,8 @@ export default function Hero() {
   }, [isAutoPlay]);
 
   return (
-    <section className="relative bg-white pt-4 pb-8 sm:pt-8 sm:pb-12 lg:pt-10 lg:pb-14 overflow-hidden">
-      <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
-        {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 mb-6">
-          <Link href="/" className="hover:text-[#E7651A] transition-colors">
-            Home
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-          <span className="text-[#0B2340]">About</span>
-        </nav>
-
+    <section ref={heroRef} className="relative bg-white pt-10 pb-8 sm:pt-12 sm:pb-12 lg:pt-14 lg:pb-14 overflow-x-clip">
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
           {/* Left Column: Life at VEST Content */}
@@ -71,10 +64,27 @@ export default function Hero() {
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6 xl:col-span-6 z-10"
           >
+            {/* Breadcrumb Navigation */}
+            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 mb-6">
+              <Link href="/" className="hover:text-[#E7651A] transition-colors">
+                Home
+              </Link>
+              <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+              <span className="text-[#0B2340]">About</span>
+            </nav>
+
             {/* Main Headline */}
-            <h1 className="text-5xl sm:text-6xl md:text-7xl font-extrabold text-slate-950 tracking-tight leading-[1.06] mb-6">
-              We Build <br />
-              <span className="text-[#FF4D15]">What&apos;s Next.</span>
+            <h1
+              aria-label="We Build What's Next."
+              className="text-5xl sm:text-6xl md:text-7xl font-extrabold text-slate-950 tracking-tight leading-[1.06] mb-6"
+            >
+              <SplitScrollLines
+                targetRef={heroRef}
+                lines={[
+                  { text: 'We Build', direction: 1, delay: 0.08 },
+                  { text: "What's Next.", direction: -1, delay: 0.28, className: 'text-[#FF4D15]' },
+                ]}
+              />
             </h1>
 
             {/* Narrative Description */}

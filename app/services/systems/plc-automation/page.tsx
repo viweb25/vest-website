@@ -140,10 +140,6 @@ export default function PlcAutomationPage() {
                     <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
                     <span className="text-[#0B2340]">PLC Automation</span>
                   </nav>
-
-                  <p className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#E7651A] mb-3">
-                    INDUSTRIAL CONTROL · HMI · SCADA
-                  </p>
                 </motion.div>
 
                 <h1
