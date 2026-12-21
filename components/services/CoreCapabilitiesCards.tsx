@@ -234,16 +234,14 @@ export default function CoreCapabilitiesCards() {
 
                 {/* 4. Signature Orange Gradient Overlay (Default Bottom Gradient) */}
                 <div
-                  className={`absolute inset-0 bg-gradient-to-t from-[#E7651A] via-[#E7651A]/70 to-transparent transition-opacity duration-500 ${
-                    isToggled ? 'opacity-0' : 'group-hover:opacity-0'
-                  }`}
+                  className={`absolute inset-0 bg-gradient-to-t from-[#E7651A] via-[#E7651A]/70 to-transparent transition-opacity duration-500 ${isToggled ? 'opacity-0' : 'group-hover:opacity-0'
+                    }`}
                 />
 
                 {/* 5. Expanded Orange Overlay on Hover / Active State */}
                 <div
-                  className={`absolute inset-0 bg-gradient-to-t from-[#E7651A] via-[#E7651A]/92 to-[#E7651A]/45 transition-opacity duration-500 ${
-                    isToggled ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-                  }`}
+                  className={`absolute inset-0 bg-gradient-to-t from-[#E7651A] via-[#E7651A]/92 to-[#E7651A]/45 transition-opacity duration-500 ${isToggled ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+                    }`}
                 />
 
                 {/* 6. Card Foreground Content */}
@@ -260,11 +258,10 @@ export default function CoreCapabilitiesCards() {
 
                   {/* Description & Specs (Smoothly Expands on Hover / Active) */}
                   <div
-                    className={`overflow-hidden transition-all duration-500 ease-out ${
-                      isToggled
+                    className={`overflow-hidden transition-all duration-500 ease-out ${isToggled
                         ? 'max-h-80 opacity-100 mt-2.5'
                         : 'max-h-0 opacity-0 group-hover:max-h-80 group-hover:opacity-100 group-hover:mt-2.5'
-                    }`}
+                      }`}
                   >
                     <p className="text-white text-xs sm:text-[13.5px] font-semibold leading-relaxed mb-3.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)]">
                       {cap.description}
@@ -286,3 +283,4 @@ export default function CoreCapabilitiesCards() {
     </section>
   );
 }
+

@@ -1,10 +1,33 @@
 "use client";
 
-import React, { useState, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useEffect, useId, useRef, useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { trackContactFormSubmit } from "@/lib/analytics";
+
+interface LoopPoints {
+  // Outgoing trace from V logo right-bottom pin down to last orange point
+  startLogoX: number;
+  startLogoY: number;
+  s1y: number;
+  s2x: number;
+  s2y: number;
+  s3x: number;
+  s4y: number;
+  lastX: number;
+  // Incoming trace from first orange point back up to V logo left-bottom pin
+  firstX: number;
+  p1y: number;
+  p2x: number;
+  p2y: number;
+  p3x: number;
+  p3y: number;
+  p4x: number;
+  p4y: number;
+  logoX: number;
+  logoY: number;
+}
 
 const SUBJECTS = [
   "Repair Quote Request",
@@ -27,6 +50,101 @@ export default function ContactForm() {
   const [focused, setFocused] = useState<string | null>(null);
   const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
   const [dropdownOpen, setDropdownOpen] = useState(false);
+
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [boxSize, setBoxSize] = useState({
+    w: 0,
+    h: 0,
+    lowerGap: 170,
+    loopPoints: null as LoopPoints | null,
+  });
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!el) return;
+
+    const updateSize = () => {
+      const rect = el.getBoundingClientRect();
+      const mapEl = document.getElementById("contact-map-card");
+      const pcbSvgEl = document.getElementById("contact-pcb-svg");
+      let lowerGap = 170;
+      let loopPoints: LoopPoints | null = null;
+
+      if (window.innerWidth >= 1024 && mapEl) {
+        const mapRect = mapEl.getBoundingClientRect();
+        const candidateGap = Math.round(mapRect.top - rect.bottom);
+        if (candidateGap > 110 && candidateGap < 480) {
+          lowerGap = candidateGap;
+        }
+      }
+
+      if (window.innerWidth >= 1024 && pcbSvgEl && rect.width > 120) {
+        const svgRect = pcbSvgEl.getBoundingClientRect();
+        if (svgRect.width > 0 && svgRect.height > 0) {
+          const px = (sx: number) =>
+            Number((svgRect.left - rect.left + (sx / 640) * svgRect.width).toFixed(1));
+          const py = (sy: number) =>
+            Number((svgRect.top - rect.top + (sy / 360) * svgRect.height).toFixed(1));
+
+          const firstX = px(180);
+          const lastX = px(590);
+          const startLogoY = py(240);
+          const logoY = py(220);
+          const maxTopX = Math.max(firstX + 24, rect.width - 34);
+
+          if (firstX > 34 && lastX <= rect.width - 12 && logoY < 0) {
+            loopPoints = {
+              startLogoX: px(508),
+              startLogoY,
+              s1y: py(264),
+              s2x: px(552),
+              s2y: py(308),
+              s3x: px(578),
+              s4y: py(320),
+              lastX: Math.min(lastX, maxTopX),
+              firstX,
+              p1y: py(316),
+              p2x: px(212),
+              p2y: py(284),
+              p3x: px(324),
+              p3y: py(284),
+              p4x: px(388),
+              p4y: logoY,
+              logoX: px(428),
+              logoY,
+            };
+          }
+        }
+      }
+
+      setBoxSize({
+        w: Math.round(rect.width),
+        h: Math.round(rect.height),
+        lowerGap,
+        loopPoints,
+      });
+    };
+
+    updateSize();
+    const rafId = window.requestAnimationFrame(updateSize);
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(updateSize) : null;
+    if (ro) {
+      ro.observe(el);
+      const mapEl = document.getElementById("contact-map-card");
+      if (mapEl) ro.observe(mapEl);
+      const pcbSvgEl = document.getElementById("contact-pcb-svg");
+      if (pcbSvgEl) ro.observe(pcbSvgEl);
+      ro.observe(document.body);
+    }
+    window.addEventListener("resize", updateSize);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      ro?.disconnect();
+      window.removeEventListener("resize", updateSize);
+    };
+  }, []);
 
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [buttonPosition, setButtonPosition] = useState({ x: 0, y: 0 });
@@ -79,9 +197,255 @@ export default function ContactForm() {
     }
   };
 
+  const chipCenterX = Number((boxSize.w * 0.85).toFixed(1));
+  const chipOffsetY = Math.min(82, Math.max(58, Math.round(boxSize.lowerGap * 0.44)));
+  const chipCenterY = Math.max(0, boxSize.h - 1) + chipOffsetY;
+
+  const filterTop = boxSize.loopPoints
+    ? Math.min(-24, boxSize.loopPoints.logoY - 24, boxSize.loopPoints.startLogoY - 24)
+    : -24;
+  const filterBottom = Math.max(boxSize.h + 24, chipCenterY + 84);
+
+  const boxLoopPath = boxSize.loopPoints
+    ? [
+        // 1. From V logo down to last orange point -> top-right -> down right border -> bottom-right
+        `M ${boxSize.loopPoints.startLogoX} ${boxSize.loopPoints.startLogoY}`,
+        `V ${boxSize.loopPoints.s1y}`,
+        `L ${boxSize.loopPoints.s2x} ${boxSize.loopPoints.s2y}`,
+        `H ${boxSize.loopPoints.s3x}`,
+        `L ${boxSize.loopPoints.lastX} ${boxSize.loopPoints.s4y}`,
+        `V 1`,
+        `H ${Math.max(32, boxSize.w - 32)}`,
+        `A 31 31 0 0 1 ${Math.max(1, boxSize.w - 1)} 32`,
+        `V ${Math.max(32, boxSize.h - 32)}`,
+        `A 31 31 0 0 1 ${Math.max(32, boxSize.w - 32)} ${Math.max(1, boxSize.h - 1)}`,
+        // 2. Into mini SMD chip -> left -> back up onto box bottom border
+        `H ${chipCenterX - 10}`,
+        `V ${chipCenterY - 52}`,
+        `L ${chipCenterX} ${chipCenterY - 42}`,
+        `V ${chipCenterY - 14}`,
+        `V ${chipCenterY}`,
+        `H ${chipCenterX - 14}`,
+        `V ${chipCenterY - 8}`,
+        `H ${chipCenterX - 122}`,
+        `L ${chipCenterX - 134} ${chipCenterY - 20}`,
+        `V ${Math.max(1, boxSize.h - 1)}`,
+        // 3. Left along bottom border -> bottom-left -> up left border
+        `H 32`,
+        `A 31 31 0 0 1 1 ${Math.max(32, boxSize.h - 32)}`,
+        `V 32`,
+        // 4. Top-left -> first orange point -> up to V logo
+        `A 31 31 0 0 1 32 1`,
+        `H ${boxSize.loopPoints.firstX}`,
+        `V ${boxSize.loopPoints.p1y}`,
+        `L ${boxSize.loopPoints.p2x} ${boxSize.loopPoints.p2y}`,
+        `H ${boxSize.loopPoints.p3x}`,
+        `L ${boxSize.loopPoints.p4x} ${boxSize.loopPoints.p4y}`,
+        `H ${boxSize.loopPoints.logoX}`,
+      ].join(" ")
+    : null;
+
   return (
-    <div className="bg-white rounded-[2rem] border border-zinc-200 shadow-sm p-8 sm:p-12 relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-64 h-64 bg-blue-50/50 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
+    <div
+      ref={cardRef}
+      id="start-conversation-card"
+      className="bg-white rounded-[2rem] border-2 border-white shadow-[0_14px_38px_-14px_rgba(15,23,42,0.12)] p-8 sm:p-12 relative z-20 overflow-visible"
+    >
+      <style>{`
+        @keyframes vestBoxLoopOuter {
+          from { stroke-dashoffset: 100; }
+          to { stroke-dashoffset: 0; }
+        }
+        @keyframes vestMiniChipOut {
+          from { stroke-dashoffset: 136; }
+          to { stroke-dashoffset: 16; }
+        }
+        @keyframes vestMiniChipIn {
+          from { stroke-dashoffset: 16; }
+          to { stroke-dashoffset: 136; }
+        }
+      `}</style>
+      {/* Animated Orange Circuit Beam: Comes from V Logo -> Last Orange Point -> Whole Box Border -> First Orange Point -> Back to V Logo */}
+      {boxSize.w > 0 && boxSize.h > 0 && (
+        <svg
+          aria-hidden="true"
+          viewBox={`0 0 ${boxSize.w} ${boxSize.h}`}
+          style={{ top: -2, left: -2, width: boxSize.w, height: boxSize.h }}
+          className="hidden lg:block absolute pointer-events-none overflow-visible z-20"
+        >
+          <defs>
+            <filter
+              id={`${uid}-boxGlow`}
+              filterUnits="userSpaceOnUse"
+              x={-24}
+              y={filterTop}
+              width={boxSize.w + 48}
+              height={filterBottom - filterTop}
+            >
+              <feGaussianBlur stdDeviation="2.8" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <linearGradient id={`${uid}-miniChipGrad`} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#F97316" />
+              <stop offset="100%" stopColor="#EA580C" />
+            </linearGradient>
+          </defs>
+
+          {/* White perimeter box border (only the moving signal pulse renders in orange) */}
+          <rect
+            x={1}
+            y={1}
+            width={Math.max(0, boxSize.w - 2)}
+            height={Math.max(0, boxSize.h - 2)}
+            rx={31}
+            ry={31}
+            fill="none"
+            stroke="#FFFFFF"
+            strokeOpacity="1"
+            strokeWidth={1.6}
+          />
+
+          {!shouldReduceMotion && boxLoopPath && (
+            <path
+              d={boxLoopPath}
+              fill="none"
+              pathLength={100}
+              stroke="#FB923C"
+              strokeWidth={2.8}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeDasharray="2.5 22.5"
+              filter={`url(#${uid}-boxGlow)`}
+              style={{ animation: "vestBoxLoopOuter 9s linear infinite" }}
+            />
+          )}
+
+          {/* Mini SMD Chip Below "START A CONVERSATION" Box with Animated Orange PCB Traces */}
+          {(() => {
+            const y0 = boxSize.h - 1;
+            const cx = chipCenterX;
+            const cy = chipCenterY;
+
+            const miniChipTraces: {
+              d: string;
+              flow: "in" | "out";
+              delay: number;
+              duration: number;
+              hidePulse?: boolean;
+              dot: { x: number; y: number; fill?: boolean };
+            }[] = [
+              // Top traces linking mini chip with "START A CONVERSATION" bottom border (1->2->3->4 loop handles cx-134 and cx-10)
+              { d: `M ${cx - 14} ${cy - 8} H ${cx - 122} L ${cx - 134} ${cy - 20} V ${y0}`, flow: "out", delay: 0, duration: 2.6, hidePulse: true, dot: { x: cx - 134, y: y0, fill: true } },
+              { d: `M ${cx - 8} ${cy - 14} V ${cy - 34} L ${cx - 24} ${cy - 50} V ${y0}`, flow: "out", delay: 0.35, duration: 2.2, dot: { x: cx - 24, y: y0, fill: true } },
+              { d: `M ${cx} ${cy - 14} V ${cy - 42} L ${cx - 10} ${cy - 52} V ${y0}`, flow: "in", delay: 0.7, duration: 2.1, hidePulse: true, dot: { x: cx - 10, y: y0 } },
+              { d: `M ${cx + 8} ${cy - 14} V ${cy - 34} L ${cx + 24} ${cy - 50} V ${y0}`, flow: "out", delay: 1.05, duration: 2.2, dot: { x: cx + 24, y: y0, fill: true } },
+              // Leftward fanout traces going IN to the chip
+              { d: `M ${cx - 14} ${cy - 3} H ${cx - 96} L ${cx - 108} ${cy - 15} H ${cx - 138}`, flow: "in", delay: 0.25, duration: 2.4, dot: { x: cx - 142, y: cy - 15 } },
+              { d: `M ${cx - 14} ${cy + 2} H ${cx - 82} L ${cx - 96} ${cy + 16} H ${cx - 160}`, flow: "in", delay: 0.6, duration: 2.6, dot: { x: cx - 164, y: cy + 16 } },
+              { d: `M ${cx - 14} ${cy + 7} H ${cx - 64} L ${cx - 82} ${cy + 25} H ${cx - 146}`, flow: "in", delay: 0.95, duration: 2.5, dot: { x: cx - 150, y: cy + 25, fill: true } },
+              { d: `M ${cx - 10} ${cy + 14} V ${cy + 24} L ${cx - 24} ${cy + 38} H ${cx - 110} L ${cx - 126} ${cy + 54}`, flow: "in", delay: 1.3, duration: 2.7, dot: { x: cx - 130, y: cy + 54, fill: true } },
+              // Rightward short traces going IN to the chip
+              { d: `M ${cx + 14} ${cy - 5} H ${cx + 34} L ${cx + 42} ${cy - 13} H ${cx + 52}`, flow: "in", delay: 0.4, duration: 2.0, dot: { x: cx + 56, y: cy - 13 } },
+              { d: `M ${cx + 14} ${cy + 1} H ${cx + 50}`, flow: "in", delay: 0.85, duration: 1.9, dot: { x: cx + 54, y: cy + 1 } },
+              { d: `M ${cx + 14} ${cy + 7} H ${cx + 34} L ${cx + 44} ${cy + 17} H ${cx + 54}`, flow: "in", delay: 1.25, duration: 2.1, dot: { x: cx + 58, y: cy + 17, fill: true } },
+              // Bottom traces going IN to the chip
+              { d: `M ${cx - 4} ${cy + 14} V ${cy + 34} L ${cx - 16} ${cy + 46} V ${cy + 56}`, flow: "in", delay: 0.45, duration: 2.2, dot: { x: cx - 16, y: cy + 60 } },
+              { d: `M ${cx + 2} ${cy + 14} V ${cy + 38} L ${cx + 10} ${cy + 46} V ${cy + 58}`, flow: "in", delay: 0.9, duration: 2.1, dot: { x: cx + 10, y: cy + 62 } },
+              { d: `M ${cx + 8} ${cy + 14} V ${cy + 32} L ${cx + 26} ${cy + 50} V ${cy + 58}`, flow: "in", delay: 1.4, duration: 2.3, dot: { x: cx + 26, y: cy + 62, fill: true } },
+              { d: `M ${cx + 12} ${cy + 12} L ${cx + 26} ${cy + 26} H ${cx + 38} L ${cx + 48} ${cy + 36} V ${cy + 54}`, flow: "in", delay: 1.7, duration: 2.3, dot: { x: cx + 48, y: cy + 58 } },
+            ];
+
+            return (
+              <g>
+                {/* Soft ambient glow around lower chip */}
+                <circle cx={cx} cy={cy} r="36" fill="#F97316" opacity="0.06" />
+
+                {/* PCB traces + animated 2.8px orange pulses */}
+                <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+                  {miniChipTraces.map((trace, idx) => (
+                    <g key={idx}>
+                      <path
+                        d={trace.d}
+                        fill="none"
+                        stroke="#EA580C"
+                        strokeOpacity="0.62"
+                        strokeWidth="1.45"
+                        style={{ fill: "none" }}
+                      />
+                      {!shouldReduceMotion && !trace.hidePulse && (
+                        <path
+                          d={trace.d}
+                          fill="none"
+                          pathLength={100}
+                          stroke="#FB923C"
+                          strokeWidth={2.8}
+                          strokeDasharray="16 104"
+                          filter={`url(#${uid}-boxGlow)`}
+                          style={{
+                            fill: "none",
+                            animation: `${trace.flow === "out" ? "vestMiniChipOut" : "vestMiniChipIn"} ${trace.duration}s linear ${trace.delay}s infinite`,
+                          }}
+                        />
+                      )}
+                      <circle
+                        cx={trace.dot.x}
+                        cy={trace.dot.y}
+                        r="3"
+                        fill={trace.dot.fill ? "#EA580C" : "#FFFFFF"}
+                        stroke="#EA580C"
+                        strokeWidth="1.5"
+                      />
+                    </g>
+                  ))}
+                </g>
+
+                {/* SMD resistor accents & via */}
+                <rect x={cx - 120} y={cy + 14} width="12" height="4" rx="1" fill="#EA580C" />
+                <rect x={cx - 72} y={cy + 36} width="10" height="4" rx="1" fill="#EA580C" />
+                <circle cx={cx - 102} cy={cy - 3} r="2.3" fill="#FFFFFF" stroke="#EA580C" strokeWidth="1.3" />
+
+                {/* Solid Orange SMD Microchip IC (QFP pins + orange square core) */}
+                <g stroke="#EA580C" strokeWidth="1.3">
+                  {[-10, -5, 0, 5, 10].map((offset) => (
+                    <g key={offset}>
+                      <line x1={cx + offset} y1={cy - 18} x2={cx + offset} y2={cy - 14} />
+                      <line x1={cx + offset} y1={cy + 14} x2={cx + offset} y2={cy + 18} />
+                      <line x1={cx - 18} y1={cy + offset} x2={cx - 14} y2={cy + offset} />
+                      <line x1={cx + 14} y1={cy + offset} x2={cx + 18} y2={cy + offset} />
+                    </g>
+                  ))}
+                </g>
+                <rect
+                  x={cx - 14}
+                  y={cy - 14}
+                  width={28}
+                  height={28}
+                  rx={4}
+                  fill="#FFFFFF"
+                  stroke="#EA580C"
+                  strokeWidth="1.4"
+                />
+                <rect
+                  x={cx - 11.5}
+                  y={cy - 11.5}
+                  width={23}
+                  height={23}
+                  rx={3}
+                  fill={`url(#${uid}-miniChipGrad)`}
+                />
+              </g>
+            );
+          })()}
+        </svg>
+      )}
+
+      {/* Soft clipped background ambient layer */}
+      <div className="absolute inset-0 rounded-[2rem] overflow-hidden pointer-events-none">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-orange-50/60 rounded-full blur-3xl -mr-20 -mt-20" />
+      </div>
       
       <div className="relative z-10">
         <h3 className="text-2xl sm:text-3xl font-black text-[#0B2540] mb-3">START A CONVERSATION</h3>

@@ -29,6 +29,7 @@ import {
   ClipboardCheck,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { SplitScrollLines } from '@/components/animations/SplitScrollHeadline';
 
 // ─── Scoped Block Stylesheet ──────────────────────────────────────────────────
 const BLOCK_CSS = `
@@ -1694,25 +1695,35 @@ const HeroFloor = () => {
 const rise = (delay: number) => ({ style: { animationDelay: `${delay}s` } });
 
 export default function LabviewEngineeringHero() {
+  const heroRef = useRef<HTMLElement | null>(null);
   const motionVars = {
     '--n3-float': MOTION.floatDistance,
     '--n3-float-seconds': `${MOTION.floatSeconds}s`,
   } as CSSProperties;
 
   return (
-    <div style={motionVars} className="n3-root n3-bg w-full relative overflow-hidden" suppressHydrationWarning>
+    <div style={motionVars} className="n3-root n3-bg w-full relative overflow-x-clip" suppressHydrationWarning>
       <style dangerouslySetInnerHTML={{ __html: BLOCK_CSS }} />
-      <section id="top" aria-labelledby="n3-title" className="n3-hero relative isolate overflow-x-clip pt-28 sm:pt-32 lg:pt-32 pb-10 lg:pb-16">
+      <section ref={heroRef} id="top" aria-labelledby="n3-title" className="n3-hero relative isolate overflow-x-clip pt-28 sm:pt-32 lg:pt-32 pb-10 lg:pb-16">
         <HeroFloor />
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 grid items-center gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-12 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] xl:gap-16">
 
           {/* Left Column: Authentic LabVIEW Engineering Content */}
           <div className="flex flex-col justify-center z-10">
             {/* Headline */}
-            <h1 id="n3-title" {...rise(0.18)} className="n3-rise n3-h1 font-black text-[#0B2340] tracking-tight leading-[1.04] mb-6">
-              <span className="text-[#E7651A]">LabVIEW</span> <br />
-              Application <br />
-              Development
+            <h1
+              id="n3-title"
+              aria-label="LabVIEW Application Development"
+              className="n3-h1 font-black text-[#0B2340] tracking-tight leading-[1.04] mb-6"
+            >
+              <SplitScrollLines
+                targetRef={heroRef}
+                lines={[
+                  { text: 'LabVIEW', direction: 1, delay: 0.08, className: 'text-[#E7651A]' },
+                  { text: 'Application', direction: -1, delay: 0.24 },
+                  { text: 'Development', direction: 1, delay: 0.42 },
+                ]}
+              />
             </h1>
 
             {/* Narrative Description */}

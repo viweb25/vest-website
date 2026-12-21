@@ -137,10 +137,10 @@ export default function ContactCards() {
               <div>
                 <div className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">1. India Office (Primary)</div>
                 <div className="text-[#0B2540] font-black text-base mb-1 flex items-center justify-between gap-2">
-                  Mannivakkam, Chennai
-                  <CopyButton text="Anthanathan Nagar, Mannivakkam, Chennai, Tamilnadu 600048" label="India address" />
+                  New Perungalathur, Chennai
+                  <CopyButton text="G1, No. 10 Bharathi Street, Srinivasa Nagar, New Perungalathur, Chennai, Tamil Nadu 600063, IN" label="India address" />
                 </div>
-                <p className="text-sm text-slate-500 font-medium">Anthanathan Nagar, Mannivakkam, Chennai, Tamilnadu 600048</p>
+                <p className="text-sm text-slate-500 font-medium">G1, No. 10 Bharathi Street, Srinivasa Nagar, New Perungalathur, Chennai, Tamil Nadu 600063, IN</p>
               </div>
 
               <div className="pt-3 border-t border-zinc-100">

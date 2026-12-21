@@ -5,28 +5,20 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const FAQ_DATA = [
   {
-    q: "What should I do now that I've shared my automation project specifications?",
-    a: "Our engineering leads review your control system requirements, factory architecture, and hardware specs within 24 hours. We then schedule a technical discovery session under NDA to confirm PLC/SCADA standards, network topology (PROFINET, EtherNet/IP, Modbus), and deliver a comprehensive turnkey proposal with defined FAT/SAT milestones."
+    q: "Do you integrate edge AI directly with existing LabVIEW & PLC hardware?",
+    a: "Yes. We acquire synchronized DAQ, camera, and PLC telemetry on CompactRIO or PXI, run quantized ONNX models locally with zero cloud latency, and push PASS/FAIL commands back over PROFINET, EtherNet/IP, or OPC UA."
   },
   {
-    q: "Do you offer on-site support, installation, and commissioning?",
-    a: "Yes. While much of our software simulation and panel wiring is completed in-house, our field engineers travel for on-site commissioning, hardware integration, electrical checkout, and operator training across the USA, Canada, Mexico, Europe, and Asia."
+    q: "Can you upgrade or refactor legacy LabVIEW & PLC systems?",
+    a: "Yes. We migrate obsolete NI/PLC hardware and refactor undocumented code into modular Actor Framework, DQMH, and structured PLC function blocks."
   },
   {
-    q: "Can you maintain, upgrade, and refactor legacy LabVIEW & PLC systems?",
-    a: "Absolutely. A major portion of our engineering involves taking over legacy systems, refactoring undocumented monolithic code, upgrading it to modern frameworks (Actor Framework, DQMH, or structured PLC function blocks), and migrating obsolete hardware to modern NI or Siemens architectures."
+    q: "Do you provide on-site installation and SAT commissioning?",
+    a: "Yes. Our engineers handle panel integration, shadow-mode FAT testing, shop-floor SAT commissioning, and operator training on-site."
   },
   {
-    q: "What PLC and industrial controller brands do your engineers specialize in?",
-    a: "Our team has extensive expertise across major industrial automation ecosystems: Siemens (TIA Portal / S7-1200/1500), Allen-Bradley / Rockwell Automation (Studio 5000 / ControlLogix / CompactLogix), Omron, Mitsubishi, and Schneider Electric."
-  },
-  {
-    q: "How does your pricing model work for engineering support and system integration?",
-    a: "We avoid one-size-fits-all pricing because each industrial cell or test rack is unique. We provide transparent, milestone-based turnkey quotes for complete buildouts, or Per-Day / Per-Sprint engineering rates for custom software development, FAT/SAT, and on-site commissioning."
-  },
-  {
-    q: "Do you integrate AI machine learning with existing factory sensor data?",
-    a: "Yes. We specialize in adding 'Intelligent Automation' layers to existing plants. This involves acquiring high-speed sensor telemetry from PLCs or DAQ chassis, running edge ONNX machine learning models for predictive maintenance or anomaly detection, and serving real-time actionable insights to SCADA and cloud dashboards."
+    q: "How is engineering support and system integration scoped?",
+    a: "We offer milestone-based turnkey quotes for full buildouts and Per-Day / Per-Sprint rates for targeted LabVIEW, FPGA, PLC, or Edge AI work."
   }
 ];
 
@@ -47,18 +39,11 @@ export default function SystemsFAQ() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-50px' }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="mb-12 md:mb-16"
+          className="mb-10 md:mb-12"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-bold tracking-[0.2em] text-slate-700 uppercase mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#E7651A]" />
-            Automation & Systems FAQ
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-black tracking-tight leading-[1.1] mb-4">
-            Frequently Asked Questions
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black text-[#0B2340] tracking-tight leading-[1.1]">
+            Frequently Asked <span className="text-[#E7651A]">Questions</span>
           </h2>
-          <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl font-normal">
-            Find answers to common questions about our industrial PLC architecture, on-site commissioning, legacy migrations, and edge AI integration.
-          </p>
         </motion.div>
 
         {/* Minimalist Divider-Based Accordion List */}

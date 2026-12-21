@@ -5,6 +5,7 @@ import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { SPLIT_HERO_CSS, renderAnimatedLetters } from "@/components/animations/SplitScrollHeadline";
 import {
   MessageSquare,
   Bot,
@@ -186,7 +187,7 @@ const staticLayoutFix = `
 .af-experience[data-layout=short]:not(.simple) .flow-copy li:not(:last-child)::after { display: none; }
 `;
 
-const combinedHeroStyles = heroStyles + staticLayoutFix;
+const combinedHeroStyles = heroStyles + staticLayoutFix + SPLIT_HERO_CSS;
 
 function WorkflowPanel({ chapter }: { chapter: WorkflowChapter }) {
   const canvas = useRef<HTMLDivElement>(null);
@@ -420,23 +421,44 @@ const FINALE_OFFSET = 4.2;
 const FINALE_HOLD = 0.8;
 
 function RichLines({ text }: { text: EmphasisText }) {
+  let runningDelay = 0.08;
+  const step = 0.035;
+
   return (
     <>
       {text.lines.map((line, i) => {
         const at = text.emphasis ? line.indexOf(text.emphasis) : -1;
+        const dir = i % 2 === 0 ? "1" : "-1";
+        const baseDelay = runningDelay;
+        runningDelay += line.length * step + 0.08;
+
         return (
-          <Fragment key={i}>
-            {i > 0 && <br />}
+          <span
+            key={i}
+            data-split-dir={dir}
+            className="intro-split-line block will-change-transform"
+          >
             {at < 0 ? (
-              line
+              renderAnimatedLetters(line, baseDelay, step)
             ) : (
               <>
-                {line.slice(0, at)}
-                <em>{text.emphasis}</em>
-                {line.slice(at + text.emphasis!.length)}
+                {line.slice(0, at) && renderAnimatedLetters(line.slice(0, at), baseDelay, step)}
+                <em>
+                  {renderAnimatedLetters(
+                    text.emphasis!,
+                    baseDelay + at * step,
+                    step,
+                  )}
+                </em>
+                {line.slice(at + text.emphasis!.length) &&
+                  renderAnimatedLetters(
+                    line.slice(at + text.emphasis!.length),
+                    baseDelay + (at + text.emphasis!.length) * step,
+                    step,
+                  )}
               </>
             )}
-          </Fragment>
+          </span>
         );
       })}
     </>
@@ -651,11 +673,14 @@ export default function DimensionalWorkflowHero({ content, motion, accent, class
           timeline.current = tl;
           ownedTrigger = tl.scrollTrigger;
 
-          tl.to(".intro", { autoAlpha: 0, y: -40, duration: 0.65 }, 0).to(
-            stages,
-            { ...stageAt(layout === "phone" ? 0.5 : layout === "short" ? 0.75 : 0.67, stageY), duration: 1 },
-            0,
-          );
+          tl.to('.intro-split-line[data-split-dir="1"]', { x: "32vw", duration: 0.65, ease: "power2.inOut" }, 0)
+            .to('.intro-split-line[data-split-dir="-1"]', { x: "-32vw", duration: 0.65, ease: "power2.inOut" }, 0)
+            .to(".intro", { autoAlpha: 0, y: -32, duration: 0.55 }, 0.1)
+            .to(
+              stages,
+              { ...stageAt(layout === "phone" ? 0.5 : layout === "short" ? 0.75 : 0.67, stageY), duration: 1 },
+              0,
+            );
 
           chapters.forEach((chapter, i) => {
             const t = INTRO + i * CHAPTER;

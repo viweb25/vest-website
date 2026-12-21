@@ -8,17 +8,17 @@ export default function ContactMap() {
   return (
     <section id="contact-map" className="w-full max-w-[1400px] mx-auto px-5 sm:px-8 mt-24 mb-12">
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
         viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
+        transition={{ duration: 0.7, ease: "easeOut" }}
       >
         <h2 className="text-sm font-bold tracking-[0.1em] uppercase text-zinc-400 mb-2 text-center md:text-left">Find Us</h2>
         <p className="text-[#0B2540] font-black text-3xl md:text-4xl tracking-tight mb-8 text-center md:text-left">
           Visit us or connect with our team.
         </p>
 
-        <div className="bg-white rounded-[2rem] border border-zinc-200 shadow-sm overflow-hidden flex flex-col lg:flex-row">
+        <div id="contact-map-card" className="bg-white rounded-[2rem] border border-zinc-200 shadow-sm overflow-hidden flex flex-col lg:flex-row">
 
           {/* Side Panel */}
           <div className="lg:w-1/3 bg-white p-8 md:p-12 text-[#0B2540] flex flex-col justify-between border-r border-zinc-200">
@@ -31,8 +31,8 @@ export default function ContactMap() {
               <div className="mb-5">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[#E7651A] mb-1">1. INDIA OFFICE (PRIMARY)</h3>
                 <p className="text-slate-700 font-medium text-xs sm:text-sm leading-relaxed">
-                  Anthanathan Nagar, Mannivakkam,<br />
-                  Chennai, Tamilnadu 600048.
+                  G1, No. 10 Bharathi Street, Srinivasa Nagar,<br />
+                  New Perungalathur, Chennai, Tamil Nadu 600063, IN.
                 </p>
               </div>
 
@@ -77,7 +77,7 @@ export default function ContactMap() {
 
             <div className="mt-8">
               <a
-                href="https://maps.google.com/?q=Tambaram,+Chennai,+Tamil+Nadu"
+                href="https://maps.google.com/?q=New+Perungalathur,+Chennai,+Tamil+Nadu+600063"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3 bg-zinc-100 hover:bg-zinc-200 transition-colors rounded-full text-sm font-bold tracking-wider text-[#0B2540]"
@@ -91,7 +91,7 @@ export default function ContactMap() {
           <div className="lg:w-2/3 h-[400px] lg:h-auto bg-zinc-100 relative">
             <iframe
               title="Google Maps"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31112.55395250438!2d80.0886!3d12.9142!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525f0391d14695%3A0xb697b0a701df92bf!2sTambaram%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+              src="https://maps.google.com/maps?q=Srinivasa+Nagar,+New+Perungalathur,+Chennai,+Tamil+Nadu+600063&t=&z=15&ie=UTF8&iwloc=&output=embed"
               width="100%"
               height="100%"
               style={{ border: 0 }}

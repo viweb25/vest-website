@@ -2,12 +2,10 @@
 
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowUpRight, ChevronDown, ChevronRight, MonitorPlay, Sparkles, UploadCloud } from 'lucide-react';
-import dynamic from 'next/dynamic';
+import { ArrowUpRight, ChevronRight, MonitorPlay, Sparkles, UploadCloud } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
-
-const SystemsHeroCanvas = dynamic(() => import('./SystemsHeroCanvas'), { ssr: false });
 
 const TECH_LABELS = [
   { text: 'LABVIEW',        x: '8%',  y: '22%', delay: 0.3 },
@@ -31,15 +29,13 @@ export default function SystemsHero() {
       ref={ref}
       className="relative w-full min-h-[480px] sm:min-h-[540px] lg:min-h-[100dvh] flex items-center overflow-hidden bg-white"
     >
-      {/* Background Image */}
+      {/* Subtle radial backdrop glow */}
       <div
+        aria-hidden="true"
         className="absolute inset-0 z-0 pointer-events-none"
         style={{
-          backgroundImage: 'url(/banner-sys.png)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          opacity: 0.8,
-          filter: 'brightness(1.1)'
+          background:
+            'radial-gradient(circle at 74% 52%, rgba(231, 101, 26, 0.08) 0%, rgba(11, 35, 64, 0.03) 40%, rgba(255, 255, 255, 0) 70%)',
         }}
       />
 
@@ -63,10 +59,10 @@ export default function SystemsHero() {
         </div>
       ))}
 
-      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 xl:px-16 pt-24 pb-10 md:pt-28 md:pb-12 flex flex-col items-start justify-center text-left">
-
-        {/* ── Left: text content ─────────────────────────────── */}
-        <motion.div style={{ y: headingY, opacity: contentO }} className="flex flex-col items-start gap-6 md:gap-8 max-w-[920px]">
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 xl:px-16 pt-28 pb-12 md:pt-32 md:pb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12 xl:gap-16">
+          {/* ── Left: text content ─────────────────────────────── */}
+          <motion.div style={{ y: headingY, opacity: contentO }} className="lg:col-span-6 flex flex-col items-start gap-6 md:gap-7 text-left">
 
           {/* Breadcrumb Navigation */}
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 -mb-2">
@@ -141,8 +137,26 @@ export default function SystemsHero() {
 
         </motion.div>
 
-
-
+          {/* ── Right: Collaborative Robotic Arm Showcase Image ── */}
+          <motion.div
+            initial={{ opacity: 0, x: 28, scale: 0.98 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            transition={{ duration: 0.75, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            style={{ y: canvasY }}
+            className="lg:col-span-6 w-full"
+          >
+            <div className="relative w-full aspect-[3/2] rounded-3xl overflow-hidden border border-[#0B2340]/10 bg-slate-100 shadow-[0_24px_60px_-18px_rgba(11,35,64,0.16)]">
+              <Image
+                src="/images/systems/hero-robot-cell.jpg"
+                alt="ABB CRB15000 collaborative robotic arm and automated industrial test cell"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover object-center"
+              />
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -1,455 +1,609 @@
-"use client";
+'use client';
 
-import React, { useId } from "react";
-import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { Card } from "@/components/ui/card";
+import React, { useId, useRef, useState } from 'react';
+import Link from 'next/link';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight, ChevronRight } from 'lucide-react';
 import { SectionHeader } from '@/components/ui/section-header';
+import { SplitScrollLines } from '@/components/animations/SplitScrollHeadline';
 
-interface VisualContainerProps {
-  children: React.ReactNode;
-  className?: string;
-}
-
-interface IntegrationItem {
-  id: string;
-  icon: React.ComponentType<{ className?: string }>;
-  x: number;
-  y: number;
-  path: string;
-  delay: number;
+interface HubNode {
+  id: 'plc' | 'hmi' | 'scada' | 'data' | 'machine' | 'ai';
   title: string;
   description: string;
-  textPos: "top" | "bottom" | "left" | "right";
+  labelClass: string;
+  traces: string[];
+  dots?: { x: number; y: number }[];
+  delay: number;
 }
 
-const FigmaLogo = ({ className }: { className?: string }) => {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 19 28"
-      fill="none"
-      className={className}
-    >
-      <path
-        d="M9.19782 13.7949C9.19782 7.6656 18.3948 7.6656 18.3948 13.7949C18.3948 19.9242 9.19782 19.9242 9.19782 13.7949ZM0.000862536 22.9918C0.000522523 22.3879 0.119222 21.7899 0.350175 21.2318C0.581128 20.6738 0.919805 20.1668 1.34684 19.7398C1.77388 19.3127 2.2809 18.9741 2.83891 18.7431C3.39692 18.5122 3.99499 18.3935 4.59891 18.3938H9.19695V22.9918C9.19695 29.1211 0 29.1211 0 22.9918H0.000862536ZM9.19782 -0.000113647V9.19684H13.7959C19.9252 9.19684 19.9252 -0.000113647 13.7959 -0.000113647H9.19782ZM0.000862536 4.59793C0.000522523 5.20185 0.119222 5.79992 0.350175 6.35793C0.581128 6.91594 0.919805 7.42296 1.34684 7.85C1.77388 8.27704 2.2809 8.61571 2.83891 8.84667C3.39692 9.07762 3.99499 9.19632 4.59891 9.19598H9.19695V-0.000975834H4.59891C3.99499 -0.00131585 3.39692 0.117384 2.83891 0.348337C2.2809 0.57929 1.77388 0.917967 1.34684 1.345C0.919805 1.77204 0.581128 2.27906 0.350175 2.83707C0.119222 3.39509 0.000522523 3.99315 0.000862536 4.59707V4.59793ZM0.000862536 13.7949C0.000522523 14.3988 0.119222 14.9969 0.350175 15.5549C0.581128 16.1129 0.919805 16.6199 1.34684 17.047C1.77388 17.474 2.2809 17.8127 2.83891 18.0436C3.39692 18.2746 3.99499 18.3941 4.59891 18.3938H9.19695V9.19598H4.59891C3.99499 9.19564 3.39692 9.31434 2.83891 9.54529C2.2809 9.77624 1.77388 10.1149 1.34684 10.542C0.919805 10.969 0.581128 11.476 0.350175 12.034C0.119222 12.592 0.000522523 13.1901 0.000862536 13.794V13.7949Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-};
-
-const ClaudeLogo = ({ className }: { className?: string }) => {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 28 28"
-      fill="none"
-      className={className}
-    >
-      <g clipPath="url(#clip0_19954_924)">
-        <path
-          d="M5.488 18.62L11.004 15.54L11.088 15.26L11.004 15.12H10.724L9.8 15.064L6.664 14.98L3.92 14.84L1.26 14.7L0.588 14.56L0 13.72L0.056 13.3L0.616 12.936L1.428 12.992L3.192 13.132L5.852 13.3L7.784 13.412L10.64 13.748H11.088L11.144 13.552L11.004 13.44L10.892 13.328L8.12 11.48L5.152 9.52L3.584 8.372L2.744 7.812L2.324 7.252L2.156 6.076L2.912 5.236L3.948 5.32L4.2 5.376L5.236 6.188L7.476 7.896L10.36 10.08L10.78 10.416L10.948 10.304L10.976 10.22L10.78 9.912L9.24 7L7.56 4.088L6.804 2.884L6.608 2.156C6.524 1.876 6.496 1.596 6.496 1.316L7.336 0.14L7.84 0L9.016 0.168L9.464 0.56L10.192 2.24L11.34 4.844L13.16 8.372L13.72 9.436L14 10.388L14.084 10.668H14.28V10.528L14.42 8.512L14.7 6.076L14.98 2.94L15.064 2.044L15.512 0.98L16.352 0.42L17.08 0.728L17.64 1.54L17.556 2.044L17.248 4.2L16.52 7.588L16.1 9.884H16.352L16.632 9.576L17.78 8.064L19.712 5.656L20.552 4.676L21.56 3.64L22.204 3.136H23.408L24.276 4.452L23.884 5.824L22.652 7.392L21.616 8.708L20.132 10.696L19.236 12.292L19.32 12.404H19.516L22.876 11.676L24.668 11.368L26.796 11.004L27.776 11.452L27.888 11.9L27.496 12.852L25.2 13.412L22.512 13.972L18.508 14.896L18.452 14.924L18.508 15.008L20.3 15.176L21.084 15.232H22.988L26.516 15.512L27.44 16.072L27.972 16.828L27.888 17.388L26.46 18.116L24.556 17.668L20.076 16.604L18.564 16.24H18.34V16.352L19.628 17.612L21.952 19.712L24.92 22.428L25.06 23.1L24.696 23.66L24.304 23.604L21.728 21.644L20.72 20.804L18.48 18.9H18.34V19.096L18.844 19.852L21.588 23.968L21.728 25.228L21.532 25.62L20.804 25.9L20.048 25.732L18.424 23.492L16.744 20.972L15.428 18.676L15.288 18.788L14.476 27.244L14.112 27.664L13.272 28L12.572 27.44L12.18 26.6L12.572 24.864L13.02 22.624L13.384 20.832L13.72 18.62L13.916 17.892V17.836H13.72L12.04 20.16L9.52 23.604L7.504 25.732L7.028 25.928L6.188 25.508L6.272 24.724L6.72 24.08L9.52 20.496L11.2 18.284L12.32 16.996L12.292 16.856H12.208L4.816 21.672L3.5 21.84L2.94 21.28L2.996 20.44L3.276 20.16L5.516 18.62H5.488Z"
-          fill="currentColor"
-        />
-      </g>
-      <defs>
-        <clipPath id="clip0_19954_924">
-          <rect width="28" height="28" fill="white" />
-        </clipPath>
-      </defs>
-    </svg>
-  );
-};
-
-const ShadcnLogo = ({ className }: { className?: string }) => {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 26 26"
-      fill="none"
-      className={className}
-    >
-      <path
-        d="M22.5551 13.4553L13.4551 22.5553L22.5551 13.4553ZM20.7351 3.44531L3.44507 20.7353L20.7351 3.44531Z"
-        fill="currentColor"
-      />
-      <path
-        d="M22.5551 13.4553L13.4551 22.5553M20.7351 3.44531L3.44507 20.7353"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-};
-
-const ReactLogo = ({ className }: { className?: string }) => {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 28 28"
-      fill="none"
-      className={className}
-    >
-      <path
-        d="M25.3376 13.9997C25.3376 12.3326 23.7754 10.8719 21.2927 9.9164C21.3266 9.7064 21.3826 9.48473 21.4094 9.28056C21.6626 6.87956 21.0909 5.14706 19.8006 4.40156C18.3597 3.56856 16.3204 4.18456 14.2577 5.84706C12.1916 4.1869 10.1499 3.5709 8.71257 4.40156C7.42107 5.14706 6.8459 6.87956 7.10373 9.28056C7.12473 9.48473 7.1819 9.7064 7.21457 9.9164C4.73307 10.8719 3.1709 12.3326 3.1709 13.9997C3.1709 15.6669 4.73307 17.1276 7.21457 18.0831C7.1819 18.2931 7.12473 18.5147 7.10373 18.7189C6.8494 21.1199 7.42107 22.8524 8.71257 23.5979C9.15123 23.8464 9.6494 23.9736 10.1534 23.9666C11.6826 23.826 13.1231 23.1865 14.2531 22.1466C15.3833 23.1867 16.8243 23.8263 18.3539 23.9666C18.8588 23.9737 19.3564 23.8465 19.7959 23.5979C21.0862 22.8524 21.6626 21.1199 21.4047 18.7189C21.3826 18.5147 21.3266 18.2931 21.2881 18.0831C23.7754 17.1276 25.3376 15.6669 25.3376 13.9997ZM18.3259 5.19373C18.6356 5.18671 18.9415 5.26199 19.2126 5.4119C20.0677 5.90656 20.4434 7.2704 20.2439 9.15923C20.2299 9.2829 20.1937 9.41823 20.1762 9.54423C19.1939 9.26034 18.1945 9.05695 17.1779 8.93406C16.5629 8.11245 15.8812 7.34295 15.1397 6.6334C16.0254 5.83254 17.1396 5.3291 18.3259 5.19373ZM9.0894 15.4382C9.29007 15.8349 9.48023 16.2316 9.70657 16.6247C9.9329 17.0179 10.1674 17.3901 10.4066 17.7552C9.77354 17.646 9.14751 17.4995 8.53173 17.3166C8.67987 16.6799 8.86609 16.0526 9.0894 15.4382ZM8.53057 10.6829C9.14634 10.4999 9.77237 10.3535 10.4054 10.2442C10.1658 10.6082 9.93251 10.9851 9.7054 11.3747C9.4779 11.7656 9.2889 12.1646 9.08823 12.5612C8.86579 11.9468 8.6799 11.3207 8.53057 10.6829ZM9.68323 13.9997C9.99317 13.3018 10.339 12.6203 10.7192 11.9581C11.105 11.2954 11.5235 10.6537 11.9746 10.0331C12.6967 9.9619 13.4562 9.9164 14.2542 9.9164C15.0515 9.91718 15.8106 9.95606 16.5316 10.0331C16.9827 10.6552 17.4028 11.2992 17.7904 11.9627C18.17 12.6246 18.5149 13.3036 18.8252 13.9997C18.2048 15.3982 17.4412 16.7287 16.5467 17.9699C15.022 18.1268 13.4853 18.1268 11.9606 17.9699C11.5146 17.3479 11.0996 16.7042 10.7169 16.0414C10.3374 15.3791 9.99241 14.6976 9.68323 13.9997ZM18.8019 16.6247C19.0352 16.2316 19.2196 15.8349 19.4202 15.4382C19.6427 16.0535 19.8286 16.68 19.9779 17.3177C19.3615 17.4983 18.7356 17.6447 18.1031 17.7564C18.3387 17.3901 18.5744 17.0156 18.7996 16.6247H18.8019ZM19.4202 12.5612C19.2196 12.1646 19.0294 11.7679 18.8019 11.3747C18.5794 10.9909 18.3459 10.6136 18.1019 10.2431C18.735 10.3535 19.3596 10.4997 19.9756 10.6817C19.8275 11.3188 19.6413 11.9465 19.4179 12.5612H19.4202ZM14.2531 7.3964C14.7197 7.83429 15.1592 8.29823 15.5714 8.78823C15.1397 8.76412 14.7007 8.75129 14.2542 8.74973C13.5846 8.7474 13.3676 8.7649 12.9347 8.78823C13.347 8.29823 13.7864 7.83429 14.2531 7.3964ZM9.2959 5.41306C9.56694 5.26316 9.87291 5.18787 10.1826 5.1949C11.368 5.33041 12.4812 5.8334 13.3664 6.6334C12.6249 7.34295 11.9432 8.11245 11.3282 8.93406C10.3125 9.05695 9.3134 9.26073 8.33107 9.5454C8.31357 9.41823 8.27623 9.2829 8.2634 9.15923C8.0639 7.2704 8.43957 5.90773 9.2959 5.41306ZM4.33757 13.9997C4.33757 12.9497 5.4739 11.8647 7.4234 11.0761C7.67773 12.0759 8.0114 13.0536 8.42207 13.9997C8.0114 14.9459 7.67773 15.9247 7.4234 16.9234C5.4739 16.1347 4.33757 15.0497 4.33757 13.9997ZM9.2959 22.5876C8.43957 22.0941 8.0639 20.7291 8.2634 18.8402C8.27623 18.7166 8.31357 18.5812 8.33107 18.4541C9.31262 18.738 10.3097 18.9417 11.3224 19.0654C11.9422 19.8902 12.6277 20.6635 13.3722 21.3777C11.7144 22.6716 10.2059 23.1137 9.2959 22.5876ZM12.9242 19.2101C13.3598 19.2357 13.8031 19.249 14.2542 19.2497C14.7053 19.249 15.1483 19.2357 15.5831 19.2101C15.1683 19.7085 14.7241 20.1819 14.2531 20.6276C13.7824 20.1819 13.3387 19.7085 12.9242 19.2101ZM19.2126 22.5876C18.3002 23.1137 16.7917 22.6716 15.1292 21.3766C15.8752 20.6641 16.5608 19.8911 17.1791 19.0654C18.1912 18.9421 19.1919 18.738 20.1716 18.4552C20.1891 18.5812 20.2252 18.7166 20.2392 18.8402C20.4434 20.7291 20.0666 22.0941 19.2126 22.5876ZM21.0792 16.9246C20.8263 15.9247 20.4939 14.9467 20.0852 13.9997C20.4967 13.0508 20.8296 12.0759 21.0839 11.0749C23.0334 11.8647 24.1709 12.9497 24.1709 13.9997C24.1709 15.0497 23.0334 16.1347 21.0839 16.9246H21.0792Z"
-        fill="currentColor"
-      />
-      <path
-        d="M14.2507 16.068C14.6641 16.0694 15.0686 15.9482 15.4131 15.7197C15.7576 15.4913 16.0267 15.1658 16.1863 14.7844C16.3458 14.4031 16.3888 13.983 16.3097 13.5772C16.2305 13.1715 16.0329 12.7983 15.7417 12.5048C15.4506 12.2114 15.0789 12.0108 14.6738 11.9286C14.2687 11.8463 13.8483 11.8859 13.4657 12.0425C13.0831 12.1991 12.7555 12.4656 12.5244 12.8084C12.2932 13.1511 12.1689 13.5547 12.167 13.968V13.975C12.1659 14.2494 12.219 14.5213 12.3232 14.7751C12.4275 15.0289 12.5808 15.2597 12.7743 15.4541C12.9679 15.6486 13.198 15.8029 13.4513 15.9082C13.7047 16.0136 13.9763 16.0679 14.2507 16.068Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-};
-
-const MotionLogo = ({ className }: { className?: string }) => {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 28 28"
-      fill="none"
-      className={className}
-    >
-      <g clipPath="url(#clip0_19954_939)">
-        <path
-          d="M10.5829 8.74902L5.04503 19.2503H0L4.32469 11.0509C4.99494 9.77912 6.66706 8.74902 8.0605 8.74902H10.5829ZM22.955 11.3747C22.955 9.92415 24.0842 8.74924 25.4774 8.74924C26.8706 8.74924 28 9.92393 28 11.3747C28 12.8248 26.8708 13.9997 25.4774 13.9997C24.0842 13.9997 22.955 12.8252 22.955 11.3747ZM11.5288 8.74902H16.5738L11.0359 19.2503H5.99091L11.5288 8.74902ZM17.4871 8.74902H22.5321L18.209 16.9484C17.5385 18.2202 15.8651 19.2503 14.4718 19.2503H11.9492L17.4871 8.74902Z"
-          fill="currentColor"
-        />
-      </g>
-      <defs>
-        <clipPath id="clip0_19954_939">
-          <rect width="28" height="28" fill="white" />
-        </clipPath>
-      </defs>
-    </svg>
-  );
-};
-
-const TailwindLogo = ({ className }: { className?: string }) => {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 28 28"
-      fill="none"
-      className={className}
-    >
-      <g clipPath="url(#clip0_19954_921)">
-        <path
-          d="M7 11.1927C7.93308 7.44991 10.2669 5.57812 14 5.57812C19.6 5.57812 20.3 9.78906 23.1 10.4909C24.9669 10.959 26.6 10.2572 28 8.3854C27.0669 12.1282 24.7331 14 21 14C15.4 14 14.7 9.78906 11.9 9.08726C10.0331 8.61913 8.4 9.32094 7 11.1927ZM0 19.6146C0.933078 15.8718 3.26692 14 7 14C12.6 14 13.3 18.2109 16.1 18.9127C17.9669 19.3809 19.6 18.6791 21 16.8073C20.0669 20.5501 17.7331 22.4219 14 22.4219C8.4 22.4219 7.7 18.2109 4.9 17.5091C3.03308 17.041 1.4 17.7428 0 19.6146Z"
-          fill="currentColor"
-        />
-      </g>
-      <defs>
-        <clipPath id="clip0_19954_921">
-          <rect width="28" height="28" fill="white" />
-        </clipPath>
-      </defs>
-    </svg>
-  );
-};
-
-const PlcIcon = ({ className }: { className?: string }) => (
-  <img
-    src="/plc.png"
-    alt="PLC"
-    className={cn(className, "!w-[90%] !h-[90%] object-contain")}
-  />
-);
-
-const HmiIcon = ({ className }: { className?: string }) => (
-  <img
-    src="/HMI%20(2).png"
-    alt="HMI"
-    className={cn(className, "!w-[90%] !h-[90%] object-contain")}
-  />
-);
-
-const ScadaIcon = ({ className }: { className?: string }) => (
-  <img
-    src="/SCADA%20.png"
-    alt="SCADA"
-    className={cn(className, "!w-[90%] !h-[90%] object-contain")}
-  />
-);
-
-const DataIcon = ({ className }: { className?: string }) => (
-  <img
-    src="/Data.png"
-    alt="Data"
-    className={cn(className, "!w-[90%] !h-[90%] object-contain")}
-  />
-);
-
-const MachineIcon = ({ className }: { className?: string }) => (
-  <img
-    src="/Machine.png"
-    alt="Machine"
-    className={cn(className, "!w-[90%] !h-[90%] object-contain")}
-  />
-);
-
-const AiInferenceIcon = ({ className }: { className?: string }) => (
-  <img
-    src="/AI%20Inference.png"
-    alt="AI Inference"
-    className={cn(className, "!w-[90%] !h-[90%] object-contain")}
-  />
-);
-
-// Center is 282, 205
-const integrations: IntegrationItem[] = [
+const HUB_NODES: HubNode[] = [
   {
-    id: "plc", // Top-Left
-    icon: PlcIcon,
-    x: 110,
-    y: 90,
-    path: "M 270 205 V 105 Q 270 90 255 90 H 110",
-    delay: 0.1,
-    title: "PLC Programming",
-    description: "Efficient and reliable control logic development.",
-    textPos: "top",
+    id: 'plc',
+    title: 'PLC Programming',
+    description: 'Efficient and reliable control logic development.',
+    labelClass: 'left-[17%] -top-[2%] md:left-[18%] text-center',
+    traces: [
+      'M 364 206 L 316 172 L 298 172',
+      'M 378 196 L 336 164 L 312 164',
+    ],
+    delay: 0,
   },
   {
-    id: "hmi", // Top-Right
-    icon: HmiIcon,
-    x: 360,
-    y: 35,
-    path: "M 294 205 V 50 Q 294 35 309 35 H 360",
-    delay: 0.2,
-    title: "HMI Development",
-    description: "Modern operator interfaces for clear control.",
-    textPos: "right",
+    id: 'hmi',
+    title: 'HMI Development',
+    description: 'Modern operator interfaces for clear control.',
+    labelClass: 'right-[17%] -top-[2%] md:right-[18%] text-center',
+    traces: [
+      'M 476 206 L 524 172 L 542 172',
+      'M 462 196 L 504 164 L 528 164',
+    ],
+    delay: 0.35,
   },
   {
-    id: "scada", // Mid-Left
-    icon: ScadaIcon,
-    x: 160,
-    y: 205,
-    path: "M 250 205 H 160",
-    delay: 0.3,
-    title: "SCADA Integration",
-    description: "Seamless plant-wide monitoring systems.",
-    textPos: "bottom",
-  },
-  {
-    id: "data", // Mid-Right
-    icon: DataIcon,
-    x: 480,
-    y: 205,
-    path: "M 314 205 H 480",
-    delay: 0.4,
-    title: "Data Logging",
-    description: "Real-time data acquisition and storage.",
-    textPos: "bottom",
-  },
-  {
-    id: "machine", // Bottom-Center
-    icon: MachineIcon,
-    x: 282,
-    y: 395,
-    path: "M 282 205 V 395",
-    delay: 0.6,
-    title: "Machine Automation",
-    description: "Custom automation for diverse applications.",
-    textPos: "bottom",
-  },
-  {
-    id: "ai", // Bottom-Right
-    icon: AiInferenceIcon,
-    x: 460,
-    y: 340,
-    path: "M 314 215 V 325 Q 314 340 329 340 H 460",
+    id: 'scada',
+    title: 'SCADA Integration',
+    description: 'Seamless plant-wide monitoring systems.',
+    labelClass: 'left-[0%] top-[41%] text-center sm:text-left !max-w-[150px] md:!max-w-[170px]',
+    traces: [
+      'M 326 239 L 290 239 L 274 247 L 244 247',
+      'M 334 251 L 294 251 L 278 259 L 244 259',
+    ],
     delay: 0.7,
-    title: "AI Inference",
-    description: "Apply models to detect anomalies and optimize.",
-    textPos: "bottom",
+  },
+  {
+    id: 'data',
+    title: 'Data Logging',
+    description: 'Real-time data acquisition and storage.',
+    labelClass: 'right-[0%] top-[41%] text-center sm:text-right !max-w-[150px] md:!max-w-[170px]',
+    traces: [
+      'M 514 239 L 550 239 L 566 247 L 596 247',
+      'M 506 251 L 546 251 L 562 259 L 596 259',
+    ],
+    delay: 1.05,
+  },
+  {
+    id: 'machine',
+    title: 'Machine Automation',
+    description: 'Custom automation for diverse applications.',
+    labelClass: 'left-[16%] -bottom-[3%] md:left-[18%] text-center',
+    traces: [
+      'M 366 278 L 318 312 L 298 312',
+      'M 382 288 L 338 320 L 314 320',
+    ],
+    delay: 1.4,
+  },
+  {
+    id: 'ai',
+    title: 'AI Inference',
+    description: 'Apply models to detect anomalies and optimize.',
+    labelClass: 'right-[16%] -bottom-[3%] md:right-[18%] text-center',
+    traces: [
+      'M 474 278 L 522 312 L 542 312',
+      'M 458 288 L 502 320 L 526 320',
+    ],
+    delay: 1.75,
   },
 ];
 
-const AnimatedPath = ({ d, id }: { d: string; id: string }) => {
+interface CubeStationProps {
+  cx: number;
+  cy: number;
+  id: 'plc' | 'hmi' | 'scada' | 'data' | 'machine' | 'ai';
+  isActive: boolean;
+  onEnter: () => void;
+  onLeave: () => void;
+}
+
+function GlassCubeStation({
+  cx,
+  cy,
+  id,
+  isActive,
+  onEnter,
+  onLeave,
+}: CubeStationProps) {
   return (
-    <>
-      <path
-        d={d}
-        stroke="currentColor"
-        strokeWidth="1.5"
-        fill="none"
-        className="text-zinc-200"
+    <g
+      className="cursor-pointer transition-transform duration-300"
+      style={{
+        transform: isActive
+          ? `translate(${cx}px, ${cy - 4}px)`
+          : `translate(${cx}px, ${cy}px)`,
+      }}
+      onMouseEnter={onEnter}
+      onMouseLeave={onLeave}
+    >
+      {/* Ambient base drop shadow */}
+      <polygon
+        points="0,-24 62,12 0,48 -62,12"
+        fill="#0B2340"
+        opacity={isActive ? 0.14 : 0.08}
+        transform="translate(0, 11)"
       />
-      <motion.path
-        d={d}
-        stroke={`url(#${id})`}
-        strokeWidth="3"
-        fill="none"
-        strokeDasharray="40 160"
-        initial={{ strokeDashoffset: 200 }}
-        animate={{ strokeDashoffset: -200 }}
-        transition={{
-          duration: 4,
-          repeat: Infinity,
-          ease: "linear",
-          delay: Math.random() * 2,
-        }}
+      {/* White isometric pad */}
+      <polygon
+        points="0,-26 60,9 0,44 -60,9"
+        fill="#FFFFFF"
+        stroke={isActive ? '#F97316' : '#CBD5E1'}
+        strokeWidth="1.3"
       />
-      <defs>
-        <linearGradient id={id} gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="transparent" />
-          <stop
-            offset="50%"
-            stopColor="#0052cc"
-            stopOpacity="0.8"
-          />
-          <stop offset="100%" stopColor="transparent" />
-        </linearGradient>
-      </defs>
-    </>
-  );
-};
+      <polygon
+        points="-60,9 0,44 0,53 -60,18"
+        fill="#E2E8F0"
+        stroke="#CBD5E1"
+        strokeWidth="0.9"
+      />
+      <polygon
+        points="0,44 60,9 60,18 0,53"
+        fill="#F1F5F9"
+        stroke="#CBD5E1"
+        strokeWidth="0.9"
+      />
 
-function Integration() {
-  const containerId = useId();
-
-  return (
-    <div className="relative h-full w-full">
-      {/* SVG Lines */}
-      <svg
-        className="pointer-events-none absolute inset-0 h-full w-full"
-        viewBox="0 0 564 410"
+      {/* Glowing orange pedestal trim */}
+      <polygon
+        points="0,-11 33,8 0,27 -33,8"
         fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        preserveAspectRatio="none"
-      >
-        {integrations.map((integration) => (
-          <AnimatedPath
-            key={integration.id}
-            d={integration.path}
-            id={`${containerId}-${integration.id}`}
-          />
-        ))}
-      </svg>
+        stroke="#F97316"
+        strokeWidth="3.2"
+        opacity={isActive ? 1 : 0.85}
+      />
+      <polygon
+        points="0,-13 28,3 0,19 -28,3"
+        fill="#FFF7ED"
+        stroke="#FB923C"
+        strokeWidth="1"
+      />
 
-      {/* Center Logo */}
-      <div className="absolute top-1/2 left-1/2 z-20 flex h-12 w-12 sm:h-16 sm:w-16 lg:h-20 lg:w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl border border-white bg-white shadow-2xl shadow-black/20 ring-1 ring-black/5 sm:rounded-2xl">
-        <img
-          src="/images/logo.png"
-          alt="VEST Innovations"
-          className="w-3/4 h-auto object-contain"
+      {/* Translucent Isometric Glass Cube */}
+      <g transform="translate(0, -33)">
+        {/* Top face */}
+        <polygon
+          points="0,-26 30,-9 0,8 -30,-9"
+          fill="#FFFFFF"
+          fillOpacity="0.94"
+          stroke={isActive ? '#F97316' : '#94A3B8'}
+          strokeWidth="1.2"
         />
-        <motion.div
-          className="absolute inset-0 rounded-lg border-2 border-[#0052cc]/10 sm:rounded-xl"
-          animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0, 0.3] }}
-          transition={{ duration: 3, repeat: Infinity }}
+        {/* Left face */}
+        <polygon
+          points="-30,-9 0,8 0,42 -30,25"
+          fill="#F8FAFC"
+          fillOpacity="0.9"
+          stroke={isActive ? '#FB923C' : '#94A3B8'}
+          strokeWidth="1.1"
         />
-      </div>
+        {/* Right face */}
+        <polygon
+          points="0,8 30,-9 30,25 0,42"
+          fill="#EEF2F6"
+          fillOpacity="0.92"
+          stroke={isActive ? '#FB923C' : '#94A3B8'}
+          strokeWidth="1.1"
+        />
 
-      {/* Peripheral Icons */}
-      {integrations.map((integration) => {
-        const Icon = integration.icon;
+        {/* Mini telemetry wireframe bars on left/right glass cube faces */}
+        <g opacity="0.72">
+          <line x1="-22" y1="3" x2="-7" y2="12" stroke="#64748B" strokeWidth="1.5" strokeLinecap="round" />
+          <line x1="-22" y1="10" x2="-11" y2="16" stroke="#94A3B8" strokeWidth="1.4" strokeLinecap="round" />
+          <line x1="-22" y1="17" x2="-8" y2="25" stroke="#F97316" strokeWidth="1.4" strokeLinecap="round" />
+          <polygon points="7,31 11,29 11,17 7,19" fill="#CBD5E1" />
+          <polygon points="14,27 18,25 18,10 14,12" fill="#F97316" />
+          <polygon points="21,23 25,21 25,13 21,15" fill="#94A3B8" />
+        </g>
 
-        let textStyles = "";
-        switch (integration.textPos) {
-          case "top":
-            textStyles = "bottom-[calc(100%+12px)] left-1/2 -translate-x-1/2 text-center";
-            break;
-          case "bottom":
-            textStyles = "top-[calc(100%+12px)] left-1/2 -translate-x-1/2 text-center";
-            break;
-          case "left":
-            textStyles = "right-[calc(100%+16px)] top-1/2 -translate-y-1/2 text-right";
-            break;
-          case "right":
-            textStyles = "left-[calc(100%+16px)] top-1/2 -translate-y-1/2 text-left";
-            break;
-        }
-
-        return (
-          <div
-            key={integration.id}
-            className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
-            style={{
-              left: `${(integration.x / 564) * 100}%`,
-              top: `${(integration.y / 410) * 100}%`,
-            }}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: integration.delay }}
-              className="group flex h-12 w-12 items-center justify-center rounded-xl border border-zinc-100 bg-gradient-to-b from-white to-zinc-50/80 shadow-xl shadow-black/10 ring-1 ring-black/5 transition-all duration-500 hover:border-black/10 hover:shadow-2xl hover:shadow-black/20 sm:h-16 sm:w-16 lg:h-20 lg:w-20 sm:rounded-2xl text-zinc-700 relative cursor-default"
+        {/* Station-specific emblem on the top isometric face */}
+        {id === 'plc' && (
+          <g transform="translate(0, -9) scale(1, 0.58) rotate(-45)">
+            <rect x="-12" y="-12" width="24" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8" strokeWidth="1.4" />
+            <text
+              x="0"
+              y="4"
+              textAnchor="middle"
+              fontSize="11"
+              fontWeight="800"
+              fill="#0B2340"
+              fontFamily="monospace"
             >
-              <Icon className="h-6 w-6 sm:h-8 sm:w-8 lg:h-10 lg:w-10 text-zinc-700" />
+              {'</>'}
+            </text>
+          </g>
+        )}
 
-              {/* Text Label */}
-              <div className={cn("absolute w-32 sm:w-40", textStyles)}>
-                <h4 className="text-[11px] sm:text-xs font-bold text-slate-900 leading-tight">
-                  {integration.title}
-                </h4>
-                <p className="text-[9px] sm:text-[10px] text-slate-500 mt-1 leading-tight hidden sm:block">
-                  {integration.description}
-                </p>
-              </div>
-            </motion.div>
-          </div>
-        );
-      })}
-    </div>
+        {id === 'hmi' && (
+          <g transform="translate(0, -9) scale(1, 0.58) rotate(-45)">
+            <rect x="-12" y="-12" width="24" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8" strokeWidth="1.4" />
+            <rect x="-8" y="-7" width="16" height="10" rx="1.5" fill="#FFF7ED" stroke="#F97316" strokeWidth="1.3" />
+            <circle cx="-4" cy="7" r="1.5" fill="#0B2340" />
+            <circle cx="0" cy="7" r="1.5" fill="#F97316" />
+            <circle cx="4" cy="7" r="1.5" fill="#0B2340" />
+          </g>
+        )}
+
+        {id === 'machine' && (
+          <g transform="translate(0, -9) scale(1, 0.58) rotate(-45)">
+            <circle cx="0" cy="0" r="10" fill="none" stroke="#475569" strokeWidth="2.4" strokeDasharray="3.2 2.4" />
+            <circle cx="0" cy="0" r="5" fill="#FFFFFF" stroke="#0B2340" strokeWidth="1.8" />
+            <circle cx="0" cy="0" r="2" fill="#F97316" />
+          </g>
+        )}
+
+        {id === 'ai' && (
+          <g transform="translate(0, -9) scale(1, 0.58) rotate(-45)">
+            <circle cx="0" cy="0" r="11" fill="#FFF7ED" stroke="#0B2340" strokeWidth="1.5" />
+            <path
+              d="M -5 -2 Q 0 -7 5 -2 M -6 3 Q 0 7 6 3 M 0 -6 L 0 6"
+              fill="none"
+              stroke="#F97316"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+            />
+          </g>
+        )}
+
+        {id === 'scada' && (
+          <g transform="translate(0, -9) scale(1, 0.58) rotate(-45)">
+            <rect x="-12" y="-11" width="24" height="17" rx="3" fill="#FFFFFF" stroke="#0B2340" strokeWidth="1.5" />
+            <polyline
+              points="-8,0 -3,-5 2,-1 8,-7"
+              fill="none"
+              stroke="#F97316"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <line x1="-5" y1="10" x2="5" y2="10" stroke="#0B2340" strokeWidth="1.8" strokeLinecap="round" />
+          </g>
+        )}
+
+        {id === 'data' && (
+          <g transform="translate(0, -9) scale(1, 0.58) rotate(-45)">
+            <ellipse cx="0" cy="-6" rx="9" ry="3.5" fill="#FFF7ED" stroke="#0B2340" strokeWidth="1.4" />
+            <path d="M -9 -6 V 5 C -9 7.5 9 7.5 9 5 V -6" fill="#FFFFFF" stroke="#0B2340" strokeWidth="1.4" />
+            <path d="M -9 -0.5 C -9 2 9 2 9 -0.5" fill="none" stroke="#F97316" strokeWidth="1.6" />
+          </g>
+        )}
+      </g>
+    </g>
   );
 }
 
-function VisualContainer({ children, className }: VisualContainerProps) {
+function Integration() {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  const shouldReduceMotion = useReducedMotion();
+  const [hoveredNode, setHoveredNode] = useState<HubNode['id'] | null>(null);
+
   return (
-    <div
-      className={cn(
-        "relative flex aspect-[564/460] w-full items-center justify-center rounded-none bg-transparent p-8 sm:aspect-[564/410]",
-        className,
-      )}
-    >
-      <div className="relative z-10 flex h-full w-full items-center justify-center">
-        {children}
+    <div className="relative w-full py-4 sm:py-6">
+      {/* Desktop / Tablet Full Isometric Hub */}
+      <div className="relative w-full aspect-[930/510]">
+        <svg
+          viewBox="-45 -5 930 510"
+          className="w-full h-full overflow-visible select-none"
+          role="img"
+          aria-label="VEST Innovations isometric industrial automation and LabVIEW + AI integration diagram"
+        >
+          <defs>
+            <linearGradient id={`${uid}-vtop`} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#FDBA74" />
+              <stop offset="100%" stopColor="#F97316" />
+            </linearGradient>
+            <linearGradient id={`${uid}-vleft`} x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#EA580C" />
+              <stop offset="100%" stopColor="#C2410C" />
+            </linearGradient>
+            <linearGradient id={`${uid}-vright`} x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#FB923C" />
+              <stop offset="100%" stopColor="#EA580C" />
+            </linearGradient>
+            <filter
+              id={`${uid}-glow`}
+              filterUnits="userSpaceOnUse"
+              x="-60"
+              y="-20"
+              width="960"
+              height="540"
+            >
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <filter id={`${uid}-drop`} x="-25%" y="-25%" width="150%" height="150%">
+              <feDropShadow dx="0" dy="10" stdDeviation="8" floodColor="#0B2340" floodOpacity="0.14" />
+            </filter>
+          </defs>
+
+          {/* Subtle ambient glow behind center hub */}
+          <ellipse cx="420" cy="248" rx="185" ry="100" fill="#F97316" opacity="0.06" />
+
+          {/* Glowing Isometric PCB Traces */}
+          <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+            {HUB_NODES.map((node) => {
+              const active = hoveredNode === node.id;
+              return (
+                <g key={node.id}>
+                  {node.traces.map((d, tIdx) => (
+                    <React.Fragment key={tIdx}>
+                      <path
+                        d={d}
+                        stroke={active ? '#FDBA74' : '#CBD5E1'}
+                        strokeWidth={active ? 2.4 : 1.5}
+                      />
+                      {!shouldReduceMotion && (
+                        <motion.path
+                          d={d}
+                          pathLength={100}
+                          stroke="#F97316"
+                          strokeWidth={active ? 3.2 : 2.6}
+                          strokeDasharray="24 76"
+                          filter={`url(#${uid}-glow)`}
+                          initial={{ strokeDashoffset: 100 }}
+                          animate={{ strokeDashoffset: -100 }}
+                          transition={{
+                            duration: 2.2,
+                            repeat: Infinity,
+                            ease: 'linear',
+                            delay: node.delay + tIdx * 0.25,
+                          }}
+                        />
+                      )}
+                    </React.Fragment>
+                  ))}
+                  {node.dots?.map((dot, dIdx) => (
+                    <circle
+                      key={dIdx}
+                      cx={dot.x}
+                      cy={dot.y}
+                      r={active ? 4 : 3}
+                      fill="#F97316"
+                    />
+                  ))}
+                </g>
+              );
+            })}
+          </g>
+
+          {/* CENTER ISOMETRIC MICROCHIP PEDESTAL + 3D VEST CUBE (x=420, y=240) */}
+          <g filter={`url(#${uid}-drop)`}>
+            {/* Bottom Microchip Base Shadow & Plate */}
+            <polygon points="420,180 522,239 420,298 318,239" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.5" />
+            <polygon points="318,239 420,298 420,312 318,253" fill="#E2E8F0" stroke="#CBD5E1" strokeWidth="1" />
+            <polygon points="420,298 522,239 522,253 420,312" fill="#F1F5F9" stroke="#CBD5E1" strokeWidth="1" />
+
+            {/* Subtle orange circuit inlay ring inside microchip plate */}
+            <polygon
+              points="420,190 504,239 420,288 336,239"
+              fill="none"
+              stroke="#FDBA74"
+              strokeWidth="1.4"
+            />
+            {/* Glowing orange inner square cradle */}
+            <polygon
+              points="420,206 478,239 420,272 362,239"
+              fill="#FFF7ED"
+              stroke="#F97316"
+              strokeWidth="3.5"
+              filter={`url(#${uid}-glow)`}
+            />
+
+            {/* Elevated 3D Orange Rounded VEST Cube */}
+            <g transform="translate(420, 178) scale(1.16)">
+              {/* Top face */}
+              <polygon
+                points="0,-54 58,-21 0,12 -58,-21"
+                fill={`url(#${uid}-vtop)`}
+                stroke="#EA580C"
+                strokeWidth="1.2"
+              />
+              {/* Top raised cap pad */}
+              <polygon
+                points="0,-42 32,-23 0,-4 -32,-23"
+                fill="#FB923C"
+                stroke="#EA580C"
+                strokeWidth="1.2"
+              />
+              {/* Left cube face */}
+              <polygon
+                points="-58,-21 0,12 0,76 -58,43"
+                fill={`url(#${uid}-vleft)`}
+                stroke="#C2410C"
+                strokeWidth="1.2"
+              />
+              {/* Right cube face */}
+              <polygon
+                points="0,12 58,-21 58,43 0,76"
+                fill={`url(#${uid}-vright)`}
+                stroke="#EA580C"
+                strokeWidth="1.2"
+              />
+
+              {/* Dark Navy 'V' Emblem on Left Face */}
+              <path
+                d="M -43 -4 L -33 2 L -27 29 L -20 9 L -11 14 L -23 49 L -33 43 Z"
+                fill="#0B2340"
+              />
+              {/* Dark Navy 'V' Emblem on Right Face */}
+              <path
+                d="M 11 14 L 20 9 L 27 29 L 33 2 L 43 -4 L 33 43 L 23 49 Z"
+                fill="#0B2340"
+              />
+            </g>
+          </g>
+
+          {/* 6 FLOATING ISOMETRIC GLASS-CUBE STATIONS */}
+          <GlassCubeStation
+            cx={264}
+            cy={124}
+            id="plc"
+            isActive={hoveredNode === 'plc'}
+            onEnter={() => setHoveredNode('plc')}
+            onLeave={() => setHoveredNode(null)}
+          />
+          <GlassCubeStation
+            cx={576}
+            cy={124}
+            id="hmi"
+            isActive={hoveredNode === 'hmi'}
+            onEnter={() => setHoveredNode('hmi')}
+            onLeave={() => setHoveredNode(null)}
+          />
+          <GlassCubeStation
+            cx={190}
+            cy={246}
+            id="scada"
+            isActive={hoveredNode === 'scada'}
+            onEnter={() => setHoveredNode('scada')}
+            onLeave={() => setHoveredNode(null)}
+          />
+          <GlassCubeStation
+            cx={650}
+            cy={246}
+            id="data"
+            isActive={hoveredNode === 'data'}
+            onEnter={() => setHoveredNode('data')}
+            onLeave={() => setHoveredNode(null)}
+          />
+          <GlassCubeStation
+            cx={264}
+            cy={370}
+            id="machine"
+            isActive={hoveredNode === 'machine'}
+            onEnter={() => setHoveredNode('machine')}
+            onLeave={() => setHoveredNode(null)}
+          />
+          <GlassCubeStation
+            cx={576}
+            cy={370}
+            id="ai"
+            isActive={hoveredNode === 'ai'}
+            onEnter={() => setHoveredNode('ai')}
+            onLeave={() => setHoveredNode(null)}
+          />
+        </svg>
+
+        {/* Crisp HTML Labels positioned accurately around the isometric diagram */}
+        {HUB_NODES.map((node) => {
+          const active = hoveredNode === node.id;
+          return (
+            <div
+              key={node.id}
+              onMouseEnter={() => setHoveredNode(node.id)}
+              onMouseLeave={() => setHoveredNode(null)}
+              className={`hidden sm:block absolute z-20 max-w-[170px] md:max-w-[205px] xl:max-w-[225px] cursor-default transition-transform duration-200 ${node.labelClass} ${
+                active ? '-translate-y-0.5' : ''
+              }`}
+            >
+              <h4
+                className={`text-sm sm:text-[15px] md:text-base xl:text-lg font-extrabold leading-tight transition-colors ${
+                  active ? 'text-[#E7651A]' : 'text-[#0B2340]'
+                }`}
+              >
+                {node.title}
+              </h4>
+              <p className="text-xs md:text-[13px] xl:text-sm text-[#536578] mt-1 leading-snug">
+                {node.description}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Compact 2-col legible caption strip on small phones (< sm) */}
+      <div className="grid grid-cols-2 gap-2.5 mt-4 sm:hidden">
+        {HUB_NODES.map((node) => (
+          <div
+            key={node.id}
+            className="rounded-xl border border-[#0B2340]/10 bg-slate-50/70 p-2.5"
+          >
+            <p className="text-xs font-bold text-[#0B2340] leading-tight">
+              {node.title}
+            </p>
+            <p className="text-[11px] text-[#536578] mt-0.5 leading-snug">
+              {node.description}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   );
 }
 
 export default function AiAutomation() {
-  return (
-    <section id="ai" className="pt-10 pb-24 bg-white relative overflow-hidden font-sans">
-      <div className="max-w-[1400px] mx-auto px-6 sm:px-10 relative z-10 flex flex-col lg:flex-row items-center justify-between min-h-[600px] gap-12 lg:gap-8">
+  const sectionRef = useRef<HTMLElement | null>(null);
 
+  return (
+    <section
+      id="ai"
+      ref={sectionRef}
+      className="pt-10 pb-24 bg-white relative overflow-x-clip font-sans"
+    >
+      <div className="max-w-[1400px] mx-auto px-6 sm:px-10 relative z-10 flex flex-col lg:flex-row items-center justify-between min-h-[600px] gap-10 lg:gap-6">
         {/* Left text content */}
-        <div className="w-full lg:w-[45%] flex-shrink-0 z-20 pt-10 lg:pt-0">
+        <div className="w-full lg:w-[40%] flex-shrink-0 z-20 pt-10 lg:pt-0">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 mb-5"
+          >
+            <Link
+              href="/"
+              className="text-slate-500 hover:text-[#E7651A] transition-colors"
+            >
+              Home
+            </Link>
+            <ChevronRight
+              className="w-3.5 h-3.5 text-slate-400 shrink-0"
+              aria-hidden="true"
+            />
+            <Link
+              href="/services/systems"
+              className="text-slate-500 hover:text-[#E7651A] transition-colors"
+            >
+              Systems
+            </Link>
+            <ChevronRight
+              className="w-3.5 h-3.5 text-slate-400 shrink-0"
+              aria-hidden="true"
+            />
+            <span className="text-[#0B2340]">LabVIEW + AI</span>
+          </nav>
+
           <SectionHeader
+            as="h1"
             className="text-left items-start flex flex-col mb-10"
-            eyebrow="INDUSTRIAL AUTOMATION"
             title={
-              <>Intelligent<br />automation with<br />LabVIEW + AI</>
+              <SplitScrollLines
+                targetRef={sectionRef}
+                lines={[
+                  { text: 'Intelligent', direction: 1, delay: 0.08 },
+                  { text: 'automation with', direction: -1, delay: 0.28 },
+                  { text: 'LabVIEW + AI', direction: 1, delay: 0.52, className: 'text-[#E7651A]' },
+                ]}
+              />
             }
-            description="VEST Innovations combines industrial test systems with artificial intelligence to transform machine and production data into actionable insights."
+            description="Deterministic industrial test systems paired with edge AI for real-time plant control."
           />
 
           <div className="flex flex-wrap items-center gap-4">
-            <button className="btn-box-accent !rounded-none">
-              <span>EXPLORE OUR SYSTEMS</span> <ArrowUpRight size={17} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </button>
-            <button className="btn-box !rounded-none">
-              <span>TALK TO AN EXPERT</span> <ArrowUpRight size={17} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </button>
+            <Link href="#labview-ai-capabilities" className="btn-box-accent !rounded-none group">
+              <span>EXPLORE OUR SYSTEMS</span>
+              <ArrowUpRight size={17} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+            <Link href="/contact?topic=LabVIEW%20%2B%20AI" className="btn-box !rounded-none group">
+              <span>TALK TO AN EXPERT</span>
+              <ArrowUpRight size={17} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
           </div>
         </div>
 
-        {/* Right side: The Integration Card */}
-        <div className="w-full lg:w-[55%] flex justify-center lg:justify-end">
-          <div className="flex w-full flex-col max-w-[800px] gap-0 bg-transparent">
-            <VisualContainer>
-              <Integration />
-            </VisualContainer>
+        {/* Right side: 3D Isometric VEST Integration Hub */}
+        <div className="w-full lg:w-[60%] flex justify-center lg:justify-end">
+          <div className="flex w-full flex-col max-w-[1040px] gap-0 bg-transparent">
+            <Integration />
           </div>
         </div>
-
       </div>
     </section>
   );

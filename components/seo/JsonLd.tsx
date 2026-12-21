@@ -127,13 +127,13 @@ export function buildLocalBusinessSchemas() {
       telephone: '+91-88867-11810',
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'Anthanathan Nagar, Mannivakkam (near Tambaram)',
+        streetAddress: 'G1, No. 10 Bharathi Street, Srinivasa Nagar, New Perungalathur',
         addressLocality: 'Chennai',
         addressRegion: 'Tamil Nadu',
-        postalCode: '600048',
+        postalCode: '600063',
         addressCountry: 'IN',
       },
-      areaServed: ['Tambaram', 'Chennai', 'Tamil Nadu', 'South India', 'India'],
+      areaServed: ['New Perungalathur', 'Tambaram', 'Chennai', 'Tamil Nadu', 'South India', 'India'],
       parentOrganization: {
         '@id': `${SITE_URL}/#organization`,
       },

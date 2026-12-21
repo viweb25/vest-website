@@ -15,13 +15,16 @@ export default function LogoSplash() {
         return;
       }
 
-      // Mark as shown so navigation across any link never triggers it again
-      sessionStorage.setItem('vest_splash_shown', 'true');
       setShow(true);
       document.body.style.overflow = 'hidden';
 
       // Fade out starts at 3.4 seconds (after tile, polygons, shine, text rise, glow finish)
       const exitTimer = setTimeout(() => {
+        try {
+          sessionStorage.setItem('vest_splash_shown', 'true');
+        } catch {
+          // ignore storage errors
+        }
         setIsExiting(true);
       }, 3400);
 
@@ -43,6 +46,11 @@ export default function LogoSplash() {
   }, []);
 
   const handleSkip = () => {
+    try {
+      sessionStorage.setItem('vest_splash_shown', 'true');
+    } catch {
+      // ignore storage errors
+    }
     setIsExiting(true);
     setTimeout(() => {
       document.body.style.overflow = '';
@@ -133,13 +141,9 @@ export default function LogoSplash() {
           <div className="logo-splash-company">
             <span>VEST INNOVATIONS</span>
           </div>
-          <p className="logo-splash-tagline">
-            <span className="logo-splash-pb">Precision Engineering &amp;</span>{' '}
-            <span className="logo-splash-vi">Intelligent Automation</span>
-          </p>
           <p className="logo-splash-powered">
-            <span className="logo-splash-pb">Industrial Systems by</span>{' '}
-            <span className="logo-splash-vi">VEST Innovations</span>
+            <span className="logo-splash-pb">Powered by</span>{' '}
+            <span className="logo-splash-vi">VI WebSync</span>
           </p>
         </div>
       </div>
