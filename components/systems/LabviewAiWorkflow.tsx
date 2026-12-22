@@ -130,7 +130,7 @@ export default function LabviewAiWorkflow() {
   return (
     <section
       id="labview-ai-workflow"
-      className="py-20 sm:py-28 bg-[#F8FAFC] border-t border-slate-200/80 relative overflow-x-clip"
+      className="py-20 sm:py-28 bg-[#F8FAFC] relative overflow-x-clip"
     >
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
         {/* Clean Section Heading */}

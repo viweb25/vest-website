@@ -6,20 +6,8 @@ import { useSearchParams } from 'next/navigation';
 import Navbar from '@/components/site/Navbar';
 import Footer from '@/components/site/Footer';
 import api from '@/lib/api';
-import { PENDING_VERIFICATION_EMAIL_KEY, extractAuthErrorMessage } from '@/components/site/AuthFormContent';
+import { PENDING_VERIFICATION_EMAIL_KEY, extractAuthErrorMessage, maskEmailAddress } from '@/components/site/AuthFormContent';
 import { Mail, ArrowLeft, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
-
-function maskEmailAddress(email: string): string {
-  const parts = email.split('@');
-  if (parts.length !== 2) return email;
-  const [local, domain] = parts;
-  if (local.length <= 2) {
-    return `${local[0] || '*'}***@${domain}`;
-  }
-  const visibleStart = local.slice(0, 2);
-  const visibleEnd = local.length > 4 ? local.slice(-1) : '';
-  return `${visibleStart}***${visibleEnd}@${domain}`;
-}
 
 function CheckEmailContent() {
   const searchParams = useSearchParams();

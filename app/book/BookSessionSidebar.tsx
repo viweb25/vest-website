@@ -11,12 +11,9 @@ export default function BookSessionSidebar() {
     <div className="w-full h-full flex flex-col justify-between">
       <div>
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border mb-6 shadow-sm bg-[#e6f4f1] border-[#b8dfd8]">
-          <Sparkles className="w-3.5 h-3.5 text-[#E7651A]" strokeWidth={2.5} />
-          <span className="text-[10px] sm:text-xs font-bold tracking-[0.1em] uppercase text-[#0B2340]">
-            CLAIM YOUR FREE QUOTE
-          </span>
+
         </div>
-        
+
         <h1 className="text-4xl md:text-5xl font-black text-black tracking-tight leading-[1.1] mb-6 uppercase" style={{ WebkitTextStroke: "1px currentColor" }}>
           Tell Us Your <br />
           <span>
@@ -26,7 +23,7 @@ export default function BookSessionSidebar() {
         <div className="text-xl md:text-2xl font-bold text-slate-700 mb-6 -mt-4">
           for a Custom Test Solution
         </div>
-        
+
         <ShimmerText className="text-[clamp(1rem,1.2vw,1.15rem)] leading-[1.8] tracking-[0.005em] font-medium max-w-[64ch] mb-10" style={{ color: "#475569" }}>
           Submit your requirement in under 2 minutes. Our engineering team will review your application and recommend the right test, automation, measurement, or integration solution.
         </ShimmerText>

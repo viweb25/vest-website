@@ -109,12 +109,12 @@ export default function PlcAutomationPage() {
         ═════════════════════════════════════════════════════════════════ */}
         <section
           ref={heroRef}
-          className="relative pt-28 sm:pt-32 lg:pt-24 pb-16 lg:pb-20 lg:min-h-[100dvh] lg:flex lg:items-center bg-white overflow-x-clip"
+          className="relative pt-28 sm:pt-32 lg:pt-32 pb-16 lg:pb-20 lg:min-h-[100dvh] lg:flex lg:items-center bg-white overflow-x-clip"
         >
-          <div className="w-full max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="w-full max-w-[1400px] mx-auto px-6 sm:px-10 relative z-10">
+            <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-8">
               {/* Left Copy */}
-              <div className="lg:col-span-6">
+              <div className="w-full lg:w-[54%]">
                 <motion.div
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -144,12 +144,18 @@ export default function PlcAutomationPage() {
 
                 <h1
                   aria-label="PLC Programming & Industrial Control."
-                  className="font-display text-3xl min-[400px]:text-4xl sm:text-5xl lg:text-[4rem] xl:text-[4.5rem] 2xl:text-[5rem] font-black text-[#0B2340] leading-[1.04] tracking-[-0.03em] mb-5"
+                  className="font-black uppercase text-[#0B2340] mb-6"
+                  style={{
+                    fontSize: 'clamp(1.75rem, 5vw, 4.25rem)',
+                    lineHeight: 0.98,
+                    letterSpacing: '-0.035em',
+                    WebkitTextStroke: '2px currentColor',
+                  }}
                 >
                   <motion.span
                     aria-hidden="true"
                     style={{ x: line1X, opacity: headlineOpacity }}
-                    className="block will-change-transform"
+                    className="block whitespace-nowrap will-change-transform"
                   >
                     {renderAnimatedLetters('PLC Programming &', 0.08)}
                   </motion.span>
@@ -222,7 +228,7 @@ export default function PlcAutomationPage() {
               </div>
 
               {/* Right 3D Isometric Control Console Visual */}
-              <div className="lg:col-span-6 flex items-center justify-center">
+              <div className="w-full lg:w-[46%] flex items-center justify-center">
                 <PlcHeroConsole />
               </div>
             </div>

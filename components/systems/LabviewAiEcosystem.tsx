@@ -477,12 +477,12 @@ export default function LabviewAiEcosystem() {
 
       {/* Part B: Industry Use Cases — Scroll-Animated Horizontal Ribbon One by One */}
       <div ref={ribbonTrackRef} className="relative lg:h-[310vh]">
-        <div className="lg:sticky lg:top-0 lg:min-h-screen flex flex-col justify-center py-12 sm:py-16">
+        <div className="lg:sticky lg:top-0 lg:min-h-screen flex flex-col justify-center py-10 sm:py-12 lg:pt-20">
           <div className="max-w-[1400px] w-full mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
             {/* Heading + Controls */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
               <div>
-                <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black text-[#0B2340] tracking-tight">
+                <h3 className="font-display text-[22px] sm:text-[28px] lg:text-[34px] font-black text-[#0B2340] tracking-tight">
                   Built for Real Factory Conditions.
                 </h3>
               </div>
@@ -524,7 +524,7 @@ export default function LabviewAiEcosystem() {
             </div>
 
             {/* Scroll-Driven Alternating Split Showcase: Image & Content Flip & Animate In */}
-            <div className="relative py-2 sm:py-4 overflow-hidden">
+            <div className="relative py-2 overflow-hidden">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentCase.title}
@@ -548,29 +548,29 @@ export default function LabviewAiEcosystem() {
                         : { opacity: 0, x: isCardLeft ? -24 : 24 }
                     }
                     transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-                    className={`order-2 lg:order-none lg:row-start-1 self-center relative z-20 -mt-10 mx-3 sm:mx-6 lg:mt-0 lg:mx-0 rounded-2xl bg-white border border-slate-100 shadow-[0_24px_60px_-16px_rgba(11,35,64,0.18)] p-6 sm:p-8 lg:p-10 space-y-4 ${
+                    className={`order-2 lg:order-none lg:row-start-1 self-center relative z-20 -mt-10 mx-3 sm:mx-6 lg:mt-0 lg:mx-0 rounded-2xl bg-white border border-slate-200/80 p-5 sm:p-7 lg:p-8 space-y-3.5 ${
                       isCardLeft
                         ? 'lg:col-start-1 lg:col-span-5'
                         : 'lg:col-start-8 lg:col-span-5'
                     }`}
                   >
-                    <h4 className="font-display text-2xl sm:text-[1.75rem] lg:text-[1.95rem] font-extrabold text-[#E7651A] leading-tight">
+                    <h4 className="font-display text-[22px] sm:text-[26px] lg:text-[29px] font-extrabold text-[#E7651A] leading-tight">
                       {currentCase.title}
                     </h4>
 
-                    <p className="text-sm sm:text-base text-[#233952] leading-relaxed font-medium">
+                    <p className="text-[13px] sm:text-[14.5px] text-[#233952] leading-relaxed font-medium">
                       {currentCase.description}
                     </p>
 
-                    <p className="text-xs sm:text-[14px] text-[#536578] leading-relaxed">
+                    <p className="text-xs sm:text-[13px] text-[#536578] leading-relaxed">
                       {currentCase.details}
                     </p>
 
-                    <ul className="space-y-2 pt-3 border-t border-slate-100">
+                    <ul className="space-y-1.5 pt-2.5 border-t border-slate-100">
                       {currentCase.highlights.map((hl) => (
                         <li
                           key={hl}
-                          className="flex items-start gap-2.5 text-xs sm:text-[13.5px] font-medium text-[#2B4159] leading-snug"
+                          className="flex items-start gap-2.5 text-xs sm:text-[12.5px] font-medium text-[#2B4159] leading-snug"
                         >
                           <span className="w-1.5 h-1.5 rounded-full bg-[#E7651A] mt-1.5 shrink-0" />
                           <span>{hl}</span>
@@ -597,7 +597,7 @@ export default function LabviewAiEcosystem() {
                         : { opacity: 0, x: isCardLeft ? 28 : -28 }
                     }
                     transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
-                    className={`order-1 lg:order-none lg:row-start-1 relative z-10 w-full h-[320px] sm:h-[440px] lg:h-[580px] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-[0_22px_50px_-16px_rgba(11,35,64,0.22)] ${
+                    className={`order-1 lg:order-none lg:row-start-1 relative z-10 w-full h-[300px] sm:h-[400px] lg:h-[510px] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80 ${
                       isCardLeft
                         ? 'lg:col-start-5 lg:col-span-8'
                         : 'lg:col-start-1 lg:col-span-8'

@@ -1,14 +1,26 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Loader2, Eye, EyeOff } from 'lucide-react';
+import { Loader2, Eye, EyeOff, Mail, ArrowLeft, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useAuth } from '@/providers/AuthProvider';
 
 export const PENDING_VERIFICATION_EMAIL_KEY = 'vest_pending_verification_email';
+
+export function maskEmailAddress(email: string): string {
+  const parts = email.split('@');
+  if (parts.length !== 2) return email;
+  const [local, domain] = parts;
+  if (local.length <= 2) {
+    return `${local[0] || '*'}***@${domain}`;
+  }
+  const visibleStart = local.slice(0, 2);
+  const visibleEnd = local.length > 4 ? local.slice(-1) : '';
+  return `${visibleStart}***${visibleEnd}@${domain}`;
+}
 
 export function extractAuthErrorMessage(err: any): string {
   const data = err?.response?.data;
@@ -23,12 +35,15 @@ export function extractAuthErrorMessage(err: any): string {
   return 'An error occurred during authentication';
 }
 
+export type AuthModalMode = 'login' | 'register' | 'check-email';
+
 interface AuthFormContentProps {
-  mode: 'login' | 'register';
-  onModeChange?: (nextMode: 'login' | 'register') => void;
+  mode: AuthModalMode;
+  onModeChange?: (nextMode: AuthModalMode) => void;
   onSuccess?: () => void;
   onCloseModal?: () => void;
   useRouteLinks?: boolean;
+  stayInModalOnRegister?: boolean;
 }
 
 export function AuthFormContent({
@@ -37,6 +52,7 @@ export function AuthFormContent({
   onSuccess,
   onCloseModal,
   useRouteLinks = false,
+  stayInModalOnRegister = false,
 }: AuthFormContentProps) {
   const router = useRouter();
   const { login, register, resendVerification } = useAuth();
@@ -49,21 +65,43 @@ export function AuthFormContent({
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [resending, setResending] = useState(false);
+  const [resendCooldown, setResendCooldown] = useState(0);
   const [resendStatus, setResendStatus] = useState<string | null>(null);
+  const [resendError, setResendError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (resendCooldown <= 0) return;
+    const timer = window.setInterval(() => {
+      setResendCooldown((prev) => (prev <= 1 ? 0 : prev - 1));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [resendCooldown]);
 
   const handleResend = async () => {
-    const targetEmail = email.trim();
-    if (!targetEmail) return;
+    const targetEmail = (
+      email.trim() ||
+      (typeof window !== 'undefined'
+        ? window.sessionStorage.getItem(PENDING_VERIFICATION_EMAIL_KEY) || ''
+        : '')
+    )
+      .trim()
+      .toLowerCase();
+    if (!targetEmail) {
+      setResendError('Please enter your registered email address.');
+      return;
+    }
     setResending(true);
     setResendStatus(null);
+    setResendError(null);
     try {
       const res = await resendVerification(targetEmail);
       setResendStatus(
         res?.message ||
           'If an account exists with this email and is pending verification, a verification link has been sent.'
       );
+      setResendCooldown(60);
     } catch (err: any) {
-      setResendStatus(extractAuthErrorMessage(err));
+      setResendError(extractAuthErrorMessage(err));
     } finally {
       setResending(false);
     }
@@ -73,6 +111,7 @@ export function AuthFormContent({
     e.preventDefault();
     setError('');
     setResendStatus(null);
+    setResendError(null);
 
     const normalizedEmail = email.trim().toLowerCase();
 
@@ -108,15 +147,21 @@ export function AuthFormContent({
         await login({ email: normalizedEmail, password });
         onCloseModal?.();
         onSuccess?.();
-      } else {
+      } else if (mode === 'register') {
         await register({ name: name.trim(), email: normalizedEmail, password, confirmPassword });
+        setEmail(normalizedEmail);
         if (typeof window !== 'undefined') {
           try {
             window.sessionStorage.setItem(PENDING_VERIFICATION_EMAIL_KEY, normalizedEmail);
           } catch {}
         }
-        onCloseModal?.();
-        router.push('/check-email');
+        if (stayInModalOnRegister) {
+          setResendCooldown(60);
+          onModeChange?.('check-email');
+        } else {
+          onCloseModal?.();
+          router.push('/check-email');
+        }
       }
     } catch (err: any) {
       setError(extractAuthErrorMessage(err));
@@ -136,6 +181,95 @@ export function AuthFormContent({
 
   const showResendPrompt = error.toLowerCase().includes('verify your email');
 
+  if (mode === 'check-email') {
+    const activeEmail = (
+      email.trim() ||
+      (typeof window !== 'undefined'
+        ? window.sessionStorage.getItem(PENDING_VERIFICATION_EMAIL_KEY) || ''
+        : '')
+    )
+      .trim()
+      .toLowerCase();
+
+    return (
+      <div className="pt-2 pb-1 space-y-5 text-center">
+        <div className="w-14 h-14 mx-auto rounded-2xl bg-orange-50 dark:bg-orange-950/30 border border-orange-200/70 flex items-center justify-center text-[#E7651A]">
+          <Mail className="w-7 h-7" />
+        </div>
+
+        <div className="space-y-2">
+          <p className="text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">
+            We&apos;ve sent a verification link to your registered email address. Open your inbox, click{' '}
+            <strong>Verify Email Address</strong>, then return here and log in to continue.
+          </p>
+          {activeEmail && (
+            <div className="inline-block rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-900 px-3.5 py-1.5 text-xs font-mono font-semibold text-[#0B2340] dark:text-zinc-200">
+              {maskEmailAddress(activeEmail)}
+            </div>
+          )}
+        </div>
+
+        <div className="rounded-lg border border-amber-200 dark:border-amber-900/50 bg-amber-50/70 dark:bg-amber-950/30 px-3.5 py-2.5 text-left text-xs text-slate-700 dark:text-zinc-300">
+          Can&apos;t find the email? Check your <strong>Spam / Junk</strong> folder and allow a minute for delivery.
+        </div>
+
+        {!activeEmail && (
+          <div className="text-left">
+            <Input
+              type="email"
+              placeholder="Enter your registered email address"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="h-11 rounded-lg border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3.5 text-sm text-[#0B2340] dark:text-white"
+            />
+          </div>
+        )}
+
+        {resendStatus && (
+          <div className="flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-left text-xs font-semibold text-emerald-800">
+            <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-emerald-600" />
+            <span>{resendStatus}</span>
+          </div>
+        )}
+
+        {resendError && (
+          <div className="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 p-3 text-left text-xs font-semibold text-rose-700">
+            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-rose-600" />
+            <span>{resendError}</span>
+          </div>
+        )}
+
+        <div className="space-y-2.5 pt-1">
+          <button
+            type="button"
+            onClick={() => {
+              setError('');
+              setResendStatus(null);
+              setResendError(null);
+              onModeChange?.('login');
+            }}
+            className="w-full flex items-center justify-center gap-2 rounded-lg bg-[#0B2340] hover:bg-[#143860] px-4 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-[0.1em] text-white shadow-md transition-all cursor-pointer"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            I&apos;ve Verified — Continue to Login
+          </button>
+
+          <button
+            type="button"
+            onClick={handleResend}
+            disabled={resending || resendCooldown > 0}
+            className="w-full flex items-center justify-center gap-2 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-slate-50 px-4 py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-[#0B2340] dark:text-zinc-200 disabled:opacity-60 cursor-pointer"
+          >
+            {resending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Mail className="h-4 w-4" />}
+            {resendCooldown > 0
+              ? `Resend Verification Email (${resendCooldown}s)`
+              : 'Resend Verification Email'}
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <>
       <form onSubmit={handleSubmit} className="grid gap-4 pt-3 pb-1">
@@ -152,23 +286,44 @@ export function AuthFormContent({
                 >
                   {resending ? 'Sending...' : 'Resend verification email'}
                 </button>
-                <Link
-                  href="/check-email"
-                  onClick={() => {
-                    if (typeof window !== 'undefined' && email.trim()) {
-                      try {
-                        window.sessionStorage.setItem(
-                          PENDING_VERIFICATION_EMAIL_KEY,
-                          email.trim().toLowerCase()
-                        );
-                      } catch {}
-                    }
-                    onCloseModal?.();
-                  }}
-                  className="text-xs font-bold underline text-[#0B2340] hover:text-[#E7651A]"
-                >
-                  Open Check Email page
-                </Link>
+                {stayInModalOnRegister ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (typeof window !== 'undefined' && email.trim()) {
+                        try {
+                          window.sessionStorage.setItem(
+                            PENDING_VERIFICATION_EMAIL_KEY,
+                            email.trim().toLowerCase()
+                          );
+                        } catch {}
+                      }
+                      setError('');
+                      onModeChange?.('check-email');
+                    }}
+                    className="text-xs font-bold underline text-[#0B2340] hover:text-[#E7651A] cursor-pointer"
+                  >
+                    Open Check Email
+                  </button>
+                ) : (
+                  <Link
+                    href="/check-email"
+                    onClick={() => {
+                      if (typeof window !== 'undefined' && email.trim()) {
+                        try {
+                          window.sessionStorage.setItem(
+                            PENDING_VERIFICATION_EMAIL_KEY,
+                            email.trim().toLowerCase()
+                          );
+                        } catch {}
+                      }
+                      onCloseModal?.();
+                    }}
+                    className="text-xs font-bold underline text-[#0B2340] hover:text-[#E7651A]"
+                  >
+                    Open Check Email page
+                  </Link>
+                )}
               </div>
             )}
             {resendStatus && (
@@ -226,13 +381,26 @@ export function AuthFormContent({
               Password
             </Label>
             {mode === 'login' && (
-              <Link
-                href="/check-email"
-                onClick={() => onCloseModal?.()}
-                className="text-xs font-semibold text-[#E7651A] hover:underline"
-              >
-                Need verification link?
-              </Link>
+              stayInModalOnRegister ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setError('');
+                    onModeChange?.('check-email');
+                  }}
+                  className="text-xs font-semibold text-[#E7651A] hover:underline cursor-pointer"
+                >
+                  Need verification link?
+                </button>
+              ) : (
+                <Link
+                  href="/check-email"
+                  onClick={() => onCloseModal?.()}
+                  className="text-xs font-semibold text-[#E7651A] hover:underline"
+                >
+                  Need verification link?
+                </Link>
+              )
             )}
           </div>
           <div className="relative">
@@ -293,6 +461,7 @@ export function AuthFormContent({
           )}
         </button>
 
+        {/* Temporarily disabled Google OAuth button — keep for future use
         <div className="relative my-2">
           <div className="absolute inset-0 flex items-center">
             <span className="w-full border-t border-slate-200 dark:border-zinc-800" />
@@ -331,6 +500,7 @@ export function AuthFormContent({
             Continue with Google
           </button>
         </div>
+        */}
       </form>
 
       <div className="mt-3 text-center text-sm text-slate-500 dark:text-zinc-400">

@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from 'react';
 import Image from 'next/image';
+import { Check } from 'lucide-react';
 import {
   AnimatePresence,
   motion,
@@ -284,15 +285,15 @@ export default function LabviewAiArchitecture() {
       </svg>
 
       {/* Sticky Viewport Stage on Desktop, Clean Interactive Flow on Mobile */}
-      <div className="lg:sticky lg:top-0 lg:min-h-screen flex flex-col justify-center py-14 sm:py-16 lg:py-20">
+      <div className="lg:sticky lg:top-0 lg:min-h-screen flex flex-col justify-center py-10 sm:py-12 lg:py-14 lg:pt-20">
         <div className="max-w-[1400px] w-full mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10">
             {/* ═════════════════════════════════════════════════════════════════
                 LEFT COLUMN: DYNAMIC RICH STAGE CONTENT + VEST BRAND PALETTE
             ═════════════════════════════════════════════════════════════════ */}
             <div className="lg:col-span-6 flex flex-col justify-center">
               {/* Main Section Headline Placed at the Top in Vest Navy + Vest Orange */}
-              <h2 className="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-black tracking-[-0.03em] leading-[1.03] text-[#0B2340]">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-[47px] font-black tracking-[-0.03em] leading-[1.03] text-[#0B2340]">
                 From Raw Sensor Waves to{' '}
                 <span className="text-[#E7651A]">Closed-Loop Action.</span>
               </h2>
@@ -309,36 +310,38 @@ export default function LabviewAiArchitecture() {
                     shouldReduceMotion ? undefined : { opacity: 0, y: -12 }
                   }
                   transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                  className="mt-5 space-y-4"
+                  className="mt-3.5 space-y-3"
                 >
                   {/* Enlarged Stage Heading Directly Below Main Title */}
-                  <div className="font-display text-lg sm:text-2xl lg:text-[1.6rem] font-black uppercase tracking-tight text-[#E7651A] leading-tight">
+                  <div className="font-display text-base sm:text-xl lg:text-[21px] font-black uppercase tracking-tight text-[#E7651A] leading-tight">
                     {currentStage.eyebrow}
                   </div>
 
-                  <h3 className="font-display text-lg sm:text-xl font-extrabold text-[#0B2340] tracking-tight">
+                  <h3 className="font-display text-base sm:text-[17px] font-extrabold text-[#0B2340] tracking-tight">
                     {currentStage.stageLabel}
                   </h3>
 
-                  <p className="text-[#233952] text-base sm:text-[1.0625rem] leading-relaxed font-medium max-w-xl">
+                  <p className="text-[#233952] text-sm sm:text-[15px] leading-relaxed font-medium max-w-xl">
                     {currentStage.body}
                   </p>
 
-                  <p className="text-[#536578] text-sm sm:text-[15px] leading-relaxed max-w-xl">
+                  <p className="text-[#536578] text-[13px] sm:text-[14px] leading-relaxed max-w-xl">
                     {currentStage.details}
                   </p>
 
-                  {/* 4 Key Deliverables with Alternating Vest Orange / Vest Navy Dash Lines */}
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 pt-3 border-t border-slate-200/90 max-w-xl">
+                  {/* 4 Key Deliverables with Vest Orange / Vest Navy Tick Icons */}
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 pt-2.5 border-t border-slate-200/90 max-w-xl">
                     {currentStage.points.map((pt, pIdx) => (
                       <li
                         key={pt}
-                        className="flex items-start gap-2.5 text-xs sm:text-[13.5px] font-medium text-[#0B2340] leading-snug"
+                        className="flex items-start gap-2 text-xs sm:text-[13px] font-medium text-[#0B2340] leading-snug"
                       >
-                        <span
-                          className={`mt-2 h-[2px] w-3.5 shrink-0 ${
-                            pIdx % 2 === 0 ? 'bg-[#E7651A]' : 'bg-[#0B2340]'
+                        <Check
+                          className={`w-4 h-4 mt-0.5 shrink-0 ${
+                            pIdx % 2 === 0 ? 'text-[#E7651A]' : 'text-[#0B2340]'
                           }`}
+                          strokeWidth={2.5}
+                          aria-hidden="true"
                         />
                         <span>{pt}</span>
                       </li>
@@ -346,16 +349,16 @@ export default function LabviewAiArchitecture() {
                   </ul>
 
                   {/* Compact Engineering Spec Cards */}
-                  <div className="grid grid-cols-2 gap-3 pt-2 max-w-md">
+                  <div className="grid grid-cols-2 gap-3 pt-1.5 max-w-md">
                     {currentStage.specs.map((spec) => (
                       <div
                         key={spec.label}
-                        className="rounded-xl bg-[#F8FAFC] border border-slate-200/90 px-3.5 py-2.5"
+                        className="rounded-xl bg-[#F8FAFC] border border-slate-200/90 px-3 py-2"
                       >
                         <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-[#536578]">
                           {spec.label}
                         </span>
-                        <span className="block text-xs sm:text-sm font-extrabold text-[#0B2340] mt-0.5">
+                        <span className="block text-xs sm:text-[13px] font-extrabold text-[#0B2340] mt-0.5">
                           {spec.value}
                         </span>
                       </div>
@@ -369,21 +372,21 @@ export default function LabviewAiArchitecture() {
                 RIGHT COLUMN: MONDRIAN BENTO MOSAIC WITH SCROLL MOTION (01 -> 04)
             ═════════════════════════════════════════════════════════════════ */}
             <div className="lg:col-span-6 relative flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-[590px] grid grid-cols-3 gap-2.5 sm:gap-3.5 items-start py-6">
+              <div className="relative w-full max-w-[545px] grid grid-cols-3 gap-2.5 sm:gap-3 items-start py-3">
                 {/* COLUMN 1 (LEFT): Glides Upward on Scroll */}
                 <motion.div
                   style={shouldReduceMotion ? undefined : { y: col1Y }}
-                  className="relative flex flex-col gap-2.5 sm:gap-3.5 pt-10 sm:pt-14"
+                  className="relative flex flex-col gap-2.5 sm:gap-3 pt-8 sm:pt-10"
                 >
                   {/* Top-Right Vest Orange Accent Square */}
-                  <div className="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 bg-[#E7651A] self-end" />
+                  <div className="w-14 h-14 sm:w-18 sm:h-18 lg:w-20 lg:h-20 bg-[#E7651A] self-end" />
 
                   {/* Tile 1A: Middle-Left Box (Image 02) */}
                   <button
                     type="button"
                     onClick={handleNext}
                     aria-label={img1.alt}
-                    className="relative w-full h-[120px] sm:h-[145px] lg:h-[165px] overflow-hidden cursor-pointer group focus:outline-none bg-slate-100"
+                    className="relative w-full h-[105px] sm:h-[128px] lg:h-[145px] overflow-hidden cursor-pointer group focus:outline-none bg-slate-100"
                   >
                     <AnimatePresence mode="wait">
                       <motion.div
@@ -400,7 +403,7 @@ export default function LabviewAiArchitecture() {
                           src={img1.src}
                           alt={img1.alt}
                           fill
-                          sizes="(max-width: 1024px) 30vw, 190px"
+                          sizes="(max-width: 1024px) 30vw, 180px"
                           className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                         />
                       </motion.div>
@@ -408,16 +411,16 @@ export default function LabviewAiArchitecture() {
                   </button>
 
                   {/* Tile 1B: Lower-Left Compact Box (Image 03) + Corner Vest Orange Square */}
-                  <div className="relative pt-0 pb-4">
+                  <div className="relative pt-0 pb-3.5">
                     <div
                       aria-hidden="true"
-                      className="absolute left-2 sm:left-3 bottom-0 w-11 h-11 sm:w-14 sm:h-14 bg-[#E7651A]"
+                      className="absolute left-2 sm:left-3 bottom-0 w-10 h-10 sm:w-12 sm:h-12 bg-[#E7651A]"
                     />
                     <button
                       type="button"
                       onClick={handleNext}
                       aria-label={img2.alt}
-                      className="relative z-10 w-[82%] ml-auto block h-[105px] sm:h-[125px] lg:h-[140px] overflow-hidden cursor-pointer group focus:outline-none bg-slate-100"
+                      className="relative z-10 w-[82%] ml-auto block h-[95px] sm:h-[112px] lg:h-[125px] overflow-hidden cursor-pointer group focus:outline-none bg-slate-100"
                     >
                       <AnimatePresence mode="wait">
                         <motion.div
@@ -434,7 +437,7 @@ export default function LabviewAiArchitecture() {
                             src={img2.src}
                             alt={img2.alt}
                             fill
-                            sizes="(max-width: 1024px) 25vw, 160px"
+                            sizes="(max-width: 1024px) 25vw, 150px"
                             className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                           />
                         </motion.div>
@@ -446,10 +449,10 @@ export default function LabviewAiArchitecture() {
                 {/* COLUMN 2 (CENTER): Counter-Glides Downward on Scroll & Spotlights Active Stage */}
                 <motion.div
                   style={shouldReduceMotion ? undefined : { y: col2Y }}
-                  className="relative flex flex-col gap-2.5 sm:gap-3.5"
+                  className="relative flex flex-col gap-2.5 sm:gap-3"
                 >
                   {/* Tile 2A: PRIMARY HERO SPOTLIGHT PHOTO (Image 01) */}
-                  <div className="relative w-full h-[265px] sm:h-[310px] lg:h-[355px] overflow-hidden bg-slate-100 ring-1 ring-[#E7651A]/40 shadow-[0_20px_45px_rgba(11,35,64,0.14)]">
+                  <div className="relative w-full h-[235px] sm:h-[275px] lg:h-[315px] overflow-hidden bg-slate-100 ring-1 ring-[#E7651A]/40 shadow-[0_20px_45px_rgba(11,35,64,0.14)]">
                     <AnimatePresence mode="wait">
                       <motion.div
                         key={`c2a-${currentStage.id}`}
@@ -473,7 +476,7 @@ export default function LabviewAiArchitecture() {
                           fill
                           quality={95}
                           priority
-                          sizes="(max-width: 1024px) 34vw, 210px"
+                          sizes="(max-width: 1024px) 34vw, 200px"
                           className="object-cover object-center"
                         />
                       </motion.div>
@@ -485,7 +488,7 @@ export default function LabviewAiArchitecture() {
                     type="button"
                     onClick={handleNext}
                     aria-label={img3.alt}
-                    className="relative w-full h-[185px] sm:h-[215px] lg:h-[245px] overflow-hidden cursor-pointer group focus:outline-none bg-slate-100"
+                    className="relative w-full h-[165px] sm:h-[190px] lg:h-[215px] overflow-hidden cursor-pointer group focus:outline-none bg-slate-100"
                   >
                     <AnimatePresence mode="wait">
                       <motion.div
@@ -502,7 +505,7 @@ export default function LabviewAiArchitecture() {
                           src={img3.src}
                           alt={img3.alt}
                           fill
-                          sizes="(max-width: 1024px) 32vw, 195px"
+                          sizes="(max-width: 1024px) 32vw, 185px"
                           className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                         />
                       </motion.div>
@@ -513,14 +516,14 @@ export default function LabviewAiArchitecture() {
                 {/* COLUMN 3 (RIGHT): Glides Upward on Scroll */}
                 <motion.div
                   style={shouldReduceMotion ? undefined : { y: col3Y }}
-                  className="relative flex flex-col gap-2.5 sm:gap-3.5 pt-20 sm:pt-28"
+                  className="relative flex flex-col gap-2.5 sm:gap-3 pt-16 sm:pt-24"
                 >
                   {/* Tile 3A: Upper-Right Portrait Panel (Image 05) */}
                   <button
                     type="button"
                     onClick={handleNext}
                     aria-label={img4.alt}
-                    className="relative w-full h-[165px] sm:h-[195px] lg:h-[225px] overflow-hidden cursor-pointer group focus:outline-none bg-slate-100"
+                    className="relative w-full h-[148px] sm:h-[172px] lg:h-[198px] overflow-hidden cursor-pointer group focus:outline-none bg-slate-100"
                   >
                     <AnimatePresence mode="wait">
                       <motion.div
@@ -537,7 +540,7 @@ export default function LabviewAiArchitecture() {
                           src={img4.src}
                           alt={img4.alt}
                           fill
-                          sizes="(max-width: 1024px) 30vw, 190px"
+                          sizes="(max-width: 1024px) 30vw, 180px"
                           className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                         />
                       </motion.div>
@@ -549,7 +552,7 @@ export default function LabviewAiArchitecture() {
                     type="button"
                     onClick={handleNext}
                     aria-label={img5.alt}
-                    className="relative w-full h-[195px] sm:h-[230px] lg:h-[260px] flex overflow-hidden cursor-pointer group focus:outline-none bg-slate-100"
+                    className="relative w-full h-[175px] sm:h-[205px] lg:h-[230px] flex overflow-hidden cursor-pointer group focus:outline-none bg-slate-100"
                   >
                     <div className="relative flex-1 h-full overflow-hidden">
                       <AnimatePresence mode="wait">
