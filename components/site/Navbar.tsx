@@ -226,10 +226,10 @@ export default function Navbar() {
             <Link
               href="/pricing"
               prefetch={true}
-              className="whitespace-nowrap bg-transparent hover:bg-transparent text-[#0B2340] hover:text-[#E7651A] border-1.5 border-[#0B2340] hover:border-[#E7651A] px-4 xl:px-5 py-2.5 text-xs xl:text-[14px] font-extrabold uppercase tracking-[0.12em] rounded-none transition-all inline-flex items-center gap-2 text-center shadow-none active:scale-95 group"
+              className="whitespace-nowrap bg-transparent hover:bg-transparent text-[#0B2340] hover:text-[#E7651A] border-1.5 border-[#0B2340] hover:border-[#E7651A] px-3 xl:px-3.5 py-1.5 xl:py-2 text-[11px] xl:text-[12px] font-extrabold uppercase tracking-[0.09em] rounded-none transition-all inline-flex items-center gap-1.5 text-center shadow-none active:scale-95 group"
             >
               <span>{t('nav.bookDemo')}</span>
-              <ArrowUpRight className="size-3.5 text-[#0B2340] group-hover:text-[#E7651A] transition-colors" strokeWidth={2.5} />
+              <ArrowUpRight className="size-3 text-[#0B2340] group-hover:text-[#E7651A] transition-colors" strokeWidth={2.5} />
             </Link>
 
             {/* Profile Icon on the right side of Book a Demo */}

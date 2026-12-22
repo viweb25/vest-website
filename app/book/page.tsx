@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import BookSessionSidebar from "./BookSessionSidebar";
 import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
@@ -9,7 +9,7 @@ import {
   HelpCircle, AlertTriangle, Clock, Hammer, User, Briefcase, Phone,
   Mail, MapPin, Building, CheckSquare, ChevronRight, ChevronLeft,
   UploadCloud, CheckCircle2, Rocket, Car, Radio, Shield, Factory, HeartPulse, Check, ChevronDown,
-  Code, TrendingUp, Video, Copy
+  Code, TrendingUp, Video, Copy, Loader2, XCircle
 } from "lucide-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
@@ -443,30 +443,6 @@ const PLC_PLATFORMS = [
   "Other Platform"
 ];
 
-const PLC_PROJECT_STATUSES = [
-  "Idea / planning",
-  "Requirement defined",
-  "Development in progress",
-  "Existing system with issues",
-  "Ready for commissioning",
-  "Running, needs maintenance",
-  "Other"
-];
-
-const LABVIEW_PROJECT_STATUSES = [
-  "Completed",
-  "In Progress",
-  "Pending",
-  "Under Testing",
-  "Not Started",
-  "Integrated",
-  "Partially Completed",
-  "On Hold",
-  "Under Development",
-  "Successfully Tested",
-  "Other"
-];
-
 const PROJECT_TYPES = [
   "New System", "Existing System Upgrade", "System Integration", "Replacement", "Modification", "Maintenance & Support", "Consultation"
 ];
@@ -479,21 +455,98 @@ const SOFTWARE_PLATFORMS = [
   "LabVIEW", "MATLAB / Simulink", "Python", "C / C++", ".NET", "Custom Software", "Other"
 ];
 
-const TIMELINES = [
-  "Immediate", "Within 1 Month", "1–3 Months", "3–6 Months", "6+ Months", "Planning / Evaluation", "Other"
-];
-
 const SUPPORT_TYPES = [
   "Remote support", "On-site support", "Full project development", "Long-term support", "Other"
 ];
+
+const BOOK_DRAFT_STORAGE_KEY = "vest_book_draft_v1";
 
 export default function BookSessionPage() {
   const [step, setStep] = useState(1);
   const [data, setData] = useState<FormData>(INITIAL_DATA);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [showAuthPopup, setShowAuthPopup] = useState(false);
+  const [draftHydrated, setDraftHydrated] = useState(false);
 
   const { user, isAuthenticated } = useAuth();
+
+  // Restore draft step & form values cleanly across reloads / back navigation
+  useEffect(() => {
+    try {
+      const savedRaw = window.sessionStorage.getItem(BOOK_DRAFT_STORAGE_KEY);
+      if (savedRaw) {
+        const parsed = JSON.parse(savedRaw);
+        if (parsed?.data && typeof parsed.data === "object") {
+          setData((prev) => ({ ...prev, ...parsed.data }));
+        }
+        if (typeof parsed?.step === "number" && parsed.step >= 1 && parsed.step <= 4) {
+          setStep(parsed.step);
+        }
+      }
+    } catch {}
+    setDraftHydrated(true);
+  }, []);
+
+  // Persist form draft cleanly while user fills Steps 1-4
+  useEffect(() => {
+    if (!draftHydrated || isSubmitted) return;
+    try {
+      window.sessionStorage.setItem(
+        BOOK_DRAFT_STORAGE_KEY,
+        JSON.stringify({ step, data })
+      );
+    } catch {}
+  }, [step, data, draftHydrated, isSubmitted]);
+
+  // If user becomes authenticated while waiting on Step 2 auth gate, resume seamlessly at Step 3
+  useEffect(() => {
+    if (isAuthenticated && showAuthPopup) {
+      setShowAuthPopup(false);
+      setStep((prev) => (prev < 3 ? 3 : prev));
+    }
+  }, [isAuthenticated, showAuthPopup]);
+
+  const formTopRef = useRef<HTMLDivElement>(null);
+  const lastScrolledStateRef = useRef<{ step: number; isSubmitted: boolean } | null>(null);
+
+  // Keep the top stepper and step heading visible when advancing or returning between steps
+  useEffect(() => {
+    if (!draftHydrated) return;
+
+    const prev = lastScrolledStateRef.current;
+    lastScrolledStateRef.current = { step, isSubmitted };
+    if (!prev || (prev.step === step && prev.isSubmitted === isSubmitted)) {
+      return;
+    }
+
+    const runScroll = () => {
+      if (typeof window === "undefined") return;
+      const isDesktop = window.innerWidth >= 1024;
+      const el = formTopRef.current;
+      const top = isDesktop
+        ? 0
+        : el
+          ? Math.max(0, el.getBoundingClientRect().top + window.scrollY - 104)
+          : 0;
+
+      const lenis = (window as any).__vestLenis;
+      if (lenis && typeof lenis.scrollTo === "function") {
+        lenis.scrollTo(top, { immediate: true });
+      }
+      window.scrollTo({ top, behavior: "auto" });
+      document.documentElement.scrollTop = top;
+      document.body.scrollTop = top;
+    };
+
+    runScroll();
+    const rafId = window.requestAnimationFrame(runScroll);
+    const timerId = window.setTimeout(runScroll, 60);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(timerId);
+    };
+  }, [step, isSubmitted, draftHydrated]);
 
   // Load user profile from frontend persistence when user is authenticated
   useEffect(() => {
@@ -525,23 +578,116 @@ export default function BookSessionPage() {
     setData(prev => ({ ...prev, ...fields }));
   };
 
+  const lastNotifiedPayloadRef = useRef<string | null>(null);
+  const adminNotifiedRef = useRef(false);
+  const adminPreviewMeetingLinkRef = useRef<string | null>(null);
+  const notifyPromiseRef = useRef<Promise<void> | null>(null);
+
+  const buildBookingPayload = () => {
+    const isPLC = data.primaryService === "PLC Programming & Industrial Automation";
+    const isAI = data.primaryService === "Intelligent Automation with LabVIEW + AI";
+    const finalPlcPlatform =
+      data.plcPlatform === "Other Platform"
+        ? data.customPlcPlatform || "Other Platform"
+        : data.plcPlatform || "Not sure";
+
+    return {
+      name: data.name,
+      clientName: data.name,
+      companyName: data.companyName,
+      designation: data.designation,
+      city: data.city,
+      country: data.country || 'India',
+      email: (data.email || (user ? user.email : '')).trim(),
+      phoneCountryCode: data.phoneCountryCode || '+91',
+      phoneNumber: data.phone,
+      contactMethod: data.contactMethod || 'Phone Call',
+      bestTimeToContact: data.bestTimeToContact || 'Anytime',
+
+      primaryService: data.primaryService,
+      industryDomain: data.industry,
+      customIndustry: data.customIndustry,
+      solution: data.solution,
+      servicesRequired: [data.primaryService, data.solution, ...(data.subCategories || [])].filter(Boolean),
+      subCategories: data.subCategories || [],
+      customSolution: data.customSolution,
+      projectType: isAI ? 'AI Automation' : (data.projectType || 'Standard'),
+      quantity: data.quantity || 1,
+
+      applicationDescription:
+        isPLC && data.plcIoCount
+          ? `${data.applicationDescription ? `${data.applicationDescription}\n` : ''}Approx I/O Count: ${data.plcIoCount}`
+          : data.applicationDescription.trim() || undefined,
+      equipmentSystemName: isAI
+        ? 'Intelligent Automation AI System'
+        : isPLC
+          ? finalPlcPlatform
+          : data.equipmentName,
+      modelPartNumber: isAI ? 'AI + LabVIEW' : isPLC ? 'PLC Project' : (data.equipmentName || 'LabVIEW Project'),
+      requiredInterfaces: data.interfaces,
+      customInterface: data.customInterface,
+      preferredSoftwarePlatform: [
+        isAI
+          ? 'LabVIEW + AI'
+          : isPLC
+            ? data.plcSoftwareVersion || finalPlcPlatform || 'PLC'
+            : data.preferredSoftware,
+      ],
+      customSoftware: isAI
+        ? `Intelligent Automation: ${data.solution}${data.subCategories?.length ? ` [${data.subCategories.join(', ')}]` : ''}`
+        : isPLC
+          ? `PLC Platform: ${finalPlcPlatform}, Version: ${data.plcSoftwareVersion || 'Not sure'}, I/O: ${data.plcIoCount || 'N/A'}`
+          : data.customSoftware,
+      targetTimeline: 'Immediate',
+      projectPriority: 'Standard',
+      supportType: data.supportType || 'Remote support',
+
+      plcPlatform: finalPlcPlatform,
+      plcSoftwareVersion: data.plcSoftwareVersion,
+      plcIoCount: data.plcIoCount,
+    };
+  };
+
   const nextStep = () => {
-    if (step === 2 && !isAuthenticated) {
-      setShowAuthPopup(true);
-    } else if (step === 3 && isAuthenticated && user) {
-      // Save profile data for future reuse
-      const profileData = {
-        name: data.name,
-        companyName: data.companyName,
-        phone: data.phone,
-        designation: data.designation,
-        city: data.city,
-        country: data.country,
-        contactMethod: data.contactMethod,
-        bestTimeToContact: data.bestTimeToContact,
-        phoneCountryCode: data.phoneCountryCode,
-      };
-      localStorage.setItem(`mock_profile_${user.id}`, JSON.stringify(profileData));
+    // if (step === 2 && !isAuthenticated) {
+    //   setShowAuthPopup(true);
+    // } else if (step === 3 && isAuthenticated && user) {
+    if (step === 3) {
+      if (isAuthenticated && user) {
+        // Save profile data for future reuse
+        const profileData = {
+          name: data.name,
+          companyName: data.companyName,
+          phone: data.phone,
+          designation: data.designation,
+          city: data.city,
+          country: data.country,
+          contactMethod: data.contactMethod,
+          bestTimeToContact: data.bestTimeToContact,
+          phoneCountryCode: data.phoneCountryCode,
+        };
+        localStorage.setItem(`mock_profile_${user.id}`, JSON.stringify(profileData));
+      }
+
+      const previewPayload = buildBookingPayload();
+      const payloadSig = JSON.stringify(previewPayload);
+      if (!adminNotifiedRef.current && lastNotifiedPayloadRef.current !== payloadSig) {
+        lastNotifiedPayloadRef.current = payloadSig;
+        notifyPromiseRef.current = api
+          .post('/requirements/notify-admin', previewPayload)
+          .then((res) => {
+            if (res.data?.data?.emailSent) {
+              adminNotifiedRef.current = true;
+            }
+            if (res.data?.data?.meetingLink) {
+              adminPreviewMeetingLinkRef.current = res.data.data.meetingLink;
+            }
+          })
+          .catch((err) => {
+            console.warn('Admin review notification skipped:', err?.response?.data?.message || err?.message);
+          });
+      }
+
       setStep(4);
     } else {
       setStep(s => Math.min(s + 1, 4));
@@ -559,60 +705,18 @@ export default function BookSessionPage() {
     setIsSubmitting(true);
 
     try {
-      const isPLC = data.primaryService === "PLC Programming & Industrial Automation";
-      const isAI = data.primaryService === "Intelligent Automation with LabVIEW + AI";
-      const finalPlcPlatform = data.plcPlatform === "Other Platform" ? (data.customPlcPlatform || "Other Platform") : (data.plcPlatform || "Not sure");
-      const finalPlcStatus = data.plcProjectStatus === "Other" ? (data.customPlcProjectStatus || "Other") : (data.plcProjectStatus || "PLC Project");
-      const finalLabviewStatus = data.modelNumber === "Other" ? (data.customModelNumber || "Other") : data.modelNumber;
+      if (notifyPromiseRef.current) {
+        await notifyPromiseRef.current;
+      }
 
+      const basePayload = buildBookingPayload();
       const payload = {
-        name: data.name,
-        clientName: data.name,
-        companyName: data.companyName,
-        designation: data.designation,
-        city: data.city,
-        country: data.country || 'India',
-        email: data.email || (user ? user.email : ''),
-        phoneCountryCode: data.phoneCountryCode || '+91',
-        phoneNumber: data.phone,
-        contactMethod: data.contactMethod || 'Phone Call',
-        bestTimeToContact: data.bestTimeToContact || 'Anytime',
-
-        primaryService: data.primaryService,
-        industryDomain: data.industry,
-        customIndustry: data.customIndustry,
-        solution: data.solution,
-        servicesRequired: [data.primaryService, data.solution, ...(data.subCategories || [])].filter(Boolean),
-        subCategories: data.subCategories || [],
-        customSolution: data.customSolution,
-        projectType: isAI ? 'AI Automation' : (data.projectType || 'Standard'),
-        quantity: data.developerCount || data.quantity || 1,
-
-        applicationDescription: isPLC && data.plcIoCount ? `${data.applicationDescription}\nApprox I/O Count: ${data.plcIoCount}` : data.applicationDescription,
-        equipmentSystemName: isAI ? 'Intelligent Automation AI System' : (isPLC ? finalPlcPlatform : data.equipmentName),
-        modelPartNumber: isAI ? 'AI + LabVIEW' : (isPLC ? finalPlcStatus : finalLabviewStatus),
-        requiredInterfaces: data.interfaces,
-        customInterface: data.customInterface,
-        preferredSoftwarePlatform: [isAI ? 'LabVIEW + AI' : (isPLC ? (data.plcSoftwareVersion || finalPlcPlatform || 'PLC') : data.preferredSoftware)],
-        customSoftware: isAI
-          ? `Intelligent Automation: ${data.solution}${data.subCategories?.length ? ` [${data.subCategories.join(', ')}]` : ''}${data.developerLevel ? ` | Dev Level: ${data.developerLevel}` : ''}`
-          : (isPLC
-            ? `PLC Platform: ${finalPlcPlatform}, Version: ${data.plcSoftwareVersion || 'Not sure'}, I/O: ${data.plcIoCount || 'N/A'}${data.developerLevel ? ` | Dev Level: ${data.developerLevel}` : ''}`
-            : (data.developerLevel ? `Developer Level: ${data.developerLevel}${data.developerLevel !== "Not sure — recommend someone" ? ` (${data.developerCount || 1} ${data.developerLevel === 'Team of developers' ? 'members' : ((data.developerCount || 1) > 1 ? 'developers' : 'developer')})` : ''}` : data.customSoftware)),
-        targetTimeline: isAI ? (data.targetTimeline || 'Immediate') : (data.targetTimeline === 'Other' ? (data.customTimeline || 'Other') : data.targetTimeline),
-        projectPriority: isAI ? 'Standard' : (isPLC ? 'Standard' : (data.projectPriority || 'Standard')),
-        supportType: data.supportType || 'Remote support',
-
-        developerLevel: data.developerLevel,
-        developerCount: data.developerCount || 1,
-        developerLevels: data.developerLevels || [],
-
-        plcPlatform: finalPlcPlatform,
-        plcSoftwareVersion: data.plcSoftwareVersion,
-        plcIoCount: data.plcIoCount,
-        plcProjectStatus: finalPlcStatus,
+        ...basePayload,
+        ...(adminPreviewMeetingLinkRef.current
+          ? { meetingLink: adminPreviewMeetingLinkRef.current }
+          : {}),
+        skipAdminEmail: adminNotifiedRef.current,
       };
-
       const res = await api.post('/requirements', payload);
 
       if (res.data.success) {
@@ -624,6 +728,9 @@ export default function BookSessionPage() {
         });
         setMeetingLink(link);
         setIsSubmitted(true);
+        try {
+          window.sessionStorage.removeItem(BOOK_DRAFT_STORAGE_KEY);
+        } catch {}
       } else {
         alert(res.data.message || 'Failed to submit requirement');
       }
@@ -692,6 +799,13 @@ export default function BookSessionPage() {
 
               <button 
                 onClick={() => { 
+                  try {
+                    window.sessionStorage.removeItem(BOOK_DRAFT_STORAGE_KEY);
+                  } catch {}
+                  lastNotifiedPayloadRef.current = null;
+                  adminNotifiedRef.current = false;
+                  adminPreviewMeetingLinkRef.current = null;
+                  notifyPromiseRef.current = null;
                   setIsSubmitted(false); 
                   setStep(1); 
                   setData(INITIAL_DATA); 
@@ -713,15 +827,15 @@ export default function BookSessionPage() {
     <div className="font-sans min-h-screen flex flex-col bg-zinc-50">
       <Navbar />
 
-      {/* Authentication Modal - Only shown between Step 2 and 3 if unauthenticated */}
-      <LoginModal
+      {/* Authentication Modal - Temporarily disabled between Step 2 and 3 */}
+      {/* <LoginModal
         open={showAuthPopup}
         onOpenChange={setShowAuthPopup}
         onSuccess={() => {
           setShowAuthPopup(false);
           setStep(3);
         }}
-      />
+      /> */}
 
       <main className="flex-1 max-w-[1400px] mx-auto px-5 sm:px-8 pt-32 pb-24 w-full">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-24">
@@ -731,7 +845,7 @@ export default function BookSessionPage() {
           </div>
 
           {/* Main Form Area */}
-          <div className="lg:col-span-8">
+          <div ref={formTopRef} className="lg:col-span-8">
             {/* Progress Stepper */}
             <div className="flex items-center justify-between mb-10 relative">
               <div className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-0.5 bg-zinc-200 -z-10" />
@@ -1024,41 +1138,14 @@ function Step1({ data, updateData, onNext }: any) {
   );
 }
 
-function getDeveloperSummary(levels: string[], counts: Record<string, number>) {
-  const formatted = levels.map((lvl: string) => {
-    if (lvl === "Not sure — recommend someone") return lvl;
-    const c = counts[lvl] || (lvl === "Team of developers" ? 2 : 1);
-    const u = lvl === "Team of developers" ? "members" : (c > 1 ? "developers" : "developer");
-    return `${lvl} (${c} ${u})`;
-  }).join(", ");
-
-  const total = levels.reduce((acc: number, lvl: string) => {
-    if (lvl === "Not sure — recommend someone") return acc + 1;
-    return acc + (counts[lvl] || (lvl === "Team of developers" ? 2 : 1));
-  }, 0) || 1;
-
-  return { formatted, total };
-}
-
 function Step2({ data, updateData, onNext, onPrev }: any) {
   const isPLC = data.primaryService === "PLC Programming & Industrial Automation";
   const isAI = data.primaryService === "Intelligent Automation with LabVIEW + AI";
 
-  const updateCounts = (level: string, newCount: number) => {
-    const currentCounts = data.developerCounts || {};
-    const newCounts: Record<string, number> = {
-      ...currentCounts,
-      [level]: newCount
-    };
-    const currentLevels: string[] = data.developerLevels || [];
-    const { formatted, total } = getDeveloperSummary(currentLevels, newCounts);
-    updateData({ developerCounts: newCounts, developerLevel: formatted, developerCount: total });
-  };
-
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div>
-        <label className="block text-sm font-bold text-[#0B2540] mb-2">Application / Requirement Description <span className="text-red-500">*</span></label>
+        <label className="block text-sm font-bold text-[#0B2540] mb-2">Application / Requirement Description <span className="text-zinc-400 font-normal">(Optional)</span></label>
         <textarea
           rows={4}
           placeholder={isAI ? "Describe your AI automation, testing requirement, vision system, or technical challenge." : (isPLC ? "Describe your PLC / automation requirement, machine, process, or technical challenge." : "Describe your application, testing requirement, equipment, process, or technical challenge.")}
@@ -1071,7 +1158,7 @@ function Step2({ data, updateData, onNext, onPrev }: any) {
 
       {!isAI && (
         isPLC ? (
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-3 gap-6">
             <div>
               <label className="block text-sm font-bold text-[#0B2540] mb-2">
                 PLC / HMI / SCADA platform <span className="text-red-500">*</span>
@@ -1130,253 +1217,19 @@ function Step2({ data, updateData, onNext, onPrev }: any) {
                 onChange={(e) => updateData({ plcIoCount: e.target.value })}
               />
             </div>
-
-            <div>
-              <label className="block text-sm font-bold text-[#0B2540] mb-2">
-                Current project status <span className="text-red-500">*</span>
-              </label>
-              <div className="relative">
-                <select
-                  className="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#1D79C5] focus:border-transparent transition-all text-sm appearance-none cursor-pointer text-slate-700 font-medium"
-                  value={data.plcProjectStatus}
-                  onChange={(e) => updateData({
-                    plcProjectStatus: e.target.value,
-                    customPlcProjectStatus: e.target.value !== "Other" ? "" : data.customPlcProjectStatus
-                  })}
-                >
-                  <option value="" disabled>Select status</option>
-                  {PLC_PROJECT_STATUSES.map(status => (
-                    <option key={status} value={status}>{status}</option>
-                  ))}
-                </select>
-                <div className="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-slate-400">
-                  <ChevronDown className="w-4 h-4" />
-                </div>
-              </div>
-              {data.plcProjectStatus === "Other" && (
-                <input
-                  type="text"
-                  placeholder="Please specify your project status"
-                  className="w-full mt-2.5 px-4 py-2.5 rounded-xl border border-zinc-200 focus:outline-none focus:ring-2 focus:ring-[#1D79C5] focus:border-transparent transition-all text-sm animate-in fade-in"
-                  value={data.customPlcProjectStatus}
-                  onChange={(e) => updateData({ customPlcProjectStatus: e.target.value })}
-                  autoFocus
-                />
-              )}
-            </div>
           </div>
         ) : (
-          <div className="grid md:grid-cols-2 gap-6">
-            <div>
-              <label className="block text-sm font-bold text-[#0B2540] mb-2">LabVIEW version <span className="text-red-500">*</span></label>
-              <input
-                type="text"
-                placeholder="e.g., LabVIEW 2026 Q3"
-                className="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:outline-none focus:ring-2 focus:ring-[#1D79C5] focus:border-transparent transition-all text-sm"
-                value={data.equipmentName}
-                onChange={(e) => updateData({ equipmentName: e.target.value })}
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-bold text-[#0B2540] mb-2">Current project status <span className="text-red-500">*</span></label>
-              <div className="relative">
-                <select
-                  className="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#1D79C5] focus:border-transparent transition-all text-sm appearance-none cursor-pointer text-slate-700 font-medium"
-                  value={data.modelNumber}
-                  onChange={(e) => updateData({
-                    modelNumber: e.target.value,
-                    customModelNumber: e.target.value !== "Other" ? "" : data.customModelNumber
-                  })}
-                >
-                  <option value="" disabled>Select project status</option>
-                  {LABVIEW_PROJECT_STATUSES.map(s => (
-                    <option key={s} value={s}>{s}</option>
-                  ))}
-                </select>
-                <div className="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-slate-400">
-                  <ChevronDown className="w-4 h-4" />
-                </div>
-              </div>
-              {data.modelNumber === "Other" && (
-                <input
-                  type="text"
-                  placeholder="Please specify your project status"
-                  className="w-full mt-2.5 px-4 py-2.5 rounded-xl border border-zinc-200 focus:outline-none focus:ring-2 focus:ring-[#1D79C5] focus:border-transparent transition-all text-sm animate-in fade-in"
-                  value={data.customModelNumber}
-                  onChange={(e) => updateData({ customModelNumber: e.target.value })}
-                  autoFocus
-                />
-              )}
-            </div>  
-          </div>
-        )
-      )}
-
-      <div>
-        <div className="flex items-center justify-between mb-2">
-          <label className="block text-sm font-bold text-[#0B2540]">
-            Developer level <span className="text-red-500">*</span>
-          </label>
-          <span className="text-[11px] text-slate-500 font-medium">Select one or more levels</span>
-        </div>
-        <div className="flex flex-col gap-3">
-          {[
-            "Junior developer",
-            "Mid-level developer",
-            "Senior developer",
-            "Team of developers",
-            "Not sure — recommend someone"
-          ].map((level) => {
-            const isSelected = (data.developerLevels || []).includes(level);
-            const currentCount = data.developerCounts?.[level] || (level === "Team of developers" ? 2 : 1);
-            return (
-              <div
-                key={level}
-                onClick={() => {
-                  let nextLevels: string[];
-                  const current: string[] = data.developerLevels || [];
-                  if (level === "Not sure — recommend someone") {
-                    nextLevels = current.includes(level) ? [] : [level];
-                  } else {
-                    const withoutNotSure = current.filter((l: string) => l !== "Not sure — recommend someone");
-                    if (withoutNotSure.includes(level)) {
-                      nextLevels = withoutNotSure.filter((l: string) => l !== level);
-                    } else {
-                      nextLevels = [...withoutNotSure, level];
-                    }
-                  }
-
-                  const newCounts: Record<string, number> = {
-                    ...(data.developerCounts || {}),
-                    [level]: data.developerCounts?.[level] || (level === "Team of developers" ? 2 : 1)
-                  };
-
-                  const { formatted, total } = getDeveloperSummary(nextLevels, newCounts);
-
-                  updateData({
-                    developerLevels: nextLevels,
-                    developerCounts: newCounts,
-                    developerLevel: formatted,
-                    developerCount: total,
-                  });
-                }}
-                className={`flex items-center justify-between gap-3.5 px-5 py-3.5 rounded-xl border cursor-pointer transition-all ${isSelected
-                    ? "border-[#1D79C5] bg-[#F0F8FD] text-[#0B2540] shadow-xs ring-1 ring-[#1D79C5]/30"
-                    : "border-zinc-200 bg-white text-slate-700 hover:border-zinc-300 hover:bg-zinc-50/50"
-                  }`}
-              >
-                <div className="flex items-center gap-3.5">
-                  <div
-                    className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition-all ${isSelected
-                        ? "bg-[#1D79C5] text-white border border-[#1D79C5]"
-                        : "border-2 border-zinc-300 bg-white"
-                      }`}
-                  >
-                    {isSelected && <Check className="w-3.5 h-3.5 stroke-[3]" />}
-                  </div>
-                  <span className="text-sm font-semibold">{level}</span>
-                </div>
-
-                {isSelected && level !== "Not sure — recommend someone" && (
-                  <div
-                    onClick={(e) => e.stopPropagation()}
-                    className="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-lg border border-[#1D79C5]/40 shadow-xs animate-in fade-in"
-                  >
-                    <span className="text-xs text-slate-500 font-medium mr-1 hidden sm:inline">
-                      {level === "Team of developers" ? "Members:" : "Qty:"}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => updateCounts(level, Math.max(1, currentCount - 1))}
-                      className="w-7 h-7 rounded-md bg-zinc-100 hover:bg-[#1D79C5] hover:text-white text-slate-700 flex items-center justify-center font-bold text-sm transition-colors"
-                      title="Decrease"
-                    >
-                      -
-                    </button>
-                    <input
-                      type="number"
-                      min="1"
-                      max="50"
-                      value={currentCount}
-                      onChange={(e) => {
-                        const val = parseInt(e.target.value, 10);
-                        updateCounts(level, isNaN(val) || val < 1 ? 1 : val);
-                      }}
-                      className="w-10 text-center font-bold text-xs text-[#0B2540] focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => updateCounts(level, currentCount + 1)}
-                      className="w-7 h-7 rounded-md bg-zinc-100 hover:bg-[#1D79C5] hover:text-white text-slate-700 flex items-center justify-center font-bold text-sm transition-colors"
-                      title="Increase"
-                    >
-                      +
-                    </button>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {!isAI && (
-        <div>
-          <label className="block text-sm font-bold text-[#0B2540] mb-3">When do you need the service? <span className="text-red-500">*</span></label>
-          <div className="flex flex-wrap gap-2 mb-3">
-            {TIMELINES.map(item => (
-              <button
-                key={item}
-                type="button"
-                onClick={() => updateData({ targetTimeline: item, customTimeline: item !== "Other" ? "" : data.customTimeline })}
-                className={`px-4 py-2 rounded-full text-xs font-bold transition-all border ${data.targetTimeline === item
-                  ? "bg-[#0B2540] border-[#0B2540] text-white shadow-sm"
-                  : "bg-white border-zinc-200 text-slate-600 hover:border-zinc-300"
-                  }`}
-              >
-                {item}
-              </button>
-            ))}
-          </div>
-          {data.targetTimeline === "Other" && (
+          <div>
+            <label className="block text-sm font-bold text-[#0B2540] mb-2">LabVIEW version <span className="text-red-500">*</span></label>
             <input
               type="text"
-              placeholder="Please specify when you need the service"
-              className="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:outline-none focus:ring-2 focus:ring-[#1D79C5] focus:border-transparent transition-all text-sm animate-in fade-in"
-              value={data.customTimeline}
-              onChange={(e) => updateData({ customTimeline: e.target.value })}
-              autoFocus
+              placeholder="e.g., LabVIEW 2026 Q3"
+              className="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:outline-none focus:ring-2 focus:ring-[#1D79C5] focus:border-transparent transition-all text-sm"
+              value={data.equipmentName}
+              onChange={(e) => updateData({ equipmentName: e.target.value })}
             />
-          )}
-        </div>
-      )}
-
-      {!isPLC && !isAI && (
-        <div>
-          <label className="block text-sm font-bold text-[#0B2540] mb-3">Project Priority</label>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {[
-              { id: "Critical", desc: "Immediate requirement", dot: "bg-red-500" },
-              { id: "High", desc: "Project starting soon", dot: "bg-orange-500" },
-              { id: "Standard", desc: "Planned requirement", dot: "bg-yellow-500" },
-              { id: "Flexible", desc: "No immediate deadline", dot: "bg-green-500" }
-            ].map(u => (
-              <button
-                key={u.id}
-                type="button"
-                onClick={() => updateData({ projectPriority: u.id })}
-                className={`flex flex-col items-center justify-center p-4 rounded-xl border transition-all ${data.projectPriority === u.id
-                  ? "border-[#1D79C5] bg-[#E8F3FA] shadow-sm"
-                  : "border-zinc-200 bg-white hover:border-zinc-300"
-                  }`}
-              >
-                <div className={`w-3 h-3 rounded-full ${u.dot} mb-2 shadow-sm`}></div>
-                <span className={`font-bold text-sm ${data.projectPriority === u.id ? "text-[#1D79C5]" : "text-[#0B2540]"}`}>{u.id}</span>
-                <span className="text-xs text-slate-500 mt-1 text-center">{u.desc}</span>
-              </button>
-            ))}
           </div>
-        </div>
+        )
       )}
 
       {!isAI && (
@@ -1398,16 +1251,11 @@ function Step2({ data, updateData, onNext, onPrev }: any) {
         <button
           onClick={onNext}
           disabled={
-            !data.applicationDescription ||
-            !data.developerLevel ||
-            (isAI
+            isAI
               ? false
-              : (!data.targetTimeline || (data.targetTimeline === 'Other' && !data.customTimeline)) ||
-                (isPLC
-                  ? (!data.plcPlatform || (data.plcPlatform === 'Other Platform' && !data.customPlcPlatform) || !data.plcProjectStatus || (data.plcProjectStatus === 'Other' && !data.customPlcProjectStatus))
-                  : (!data.equipmentName || !data.modelNumber || (data.modelNumber === 'Other' && !data.customModelNumber))
-                )
-            )
+              : isPLC
+                ? (!data.plcPlatform || (data.plcPlatform === 'Other Platform' && !data.customPlcPlatform))
+                : !data.equipmentName
           }
           className="px-8 py-3.5 rounded-none border border-[#1D79C5] bg-[#1D79C5] text-white font-bold uppercase tracking-wider text-xs shadow-md hover:bg-[#15609e] transition-colors hover:shadow-lg hover:-translate-y-0.5 disabled:opacity-50 disabled:pointer-events-none flex items-center gap-2"
         >
@@ -1418,7 +1266,182 @@ function Step2({ data, updateData, onNext, onPrev }: any) {
   );
 }
 
+const BASIC_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+
+const COMMON_CLIENT_TYPOS: Record<string, string> = {
+  'gmial.com': 'gmail.com',
+  'gmal.com': 'gmail.com',
+  'gmaill.com': 'gmail.com',
+  'gamil.com': 'gmail.com',
+  'gnail.com': 'gmail.com',
+  'gmail.co': 'gmail.com',
+  'gmail.cm': 'gmail.com',
+  'gmail.con': 'gmail.com',
+  'outlok.com': 'outlook.com',
+  'outllok.com': 'outlook.com',
+  'outlook.cm': 'outlook.com',
+  'hotmial.com': 'hotmail.com',
+  'hotmal.com': 'hotmail.com',
+  'hotmai.com': 'hotmail.com',
+  'yaho.com': 'yahoo.com',
+  'yahooo.com': 'yahoo.com',
+  'yhoo.com': 'yahoo.com',
+  'icoud.com': 'icloud.com',
+  'icluod.com': 'icloud.com',
+  'protonmal.com': 'protonmail.com',
+  'zohomail.co': 'zohomail.com',
+};
+
+interface Step3EmailValidationState {
+  status: 'idle' | 'checking' | 'valid' | 'invalid';
+  checkedEmail: string;
+  message: string;
+  suggestedEmail: string | null;
+}
+
+const step3EmailValidationCache = new Map<string, Step3EmailValidationState>();
+
 function Step3({ data, updateData, onNext, onPrev }: any) {
+  const [emailValidation, setEmailValidation] = useState<Step3EmailValidationState>(() => {
+    const initial = String(data.email || '').trim().toLowerCase();
+    return step3EmailValidationCache.get(initial) || {
+      status: 'idle',
+      checkedEmail: '',
+      message: '',
+      suggestedEmail: null,
+    };
+  });
+  const validationSeqRef = useRef(0);
+
+  const runEmailValidation = async (rawValue: string) => {
+    const normalized = rawValue.trim().toLowerCase();
+    if (!normalized) {
+      setEmailValidation({
+        status: 'idle',
+        checkedEmail: '',
+        message: '',
+        suggestedEmail: null,
+      });
+      return;
+    }
+
+    if (!BASIC_EMAIL_RE.test(normalized)) {
+      setEmailValidation({
+        status: 'invalid',
+        checkedEmail: normalized,
+        message: 'Please enter a valid email address (e.g. name@company.com).',
+        suggestedEmail: null,
+      });
+      return;
+    }
+
+    const [localPart, domainPart] = normalized.split('@');
+    if (domainPart && COMMON_CLIENT_TYPOS[domainPart]) {
+      const suggestion = `${localPart}@${COMMON_CLIENT_TYPOS[domainPart]}`;
+      const typoState: Step3EmailValidationState = {
+        status: 'invalid',
+        checkedEmail: normalized,
+        message: `Possible spelling mistake in domain "${domainPart}". Did you mean ${suggestion}?`,
+        suggestedEmail: suggestion,
+      };
+      step3EmailValidationCache.set(normalized, typoState);
+      setEmailValidation(typoState);
+      return;
+    }
+
+    const cached = step3EmailValidationCache.get(normalized);
+    if (cached && (cached.status === 'valid' || cached.status === 'invalid')) {
+      setEmailValidation(cached);
+      return;
+    }
+
+    const seq = ++validationSeqRef.current;
+    setEmailValidation({
+      status: 'checking',
+      checkedEmail: normalized,
+      message: 'Checking email domain and mail server (MX) records...',
+      suggestedEmail: null,
+    });
+
+    try {
+      const res = await api.post('/requirements/validate-email', { email: normalized });
+      if (seq !== validationSeqRef.current) return;
+
+      const payload = res.data || {};
+      const nextState: Step3EmailValidationState = payload.valid
+        ? {
+            status: 'valid',
+            checkedEmail: normalized,
+            message: payload.message || 'Valid email domain verified (mail server records found).',
+            suggestedEmail: null,
+          }
+        : {
+            status: 'invalid',
+            checkedEmail: normalized,
+            message: payload.message || 'This email domain could not be verified.',
+            suggestedEmail: payload.suggestedEmail || null,
+          };
+
+      if (payload.reason !== 'DNS_TIMEOUT') {
+        step3EmailValidationCache.set(normalized, nextState);
+      }
+      setEmailValidation(nextState);
+    } catch (err: any) {
+      if (seq !== validationSeqRef.current) return;
+      const msg =
+        err?.response?.data?.message ||
+        'Unable to verify email domain DNS records right now. Please try again.';
+      setEmailValidation({
+        status: 'invalid',
+        checkedEmail: normalized,
+        message: msg,
+        suggestedEmail: null,
+      });
+    }
+  };
+
+  useEffect(() => {
+    const trimmed = String(data.email || '').trim().toLowerCase();
+    if (!trimmed) {
+      validationSeqRef.current += 1;
+      setEmailValidation({
+        status: 'idle',
+        checkedEmail: '',
+        message: '',
+        suggestedEmail: null,
+      });
+      return;
+    }
+
+    if (!BASIC_EMAIL_RE.test(trimmed)) {
+      validationSeqRef.current += 1;
+      setEmailValidation({
+        status: 'invalid',
+        checkedEmail: trimmed,
+        message: 'Please enter a valid email address (e.g. name@company.com).',
+        suggestedEmail: null,
+      });
+      return;
+    }
+
+    const cached = step3EmailValidationCache.get(trimmed);
+    if (cached) {
+      setEmailValidation(cached);
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      void runEmailValidation(trimmed);
+    }, 450);
+
+    return () => window.clearTimeout(timer);
+  }, [data.email]);
+
+  const normalizedEmail = String(data.email || '').trim().toLowerCase();
+  const isEmailValidated =
+    emailValidation.status === 'valid' &&
+    emailValidation.checkedEmail === normalizedEmail;
+
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
 
@@ -1504,14 +1527,66 @@ function Step3({ data, updateData, onNext, onPrev }: any) {
         </div>
         <div>
           <label className="block text-sm font-bold text-[#0B2540] mb-2">Email Address <span className="text-red-500">*</span></label>
-          <input
-            type="email"
-            placeholder="name@company.com"
-            className="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-zinc-100 text-slate-500 cursor-not-allowed focus:outline-none transition-all text-sm"
-            value={data.email}
-            readOnly
-            title="Email is linked to your account"
-          />
+          <div className="relative">
+            <input
+              type="email"
+              placeholder="name@company.com"
+              className={`w-full px-4 py-3 pr-10 rounded-xl border focus:outline-none focus:ring-2 transition-all text-sm ${
+                emailValidation.status === 'invalid'
+                  ? 'border-rose-400 focus:ring-rose-200 bg-rose-50/30'
+                  : isEmailValidated
+                    ? 'border-emerald-500 focus:ring-emerald-200'
+                    : 'border-zinc-200 focus:ring-[#1D79C5] focus:border-transparent'
+              }`}
+              value={data.email}
+              onChange={(e) => updateData({ email: e.target.value })}
+              onBlur={() => void runEmailValidation(data.email || '')}
+              required
+            />
+            {emailValidation.status === 'checking' && (
+              <Loader2 className="w-4 h-4 animate-spin text-[#1D79C5] absolute right-3.5 top-1/2 -translate-y-1/2" />
+            )}
+            {isEmailValidated && (
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 absolute right-3.5 top-1/2 -translate-y-1/2" />
+            )}
+            {emailValidation.status === 'invalid' && (
+              <XCircle className="w-4 h-4 text-rose-500 absolute right-3.5 top-1/2 -translate-y-1/2" />
+            )}
+          </div>
+
+          {emailValidation.status === 'checking' && (
+            <p className="mt-1.5 text-xs font-medium text-[#1D79C5]">
+              {emailValidation.message}
+            </p>
+          )}
+
+          {isEmailValidated && (
+            <div className="mt-1.5 space-y-0.5">
+              <p className="text-xs font-semibold text-emerald-700">
+                {emailValidation.message}
+              </p>
+              <p className="text-[11px] text-slate-500">
+                Please double-check your username &mdash; mail server (MX) verification confirms the domain accepts mail, not individual inboxes.
+              </p>
+            </div>
+          )}
+
+          {emailValidation.status === 'invalid' && emailValidation.message && (
+            <div className="mt-1.5 flex flex-wrap items-center gap-2">
+              <p className="text-xs font-semibold text-rose-600">
+                {emailValidation.message}
+              </p>
+              {emailValidation.suggestedEmail && (
+                <button
+                  type="button"
+                  onClick={() => updateData({ email: emailValidation.suggestedEmail })}
+                  className="text-xs font-bold text-[#E7651A] underline hover:text-[#c95312] cursor-pointer"
+                >
+                  Use {emailValidation.suggestedEmail}
+                </button>
+              )}
+            </div>
+          )}
         </div>
       </div>
 
@@ -1607,7 +1682,7 @@ function Step3({ data, updateData, onNext, onPrev }: any) {
         </button>
         <button
           onClick={onNext}
-          disabled={!data.name || !data.companyName || !data.phone || !data.email || !data.city || !data.country || !data.supportType || (data.supportType === 'Other' && !data.customSupportType)}
+          disabled={!data.name || !data.companyName || !data.phone || !isEmailValidated || !data.city || !data.country || !data.supportType || (data.supportType === 'Other' && !data.customSupportType)}
           className="px-8 py-3.5 rounded-none border border-[#1D79C5] bg-[#1D79C5] text-white font-bold uppercase tracking-wider text-xs shadow-md hover:bg-[#15609e] transition-colors hover:shadow-lg hover:-translate-y-0.5 disabled:opacity-50 disabled:pointer-events-none flex items-center gap-2"
         >
           Review &amp; Submit <ChevronRight className="w-4 h-4" />
@@ -1675,28 +1750,8 @@ function Step4({ data, setStep, onSubmit, onPrev, isSubmitting }: any) {
             {data.applicationDescription || '-'}
           </p>
         </div>
-        {isAI ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="col-span-2">
-              <div className="text-xs text-slate-500 mb-1">Developer Level</div>
-              <div className="font-bold text-[#0B2540]">{data.developerLevel || '-'}</div>
-              {data.developerLevels && data.developerLevels.length > 0 && !data.developerLevels.includes("Not sure — recommend someone") && (
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {data.developerLevels.map((lvl: string) => {
-                    const count = data.developerCounts?.[lvl] || (lvl === "Team of developers" ? 2 : 1);
-                    const unit = lvl === "Team of developers" ? "members" : (count > 1 ? "developers" : "developer");
-                    return (
-                      <span key={lvl} className="inline-block px-2 py-0.5 text-[10px] font-semibold bg-[#E8F3FA] text-[#1D79C5] rounded-md border border-[#1D79C5]/20">
-                        {lvl}: {count} {unit}
-                      </span>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          </div>
-        ) : isPLC ? (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        {isAI ? null : isPLC ? (
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             <div>
               <div className="text-xs text-slate-500 mb-1">Platform</div>
               <div className="font-bold text-[#0B2540]">{data.plcPlatform === 'Other Platform' ? (data.customPlcPlatform || 'Other Platform') : (data.plcPlatform || 'Not sure')}</div>
@@ -1709,66 +1764,11 @@ function Step4({ data, setStep, onSubmit, onPrev, isSubmitting }: any) {
               <div className="text-xs text-slate-500 mb-1">Approx. I/O Count</div>
               <div className="font-bold text-[#0B2540]">{data.plcIoCount || '-'}</div>
             </div>
-            <div>
-              <div className="text-xs text-slate-500 mb-1">Current Status</div>
-              <div className="font-bold text-[#0B2540]">{data.plcProjectStatus === 'Other' ? (data.customPlcProjectStatus || 'Other') : (data.plcProjectStatus || '-')}</div>
-            </div>
-            <div className="col-span-2">
-              <div className="text-xs text-slate-500 mb-1">Developer Level</div>
-              <div className="font-bold text-[#0B2540]">{data.developerLevel || '-'}</div>
-              {data.developerLevels && data.developerLevels.length > 0 && !data.developerLevels.includes("Not sure — recommend someone") && (
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {data.developerLevels.map((lvl: string) => {
-                    const count = data.developerCounts?.[lvl] || (lvl === "Team of developers" ? 2 : 1);
-                    const unit = lvl === "Team of developers" ? "members" : (count > 1 ? "developers" : "developer");
-                    return (
-                      <span key={lvl} className="inline-block px-2 py-0.5 text-[10px] font-semibold bg-[#E8F3FA] text-[#1D79C5] rounded-md border border-[#1D79C5]/20">
-                        {lvl}: {count} {unit}
-                      </span>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-            <div className="col-span-2">
-              <div className="text-xs text-slate-500 mb-1">Timeline</div>
-              <div className="font-bold text-[#0B2540]">{data.targetTimeline === 'Other' ? (data.customTimeline || 'Other') : (data.targetTimeline || '-')}</div>
-            </div>
           </div>
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <div>
-              <div className="text-xs text-slate-500 mb-1">LabVIEW Version</div>
-              <div className="font-bold text-[#0B2540]">{data.equipmentName || '-'}</div>
-            </div>
-            <div className="col-span-2">
-              <div className="text-xs text-slate-500 mb-1">Developer Level</div>
-              <div className="font-bold text-[#0B2540]">{data.developerLevel || '-'}</div>
-              {data.developerLevels && data.developerLevels.length > 0 && !data.developerLevels.includes("Not sure — recommend someone") && (
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {data.developerLevels.map((lvl: string) => {
-                    const count = data.developerCounts?.[lvl] || (lvl === "Team of developers" ? 2 : 1);
-                    const unit = lvl === "Team of developers" ? "members" : (count > 1 ? "developers" : "developer");
-                    return (
-                      <span key={lvl} className="inline-block px-2 py-0.5 text-[10px] font-semibold bg-[#E8F3FA] text-[#1D79C5] rounded-md border border-[#1D79C5]/20">
-                        {lvl}: {count} {unit}
-                      </span>
-                    );
-                  })}
-                </div>
-              )}
-              {data.modelNumber && (
-                <div className="mt-1 text-xs text-slate-500">Status: <span className="font-semibold text-[#0B2540]">{data.modelNumber === 'Other' ? (data.customModelNumber || 'Other') : data.modelNumber}</span></div>
-              )}
-            </div>
-            <div>
-              <div className="text-xs text-slate-500 mb-1">Timeline</div>
-              <div className="font-bold text-[#0B2540]">{data.targetTimeline === 'Other' ? (data.customTimeline || 'Other') : (data.targetTimeline || '-')}</div>
-            </div>
-            <div>
-              <div className="text-xs text-slate-500 mb-1">Priority</div>
-              <div className="font-bold text-[#0B2540]">{data.projectPriority || '-'}</div>
-            </div>
+          <div>
+            <div className="text-xs text-slate-500 mb-1">LabVIEW Version</div>
+            <div className="font-bold text-[#0B2540]">{data.equipmentName || '-'}</div>
           </div>
         )}
       </div>

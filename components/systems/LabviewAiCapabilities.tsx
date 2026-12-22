@@ -161,11 +161,11 @@ export default function LabviewAiCapabilities() {
       className="relative bg-[#F8FAFC] border-t border-slate-200/80 overflow-x-clip lg:h-[320vh]"
     >
       {/* Sticky Full-Viewport Stage on Desktop, Clean Flow on Mobile */}
-      <div className="lg:sticky lg:top-0 lg:min-h-screen flex flex-col justify-center py-14 sm:py-18 lg:py-20">
+      <div className="lg:sticky lg:top-0 lg:min-h-screen flex flex-col justify-center py-12 sm:py-16 lg:py-16">
         <div className="max-w-[1400px] w-full mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
           {/* Header Row */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 lg:mb-12">
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.85rem] font-black text-[#0B2340] tracking-[-0.03em] leading-[1.06]">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 lg:mb-10">
+            <h2 className="font-display text-[28px] sm:text-[34px] lg:text-[43px] font-black text-[#0B2340] tracking-[-0.03em] leading-[1.06]">
               Where Deterministic DAQ Meets{' '}
               <span className="text-[#E7651A]">Edge Intelligence.</span>
             </h2>
@@ -194,7 +194,7 @@ export default function LabviewAiCapabilities() {
               DESKTOP (lg+): 3-SLOT ANIMATED MOVING STAGE
               Left = Past (Green Covered) | Center = Active (Clear HD + Full Content) | Right = Next (Green Covered)
           ═══════════════════════════════════════════════════════════════════ */}
-          <div className="hidden lg:block relative w-full h-[640px] xl:h-[670px]">
+          <div className="hidden lg:block relative w-full h-[600px] xl:h-[630px]">
             {CAPABILITY_PILLARS.map((pillar, idx) => {
               const slot = getSlotForIndex(idx, activeIndex, total);
               const isCenter = slot === 'center';
@@ -271,23 +271,23 @@ export default function LabviewAiCapabilities() {
                         transition={{ duration: 0.4, delay: 0.1 }}
                       >
                         <div className="flex items-start gap-4 mb-3">
-                          <span className="font-mono text-sm xl:text-base font-extrabold text-[#0B2340] pt-1.5 shrink-0">
+                          <span className="font-mono text-[12px] xl:text-[14px] font-extrabold text-[#0B2340] pt-1.5 shrink-0">
                             {pillar.index}
                           </span>
                           <div>
-                            <h3 className="font-display text-2xl xl:text-[1.85rem] font-black text-[#0B2340] leading-tight mb-2.5">
+                            <h3 className="font-display text-[22px] xl:text-[27px] font-black text-[#0B2340] leading-tight mb-2.5">
                               {pillar.title}
                             </h3>
-                            <p className="text-base xl:text-[1.0625rem] text-[#334155] leading-relaxed font-medium mb-4">
+                            <p className="text-[14px] xl:text-[15px] text-[#334155] leading-relaxed font-medium mb-4">
                               {pillar.lead}
                             </p>
                             <ul className="space-y-2 pt-3.5 border-t border-slate-200/80">
                               {pillar.points.map((pt) => (
                                 <li
                                   key={pt}
-                                  className="flex items-start gap-2.5 text-sm xl:text-[15px] font-medium text-[#0B2340] leading-snug"
+                                  className="flex items-start gap-2.5 text-[12px] xl:text-[13px] font-medium text-[#0B2340] leading-snug"
                                 >
-                                  <span className="w-2 h-2 rounded-full bg-[#E7651A] mt-1.5 shrink-0" />
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#E7651A] mt-1.5 shrink-0" />
                                   <span>{pt}</span>
                                 </li>
                               ))}
@@ -300,10 +300,10 @@ export default function LabviewAiCapabilities() {
                         onClick={() => selectIndex(idx)}
                         className="flex items-start gap-3.5 cursor-pointer group"
                       >
-                        <span className="font-mono text-sm font-extrabold text-[#0B2340] pt-0.5 shrink-0">
+                        <span className="font-mono text-[12px] font-extrabold text-[#0B2340] pt-0.5 shrink-0">
                           {pillar.index}
                         </span>
-                        <p className="text-sm xl:text-[15px] text-slate-600 group-hover:text-[#0B2340] leading-relaxed transition-colors">
+                        <p className="text-[12px] xl:text-[13px] text-slate-600 group-hover:text-[#0B2340] leading-relaxed transition-colors">
                           {pillar.shortDesc}
                         </p>
                       </div>
@@ -312,7 +312,7 @@ export default function LabviewAiCapabilities() {
                         onClick={() => selectIndex(idx)}
                         className="cursor-pointer group"
                       >
-                        <p className="font-display text-base xl:text-[17px] font-black uppercase tracking-tight text-[#0B2340] group-hover:text-[#E7651A] leading-snug transition-colors">
+                        <p className="font-display text-[14px] xl:text-[15px] font-black uppercase tracking-tight text-[#0B2340] group-hover:text-[#E7651A] leading-snug transition-colors">
                           {pillar.calloutHeading}
                         </p>
                       </div>
@@ -341,23 +341,23 @@ export default function LabviewAiCapabilities() {
               </div>
 
               <div className="flex items-start gap-3">
-                <span className="font-mono text-sm font-extrabold text-[#0B2340] pt-1.5 shrink-0">
+                <span className="font-mono text-[12px] font-extrabold text-[#0B2340] pt-1.5 shrink-0">
                   {current.index}
                 </span>
                 <div>
-                  <h3 className="font-display text-2xl sm:text-[1.75rem] font-black text-[#0B2340] leading-tight mb-2.5">
+                  <h3 className="font-display text-[22px] sm:text-[26px] font-black text-[#0B2340] leading-tight mb-2.5">
                     {current.title}
                   </h3>
-                  <p className="text-base text-[#334155] font-medium leading-relaxed mb-3.5">
+                  <p className="text-[14px] text-[#334155] font-medium leading-relaxed mb-3.5">
                     {current.lead}
                   </p>
                   <ul className="space-y-2 pt-3 border-t border-slate-200/80">
                     {current.points.map((pt) => (
                       <li
                         key={pt}
-                        className="flex items-start gap-2.5 text-sm font-medium text-[#0B2340]"
+                        className="flex items-start gap-2.5 text-[12px] font-medium text-[#0B2340]"
                       >
-                        <span className="w-2 h-2 rounded-full bg-[#E7651A] mt-2 shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#E7651A] mt-1.5 shrink-0" />
                         <span>{pt}</span>
                       </li>
                     ))}

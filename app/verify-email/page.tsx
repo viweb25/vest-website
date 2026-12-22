@@ -1,10 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState, Suspense } from 'react';
-import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import Navbar from '@/components/site/Navbar';
-import Footer from '@/components/site/Footer';
 import api from '@/lib/api';
 import { extractAuthErrorMessage } from '@/components/site/AuthFormContent';
 import { Loader2, CheckCircle2, XCircle, Mail } from 'lucide-react';
@@ -86,9 +83,17 @@ function VerifyEmailContent() {
   };
 
   return (
-    <div className="flex-1 flex items-center justify-center px-4 py-16 sm:py-24">
-      <div className="max-w-lg w-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-2xl overflow-hidden text-center">
+    <div className="flex-1 flex items-center justify-center px-4 py-12">
+      <div className="max-w-lg w-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-2xl overflow-hidden text-center">
         <div className="h-1.5 w-full bg-[#E7651A]" />
+        <div className="bg-[#0B2340] px-6 py-4 flex items-center justify-center gap-2.5">
+          <span className="inline-flex items-center justify-center bg-[#E7651A] text-white font-black text-xs px-2 py-1 rounded">
+            V
+          </span>
+          <span className="text-white font-extrabold text-sm tracking-wide">
+            VEST Solutions
+          </span>
+        </div>
         <div className="p-8 sm:p-10">
           {status === 'loading' && (
             <div className="space-y-4">
@@ -118,22 +123,11 @@ function VerifyEmailContent() {
                 </h1>
                 <p className="text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">
                   {message ||
-                    'Your email address has been successfully verified. Your account is now active. You can return to the VEST website and log in using your registered credentials.'}
+                    'Your email address has been successfully verified. Your account is now active. You can close this tab and return to the VEST website tab where you started to log in using your registered credentials.'}
                 </p>
               </div>
-              <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
-                <Link
-                  href="/login"
-                  className="inline-flex items-center justify-center bg-[#0B2340] hover:bg-[#E7651A] px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.12em] text-white transition-colors"
-                >
-                  Go to Login
-                </Link>
-                <Link
-                  href="/"
-                  className="inline-flex items-center justify-center border border-[#0B2340] text-[#0B2340] hover:border-[#E7651A] hover:text-[#E7651A] px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.12em] transition-colors"
-                >
-                  Return to VEST Website
-                </Link>
+              <div className="rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/50 px-4 py-3 text-xs font-medium text-emerald-800 dark:text-emerald-300">
+                Verification complete. You may close this tab and log in on your previous tab to continue.
               </div>
             </div>
           )}
@@ -194,14 +188,6 @@ function VerifyEmailContent() {
                 </form>
               </div>
 
-              <div className="pt-2 flex items-center justify-center gap-5 text-xs font-semibold">
-                <Link href="/login" className="text-[#0B2340] hover:text-[#E7651A] underline">
-                  Go to Login
-                </Link>
-                <Link href="/" className="text-slate-500 hover:text-[#0B2340] underline">
-                  Return to VEST Website
-                </Link>
-              </div>
             </div>
           )}
         </div>
@@ -213,8 +199,7 @@ function VerifyEmailContent() {
 export default function VerifyEmailPage() {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-zinc-950 text-slate-900 font-sans">
-      <Navbar />
-      <main className="flex-1 flex flex-col pt-20 md:pt-24">
+      <main className="flex-1 flex flex-col">
         <Suspense
           fallback={
             <div className="flex-1 flex items-center justify-center">
@@ -225,7 +210,6 @@ export default function VerifyEmailPage() {
           <VerifyEmailContent />
         </Suspense>
       </main>
-      <Footer />
     </div>
   );
 }

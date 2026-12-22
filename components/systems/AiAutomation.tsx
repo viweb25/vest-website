@@ -538,14 +538,14 @@ export default function AiAutomation() {
     <section
       id="ai"
       ref={sectionRef}
-      className="pt-10 pb-24 bg-white relative overflow-x-clip font-sans"
+      className="pt-2 lg:pt-4 pb-16 lg:pb-20 bg-white relative overflow-x-clip font-sans"
     >
-      <div className="max-w-[1400px] mx-auto px-6 sm:px-10 relative z-10 flex flex-col lg:flex-row items-center justify-between min-h-[600px] gap-10 lg:gap-6">
+      <div className="max-w-[1400px] mx-auto px-6 sm:px-10 relative z-10 flex flex-col lg:flex-row items-center justify-between min-h-[520px] gap-10 lg:gap-6">
         {/* Left text content */}
-        <div className="w-full lg:w-[40%] flex-shrink-0 z-20 pt-10 lg:pt-0">
+        <div className="w-full lg:w-[40%] flex-shrink-0 z-20 pt-4 lg:pt-0">
           <nav
             aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 mb-5"
+            className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 mb-4"
           >
             <Link
               href="/"
@@ -572,7 +572,7 @@ export default function AiAutomation() {
 
           <SectionHeader
             as="h1"
-            className="text-left items-start flex flex-col mb-10"
+            className="text-left items-start flex flex-col mb-7"
             title={
               <SplitScrollLines
                 targetRef={sectionRef}

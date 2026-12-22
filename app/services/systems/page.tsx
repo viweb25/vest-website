@@ -21,7 +21,7 @@ export default function SystemsPage() {
     <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-[#E7651A]/20 selection:text-[#0B2340]">
       <Navbar />
 
-      <main className="flex flex-col relative z-10 pt-24 sm:pt-28 lg:pt-32">
+      <main className="flex flex-col relative z-10 pt-20 sm:pt-24 lg:pt-28">
         {/* 1. Hero & Isometric VEST Integration Hub */}
         <AiAutomation />
 
