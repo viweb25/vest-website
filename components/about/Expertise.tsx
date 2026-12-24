@@ -135,7 +135,7 @@ export default function Expertise() {
 
             <div className="border-t border-slate-200 pt-6 space-y-2.5">
               <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#FF4D15]">
-                Chennai HQ &amp; Mexico Office
+                Chennai HQ &amp; Mexico
               </span>
               <h3 className="text-xl sm:text-2xl font-bold text-slate-950 tracking-tight">
                 Engineered in Tambaram, Delivered Globally

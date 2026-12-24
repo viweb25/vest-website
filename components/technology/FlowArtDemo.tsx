@@ -1,14 +1,158 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import Image from 'next/image';
 import { FlowArt, FlowSection } from '@/components/ui/story-scroll';
 import { TestimonialsSection } from './TestimonialsSection';
-import {
-  Compass, Settings, Gem, Database, MonitorCog, ShieldCheck,
-  Search, Workflow, TrendingUp, Handshake, RefreshCw,
-  Globe, Cpu, Award, Link as LinkIcon, Zap, Shield, Users
-} from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
+import ProcessCardUnfold from '@/components/technology/ProcessCardUnfold';
+
+const MISSION_PILLARS = [
+  {
+    title: 'Design',
+    desc: 'Precision-engineered architectures that scale effortlessly with your business requirements.',
+  },
+  {
+    title: 'Integration',
+    desc: 'Seamless deployment of software and hardware ecosystems working in perfect harmony.',
+  },
+  {
+    title: 'Quality',
+    desc: 'Uncompromising standards across all engineering deliverables and documentation.',
+  },
+  {
+    title: 'Automation',
+    desc: 'Intelligent control systems, PLCs, and advanced industrial automation.',
+  },
+  {
+    title: 'Data Systems',
+    desc: 'Secure cloud infrastructure, analytics, and real-time monitoring platforms.',
+  },
+  {
+    title: 'Testing',
+    desc: 'LabVIEW-based DAQ, Hardware-in-the-Loop (HIL), and specialized machine testing.',
+  },
+];
+
+const VISION_PILLARS = [
+  {
+    title: 'Global Reach',
+    desc: 'Deploying complex systems across borders for international clients.',
+  },
+  {
+    title: 'Intelligent',
+    desc: 'AI-driven analytics, machine vision, and predictive maintenance.',
+  },
+  {
+    title: '100% Reliable',
+    desc: 'Mission-critical solutions designed for precision and zero downtime.',
+  },
+  {
+    title: 'Seamless Integration',
+    desc: 'Bridging IT and OT for complete operational visibility and control.',
+  },
+  {
+    title: 'High Performance',
+    desc: 'Optimized algorithms and hardware for real-time control and speed.',
+  },
+  {
+    title: 'Enterprise Security',
+    desc: 'Data protection, access control, and highly secure cloud architectures.',
+  },
+];
+
+interface StatMetric {
+  label: string;
+  target: number;
+  decimals?: number;
+  suffix: string;
+}
+
+const HOW_IT_WORKS_STATS: StatMetric[] = [
+  { label: 'Projects Delivered', target: 250, suffix: '+' },
+  { label: 'On-Time Rollout & SLA', target: 99.8, decimals: 1, suffix: '%' },
+  { label: 'Certified Engineers', target: 45, suffix: '+' },
+];
+
+/**
+ * Counts a numeric metric up from 0 to its target value with easeOutCubic when scrolled into view.
+ */
+function AnimatedMetricValue({
+  target,
+  decimals = 0,
+  suffix,
+  delayMs = 0,
+}: {
+  target: number;
+  decimals?: number;
+  suffix: string;
+  delayMs?: number;
+}) {
+  const ref = useRef<HTMLSpanElement | null>(null);
+  const [display, setDisplay] = useState<string>(() => `${target.toFixed(decimals)}${suffix}`);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDisplay(`${target.toFixed(decimals)}${suffix}`);
+      return;
+    }
+
+    let rafId = 0;
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+
+    const startCount = () => {
+      cancelAnimationFrame(rafId);
+      if (timeoutId) clearTimeout(timeoutId);
+
+      const duration = 1400;
+      setDisplay(`${(0).toFixed(decimals)}${suffix}`);
+
+      timeoutId = setTimeout(() => {
+        const start = performance.now();
+        const tick = (now: number) => {
+          const elapsed = now - start;
+          const progress = Math.min(1, elapsed / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = target * eased;
+          setDisplay(`${current.toFixed(decimals)}${suffix}`);
+
+          if (progress < 1) {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            setDisplay(`${target.toFixed(decimals)}${suffix}`);
+          }
+        };
+        rafId = requestAnimationFrame(tick);
+      }, delayMs);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          startCount();
+        }
+      },
+      { threshold: 0.35 }
+    );
+
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(rafId);
+      if (timeoutId) clearTimeout(timeoutId);
+    };
+  }, [target, decimals, suffix, delayMs]);
+
+  return (
+    <span ref={ref} className="font-extrabold text-[#0B2340] text-base tabular-nums">
+      {display}
+    </span>
+  );
+}
 
 export function FlowArtDemo() {
   return (
@@ -20,220 +164,167 @@ export function FlowArtDemo() {
             Engineering & Technology Excellence
           </h1>
         </div>
-        {/* Mobile-Only Visual Image (Not shown on desktop) */}
-        <div className="block md:hidden my-1 sm:my-2 w-full">
-          <div className="relative w-full aspect-[3/2] max-w-[440px] mx-auto overflow-hidden">
-            <Image
-              src="/AI-Powered Digital Development Hub.png"
-              alt="AI-Powered Digital Development Hub"
-              fill
-              className="object-contain"
-              sizes="(max-width: 768px) 100vw, 440px"
-              priority
-            />
-          </div>
-        </div>
         <p className="mt-1 sm:mt-2 md:mt-auto max-w-[65ch] text-[clamp(1rem,1.75vw,1.4rem)] font-normal leading-relaxed text-slate-700">
           We are a technology and engineering solutions company helping businesses transform ideas into reliable, scalable and innovative solutions. From software development and digital experiences to industrial engineering, automation, cloud and AI, we combine technical expertise with practical innovation to build solutions that drive business growth and digital transformation.
         </p>
       </FlowSection>
 
-      <FlowSection aria-label="La mission" className="flow-art-dark" style={{ backgroundColor: '#000', color: '#fff' }}>
-        <p className="text-xs font-bold uppercase tracking-[0.2em] !text-white/70">The mission</p>
-        <div>
-          <h2 className="text-[clamp(2.5rem,7vw,8rem)] font-bold leading-[0.9] uppercase tracking-tight w-full !text-white">
-            Innovation First Always
-          </h2>
-        </div>
-        <p className="max-w-[50ch] text-[clamp(1rem,2.5vw,2rem)] font-normal leading-relaxed !text-white/90">
-          A team built for complex problem-solving. We're redefining how industrial hardware and software systems integrate seamlessly.
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-y-12 gap-x-[3vw] w-full mt-4">
-          <div className="flex-1">
-            <Compass className="mb-4 w-6 h-6 text-[#38bdf8]" />
-            <p className="mb-2 text-sm font-bold uppercase tracking-wider !text-white">Design</p>
-            <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed !text-white/75">
-              Precision-engineered architectures that scale effortlessly with your business requirements.
-            </p>
-          </div>
-          <div className="flex-1">
-            <Users className="mb-4 w-6 h-6 text-[#38bdf8]" />
-            <p className="mb-2 text-sm font-bold uppercase tracking-wider !text-white">Integration</p>
-            <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed !text-white/75">
-              Seamless deployment of software and hardware ecosystems working in perfect harmony.
-            </p>
-          </div>
-          <div className="flex-1">
-            <Gem className="mb-4 w-6 h-6 text-[#38bdf8]" />
-            <p className="mb-2 text-sm font-bold uppercase tracking-wider !text-white">Quality</p>
-            <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed !text-white/75">
-              Uncompromising standards across all engineering deliverables and documentation.
-            </p>
-          </div>
+      {/* Unified White Editorial Two-Column Section: Mission (Left) + Vision (Right, Staggered) */}
+      <FlowSection
+        aria-label="Mission and Vision"
+        paddingClassName="pt-12 md:pt-16 pb-4 md:pb-6"
+        style={{ backgroundColor: '#ffffff', color: '#0B2340' }}
+      >
+        <div className="w-full max-w-[1320px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-start">
+          {/* LEFT COLUMN: THE MISSION — INNOVATION FIRST ALWAYS */}
+          <article className="space-y-6">
+            <div className="relative w-full aspect-[4/4.2] bg-slate-100 shadow-[0_18px_42px_rgba(11,35,64,0.08)] overflow-hidden">
+              <Image
+                src="/images/technology/web-seo-editorial.jpg"
+                alt="VEST engineering and design team collaborating on integrated systems"
+                fill
+                sizes="(min-width: 1024px) 620px, 100vw"
+                quality={95}
+                className="object-cover"
+              />
+            </div>
 
-          <div className="flex-1">
-            <Settings className="mb-4 w-6 h-6 text-[#38bdf8]" />
-            <p className="mb-2 text-sm font-bold uppercase tracking-wider !text-white">Automation</p>
-            <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed !text-white/75">
-              Intelligent control systems, PLCs, and advanced industrial automation.
-            </p>
-          </div>
-          <div className="flex-1">
-            <Database className="mb-4 w-6 h-6 text-[#38bdf8]" />
-            <p className="mb-2 text-sm font-bold uppercase tracking-wider !text-white">Data Systems</p>
-            <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed !text-white/75">
-              Secure cloud infrastructure, analytics, and real-time monitoring platforms.
-            </p>
-          </div>
-          <div className="flex-1">
-            <MonitorCog className="mb-4 w-6 h-6 text-[#38bdf8]" />
-            <p className="mb-2 text-sm font-bold uppercase tracking-wider !text-white">Testing</p>
-            <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed !text-white/75">
-              LabVIEW-based DAQ, Hardware-in-the-Loop (HIL), and specialized machine testing.
-            </p>
-          </div>
-        </div>
-        <p className="mt-auto ml-auto max-w-[50ch] text-right text-[clamp(1rem,2.5vw,2rem)] font-normal leading-relaxed !text-white">
-          Every system we build starts with one question — does it solve the core problem?
-        </p>
-      </FlowSection>
+            <div className="space-y-4">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A]">
+                The Mission
+              </p>
 
-      <FlowSection aria-label="Comment ça marche" style={{ backgroundColor: '#F5F0E8', color: '#000' }}>
-        <p className="text-xs font-bold uppercase tracking-[0.2em]">How it works</p>
-        <div>
-          <h2 className="text-[clamp(2.5rem,7vw,8rem)] font-bold leading-[0.9] uppercase tracking-tight w-full">
-            Analyze. Architect. Automate.
-          </h2>
-        </div>
-        <p className="max-w-[50ch] text-[clamp(1rem,2.5vw,2rem)] font-normal leading-relaxed">
-          Three phases. Zero complexity. We streamline your operations from day one.
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-y-12 gap-x-[3vw] w-full mt-4">
-          <div className="flex-1">
-            <Search className="mb-4 w-6 h-6 text-orange-600" />
-            <p className="mb-2 text-sm font-bold uppercase tracking-wider">Analyze</p>
-            <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed opacity-75">
-              Deep dive into your requirements, constraints, and long-term business goals.
-            </p>
-          </div>
-          <div className="flex-1">
-            <Workflow className="mb-4 w-6 h-6 text-orange-600" />
-            <p className="mb-2 text-sm font-bold uppercase tracking-wider">Architect</p>
-            <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed opacity-75">
-              Design robust systems tailored specifically to your unique workflow and standards.
-            </p>
-          </div>
-          <div className="flex-1">
-            <TrendingUp className="mb-4 w-6 h-6 text-orange-600" />
-            <p className="mb-2 text-sm font-bold uppercase tracking-wider">Automate</p>
-            <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed opacity-75">
-              Deploy, scale, and optimize operations for maximum efficiency and output.
-            </p>
-          </div>
+              <h2 className="text-3xl sm:text-4xl xl:text-[2.75rem] font-extrabold tracking-tight text-[#0B2340] leading-[1.08]">
+                Innovation First Always.
+              </h2>
 
-          <div className="flex-1">
-            <ShieldCheck className="mb-4 w-6 h-6 text-orange-600" />
-            <p className="mb-2 text-sm font-bold uppercase tracking-wider">Validate</p>
-            <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed opacity-75">
-              Rigorous testing, calibration, and compliance checks before every rollout.
-            </p>
-          </div>
-          <div className="flex-1">
-            <Handshake className="mb-4 w-6 h-6 text-orange-600" />
-            <p className="mb-2 text-sm font-bold uppercase tracking-wider">Collaborate</p>
-            <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed opacity-75">
-              Ongoing partnership, maintenance (AMC), and continuous technical support.
-            </p>
-          </div>
-          <div className="flex-1">
-            <RefreshCw className="mb-4 w-6 h-6 text-orange-600" />
-            <p className="mb-2 text-sm font-bold uppercase tracking-wider">Evolve</p>
-            <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed opacity-75">
-              Your industry changes. Our digital solutions adapt and grow with you.
-            </p>
-          </div>
+              <p className="text-[15px] text-slate-600 leading-[1.75]">
+                A team built for complex problem-solving. We&apos;re redefining how industrial
+                hardware and software systems integrate seamlessly — starting every system we
+                build with one question: does it solve the core problem?
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5 pt-2 border-t border-slate-200/80">
+                {MISSION_PILLARS.map((item) => (
+                  <div key={item.title} className="space-y-0.5">
+                    <p className="text-xs font-extrabold uppercase tracking-wider text-[#0B2340]">
+                      <span className="text-[#E7651A] mr-1.5">/</span>
+                      {item.title}
+                    </p>
+                    <p className="text-[12.5px] text-slate-600 leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </article>
+
+          {/* RIGHT COLUMN (STAGGERED): THE VISION — FUTURE OF INDUSTRY */}
+          <article className="space-y-6 md:mt-16">
+            <div className="relative w-full aspect-[4/4.2] bg-slate-900 shadow-[0_18px_42px_rgba(11,35,64,0.12)] overflow-hidden">
+              <Image
+                src="/images/technology/mobile-app-editorial.jpg"
+                alt="Future of intelligent industry and connected engineering platforms"
+                fill
+                sizes="(min-width: 1024px) 620px, 100vw"
+                quality={95}
+                className="object-cover"
+              />
+            </div>
+
+            <div className="space-y-4">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A]">
+                The Vision
+              </p>
+
+              <h2 className="text-3xl sm:text-4xl xl:text-[2.75rem] font-extrabold tracking-tight text-[#0B2340] leading-[1.08]">
+                Future Of Industry.
+              </h2>
+
+              <p className="text-[15px] text-slate-600 leading-[1.75]">
+                We&apos;re not just delivering projects — we&apos;re engineering the future.
+                Traditional engineering is siloed, leaving hardware and software
+                disconnected. We&apos;re here to unify them permanently across global
+                facilities.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5 pt-2 border-t border-slate-200/80">
+                {VISION_PILLARS.map((item) => (
+                  <div key={item.title} className="space-y-0.5">
+                    <p className="text-xs font-extrabold uppercase tracking-wider text-[#0B2340]">
+                      <span className="text-[#E7651A] mr-1.5">/</span>
+                      {item.title}
+                    </p>
+                    <p className="text-[12.5px] text-slate-600 leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </article>
         </div>
       </FlowSection>
 
-      <FlowSection aria-label="La vision" className="flow-art-dark" style={{ backgroundColor: '#000', color: '#fff' }}>
-        <p className="text-xs font-bold uppercase tracking-[0.2em] !text-white/70">The vision</p>
-        <div>
-          <h2 className="text-[clamp(2.5rem,7vw,8rem)] font-bold leading-[0.9] uppercase tracking-tight w-full !text-white">
-            Future Of Industry
-          </h2>
-        </div>
-        <p className="max-w-[50ch] text-[clamp(1rem,2.5vw,2rem)] font-normal leading-relaxed !text-white/90">
-          We're not just delivering projects. We're engineering the future.
-        </p>
-        <div className="flex flex-wrap gap-[3vw] mt-4">
-          <div className="min-w-[180px] flex-1">
-            <Globe className="mb-4 w-6 h-6 text-[#38bdf8]" />
-            <p className="mb-2 text-sm font-bold uppercase tracking-wider !text-white">Global Reach</p>
-            <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed !text-white/75">
-              Deploying complex systems across borders for international clients.
-            </p>
-          </div>
-          <div className="min-w-[180px] flex-1">
-            <Cpu className="mb-4 w-6 h-6 text-[#38bdf8]" />
-            <p className="mb-2 text-sm font-bold uppercase tracking-wider !text-white">Intelligent</p>
-            <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed !text-white/75">
-              AI-driven analytics, machine vision, and predictive maintenance.
-            </p>
-          </div>
-          <div className="min-w-[180px] flex-1">
-            <Award className="mb-4 w-6 h-6 text-[#38bdf8]" />
-            <p className="mb-2 text-sm font-bold uppercase tracking-wider !text-white">100% Reliable</p>
-            <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed !text-white/75">
-              Mission-critical solutions designed for precision and zero downtime.
-            </p>
-          </div>
-        </div>
+      {/* HOW IT WORKS — Matched to Clean 2-Column Guided Reference Layout */}
+      <FlowSection
+        aria-label="How it works"
+        paddingClassName="pt-4 md:pt-6 pb-14 md:pb-20"
+        style={{ backgroundColor: '#ffffff', color: '#0B2340' }}
+      >
+        <div className="w-full max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-stretch">
+          {/* Left Column: Eyebrow, Two-Tone Headline, CTA & Bottom Metric Rows */}
+          <div className="lg:col-span-5 flex flex-col justify-between gap-10">
+            <div className="space-y-5">
+              <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#E7651A]" />
+                <span>How It Works</span>
+              </div>
 
-        <div className="flex flex-col xl:flex-row items-stretch gap-10 xl:gap-10 mt-6">
-          {/* Left Side (Text Block) */}
-          <div className="xl:w-[40%] flex flex-col justify-center">
-            <div className="flex items-center gap-4 mb-6">
-              <p className="text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] text-[#38bdf8]">
-                A new era for industry
-              </p>
-              <div className="h-px w-12 bg-[#38bdf8]/40" />
-            </div>
-            <p className="text-[clamp(1rem,1.5vw,1.35rem)] font-medium leading-relaxed max-w-[450px] !text-white">
-              Traditional engineering is siloed. <br className="hidden md:block" />
-              Hardware and software are often disconnected. <br className="hidden md:block" />
-              <span className="text-[#38bdf8]">We're here to unify them — permanently.</span>
-            </p>
-          </div>
+              <h2 className="text-4xl sm:text-[2.75rem] font-semibold tracking-tight leading-[1.08] text-[#0B2340]">
+                <span className="block">Analyze. Architect.</span>
+                <span className="block text-slate-400 font-medium">Automate.</span>
+              </h2>
 
-          {/* Right Side (3 Items) */}
-          <div className="xl:w-[60%] flex flex-col sm:flex-row items-stretch gap-8 sm:gap-0">
-            <div className="flex-1 flex flex-col sm:pr-8">
-              <LinkIcon className="mb-4 w-6 h-6 text-[#38bdf8]" strokeWidth={1.5} />
-              <p className="mb-2 text-[11px] md:text-xs font-bold uppercase tracking-wider !text-white">Seamless Integration</p>
-              <p className="text-[clamp(0.75rem,1vw,0.95rem)] leading-relaxed !text-white/75">
-                Bridging IT and OT for complete operational visibility and control.
+              <p className="text-[14.5px] text-slate-600 leading-relaxed max-w-sm">
+                Three phases. Zero complexity. We streamline your operations,
+                software, and industrial systems from day one.
               </p>
+
+              <div className="pt-1">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#0B2340] hover:bg-[#E7651A] text-white text-xs font-bold px-6 py-3 transition-colors shadow-sm"
+                >
+                  <span>Book Consultation</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
             </div>
 
-            <div className="hidden sm:block w-px bg-white/20 mx-4" />
-
-            <div className="flex-1 flex flex-col sm:px-8">
-              <Zap className="mb-4 w-6 h-6 text-[#38bdf8]" strokeWidth={1.5} />
-              <p className="mb-2 text-[11px] md:text-xs font-bold uppercase tracking-wider !text-white">High Performance</p>
-              <p className="text-[clamp(0.75rem,1vw,0.95rem)] leading-relaxed !text-white/75">
-                Optimized algorithms and hardware for real-time control and speed.
-              </p>
+            {/* Bottom Key-Value Metrics List */}
+            <div className="divide-y divide-slate-200/80 border-t border-b border-slate-200/80">
+              {HOW_IT_WORKS_STATS.map((stat, idx) => (
+                <div
+                  key={stat.label}
+                  className="flex items-center justify-between py-4 text-sm"
+                >
+                  <span className="font-medium text-slate-700">{stat.label}</span>
+                  <AnimatedMetricValue
+                    target={stat.target}
+                    decimals={stat.decimals}
+                    suffix={stat.suffix}
+                    delayMs={idx * 120}
+                  />
+                </div>
+              ))}
             </div>
+          </div>
 
-            <div className="hidden sm:block w-px bg-white/20 mx-4" />
-
-            <div className="flex-1 flex flex-col sm:pl-8">
-              <Shield className="mb-4 w-6 h-6 text-[#38bdf8]" strokeWidth={1.5} />
-              <p className="mb-2 text-[11px] md:text-xs font-bold uppercase tracking-wider !text-white">Enterprise Security</p>
-              <p className="text-[clamp(0.75rem,1vw,0.95rem)] leading-relaxed !text-white/75">
-                Data protection, access control, and highly secure cloud architectures.
-              </p>
-            </div>
+          {/* Right Column: Hairline-Divided Animated Process Grid */}
+          <div className="lg:col-span-7 flex flex-col justify-center">
+            <ProcessCardUnfold />
           </div>
         </div>
       </FlowSection>

@@ -79,7 +79,7 @@ export default function LogoSplash() {
           >
             <defs>
               <clipPath id="tileClip">
-                <rect x="66" y="66" width="368" height="368" rx="30" />
+                <rect x="66" y="94" width="384" height="350" rx="26" />
               </clipPath>
               <linearGradient id="sheen" x1="0" x2="1" y1="0" y2="0">
                 <stop offset="0" stopColor="#fff" stopOpacity="0" />
@@ -94,33 +94,44 @@ export default function LogoSplash() {
             <g className="logo-splash-logo">
               <rect
                 className="logo-splash-shadow"
-                x="76"
-                y="92"
-                width="348"
-                height="348"
-                rx="34"
+                x="58"
+                y="94"
+                width="400"
+                height="378"
+                rx="42"
                 fill="#000"
                 filter="url(#blur)"
                 opacity=".22"
               />
-              <rect
-                className="logo-splash-tile"
-                x="66"
-                y="66"
-                width="368"
-                height="368"
-                rx="30"
-                fill="#E2621B"
-              />
+              <g className="logo-splash-tile">
+                <rect
+                  x="48"
+                  y="76"
+                  width="420"
+                  height="386"
+                  rx="40"
+                  fill="#FFFFFF"
+                  stroke="#F56600"
+                  strokeWidth="11"
+                />
+                <rect
+                  x="66"
+                  y="94"
+                  width="384"
+                  height="350"
+                  rx="26"
+                  fill="#F56600"
+                />
+              </g>
               <polygon
                 className="logo-splash-left"
-                points="133,132 195,132 244,326 238,352 188,352"
-                fill="#0B2748"
+                points="92,134 176,134 251,334 224,400 184,400"
+                fill="#032357"
               />
               <polygon
                 className="logo-splash-right"
-                points="347,80 375,80 262,358 229,360"
-                fill="#0B2748"
+                points="402,24 440,24 271,400 233,400"
+                fill="#032357"
               />
               <g clipPath="url(#tileClip)">
                 <rect

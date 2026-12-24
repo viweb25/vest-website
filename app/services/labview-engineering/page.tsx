@@ -944,7 +944,7 @@ export default function LabVIEWEngineeringPage() {
                 },
                 {
                   q: 'Do you serve factories near Tambaram, Chennai and abroad?',
-                  a: 'Yes. From our HQ near Tambaram, Chennai and our Ciudad Juárez, Mexico office, we support manufacturers across Tamil Nadu, India, and global deployments.',
+                  a: 'Yes. From our HQ near Tambaram, Chennai and our Ciudad Juárez, Mexico hub, we support manufacturers across Tamil Nadu, India, and global deployments.',
                 },
               ].map((item, idx) => {
                 const isOpen = openLabviewFaq === idx;

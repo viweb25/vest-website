@@ -106,10 +106,10 @@ export default function RootLayout({
                   'Engineering, industrial automation, LabVIEW automated test systems, AI vision inspection, software, cloud, and digital solutions provider in Chennai, India and Ciudad Juárez, Mexico.',
                 address: {
                   '@type': 'PostalAddress',
-                  streetAddress: 'Anthanathan Nagar, Mannivakkam',
+                  streetAddress: 'G1, No. 10 Bharathi Street, Srinivasa Nagar, New Perungalathur',
                   addressLocality: 'Chennai',
                   addressRegion: 'Tamil Nadu',
-                  postalCode: '600048',
+                  postalCode: '600063',
                   addressCountry: 'IN',
                 },
                 contactPoint: {

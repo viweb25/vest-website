@@ -109,7 +109,7 @@ export default function TermsAndConditionsPage() {
               <section id="about" className="scroll-mt-28 space-y-4">
                 <h2 className="text-xl md:text-2xl font-black text-zinc-950 tracking-tight">1. About VEST Innovations</h2>
                 <p className="text-zinc-700 leading-relaxed">
-                  VEST delivers industrial automation, automated test equipment, measurement instrumentation, engineering documentation, enterprise software, and AI-enabled digital systems globally through offices in India, Mexico, Canada, and the United States.
+                  VEST delivers industrial automation, automated test equipment, measurement instrumentation, engineering documentation, enterprise software, and AI-enabled digital systems globally across India, Mexico, Canada, and the United States.
                 </p>
                 <p className="text-zinc-700 font-medium">Core engineering and software capabilities include:</p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-zinc-600">

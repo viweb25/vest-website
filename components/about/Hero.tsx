@@ -92,7 +92,7 @@ export default function Hero() {
               <strong className="font-bold text-slate-900">VEST Innovations</strong> is an engineering and technology company uniting industrial automation, test instrumentation, AI machine vision, and custom digital software under one roof.
             </p>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal mb-8 max-w-xl">
-              From our engineering headquarters near Tambaram, Chennai and our office in Ciudad Juárez, Mexico, our teams architect modular LabVIEW test stations (CompactDAQ, CompactRIO, PXI), deterministic PLC &amp; SCADA cells, AI Vision Check inspection systems, and enterprise SaaS platforms built with complete source-code ownership.
+              From our engineering headquarters near Tambaram, Chennai and our team in Ciudad Juárez, Mexico, our teams architect modular LabVIEW test stations (CompactDAQ, CompactRIO, PXI), deterministic PLC &amp; SCADA cells, AI Vision Check inspection systems, and enterprise SaaS platforms built with complete source-code ownership.
             </p>
 
             {/* Action Buttons */}

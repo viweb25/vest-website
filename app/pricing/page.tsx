@@ -245,7 +245,7 @@ function TypewriterEffect() {
 }
 
 export default function PricingPage() {
-  const [period, setPeriod] = useState<'month' | 'year'>('month');
+  // const [period, setPeriod] = useState<'month' | 'year'>('month');
 
   return (
     <div className="font-sans">
@@ -308,7 +308,7 @@ export default function PricingPage() {
                   <Counter end={4} suffix="" />
                 </div>
                 <div className="text-[10px] md:text-xs font-bold uppercase tracking-wider text-zinc-500 mt-2">
-                  Global Offices &amp; Hubs
+                  Global Hubs
                 </div>
               </div>
               <div>
@@ -322,6 +322,7 @@ export default function PricingPage() {
         </div>
       </section>
 
+      {/*
       <section id="pricing" className="relative pb-16 sm:pb-24 bg-zinc-50">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
 
@@ -338,7 +339,7 @@ export default function PricingPage() {
           </ShimmerText>
         </header>
 
-        {/* period toggle */}
+        -- period toggle --
         <div className="flex justify-center mb-16">
           <div className="inline-flex items-center p-1 text-sm rounded-full border border-zinc-200 bg-white shadow-md hover:shadow-lg transition-shadow">
             <button
@@ -364,7 +365,7 @@ export default function PricingPage() {
           </div>
         </div>
 
-        {/* plan cards */}
+        -- plan cards --
         <div className="relative">
           <div className="grid md:grid-cols-3 gap-6 lg:gap-8 pt-6 md:pt-0">
             {PLANS.map((p) => (
@@ -432,6 +433,7 @@ export default function PricingPage() {
         </div>
       </div>
     </section>
+      */}
       <Footer />
     </div>
   );

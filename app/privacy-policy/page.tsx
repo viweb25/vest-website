@@ -122,7 +122,7 @@ export default function PrivacyPolicyPage() {
                 </p>
                 <ul className="space-y-2.5 text-zinc-600 text-sm md:text-base list-disc list-inside marker:text-[#E7651A]">
                   <li>
-                    <strong className="text-zinc-900">Identity &amp; Business Contact Details:</strong> Full name, job title, company name, work email address, telephone or WhatsApp number, and office/plant address.
+                    <strong className="text-zinc-900">Identity &amp; Business Contact Details:</strong> Full name, job title, company name, work email address, telephone or WhatsApp number, and business/plant address.
                   </li>
                   <li>
                     <strong className="text-zinc-900">Technical &amp; Project Specifications:</strong> Drawings, BOM files, LabVIEW/PXI hardware requirements, test procedures, and consultation notes voluntarily shared via our booking or contact forms.
@@ -212,7 +212,7 @@ export default function PrivacyPolicyPage() {
                   <strong className="text-zinc-950">We never sell personal data.</strong> Limited information may be shared only with:
                 </p>
                 <ul className="space-y-2 text-zinc-600 text-sm md:text-base list-disc list-inside marker:text-[#E7651A]">
-                  <li>VEST Innovations engineering offices in India, Mexico, Canada, and the United States strictly to fulfill client projects or regional support.</li>
+                  <li>VEST Innovations engineering centers in India, Mexico, Canada, and the United States strictly to fulfill client projects or regional support.</li>
                   <li>Trusted infrastructure sub-processors (cloud hosting, email relay, database providers, and payment gateways) bound by confidentiality obligations.</li>
                   <li>Authorized regulatory or law enforcement bodies when compelled by valid legal process.</li>
                 </ul>

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 
 function cx(...parts: Array<string | undefined | false | null>): string {
   return parts.filter(Boolean).join(' ');
@@ -8,6 +8,7 @@ function cx(...parts: Array<string | undefined | false | null>): string {
 
 export interface FlowSectionProps {
   className?: string;
+  paddingClassName?: string;
   style?: React.CSSProperties;
   children: React.ReactNode;
   'aria-label'?: string;
@@ -15,23 +16,23 @@ export interface FlowSectionProps {
 
 export const FlowSection: React.FC<FlowSectionProps> = ({
   className,
+  paddingClassName = 'py-16 md:py-24',
   style = {},
   children,
   'aria-label': ariaLabel,
 }) => (
   <section
-    data-flow-section
     aria-label={ariaLabel}
-    className={cx('relative min-h-screen w-full overflow-hidden', className)}
+    className={cx('relative w-full overflow-x-clip', className)}
+    style={style}
   >
     <div
-      data-flow-inner
       className={cx(
-        'flow-art-container relative flex min-h-screen w-full flex-col justify-start gap-8 px-[4vw] pt-[140px] md:pt-[160px] pb-[4vw]',
-        'will-change-transform',
+        'flow-art-container relative flex w-full flex-col justify-start gap-8 px-[4vw]',
+        paddingClassName,
         className
       )}
-      style={{ transformOrigin: 'bottom left', ...style }}
+      style={style}
     >
       {children}
     </div>
@@ -44,92 +45,12 @@ export interface FlowArtProps {
   'aria-label'?: string;
 }
 
-const childCount = (children: React.ReactNode) => React.Children.count(children);
-
 export const FlowArt: React.FC<FlowArtProps> = ({
   children,
   className,
-  'aria-label': ariaLabel = 'Story scroll',
-}) => {
-  const containerRef = useRef<HTMLElement>(null);
-  const [reducedMotion, setReducedMotion] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => setReducedMotion(mq.matches);
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, []);
-
-  useEffect(() => {
-    if (!containerRef.current || reducedMotion) return;
-    let triggers: any[] = [];
-    let gsapInstance: any;
-
-    const init = async () => {
-      const [gsapModule, stModule] = await Promise.all([
-        import('gsap'),
-        import('gsap/ScrollTrigger'),
-      ]);
-      gsapInstance = gsapModule.gsap ?? gsapModule.default;
-      const { ScrollTrigger } = stModule;
-      gsapInstance.registerPlugin(ScrollTrigger);
-      const gsap = gsapInstance;
-
-      if (!containerRef.current) return;
-      const sections = Array.from(
-        containerRef.current.querySelectorAll<HTMLElement>('[data-flow-section]'),
-      );
-      if (sections.length === 0) return;
-
-      sections.forEach((section, i) => {
-        gsap.set(section, { zIndex: i + 1 });
-        const inner = section.querySelector<HTMLElement>('.flow-art-container');
-        if (!inner) return;
-
-        if (i > 0) {
-          gsap.set(inner, { rotation: 30, transformOrigin: 'bottom left' });
-          const tween = gsap.to(inner, {
-            rotation: 0,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: section,
-              start: 'top bottom',
-              end: 'top 25%',
-              scrub: true,
-            },
-          });
-          if (tween.scrollTrigger) triggers.push(tween.scrollTrigger);
-        }
-
-        if (i < sections.length - 1) {
-          triggers.push(
-            ScrollTrigger.create({
-              trigger: section,
-              start: 'bottom bottom',
-              end: 'bottom top',
-              pin: true,
-              pinSpacing: false,
-            }),
-          );
-        }
-      });
-
-      ScrollTrigger.refresh();
-    };
-
-    init();
-    return () => { triggers.forEach(t => t.kill()); };
-  }, [reducedMotion, children]);
-
-  return (
-    <main
-      ref={containerRef}
-      aria-label={ariaLabel}
-      className={cx('w-full overflow-x-hidden', className)}
-    >
-      {children}
-    </main>
-  );
-};
+  'aria-label': ariaLabel = 'Technology overview sections',
+}) => (
+  <div aria-label={ariaLabel} className={cx('w-full overflow-x-clip', className)}>
+    {children}
+  </div>
+);

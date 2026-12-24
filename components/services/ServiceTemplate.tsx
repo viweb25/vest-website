@@ -1471,7 +1471,7 @@ export default function ServiceTemplate({ data }: ServiceTemplateProps) {
                       alt="VEST Innovations"
                       width={200}
                       height={200}
-                      className="w-36 h-36 sm:w-44 sm:h-44 lg:w-48 lg:h-48 object-contain rounded-3xl drop-shadow-sm select-none transition-transform duration-300 hover:scale-105"
+                      className="w-36 h-36 sm:w-44 sm:h-44 lg:w-48 lg:h-48 object-contain drop-shadow-sm select-none transition-transform duration-300 hover:scale-105"
                       priority
                     />
 

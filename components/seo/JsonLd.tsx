@@ -141,8 +141,8 @@ export function buildLocalBusinessSchemas() {
     {
       '@context': 'https://schema.org',
       '@type': 'LocalBusiness',
-      '@id': `${SITE_URL}/#mexico-office`,
-      name: `${BRAND_NAME} — Mexico Office`,
+      '@id': `${SITE_URL}/#mexico`,
+      name: `${BRAND_NAME} — Mexico`,
       url: SITE_URL,
       logo: `${SITE_URL}/images/logo.png`,
       image: `${SITE_URL}/images/logo.png`,
