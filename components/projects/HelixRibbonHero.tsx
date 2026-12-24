@@ -514,8 +514,8 @@ export default function HelixRibbonHero({
       const base = 0.925;
       const lead1 = l1.querySelector("[data-lead]") as HTMLElement | null;
       const o2 = lead1 && lead1.offsetWidth ? lead1.offsetWidth / 100 : 0.45;
-      const pw = cap * 1.05;
-      const gap = 0.08;
+      const pw = cap * 0.96;
+      const gap = 0.025;
       const lg = cap * 0.1;
       const bw = Math.max(w1 / 100 + gap + pw, o2 + w2 / 100);
       const bh = cap * 2 + lg;
@@ -663,20 +663,24 @@ export default function HelixRibbonHero({
 
     const ro = new ResizeObserver(() => layout());
     ro.observe(stage);
+    ro.observe(l1);
 
     const headerEl = document.querySelector("header");
     if (headerEl) ro.observe(headerEl);
 
     let live = true;
+    const onFontsDone = () => {
+      if (live) layout();
+    };
     if (typeof document !== "undefined" && document.fonts) {
+      document.fonts.ready.then(onFontsDone);
+      document.fonts.addEventListener("loadingdone", onFontsDone);
       Promise.all([
         document.fonts.load("400 100px Anton"),
         document.fonts.load("700 13px 'Inter Tight'"),
       ])
         .catch(() => undefined)
-        .then(() => {
-          if (live) layout();
-        });
+        .then(onFontsDone);
     }
 
     layout();
@@ -689,6 +693,9 @@ export default function HelixRibbonHero({
 
     return () => {
       live = false;
+      if (typeof document !== "undefined" && document.fonts) {
+        document.fonts.removeEventListener("loadingdone", onFontsDone);
+      }
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
