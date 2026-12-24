@@ -114,18 +114,18 @@ export default function Navbar() {
         !isVisible && !open ? '-translate-y-full opacity-0' : 'translate-y-0 opacity-100'
       )}
     >
-      {/* Top Utility Bar (Desktop Only) */}
+      {/* Top Utility Bar (All Screen Sizes: Merry Christmas Banner + Desktop Contact/Actions) */}
       <div
         className={cn(
-          'relative hidden md:block w-full bg-gradient-to-r from-[#071528] via-[#0D213F] to-[#071528] text-slate-200 border-b border-[#E6C27A]/25 transition-all duration-300 overflow-hidden',
-          scrolled ? 'max-h-0 opacity-0 py-0 border-transparent pointer-events-none' : 'max-h-24 opacity-100 py-3 sm:py-3.5'
+          'relative block w-full bg-gradient-to-r from-[#071528] via-[#0D213F] to-[#071528] text-slate-200 border-b border-[#E6C27A]/25 transition-all duration-300 overflow-hidden',
+          scrolled ? 'max-h-0 opacity-0 py-0 border-transparent pointer-events-none' : 'max-h-24 opacity-100 py-1.5 sm:py-2.5 lg:py-3.5'
         )}
       >
         {/* Festive Fairy Lights, Holly, Ornaments, Snowflakes & Golden Sparkles Backdrop */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           {/* Left Draped Fairy Lights, Holly & Hanging Gold Ornament (kept clear of center text lane) */}
           <svg
-            className="absolute left-0 top-0 h-full w-[280px] opacity-90 [mask-image:linear-gradient(to_right,black_72%,transparent)]"
+            className="absolute left-0 top-0 h-full w-[110px] sm:w-[190px] lg:w-[280px] opacity-90 [mask-image:linear-gradient(to_right,black_72%,transparent)]"
             viewBox="0 0 280 64"
             fill="none"
             preserveAspectRatio="xMinYMid slice"
@@ -174,7 +174,7 @@ export default function Navbar() {
 
           {/* Right Draped Fairy Lights, Holly & Hanging Red Ornament */}
           <svg
-            className="absolute right-0 top-0 h-full w-[280px] opacity-90 [mask-image:linear-gradient(to_left,black_72%,transparent)]"
+            className="absolute right-0 top-0 h-full w-[110px] sm:w-[190px] lg:w-[280px] opacity-90 [mask-image:linear-gradient(to_left,black_72%,transparent)]"
             viewBox="0 0 280 64"
             fill="none"
             preserveAspectRatio="xMaxYMid slice"
@@ -222,7 +222,7 @@ export default function Navbar() {
           </svg>
 
           {/* Ambient Detailed Crystalline Snowflakes, Slender 4-Point Stars & Snow Bokeh */}
-          <div className="hidden lg:block absolute inset-x-[18%] inset-y-0">
+          <div className="block absolute inset-x-[4%] md:inset-x-[12%] lg:inset-x-[18%] inset-y-0">
             <svg className="w-full h-full" viewBox="0 0 720 64" fill="none" preserveAspectRatio="none">
               <g stroke="#DCE4F0" strokeOpacity="0.34" strokeWidth="0.9" strokeLinecap="round">
                 {/* Snowflake 1 */}
@@ -269,9 +269,9 @@ export default function Navbar() {
           </div>
         </div>
 
-        <div className="relative z-10 mx-auto max-w-[1440px] px-6 sm:px-8 flex items-center justify-between gap-4 text-[13.5px] sm:text-[14px] font-medium tracking-wide">
-          {/* Left: Contact Info */}
-          <div className="flex items-center gap-6 sm:gap-7 shrink-0 rounded-full bg-[#071528]/55 px-3 py-1 backdrop-blur-[1px]">
+        <div className="relative z-10 mx-auto max-w-[1440px] px-2 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4 text-[12px] sm:text-[13.5px] lg:text-[14px] font-medium tracking-wide">
+          {/* Left: Contact Info (Desktop) */}
+          <div className="hidden lg:flex items-center gap-6 sm:gap-7 shrink-0 rounded-full bg-[#071528]/55 px-3 py-1 backdrop-blur-[1px]">
             <a
               href="tel:+918886711810"
               className="flex items-center gap-2 text-slate-100 hover:text-white transition-colors group"
@@ -291,7 +291,7 @@ export default function Navbar() {
 
           {/* Center: Running Holiday Ticker (Gold Santa + Only "MERRY CHRISTMAS" + Glowing Tree + Snowflakes/Stars) */}
           <div
-            className="hidden lg:flex flex-1 min-w-0 mx-3 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+            className="flex flex-1 min-w-0 mx-0 sm:mx-2 lg:mx-3 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
             aria-label="Merry Christmas"
           >
             <div className="navbar-utility-marquee flex items-center whitespace-nowrap">
@@ -300,17 +300,17 @@ export default function Navbar() {
                   {Array.from({ length: 4 }).map((_, itemIdx) => (
                     <span
                       key={itemIdx}
-                      className="inline-flex items-center gap-3.5 px-5"
+                      className="inline-flex items-center gap-2 sm:gap-3.5 px-3 sm:px-5"
                     >
                       <Image
                         src="/images/santa-sleigh.png"
                         alt=""
                         width={48}
                         height={26}
-                        className="h-6 sm:h-[26px] w-auto object-contain shrink-0 drop-shadow-[0_1px_6px_rgba(230,194,122,0.3)]"
+                        className="h-5 sm:h-6 lg:h-[26px] w-auto object-contain shrink-0 drop-shadow-[0_1px_6px_rgba(230,194,122,0.3)]"
                       />
                       <span
-                        className="text-sm sm:text-[15.5px] font-semibold uppercase tracking-[0.14em] text-[#E6C27A] drop-shadow-[0_1px_6px_rgba(230,194,122,0.3)]"
+                        className="text-[11px] min-[375px]:text-xs sm:text-sm lg:text-[15.5px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#E6C27A] drop-shadow-[0_1px_6px_rgba(230,194,122,0.3)]"
                         style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
                       >
                         MERRY CHRISTMAS
@@ -320,10 +320,10 @@ export default function Navbar() {
                         alt=""
                         width={32}
                         height={38}
-                        className="h-8 sm:h-9 w-auto object-contain shrink-0 drop-shadow-[0_2px_8px_rgba(245,208,138,0.32)]"
+                        className="h-6 sm:h-8 lg:h-9 w-auto object-contain shrink-0 drop-shadow-[0_2px_8px_rgba(245,208,138,0.32)]"
                       />
                       <svg
-                        className="ml-1.5 w-4 h-4 text-[#C9D3E0]/80 shrink-0"
+                        className="ml-0.5 sm:ml-1.5 w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C9D3E0]/80 shrink-0"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
@@ -335,7 +335,7 @@ export default function Navbar() {
                         <path d="M10 4l2 2 2-2M10 20l2-2 2 2M5 9l2.5-.5L8 6M19 15l-2.5.5L16 18M19 9l-2.5-.5L16 6M5 15l2.5.5L8 18" />
                       </svg>
                       <svg
-                        className="w-3 h-3 text-[#F5D08A] shrink-0 festive-twinkle"
+                        className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#F5D08A] shrink-0 festive-twinkle"
                         viewBox="0 0 24 24"
                         fill="currentColor"
                         aria-hidden="true"
@@ -349,8 +349,8 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* Right: Engineering Consultation & Language Selector */}
-          <div className="flex items-center gap-5 shrink-0 rounded-full bg-[#071528]/55 px-3 py-1 backdrop-blur-[1px]">
+          {/* Right: Engineering Consultation & Language Selector (Tablet & Desktop) */}
+          <div className="hidden md:flex items-center gap-4 lg:gap-5 shrink-0 rounded-full bg-[#071528]/55 px-3 py-1 backdrop-blur-[1px]">
             <LanguageSwitcher variant="utility-dark" />
             <span className="w-px h-4 bg-white/20" />
             <Link
@@ -371,7 +371,7 @@ export default function Navbar() {
             'relative mx-2.5 sm:mx-6 md:mx-auto flex items-center justify-between lg:gap-4 xl:gap-6 2xl:gap-8 px-3.5 sm:px-6 transition-all duration-300',
             scrolled
               ? 'max-w-[1440px] glass-strong py-2 md:py-2 border border-slate-200/80 rounded-2xl md:rounded-full shadow-md'
-              : 'max-w-[1440px] bg-white/98 md:bg-transparent backdrop-blur-xl md:backdrop-blur-none border border-slate-200/90 md:border-transparent py-2.5 md:py-1.5 rounded-2xl md:rounded-full shadow-sm md:shadow-none'
+              : 'max-w-[1440px] bg-transparent border border-transparent py-2 md:py-1.5 rounded-2xl md:rounded-full shadow-none'
           )}
         >
           {/* Brand Logo */}
@@ -385,12 +385,12 @@ export default function Navbar() {
               alt="VEST Innovations Logo"
               width={51}
               height={46}
-              className="h-[40px] w-auto sm:h-[42px] lg:h-[46px] object-contain"
+              className="h-[34px] min-[375px]:h-[38px] w-auto sm:h-[42px] lg:h-[46px] object-contain"
               priority
             />
             <VestWordmark
               variant="navy"
-              className="h-[24px] sm:h-[26px] lg:h-[28px] w-auto"
+              className="h-[20px] min-[375px]:h-[23px] sm:h-[26px] lg:h-[28px] w-auto"
             />
           </Link>
 

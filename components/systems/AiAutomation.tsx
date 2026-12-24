@@ -22,7 +22,7 @@ const HUB_NODES: HubNode[] = [
     id: 'plc',
     title: 'PLC Programming',
     description: 'Efficient and reliable control logic development.',
-    labelClass: 'left-[17%] -top-[2%] md:left-[18%] text-center',
+    labelClass: 'left-[2%] top-0 max-w-[44%] text-left sm:left-[17%] sm:-top-[2%] md:left-[18%] sm:max-w-[170px] md:max-w-[205px] xl:max-w-[225px] sm:text-center',
     traces: [
       'M 364 206 L 316 172 L 298 172',
       'M 378 196 L 336 164 L 312 164',
@@ -33,7 +33,7 @@ const HUB_NODES: HubNode[] = [
     id: 'hmi',
     title: 'HMI Development',
     description: 'Modern operator interfaces for clear control.',
-    labelClass: 'right-[17%] -top-[2%] md:right-[18%] text-center',
+    labelClass: 'right-[2%] top-0 max-w-[44%] text-right sm:right-[17%] sm:-top-[2%] md:right-[18%] sm:max-w-[170px] md:max-w-[205px] xl:max-w-[225px] sm:text-center',
     traces: [
       'M 476 206 L 524 172 L 542 172',
       'M 462 196 L 504 164 L 528 164',
@@ -44,7 +44,7 @@ const HUB_NODES: HubNode[] = [
     id: 'scada',
     title: 'SCADA Integration',
     description: 'Seamless plant-wide monitoring systems.',
-    labelClass: 'left-[0%] top-[41%] text-center sm:text-left !max-w-[150px] md:!max-w-[170px]',
+    labelClass: 'left-0 top-[44%] -translate-y-1/2 sm:translate-y-0 sm:top-[41%] max-w-[26%] sm:max-w-[150px] md:max-w-[170px] text-left',
     traces: [
       'M 326 239 L 290 239 L 274 247 L 244 247',
       'M 334 251 L 294 251 L 278 259 L 244 259',
@@ -55,7 +55,7 @@ const HUB_NODES: HubNode[] = [
     id: 'data',
     title: 'Data Logging',
     description: 'Real-time data acquisition and storage.',
-    labelClass: 'right-[0%] top-[41%] text-center sm:text-right !max-w-[150px] md:!max-w-[170px]',
+    labelClass: 'right-0 top-[44%] -translate-y-1/2 sm:translate-y-0 sm:top-[41%] max-w-[26%] sm:max-w-[150px] md:max-w-[170px] text-right',
     traces: [
       'M 514 239 L 550 239 L 566 247 L 596 247',
       'M 506 251 L 546 251 L 562 259 L 596 259',
@@ -66,7 +66,7 @@ const HUB_NODES: HubNode[] = [
     id: 'machine',
     title: 'Machine Automation',
     description: 'Custom automation for diverse applications.',
-    labelClass: 'left-[16%] -bottom-[3%] md:left-[18%] text-center',
+    labelClass: 'left-[2%] bottom-0 max-w-[44%] text-left sm:left-[16%] sm:-bottom-[3%] md:left-[18%] sm:max-w-[170px] md:max-w-[205px] xl:max-w-[225px] sm:text-center',
     traces: [
       'M 366 278 L 318 312 L 298 312',
       'M 382 288 L 338 320 L 314 320',
@@ -77,7 +77,7 @@ const HUB_NODES: HubNode[] = [
     id: 'ai',
     title: 'AI Inference',
     description: 'Apply models to detect anomalies and optimize.',
-    labelClass: 'right-[16%] -bottom-[3%] md:right-[18%] text-center',
+    labelClass: 'right-[2%] bottom-0 max-w-[44%] text-right sm:right-[16%] sm:-bottom-[3%] md:right-[18%] sm:max-w-[170px] md:max-w-[205px] xl:max-w-[225px] sm:text-center',
     traces: [
       'M 474 278 L 522 312 L 542 312',
       'M 458 288 L 502 320 L 526 320',
@@ -275,12 +275,12 @@ function Integration() {
   const [hoveredNode, setHoveredNode] = useState<HubNode['id'] | null>(null);
 
   return (
-    <div className="relative w-full py-4 sm:py-6">
-      {/* Desktop / Tablet Full Isometric Hub */}
-      <div className="relative w-full aspect-[930/510]">
+    <div className="relative w-full py-2 sm:py-6">
+      {/* Isometric Hub with Surrounding Labels on All Screen Sizes */}
+      <div className="relative w-full py-12 sm:py-0 sm:aspect-[930/510] flex items-center justify-center sm:block">
         <svg
           viewBox="-45 -5 930 510"
-          className="w-full h-full overflow-visible select-none"
+          className="w-[78%] sm:w-full mx-auto h-auto sm:h-full overflow-visible select-none"
           role="img"
           aria-label="VEST Innovations isometric industrial automation and LabVIEW + AI integration diagram"
         >
@@ -484,7 +484,7 @@ function Integration() {
           />
         </svg>
 
-        {/* Crisp HTML Labels positioned accurately around the isometric diagram */}
+        {/* Crisp HTML Labels positioned accurately around the isometric diagram on both Mobile & Desktop */}
         {HUB_NODES.map((node) => {
           const active = hoveredNode === node.id;
           return (
@@ -492,40 +492,23 @@ function Integration() {
               key={node.id}
               onMouseEnter={() => setHoveredNode(node.id)}
               onMouseLeave={() => setHoveredNode(null)}
-              className={`hidden sm:block absolute z-20 max-w-[170px] md:max-w-[205px] xl:max-w-[225px] cursor-default transition-transform duration-200 ${node.labelClass} ${
+              className={`block absolute z-20 cursor-default transition-transform duration-200 ${node.labelClass} ${
                 active ? '-translate-y-0.5' : ''
               }`}
             >
               <h4
-                className={`text-sm sm:text-[15px] md:text-base xl:text-lg font-extrabold leading-tight transition-colors ${
+                className={`text-[10px] min-[375px]:text-[11px] sm:text-[15px] md:text-base xl:text-lg font-extrabold leading-tight transition-colors ${
                   active ? 'text-[#E7651A]' : 'text-[#0B2340]'
                 }`}
               >
                 {node.title}
               </h4>
-              <p className="text-xs md:text-[13px] xl:text-sm text-[#536578] mt-1 leading-snug">
+              <p className="text-[8.5px] min-[375px]:text-[9.5px] sm:text-xs md:text-[13px] xl:text-sm text-[#536578] mt-0.5 sm:mt-1 leading-tight sm:leading-snug">
                 {node.description}
               </p>
             </div>
           );
         })}
-      </div>
-
-      {/* Compact 2-col legible caption strip on small phones (< sm) */}
-      <div className="grid grid-cols-2 gap-2.5 mt-4 sm:hidden">
-        {HUB_NODES.map((node) => (
-          <div
-            key={node.id}
-            className="rounded-xl border border-[#0B2340]/10 bg-slate-50/70 p-2.5"
-          >
-            <p className="text-xs font-bold text-[#0B2340] leading-tight">
-              {node.title}
-            </p>
-            <p className="text-[11px] text-[#536578] mt-0.5 leading-snug">
-              {node.description}
-            </p>
-          </div>
-        ))}
       </div>
     </div>
   );

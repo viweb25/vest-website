@@ -521,10 +521,10 @@ export default function ScrollStorySection() {
                 </div>
               </div>
 
-              {/* ── MOBILE VIEW (< 768px): Balanced Full-Height Layout with Bold Typography & Grand Visual ── */}
-              <div className="flex md:hidden flex-col items-start justify-center w-full max-w-xl px-6 sm:px-8 py-5 sm:py-7 pointer-events-auto select-none my-auto">
-                {/* Title with Orange Dot (Large 44px font-black) */}
-                <h3 className="text-[44px] sm:text-[50px] font-black tracking-[-0.035em] leading-[0.98] text-[#0B2340]">
+              {/* ── MOBILE VIEW (< 768px): Balanced Responsive Layout across all phone viewports ── */}
+              <div className="flex md:hidden flex-col items-start justify-center w-full max-w-xl max-h-full overflow-y-auto px-4 sm:px-8 py-4 sm:py-7 pointer-events-auto select-none my-auto">
+                {/* Title with Orange Dot */}
+                <h3 className="text-[clamp(1.85rem,7.8vw,2.9rem)] font-black tracking-[-0.035em] leading-[0.98] text-[#0B2340]">
                   {phase.title.endsWith('.') ? (
                     <>
                       {phase.title.slice(0, -1)}
@@ -535,13 +535,13 @@ export default function ScrollStorySection() {
                   )}
                 </h3>
 
-                {/* Subtitle / Description (Clear 15.5px-16.5px Typography) */}
-                <p className="text-[15.5px] sm:text-[16.5px] text-[#475569] font-medium leading-relaxed mt-3 mb-3 max-w-md">
+                {/* Subtitle / Description */}
+                <p className="text-[13.5px] sm:text-[16px] text-[#475569] font-medium leading-relaxed mt-2 sm:mt-3 mb-2 max-w-md">
                   {phase.text}
                 </p>
 
-                {/* Seamless Blended Image (Increased to 225px-260px to fill vertical space comfortably) */}
-                <div className="relative w-full max-w-[390px] sm:max-w-[440px] h-[225px] sm:h-[260px] mx-auto flex items-center justify-center my-3 sm:my-4">
+                {/* Seamless Blended Image */}
+                <div className="relative w-full max-w-[340px] sm:max-w-[440px] h-[clamp(135px,24svh,245px)] mx-auto flex items-center justify-center my-2 sm:my-4 shrink-0">
                   {/* Subtle Warm Engineering Glow */}
                   <div className="absolute inset-0 bg-gradient-to-tr from-[#E7651A]/20 via-orange-400/10 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
 
@@ -554,25 +554,25 @@ export default function ScrollStorySection() {
                   />
                 </div>
 
-                {/* ALL Text with their specific icons (Large 14.5px-16px font-black & 24px icons) */}
-                <div className="grid grid-cols-2 gap-x-6 gap-y-3.5 sm:gap-y-4 w-full my-3 sm:my-4">
+                {/* ALL Text with their specific icons */}
+                <div className="grid grid-cols-2 gap-x-3 sm:gap-x-6 gap-y-2 sm:gap-y-4 w-full my-2 sm:my-4">
                   {phase.features.map((feat, idx) => (
-                    <div key={idx} className="flex items-center gap-2.5 py-0.5">
-                      <div className="w-6 h-6 text-[#E7651A] shrink-0 flex items-center justify-center [&>svg]:w-6 [&>svg]:h-6">
+                    <div key={idx} className="flex items-center gap-2 py-0.5 min-w-0">
+                      <div className="w-5 h-5 sm:w-6 sm:h-6 text-[#E7651A] shrink-0 flex items-center justify-center [&>svg]:w-5 [&>svg]:h-5 sm:[&>svg]:w-6 sm:[&>svg]:h-6">
                         {feat.icon}
                       </div>
-                      <span className="text-[14.5px] sm:text-[16px] font-black text-[#0B2340] leading-snug">
+                      <span className="text-[12.5px] sm:text-[15.5px] font-black text-[#0B2340] leading-snug">
                         {feat.text}
                       </span>
                     </div>
                   ))}
                 </div>
 
-                {/* Old UI Style Button (Proportionally Spaced & Sized) */}
+                {/* Button */}
                 {phase.link && (
                   <Link 
                     href={phase.href || '/services/systems'}
-                    className="mt-4 pointer-events-auto rounded-none bg-transparent hover:bg-transparent border-1.5 border-[#0B2340] hover:border-[#E7651A] px-6 py-3 font-sans text-xs sm:text-[13px] font-extrabold uppercase tracking-[0.14em] text-[#0B2340] hover:text-[#E7651A] hover:scale-[1.01] transition-all duration-300 inline-flex items-center gap-2 group shadow-none"
+                    className="mt-2.5 sm:mt-4 pointer-events-auto rounded-none bg-transparent hover:bg-transparent border-1.5 border-[#0B2340] hover:border-[#E7651A] px-5 sm:px-6 py-2.5 sm:py-3 font-sans text-[11px] sm:text-[13px] font-extrabold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#0B2340] hover:text-[#E7651A] hover:scale-[1.01] transition-all duration-300 inline-flex items-center gap-2 group shadow-none"
                   >
                     <span>{phase.link}</span>
                     <ArrowUpRight className="w-4 h-4 text-[#0B2340] group-hover:text-[#E7651A] transform translate-y-0 translate-x-0 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all duration-300" />

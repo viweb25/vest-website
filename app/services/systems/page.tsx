@@ -10,7 +10,6 @@ import LabviewAiCapabilities from '@/components/systems/LabviewAiCapabilities';
 import LabviewAiArchitecture from '@/components/systems/LabviewAiArchitecture';
 import LabviewAiEcosystem from '@/components/systems/LabviewAiEcosystem';
 import LabviewAiWorkflow from '@/components/systems/LabviewAiWorkflow';
-import SystemsPricing from '@/components/systems/SystemsPricing';
 import SystemsFAQ from '@/components/systems/SystemsFAQ';
 
 export default function SystemsPage() {
@@ -21,7 +20,7 @@ export default function SystemsPage() {
     <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-[#E7651A]/20 selection:text-[#0B2340]">
       <Navbar />
 
-      <main className="flex flex-col relative z-10 pt-20 sm:pt-24 lg:pt-28">
+      <main className="flex flex-col relative z-10 pt-48 sm:pt-52 lg:pt-44">
         {/* 1. Hero & Isometric VEST Integration Hub */}
         <AiAutomation />
 
@@ -37,10 +36,7 @@ export default function SystemsPage() {
         {/* 5. 6-Stage Delivery Lifecycle */}
         <LabviewAiWorkflow />
 
-        {/* 6. Tailored Engineering Support & Scoping */}
-        <SystemsPricing />
-
-        {/* 7. FAQ */}
+        {/* 6. FAQ */}
         <SystemsFAQ />
       </main>
 
