@@ -3,6 +3,8 @@ import type { Metadata } from 'next';
 import { AuthProvider } from '@/providers/AuthProvider';
 import { I18nProvider } from '@/providers/I18nProvider';
 import LogoSplash from '@/components/site/LogoSplash';
+import ChristmasSnow from '@/components/site/ChristmasSnow';
+import ChristmasGarland from '@/components/site/ChristmasGarland';
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
 import { JsonLd, buildLocalBusinessSchemas } from '@/components/seo/JsonLd';
 import { SITE_URL } from '@/data/sitemapData';
@@ -75,6 +77,12 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{document.documentElement.dataset.vestSplash=sessionStorage.getItem('vest_splash_shown')?'done':'active';}catch{document.documentElement.dataset.vestSplash='done';}",
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="use-credentials" />
         <link
@@ -130,6 +138,8 @@ export default function RootLayout({
             ]}
           />
           <LogoSplash />
+          <ChristmasGarland />
+          <ChristmasSnow />
           {children}
         </AuthProvider>
         </I18nProvider>

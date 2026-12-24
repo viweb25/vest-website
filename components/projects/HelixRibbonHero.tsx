@@ -141,10 +141,10 @@ const CSS = [
   ".hrh-root .hrh-line{position:absolute;left:0;top:0;white-space:nowrap;font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;line-height:1;letter-spacing:-0.005em;text-transform:uppercase;color:var(--hrh-fg)}",
   ".hrh-root .hrh-line.hrh-line-accent{color:var(--hrh-accent)}",
   ".hrh-ch{display:inline-block}",
-  ".hrh-port{position:absolute;left:0;top:0;overflow:hidden;background:var(--hrh-surface);border:2px solid var(--hrh-accent);box-shadow:0 16px 40px -12px rgba(11,35,64,0.22)}",
+  ".hrh-port{position:absolute;left:0;top:0;overflow:visible;background:transparent;border:none;box-shadow:none}",
   ".hrh-root[data-ready=true] .hrh-ch{animation:hrh-rise .7s cubic-bezier(.2,.75,.2,1) both}",
   ".hrh-root[data-ready=true] .hrh-port{animation:hrh-port .8s cubic-bezier(.2,.75,.2,1) .32s both}",
-  ".hrh-port img{width:100%;height:100%;object-fit:cover}",
+  ".hrh-port img{width:100%;height:100%;object-fit:contain}",
   ".hrh-root[data-ready=true] .hrh-fade{animation:hrh-fade .7s ease-out .45s both}",
   ".hrh-nav{position:absolute;left:0;right:0;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:var(--hrh-g);padding-top:calc(var(--hrh-g) * .7);padding-bottom:calc(var(--hrh-g) * .7);background:var(--hrh-bg);font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1}",
   ".hrh-nav a{color:inherit;text-decoration:none}",
@@ -514,8 +514,8 @@ export default function HelixRibbonHero({
       const base = 0.925;
       const lead1 = l1.querySelector("[data-lead]") as HTMLElement | null;
       const o2 = lead1 && lead1.offsetWidth ? lead1.offsetWidth / 100 : 0.45;
-      const pw = cap * 0.8;
-      const gap = 0.06;
+      const pw = cap * 1.05;
+      const gap = 0.08;
       const lg = cap * 0.1;
       const bw = Math.max(w1 / 100 + gap + pw, o2 + w2 / 100);
       const bh = cap * 2 + lg;
