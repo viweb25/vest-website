@@ -1,0 +1,116 @@
+/* Layout: 2-column hairline grid; the same six cards are the 3D unfold actors */
+.pc {
+  --bg: #ffffff;
+  --ink: #0b2340;
+  --muted: #4f5d73;
+  --line: #e8ecf2;
+  --accent: #e7651a;
+  --tint: #fff5ee;
+  width: 100%;
+  color: var(--ink);
+}
+
+.pc-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  perspective: 1600px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.pc-stage.pc-playing {
+  border-top-color: transparent;
+}
+
+.pc-card {
+  position: relative;
+  min-height: 175px;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+
+.pc-card:nth-child(odd) {
+  border-right: 1px solid var(--line);
+}
+
+.pc-card:nth-last-child(-n + 2) {
+  border-bottom-color: transparent;
+}
+
+.pc-full {
+  padding: 24px 22px;
+}
+
+.pc-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--tint);
+  border: 1px solid #f1e4da;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+}
+
+.pc-card h3 {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 16px 0 8px;
+}
+
+.pc-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.pc-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pc-face h3 {
+  margin: 10px 0 0;
+  font-size: clamp(11px, 1.4vw, 14px);
+}
+
+.pc-playing .pc-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  will-change: transform;
+}
+
+@media (max-width: 620px) {
+  .pc-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .pc-card:nth-child(odd) {
+    border-right: 0;
+  }
+
+  .pc-card:nth-last-child(2) {
+    border-bottom-color: var(--line);
+  }
+}

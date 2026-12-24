@@ -6,7 +6,7 @@ import { JsonLd, buildBreadcrumbSchema } from '@/components/seo/JsonLd';
 export const metadata: Metadata = createPageMetadata({
   title: 'About VEST Innovations Chennai & Mexico',
   description:
-    'Engineering, LabVIEW test systems, PLC automation, AI vision, and software solutions provider with offices in Tambaram, Chennai and Mexico.',
+    'Engineering, LabVIEW test systems, PLC automation, AI vision, and software solutions provider across Tambaram, Chennai and Mexico.',
   path: '/about',
   keywords: ['VEST Innovations', 'VEST Innovations Chennai', 'LabVIEW development company India'],
 });

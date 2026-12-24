@@ -3562,7 +3562,53 @@ body.has-custom-cursor [role="button"] {
   50% { transform: scale(1.035); }
 }
 
+/* Top Utility Bar Marquee */
+@keyframes navbar-utility-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.navbar-utility-marquee {
+  display: flex;
+  width: max-content;
+  animation: navbar-utility-marquee 22s linear infinite;
+}
+
+.navbar-utility-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes festive-twinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.festive-twinkle {
+  animation: festive-twinkle 3.2s ease-in-out infinite;
+}
+
+.festive-twinkle-delayed {
+  animation: festive-twinkle 3.8s ease-in-out 1.4s infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .navbar-utility-marquee {
+    animation: none;
+  }
+  .festive-twinkle,
+  .festive-twinkle-delayed {
+    animation: none;
+  }
   .logo-splash-play * {
     animation-duration: 0.01s !important;
     animation-delay: 0s !important;

@@ -135,7 +135,7 @@ export default function ContactCards() {
             </div>
             <div className="flex-1 space-y-4">
               <div>
-                <div className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">1. India Office (Primary)</div>
+                <div className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">1. India (Primary)</div>
                 <div className="text-[#0B2540] font-black text-base mb-1 flex items-center justify-between gap-2">
                   New Perungalathur, Chennai
                   <CopyButton text="G1, No. 10 Bharathi Street, Srinivasa Nagar, New Perungalathur, Chennai, Tamil Nadu 600063, IN" label="India address" />
@@ -144,7 +144,7 @@ export default function ContactCards() {
               </div>
 
               <div className="pt-3 border-t border-zinc-100">
-                <div className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">2. Mexico Office</div>
+                <div className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">2. Mexico</div>
                 <div className="text-[#0B2540] font-black text-base mb-1 flex items-center justify-between gap-2">
                   Ciudad Juárez, Mexico
                   <CopyButton text="Arroz #6734, Granjero, Ciudad Juárez, Chihuahua 32690" label="Mexico address" />
@@ -153,7 +153,7 @@ export default function ContactCards() {
               </div>
 
               <div className="pt-3 border-t border-zinc-100">
-                <div className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">3. Canada Office</div>
+                <div className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">3. Canada</div>
                 <div className="text-[#0B2540] font-black text-base mb-1 flex items-center justify-between gap-2">
                   Markham, Ontario
                   <CopyButton text="2600B John St, Markham, Ontario (ON) L3R 3W3" label="Canada address" />
@@ -162,7 +162,7 @@ export default function ContactCards() {
               </div>
 
               <div className="pt-3 border-t border-zinc-100">
-                <div className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">4. US Office</div>
+                <div className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">4. US</div>
                 <div className="text-[#0B2540] font-black text-base mb-1 flex items-center justify-between gap-2">
                   Columbia, Maryland
                   <CopyButton text="7080 Columbia Gateway Dr, Columbia, Maryland (MD) 21046-2132" label="US address" />

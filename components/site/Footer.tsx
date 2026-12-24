@@ -63,7 +63,7 @@ export default function Footer() {
                   alt="VEST Logo"
                   width={48}
                   height={48}
-                  className="h-11 w-11 object-contain rounded-xl shadow-md group-hover:scale-105 transition-transform"
+                  className="h-11 w-11 object-contain group-hover:scale-105 transition-transform"
                 />
                 <VestWordmark
                   variant="white"
@@ -356,7 +356,7 @@ export default function Footer() {
                     Primary
                   </span>
                   <span className="px-2.5 py-0.5 rounded bg-white/10 text-slate-300 text-[11px] font-medium border border-white/5">
-                    VEST Innovations — India Office
+                    VEST Innovations — India
                   </span>
                 </div>
                 <p className="text-[13px] leading-relaxed text-[#8DABC8]">
@@ -371,7 +371,7 @@ export default function Footer() {
                 </h5>
                 <div className="flex flex-wrap items-center gap-2 mb-3">
                   <span className="px-2.5 py-0.5 rounded bg-white/10 text-slate-300 text-[11px] font-medium border border-white/5">
-                    VEST Innovations — Mexico Office
+                    VEST Innovations — Mexico
                   </span>
                 </div>
                 <p className="text-[13px] leading-relaxed text-[#8DABC8]">
@@ -386,7 +386,7 @@ export default function Footer() {
                 </h5>
                 <div className="flex flex-wrap items-center gap-2 mb-3">
                   <span className="px-2.5 py-0.5 rounded bg-white/10 text-slate-300 text-[11px] font-medium border border-white/5">
-                    VEST Innovations — Canada Office
+                    VEST Innovations — Canada
                   </span>
                 </div>
                 <p className="text-[13px] leading-relaxed text-[#8DABC8]">
@@ -401,7 +401,7 @@ export default function Footer() {
                 </h5>
                 <div className="flex flex-wrap items-center gap-2 mb-3">
                   <span className="px-2.5 py-0.5 rounded bg-white/10 text-slate-300 text-[11px] font-medium border border-white/5">
-                    VEST Innovations — US Office
+                    VEST Innovations — US
                   </span>
                 </div>
                 <p className="text-[13px] leading-relaxed text-[#8DABC8]">

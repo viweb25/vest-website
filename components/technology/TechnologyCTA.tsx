@@ -14,7 +14,7 @@ export default function TechnologyCTA() {
           {/* LEFT COLUMN */}
           <div className="flex-1 flex flex-col">
             <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-slate-400 mb-8">
-              LET'S BUILD TOGETHER
+              LET&apos;S BUILD TOGETHER
             </p>
 
             <h2 className="text-[clamp(3rem,5vw,5rem)] font-bold tracking-tight leading-[1.05] text-white mb-8 max-w-2xl">
@@ -63,8 +63,8 @@ export default function TechnologyCTA() {
                 <div className="flex flex-col">
                   <span className="text-[10px] font-bold tracking-widest uppercase text-slate-500 mb-1">HQ & Operations</span>
                   <span className="text-[13px] font-bold text-white leading-relaxed">
-                    Anthanathan Nagar, Mannivakkam,<br />
-                    Chennai, Tamil Nadu - 600048, India
+                    G1, No. 10 Bharathi Street, Srinivasa Nagar,<br />
+                    New Perungalathur, Chennai, Tamil Nadu 600063, IN
                   </span>
                 </div>
               </div>

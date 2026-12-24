@@ -443,9 +443,12 @@ export default function ProductsPage() {
                 <div className="relative flex flex-col px-1">
                   <div className="flex items-start justify-between">
                     <div className="flex items-center gap-3 bg-white relative z-10 w-full py-1">
-                      <div className="w-8 h-8 rounded-full overflow-hidden bg-slate-100 flex-shrink-0 flex items-center justify-center border border-slate-200">
-                        {/* Using logo.png if it exists, otherwise just a V */}
-                        <span className="text-xs font-bold text-slate-700">V</span>
+                      <div className="w-8 h-8 rounded-full overflow-hidden bg-slate-50 flex-shrink-0 flex items-center justify-center border border-slate-200 p-1">
+                        <img
+                          src={product.makerAvatar || "/images/logo.png"}
+                          alt={product.maker}
+                          className="w-full h-full object-contain"
+                        />
                       </div>
                       <div className="flex flex-col">
                         <h3 className="font-semibold text-base leading-tight tracking-tight mb-0.5">

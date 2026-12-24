@@ -27,36 +27,36 @@ export default function ContactMap() {
                 <MapPin className="w-6 h-6 text-[#1D79C5]" />
               </div>
 
-              {/* India Office */}
+              {/* India */}
               <div className="mb-5">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#E7651A] mb-1">1. INDIA OFFICE (PRIMARY)</h3>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#E7651A] mb-1">1. INDIA (PRIMARY)</h3>
                 <p className="text-slate-700 font-medium text-xs sm:text-sm leading-relaxed">
                   G1, No. 10 Bharathi Street, Srinivasa Nagar,<br />
                   New Perungalathur, Chennai, Tamil Nadu 600063, IN.
                 </p>
               </div>
 
-              {/* Mexico Office */}
+              {/* Mexico */}
               <div className="mb-5">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#E7651A] mb-1">2. MEXICO OFFICE</h3>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#E7651A] mb-1">2. MEXICO</h3>
                 <p className="text-slate-700 font-medium text-xs sm:text-sm leading-relaxed">
                   Arroz #6734, Granjero,<br />
                   Ciudad Juárez, Chihuahua 32690.
                 </p>
               </div>
 
-              {/* Canada Office */}
+              {/* Canada */}
               <div className="mb-5">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#E7651A] mb-1">3. CANADA OFFICE</h3>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#E7651A] mb-1">3. CANADA</h3>
                 <p className="text-slate-700 font-medium text-xs sm:text-sm leading-relaxed">
                   2600B John St, Markham,<br />
                   Ontario (ON) L3R 3W3.
                 </p>
               </div>
 
-              {/* US Office */}
+              {/* US */}
               <div className="mb-6">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#E7651A] mb-1">4. US OFFICE</h3>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#E7651A] mb-1">4. US</h3>
                 <p className="text-slate-700 font-medium text-xs sm:text-sm leading-relaxed">
                   7080 Columbia Gateway Dr,<br />
                   Columbia, Maryland (MD) 21046-2132.
