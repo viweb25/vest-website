@@ -378,14 +378,14 @@ export default function Navbar() {
           <Link
             href="/"
             prefetch={true}
-            className="flex items-center gap-2.5 sm:gap-3 transition-opacity hover:opacity-85 select-none shrink-0"
+            className="flex items-center gap-0.5 transition-opacity hover:opacity-85 select-none shrink-0"
           >
             <Image
-              src="/images/logo.png"
+              src="/images/navbar-christmas-logo.png"
               alt="VEST Innovations Logo"
-              width={44}
-              height={44}
-              className="h-[36px] w-[36px] sm:h-[38px] sm:w-[38px] lg:h-[42px] lg:w-[42px] object-contain"
+              width={51}
+              height={46}
+              className="h-[40px] w-auto sm:h-[42px] lg:h-[46px] object-contain"
               priority
             />
             <VestWordmark
@@ -506,14 +506,14 @@ export default function Navbar() {
                       href="/"
                       prefetch={true}
                       onClick={() => setOpen(false)}
-                      className="flex items-center gap-2.5 select-none"
+                      className="flex items-center gap-0.5 select-none"
                     >
                       <Image
-                        src="/images/logo.png"
+                        src="/images/navbar-christmas-logo.png"
                         alt="VEST Innovations Logo"
-                        width={32}
-                        height={32}
-                        className="h-8 w-8 object-contain"
+                        width={40}
+                        height={36}
+                        className="h-9 w-auto object-contain"
                       />
                       <VestWordmark
                         variant="navy"

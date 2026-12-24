@@ -115,29 +115,49 @@ export default function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 xl:col-span-5 flex flex-col items-start text-left z-20"
+            className="relative lg:col-span-5 xl:col-span-5 flex flex-col items-start text-left z-20"
           >
+            {/* Bottom-Left Holly & Berries Sprig under BOOK A DEMO */}
+            <Image
+              src="/images/hero-holly-corner.png"
+              alt=""
+              width={165}
+              height={149}
+              aria-hidden="true"
+              className="hidden sm:block pointer-events-none select-none absolute -left-8 lg:-left-11 -bottom-16 lg:-bottom-20 w-[135px] lg:w-[162px] h-auto z-0"
+            />
+
+            {/* Christmas Tree & Gifts tucked close to the right side of EXPLORE SOLUTIONS */}
+            <Image
+              src="/images/hero-christmas-tree-gifts.png"
+              alt=""
+              width={205}
+              height={272}
+              aria-hidden="true"
+              className="hidden lg:block pointer-events-none select-none absolute right-2 xl:-right-2 -bottom-14 xl:-bottom-16 w-[175px] xl:w-[205px] h-auto z-10"
+            />
+
             {/* Eyebrow Tagline */}
-            <div className="inline-flex items-center gap-2.5 mb-5 sm:mb-6">
+            <div className="relative z-20 inline-flex items-center gap-2.5 mb-5 sm:mb-6">
               <span className="text-[11px] sm:text-[12px] font-extrabold uppercase tracking-[0.22em] text-[#536578]">
                 {t('hero.eyebrow')}
               </span>
             </div>
 
             {/* Main Headline (Exact typography & line breaks from user reference) */}
-            <h1 className="text-4xl sm:text-5xl lg:text-[46px] xl:text-[54px] font-black tracking-[-0.03em] text-[#0B2340] leading-[1.08] mb-6">
+            <h1 className="relative z-20 text-4xl sm:text-5xl lg:text-[46px] xl:text-[54px] font-black tracking-[-0.03em] text-[#0B2340] leading-[1.08] mb-6">
               {t('hero.titleLine1')} <br />
               {t('hero.titleLine2')} <br />
               <span className="text-[#E7651A]">{t('hero.titleAccent')}</span>
             </h1>
 
             {/* Description Paragraph */}
-            <p className="text-[14px] sm:text-[15px] xl:text-[16px] text-[#536578] leading-relaxed font-normal max-w-[480px] mb-8 sm:mb-10">
+            <p className="relative z-20 text-[14px] sm:text-[15px] xl:text-[16px] text-[#536578] leading-relaxed font-normal max-w-[480px] mb-8 sm:mb-10">
               <strong className="text-[#0B2340] font-semibold">{t('hero.descriptionPrefix')}</strong> {t('hero.description')}
             </p>
 
             {/* CTA Buttons (Sharp Rectangular Engineering Box Style) */}
-            <div className="flex flex-wrap items-center gap-3.5 sm:gap-4">
+            <div className="relative z-20 flex flex-wrap items-center gap-3.5 sm:gap-4">
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-transparent hover:bg-transparent border-1.5 border-[#0B2340] hover:border-[#E7651A] text-[#0B2340] hover:text-[#E7651A] text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] rounded-none transition-all active:scale-95 group shadow-none"

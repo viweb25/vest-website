@@ -3414,6 +3414,14 @@ body.has-custom-cursor [role="button"] {
 /* ═════════════════════════════════════════════════════════════════════════
    VEST WELCOME LOGO SPLASH ANIMATION STYLES
    ═════════════════════════════════════════════════════════════════════════ */
+html[data-vest-splash="done"] .vest-splash-root {
+  display: none !important;
+}
+
+html[data-vest-splash="active"] body {
+  overflow: hidden;
+}
+
 .logo-splash-wrap {
   display: flex;
   flex-direction: column;
@@ -3562,13 +3570,13 @@ body.has-custom-cursor [role="button"] {
   50% { transform: scale(1.035); }
 }
 
-/* Top Utility Bar Marquee */
+/* Top Utility Bar Marquee (runs left-to-right) */
 @keyframes navbar-utility-marquee {
   0% {
-    transform: translateX(0);
+    transform: translateX(-50%);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translateX(0);
   }
 }
 

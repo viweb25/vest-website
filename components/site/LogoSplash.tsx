@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 
 export default function LogoSplash() {
-  const [show, setShow] = useState<boolean>(false);
+  const [show, setShow] = useState<boolean>(true);
   const [isExiting, setIsExiting] = useState<boolean>(false);
 
   useEffect(() => {
@@ -11,10 +11,13 @@ export default function LogoSplash() {
     try {
       const alreadyShown = sessionStorage.getItem('vest_splash_shown');
       if (alreadyShown) {
+        document.documentElement.dataset.vestSplash = 'done';
+        document.body.style.overflow = '';
         setShow(false);
         return;
       }
 
+      document.documentElement.dataset.vestSplash = 'active';
       setShow(true);
       document.body.style.overflow = 'hidden';
 
@@ -30,6 +33,7 @@ export default function LogoSplash() {
 
       // Unmount completely at 4.1 seconds and restore scrolling
       const closeTimer = setTimeout(() => {
+        document.documentElement.dataset.vestSplash = 'done';
         document.body.style.overflow = '';
         setShow(false);
       }, 4100);
@@ -41,6 +45,8 @@ export default function LogoSplash() {
       };
     } catch {
       // In case sessionStorage is restricted
+      document.documentElement.dataset.vestSplash = 'done';
+      document.body.style.overflow = '';
       setShow(false);
     }
   }, []);
@@ -53,6 +59,7 @@ export default function LogoSplash() {
     }
     setIsExiting(true);
     setTimeout(() => {
+      document.documentElement.dataset.vestSplash = 'done';
       document.body.style.overflow = '';
       setShow(false);
     }, 300);
@@ -63,7 +70,7 @@ export default function LogoSplash() {
   return (
     <div
       onClick={handleSkip}
-      className={`fixed inset-0 z-[999999] flex flex-col items-center justify-center bg-[#f4f1ec] cursor-pointer select-none transition-opacity duration-700 ease-out ${
+      className={`vest-splash-root fixed inset-0 z-[999999] flex flex-col items-center justify-center bg-[#f4f1ec] cursor-pointer select-none transition-opacity duration-700 ease-out ${
         isExiting ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
       aria-label="VEST Welcome Screen"
