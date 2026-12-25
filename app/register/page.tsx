@@ -26,7 +26,7 @@ export default function RegisterPage() {
           <div className="p-6 sm:p-8">
             <div className="mb-4">
               <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#E7651A] block mb-1">
-                VEST Solutions Account
+                VEST Innovations Account
               </span>
               <h1 className="text-2xl font-black text-[#0B2340] dark:text-white tracking-tight">
                 Create Your Account

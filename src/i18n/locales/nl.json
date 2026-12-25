@@ -1,0 +1,411 @@
+{
+  "nav": {
+    "home": "HOME",
+    "labview": "LabVIEW Engineering",
+    "plc": "PLC-programmering",
+    "labviewAi": "LabVIEW + AI",
+    "systems": "Systemen",
+    "technology": "Technologie",
+    "products": "Producten",
+    "projects": "Projecten",
+    "about": "Over ons",
+    "blog": "Blog",
+    "contact": "Contact",
+    "bookDemo": "Offerte aanvragen",
+    "bookConsultation": "Adviesgesprek plannen",
+    "getQuote": "Offerte aanvragen",
+    "contacts": "CONTACT",
+    "followUs": "VOLG ONS:",
+    "profile": "Profiel",
+    "logout": "Uitloggen",
+    "language": "Taal",
+    "systemsItems": {
+      "labview": {
+        "title": "LabVIEW Engineering",
+        "description": "Op maat gemaakte testsystemen, DAQ en instrumentbesturing."
+      },
+      "plc": {
+        "title": "PLC-programmering & Industriële Automatisering",
+        "description": "Betrouwbare machinebesturing, HMI en integratie op de fabrieksvloer."
+      },
+      "ai": {
+        "title": "Intelligente Automatisering met LabVIEW + AI",
+        "description": "Testsystemen van de volgende generatie aangedreven door machine learning en AI."
+      }
+    },
+    "techItems": {
+      "web": {
+        "title": "WEBSITE-ONTWIKKELING",
+        "description": "Responsieve maatwerkwebsites gebouwd voor schaalbaarheid en snelheid."
+      },
+      "software": {
+        "title": "SOFTWAREONTWIKKELING",
+        "description": "Robuuste bedrijfssoftware op maat afgestemd op uw processen."
+      },
+      "mobile": {
+        "title": "MOBIELE APP-ONTWIKKELING",
+        "description": "Native en cross-platform mobiele apps voor iOS en Android."
+      },
+      "cloud": {
+        "title": "CLOUD & AI",
+        "description": "Moderne cloudinfrastructuur en geavanceerde AI-integratie."
+      },
+      "marketing": {
+        "title": "DIGITALE MARKETING",
+        "description": "Datagedreven marketingstrategieën voor duurzame digitale groei."
+      }
+    }
+  },
+  "common": {
+    "home": "Home",
+    "systems": "Systemen",
+    "about": "Over ons",
+    "blog": "Blog",
+    "contact": "Contact",
+    "industries": "Industrieën",
+    "faq": "FAQ",
+    "products": "Producten",
+    "learnMore": "Meer informatie",
+    "readMore": "Lees verder",
+    "bookDemo": "Demo plannen",
+    "requestQuote": "OFFERTE AANVRAGEN",
+    "talkEngineer": "SPREEK MET EEN ENGINEER",
+    "startProject": "Start uw project"
+  },
+  "hero": {
+    "eyebrow": "INDUSTRIEEL · DIGITAAL · AI",
+    "titleLine1": "De toekomst",
+    "titleLine2": "vormgeven met",
+    "titleAccent": "intelligente technologie",
+    "descriptionPrefix": "VEST Innovations",
+    "description": "levert geavanceerde engineering, LabVIEW-testsystemen, industriële automatisering, maatwerksoftware, AI-visie-inspectie, cloud- en digitale oplossingen voor hogere productiviteit, betrouwbaarheid en operationele efficiëntie.",
+    "bookDemo": "DEMO PLANNEN",
+    "exploreSolutions": "ONTDEK OPLOSSINGEN",
+    "featured": {
+      "compactdaq": {
+        "title": "CompactDAQ",
+        "category": "Modulaire Data-acquisitie",
+        "description": "CompactDAQ-systemen verzamelen en valideren meetgegevens op elke afstand en in elke omgeving. Draagbare, modulaire oplossingen die metingen over netwerken synchroniseren dicht bij de sensoren."
+      },
+      "compactrio": {
+        "title": "CompactRIO",
+        "category": "Gedistribueerde Meting & Besturing",
+        "description": "CompactRIO combineert krachtige realtime verwerking, FPGA-hardwarelogica en geconditioneerde I/O-modules — ideaal voor Industrial IoT, autonome velddatalogging en gesloten regelkringen."
+      },
+      "pxi": {
+        "title": "PXI",
+        "category": "High-Performance Testen",
+        "description": "PXI is een open, modulair test- en meetplatform dat meerkanaals instrumentatie en sub-nanoseconde synchronisatie combineert voor geautomatiseerde validatie- en productietestsystemen met hoge doorvoer."
+      }
+    }
+  },
+  "home": {
+    "pipeline": {
+      "heading": "Van staal tot besluit,",
+      "headingAccent": "één verbonden keten",
+      "lead": "Scroll omlaag om door elke fase van een geëngineerd, geautomatiseerd en datagedreven systeem te bewegen.",
+      "steps": [
+        {
+          "tag": "Testen",
+          "title": "LabVIEW Testsystemen",
+          "description": "LabVIEW-testsystemen valideren prestaties, loggen resultaten en automatiseren verificatie.",
+          "highlights": ["Prestatievalidatie", "Geautomatiseerde testsequenties", "Testdata logging"]
+        },
+        {
+          "tag": "Automatiseren",
+          "title": "PLC-besturing",
+          "description": "PLC-logica, veiligheidsvergrendelingen en HMI coördineren machinebewegingen veilig en betrouwbaar.",
+          "highlights": ["PLC-logica", "Machinevergrendeling", "HMI-bediening"]
+        },
+        {
+          "tag": "Meten",
+          "title": "Sensoren & DAQ",
+          "description": "Sensoren en data-acquisitiehardware leggen de signalen vast die het werkelijke machinegedrag beschrijven.",
+          "highlights": ["Industriële sensoren", "Data-acquisitiehardware", "Realtime machinesignalen"]
+        },
+        {
+          "tag": "Analyseren",
+          "title": "AI-modellen",
+          "description": "Modellen detecteren anomalieën, beoordelen conditie en signaleren patronen in machine- en testdata.",
+          "highlights": ["Anomaliedetectie", "Conditiebeoordeling", "Machinedata-analyse"]
+        },
+        {
+          "tag": "Verbinden",
+          "title": "Cloudplatform",
+          "description": "Databases, API's en cloudplatformen verbinden fabrieken, laboratoria en teams over regio's heen.",
+          "highlights": ["Cloudplatformen", "API's & databases", "Verbonden industriële systemen"]
+        },
+        {
+          "tag": "Beslissen",
+          "title": "Mobiel Dashboard",
+          "description": "Dashboards zetten data om in actiegerichte inzichten, van de fabrieksvloer tot het managementoverzicht.",
+          "highlights": ["Realtime dashboards", "Mobiele toegang", "Datagedreven beslissingen"]
+        },
+        {
+          "tag": "Engineering",
+          "title": "Industriële Machines",
+          "description": "Industriële machines en robotautomatisering brengen technische ontwerpen nauwkeurig in beweging.",
+          "highlights": ["Industriële machines", "Robotautomatisering", "Geëngineerde machinesystemen"]
+        }
+      ]
+    },
+    "benefits": {
+      "category": "[ Het VEST Voordeel ]",
+      "eyebrow": "Gebouwd voor Betrouwbaarheid",
+      "support": "Technische Excellentie",
+      "scroll": "Scroll voor een nadere blik ↓",
+      "enterLabel": "Stap binnen",
+      "headline": "Wij combineren engineeringexpertise, industriële automatisering, LabVIEW, AI en softwareontwikkeling tot betrouwbare, schaalbare en praktische oplossingen die efficiëntie verhogen, processen vereenvoudigen en duurzame groei ondersteunen.",
+      "features": [
+        {
+          "title": "Engineeringexpertise",
+          "description": "Civiele, constructieve en staaldetailtekeningen gereed voor internationale fabricage en bouw."
+        },
+        {
+          "title": "Ervaring in Industriële Automatisering",
+          "description": "Machinebesturing, monitoring en testsystemen die hardware koppelen aan betrouwbare software."
+        },
+        {
+          "title": "LabVIEW & PLC Expertise",
+          "description": "Van instrumentbesturing en DAQ tot sequentielogica, HMI en PLC-naar-PC-integratie."
+        },
+        {
+          "title": "AI & Software Engineering",
+          "description": "Datapijplijnen, analyses en modellen die machinesignalen omzetten in heldere beslissingen."
+        },
+        {
+          "title": "Internationale Projectoplevering",
+          "description": "Heldere communicatie en documentatie voor teams in Europa, Noord-Amerika en Azië."
+        },
+        {
+          "title": "Remote Engineering Support",
+          "description": "Online troubleshooting en applicatieondersteuning afgestemd op uw projectplanning."
+        },
+        {
+          "title": "Schaalbare Technologieoplossingen",
+          "description": "Modulaire architecturen die meegroeien van één testopstelling naar multi-site platformen."
+        },
+        {
+          "title": "Klantgerichte Engineering",
+          "description": "Duidelijke eisen, transparante voortgang en een volledig onderhoudbare overdracht."
+        }
+      ]
+    },
+    "techEcosystem": {
+      "title": "Technologie- & Engineering-ecosysteem",
+      "description": "De platformen, protocollen en talen waarmee onze engineers werken. Vermeldingen tonen onze technische ervaring en impliceren geen officieel partnerschap of certificering."
+    },
+    "faq": {
+      "heading": "Alles wat u moet weten.",
+      "subtitle": "Heldere antwoorden over onze geautomatiseerde testarchitectuur, hardware-integratie, doorlooptijden en volledig broncode-eigendom.",
+      "cta": "Heeft u een specifieke projectvraag? Spreek met onze engineers",
+      "items": [
+        {
+          "question": "Wat gebeurt er nadat ik mijn projectidee met jullie heb gedeeld?",
+          "answer": "Zodra u uw projectspeficaties indient, voert ons senior solutions engineering-team binnen 24 uur een technische haalbaarheidstoets uit. Daarna plannen wij een vertrouwelijk gesprek onder NDA om hardware-eisen (NI, PLC's, sensoren, protocollen) en mijlpalen vast te leggen en ontvangt u een transparante offerte."
+        },
+        {
+          "question": "Hoe waarborgt het team kwaliteit en succesvolle oplevering?",
+          "answer": "Wij passen Certified LabVIEW Architect (CLA)- en industriële automatiseringsstandaarden toe in elke fase, met modulaire HAL/MAL-abstractielagen, Actor Framework en DQMH, geautomatiseerde regressietests en HIL-simulatie, afgerond met strenge FAT- en SAT-acceptatietests."
+        },
+        {
+          "question": "Welke systemen en producten hebben jullie succesvol ontwikkeld?",
+          "answer": "Ons portfolio omvat snelle ATE-testopstellingen voor automotive ECU's, End-of-Line (EOL) testers voor EV-batterijmodules, sub-millimeter AI Vision Check inspectiecellen, meerkanaals NI CompactDAQ/PXI-systemen, PLC/SCADA-productielijnen en VEST ERP-software."
+        },
+        {
+          "question": "Hoe lang duurt een gemiddeld project?",
+          "answer": "Doorlooptijden hangen af van de complexiteit en fysieke hardware-integratie. Snelle softwareprototyping of legacy code-refactoring duurt doorgaans 2 tot 4 weken. Volledige turnkey teststations of PLC/SCADA-automatiseringscellen duren gemiddeld 6 tot 12 weken."
+        },
+        {
+          "question": "Welke hardwareplatformen en protocollen ondersteunen jullie?",
+          "answer": "Wij ondersteunen het volledige National Instruments-portfolio (PXIe, CompactRIO, CompactDAQ, FlexRIO) en vooraanstaande PLC's (Siemens S7-1200/1500, Allen-Bradley ControlLogix, Omron, Mitsubishi, Schneider Electric), evenals CAN/CAN-FD, Modbus TCP/RTU, EtherNet/IP, PROFINET, OPC UA, GPIB en SCPI/VISA."
+        },
+        {
+          "question": "Kunnen jullie bestaande legacy LabVIEW-code moderniseren en refactoren?",
+          "answer": "Ja, legacy code-refactoring is een van onze kernexpertises. Wij auditeren monolithische code op race conditions en geheugenlekken en bouwen verouderde VI's om naar schone modulaire DQMH- of Actor Framework-architecturen in modern LabVIEW."
+        },
+        {
+          "question": "Bieden jullie installatie op locatie, inbedrijfstelling en training?",
+          "answer": "Ja. Onze engineers reizen wereldwijd voor inbedrijfstelling op locatie, bedradingsverificatie, sensorkalibratie en FAT/SAT-testen, inclusief uitgebreide architectuurdocumentatie en praktijkgerichte training."
+        },
+        {
+          "question": "Hoe zit het met intellectueel eigendom (IP) en broncode-eigendom?",
+          "answer": "U behoudt 100% volledig intellectueel eigendom en alle broncodes. Bij oplevering ontvangt u alle niet-gecompileerde LabVIEW-projecten (.lvproj), VI-bibliotheken, PLC-logica en schema's zonder enige vendor lock-in."
+        }
+      ]
+    }
+  },
+  "engineering": {
+    "hero": {
+      "titleLine1": "Engineering voor de",
+      "titleLine2": "Echte Wereld,",
+      "titleLine3": "op Schaal",
+      "description": "VEST Innovations levert engineeringdiensten voor civiele techniek, constructiebouw, staaldetailtekeningen, fabricagedocumentatie en stuklijsten (BOM) voor internationale projecten."
+    },
+    "disciplines": {
+      "heading": "Kern-engineeringdisciplines",
+      "description": "Gestructureerde engineeringdocumentatie en staaldetailpakketten afgestemd op internationale fabricage- en bouwstandaarden.",
+      "items": [
+        {
+          "title": "Civiele Techniek",
+          "desc": "Tekeningen en documentatie die een project begeleiden van lay-out tot uitvoering.",
+          "services": ["Civiele ontwerptekeningen", "Uitvoeringsdocumentatie", "Lay-outtekeningen", "Technische documentatie", "Hoeveelhedenstaten", "BOQ / BOM-ondersteuning", "Besteksrapportages"]
+        },
+        {
+          "title": "Constructieve Engineering",
+          "desc": "Constructiestaal-detaillering en tekeningen voorbereid voor werkplaatsfabricage en montage.",
+          "services": ["Staaldetailtekeningen", "Constructietekeningen", "Werkplaatstekeningen", "Montagetekeningen", "Verbindingsdetails", "Profieltekeningen", "Constructiedocumentatie", "Shop Drawings"]
+        },
+        {
+          "title": "Secundaire Staaldetaillering",
+          "desc": "Detailtekeningen voor alle secundaire staalonderdelen die industrie- en bouwprojecten vereisen.",
+          "services": ["Bordessen & Platforms", "Trappen", "Leuningwerk", "Ladders", "Apparatuursteunen", "Leidingondersteuningen", "Loopbruggen", "Divers Staalwerk", "Industriële Staalcomponenten"]
+        },
+        {
+          "title": "BOM & Materiaaldocumentatie",
+          "desc": "Overzichtelijke materiaalgegevens zodat inkoop en fabricage direct door kunnen zonder faalkosten.",
+          "services": ["Stuklijsten (BOM)", "Materiaalstaten", "Hoeveelhedenberekening", "Zaag- en fabricagelijsten", "Materiaaloverzichten", "Onderdelenlijsten", "Inkoopondersteuning"]
+        }
+      ]
+    }
+  },
+  "systems": {
+    "hero": {
+      "eyebrow": "SYSTEMS ENGINEERING",
+      "titleLine1": "Testen. Meten.",
+      "titleLine2": "Automatiseren.",
+      "titleLine3": "Analyseren.",
+      "description": "VEST Innovations is een systems-engineering partner gespecialiseerd in industriële automatisering en testsystemen — van één meetrack tot een volledig verbonden productielijn.",
+      "viewLabviewSuite": "BEKIJK TOEGEWIJDE LABVIEW ENGINEERING SUITE"
+    },
+    "tabs": {
+      "labview": "LabVIEW Engineering",
+      "plc": "PLC-programmering & Industriële Automatisering",
+      "ai": "Intelligente Automatisering met LabVIEW + AI"
+    },
+    "template": {
+      "tabs": {
+        "overview": "Overzicht",
+        "capabilities": "Mogelijkheden",
+        "about": "Over",
+        "architecture": "Architectuur",
+        "hardware": "Hardware-ondersteuning",
+        "process": "Proces",
+        "faq": "FAQ"
+      },
+      "bookConsultation": "Adviesgesprek plannen",
+      "seeApproach": "Bekijk onze aanpak"
+    }
+  },
+  "products": {
+    "pageTitle": "Bekijk alle producten",
+    "searchPlaceholder": "Zoek producten...",
+    "filterBy": "Filter op",
+    "hardware": "Hardware",
+    "software": "Software",
+    "showAll": "Alles tonen",
+    "showingPrefix": "Toont",
+    "showingMid": "van",
+    "showingSuffix": "producten",
+    "reset": "Reset",
+    "noResults": "Geen producten gevonden die aan uw criteria voldoen.",
+    "madeBy": "gemaakt door",
+    "seeDetails": "Bekijk details",
+    "liveDemo": "Live Demo",
+    "noLiveDemo": "Geen Live Demo",
+    "backToProducts": "TERUG NAAR PRODUCTEN",
+    "meta": {
+      "maker": "Fabrikant",
+      "type": "Type",
+      "category": "Categorie",
+      "status": "Status",
+      "available": "Beschikbaar"
+    },
+    "keyFeatures": "Belangrijkste kenmerken",
+    "specifications": "Specificaties",
+    "items": {
+      "compactdaq": { "title": "CompactDAQ", "subtitle": "Modulaire Data-acquisitie" },
+      "compactrio": { "title": "CompactRIO", "subtitle": "Gedistribueerde Meting & Besturing" },
+      "pxi": { "title": "PXI", "subtitle": "High-Performance Testplatform" },
+      "labview-suite": { "title": "LabVIEW+ Suite", "subtitle": "Ontwikkelsoftware voor Geautomatiseerde Testsystemen" },
+      "teststand": { "title": "NI TestStand", "subtitle": "Platform voor Testbeheer & Uitvoering" },
+      "erp": { "title": "VEST ERP", "subtitle": "Modulaire Bedrijfsplatformsoftware" },
+      "repairsync": { "title": "RepairSync", "subtitle": "Software voor Mobiele Reparatiewinkels" },
+      "lpgconnect": { "title": "LPGConnect", "subtitle": "Voorraad-, Verkoop- & Facturatie-app voor LPG-distributeurs" },
+      "auto-posting": { "title": "n8n Auto Posting", "subtitle": "Geautomatiseerde Content-workflow" },
+      "puro": { "title": "Puro Firing Box", "subtitle": "Industriële Precisiebesturingshardware" }
+    }
+  },
+  "webDev": {
+    "techHero": {
+      "eyebrow": "TECHNOLOGIE",
+      "titleLine1": "Digitale Producten.",
+      "titleLine2": "Intelligente Software.",
+      "titleLine3": "Verbonden Bedrijven.",
+      "description": "Web-, software-, mobiele, cloud- en AI-oplossingen van een team dat ook machines, testsystemen en engineeringdata doorgrondt."
+    },
+    "eyebrow": "WEBSITE-ONTWIKKELING",
+    "title": "Websites die groei aandrijven.",
+    "description": "Moderne, snelle websites op maat voor uw organisatie. Wij ontwerpen, bouwen en lanceren schaalbare weboplossingen die overtuigen en resultaat opleveren.",
+    "stats": [
+      { "value": "100+", "label": "PROJECTEN OPGELEVERD" },
+      { "value": "4.9", "label": "KLANTBEOORDELING ★" },
+      { "value": "98%", "label": "KLANTBEHOUD" },
+      { "value": "30+", "label": "BEDIENDE BRANCHES" }
+    ],
+    "items": [
+      { "name": "Bedrijfswebsites", "desc": "Professionele uitstraling voor uw merk" },
+      { "name": "Responsief Design", "desc": "Perfect op elk apparaat" },
+      { "name": "Engineering Websites", "desc": "Industrie-gerichte weboplossingen" },
+      { "name": "SEO-geoptimaliseerd", "desc": "Hogere vindbaarheid, meer klanten" },
+      { "name": "B2B Platformen", "desc": "Schaalbare portalen voor bedrijfsgroei" },
+      { "name": "API-integratie", "desc": "Naadloze koppeling met externe systemen" },
+      { "name": "E-commerce", "desc": "Complete, veilige online winkels" },
+      { "name": "Contentbeheer", "desc": "Eenvoudig zelf inhoud beheren" },
+      { "name": "Webapplicaties", "desc": "Maatwerk webapps voor uw processen" },
+      { "name": "Cloud Deployment", "desc": "Veilig, schaalbaar en betrouwbaar" }
+    ],
+    "trustRating": "4.9/5 Beoordeling",
+    "trustQuote": "\"Het team heeft ons idee razendsnel omgezet in een volwaardig online platform.\"",
+    "ctaPrompt": "Iets soortgelijks nodig?"
+  },
+  "footer": {
+    "tagline": "Precisie-engineering & intelligente automatisering. Innovatieve test-, meet- en industriële automatiseringsoplossingen wereldwijd.",
+    "followUs": "Volg ons",
+    "coreExpertise": "Kernexpertises",
+    "company": "Bedrijf",
+    "quickLinks": "Snelle Links",
+    "products": "Producten",
+    "globalOffices": "Wereldwijde Vestigingen",
+    "links": {
+      "labview": "LabVIEW Engineering",
+      "plc": "PLC & Industriële Automatisering",
+      "ai": "Intelligente Automatisering (AI)",
+      "web": "Website-ontwikkeling",
+      "software": "Softwareontwikkeling",
+      "mobile": "Mobiele App-ontwikkeling",
+      "cloud": "Cloud & AI",
+      "marketing": "Digitale Marketing",
+      "services": "Diensten",
+      "caseStudies": "Projectcases",
+      "blog": "Blog",
+      "careers": "Vacatures",
+      "about": "Over ons",
+      "contact": "Contact",
+      "bookDemo": "Demo plannen ↗",
+      "products": "Producten",
+      "industries": "Industrieën",
+      "faq": "FAQ",
+      "sitemap": "Sitemap",
+      "aiVision": "AI Vision Check"
+    },
+    "legal": {
+      "copyright": "© {{year}} VEST INNOVATIONS® — PRECISIE-ENGINEERING & INTELLIGENTE AUTOMATISERING",
+      "privacy": "Privacybeleid",
+      "terms": "Algemene Voorwaarden",
+      "returnPolicy": "Retour- en Restitutiebeleid",
+      "cookies": "COOKIEBELEID",
+      "sitemap": "SITEMAP"
+    }
+  }
+}

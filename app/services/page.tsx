@@ -7,6 +7,7 @@ import Footer from '@/components/site/Footer';
 import Future from '@/components/about/Future';
 import { useLenis } from '@/hooks/use-lenis';
 import { SERVICES_DATA } from '@/data/servicesData';
+import { JsonLd, buildBreadcrumbSchema } from '@/components/seo/JsonLd';
 import { ArrowDownRight, ArrowUpRight, Search, X } from 'lucide-react';
 
 type ServiceCategoryId = 'all' | 'systems' | 'technology' | 'engineering';
@@ -267,6 +268,12 @@ export default function ServicesPage() {
 
   return (
     <div className="min-h-screen bg-white text-[#0B2340] font-sans flex flex-col">
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Services', path: '/services' },
+        ])}
+      />
       <Navbar />
 
       <main className="flex-1 pt-28 sm:pt-36">

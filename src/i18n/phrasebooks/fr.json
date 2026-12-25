@@ -6817,5 +6817,16 @@
   "Software & Technology": "Logiciels et technologie",
   "Bridge": "Pont",
   "Waterfall": "Cascade",
-  "Desk Setup": "Configuration de bureau"
+  "Desk Setup": "Configuration de bureau",
+  "Intelligent": "Intelligente",
+  "Industrial Control.": "Contrôle Industriel.",
+  "Application": "Application",
+  "Check your email!": "Vérifiez votre e-mail !",
+  "We've sent a verification link to your registered email address. Please check your inbox and verify your email to activate your account.": "Nous avons envoyé un lien de vérification à votre adresse e-mail. Veuillez consulter votre boîte de réception pour activer votre compte.",
+  "Email Verified Successfully!": "E-mail vérifié avec succès !",
+  "Your email address has been successfully verified. Your account is now active. You can return to the VEST website and log in using your registered credentials.": "Votre adresse e-mail a été vérifiée avec succès. Votre compte est désormais actif. Vous pouvez retourner sur le site VEST et vous connecter.",
+  "Back to Login": "Retour à la connexion",
+  "Checking email domain and mail server (MX) records...": "Vérification du domaine e-mail et des enregistrements MX...",
+  "Valid email domain verified (mail server records found).": "Domaine e-mail vérifié (serveur de messagerie valide).",
+  "Please enter a valid email address (e.g. name@company.com).": "Veuillez saisir une adresse e-mail valide (ex. nom@entreprise.com)."
 }

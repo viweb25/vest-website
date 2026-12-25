@@ -9,17 +9,18 @@ import {
 } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'PLC Programming & Industrial Automation',
+  title: 'PLC Programming & Automation Systems',
   description:
-    'Industrial PLC programming, HMI/SCADA dashboards, control cabinet engineering, and PLC-to-LabVIEW integration across Siemens, Allen-Bradley, Schneider Electric, Omron, and Mitsubishi.',
+    'Global PLC programming, HMI/SCADA dashboards, control cabinets, and PLC-to-LabVIEW integration for Siemens, Allen-Bradley, Schneider, Omron & Mitsubishi.',
   path: '/services/systems/plc-automation',
   keywords: [
-    'PLC programming services India',
-    'Siemens TIA Portal developer Chennai',
-    'Allen-Bradley CompactLogix programmer',
-    'SCADA HMI integration',
-    'PLC to LabVIEW integration',
-    'industrial control cabinet engineering',
+    'PLC programming',
+    'PLC automation',
+    'PLC engineering services',
+    'PLC HMI development',
+    'PLC integration',
+    'industrial control systems',
+    'remote PLC programming services',
   ],
 });
 

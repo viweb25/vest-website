@@ -4,11 +4,17 @@ import { createPageMetadata } from '@/lib/seo';
 import { JsonLd, buildBreadcrumbSchema, buildServiceSchema } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Software Development Company Chennai',
+  title: 'Custom Software & Enterprise Web Apps',
   description:
-    'Custom software development in Chennai covering ERP platforms, REST APIs, telemetry portals, and QA reporting by VEST Innovations.',
+    'Custom software engineering, full-stack web applications, industrial software development, ERP systems, and cloud APIs by VEST Innovations.',
   path: '/services/technology/software-development',
-  keywords: ['software development company Chennai', 'custom ERP software Tamil Nadu', 'VEST ERP'],
+  keywords: [
+    'custom software development',
+    'industrial software development',
+    'cloud-based software development',
+    'full stack web development',
+    'VEST ERP',
+  ],
 });
 
 export default function SoftwareDevLayout({ children }: { children: React.ReactNode }) {

@@ -6,20 +6,48 @@ import { ChevronRight } from "lucide-react";
 import { blogContent } from "@/data/blogContent";
 import Navbar from "@/components/site/Navbar";
 import Footer from "@/components/site/Footer";
+import { createPageMetadata } from "@/lib/seo";
+import { JsonLd, buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import { SITE_URL } from "@/data/sitemapData";
 
-export const metadata: Metadata = {
-  title: "Engineering Insights | LabVIEW & AI Automation | VEST Innovations",
-  description: "Full engineering case studies and insights on LabVIEW, AI automation, and Industrial IoT.",
-  alternates: { canonical: "/blogs" },
-};
+export const metadata: Metadata = createPageMetadata({
+  title: "Engineering Blog | LabVIEW, PLC & Cloud Guides",
+  description:
+    "Technical guides on LabVIEW development, PLC programming, AI integration, cloud industrial monitoring, IIoT, and React/Next.js web engineering by VEST Innovations.",
+  path: "/blogs",
+  keywords: [
+    "LabVIEW development guide",
+    "LabVIEW vs PLC",
+    "PLC programming guide",
+    "cloud industrial monitoring",
+    "Industrial IoT and cloud integration",
+  ],
+});
 
 export const dynamic = 'force-static';
 
 export default function BlogListingPage() {
   const blogList = Object.entries(blogContent);
+  const collectionSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "VEST Innovations Engineering Journal",
+    description:
+      "Technical guides on LabVIEW, PLC programming, AI automation, cloud monitoring, and custom software engineering.",
+    url: `${SITE_URL}/blogs`,
+  };
 
   return (
     <div className="min-h-screen bg-[#F5F4F0] flex flex-col">
+      <JsonLd
+        data={[
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Blog", path: "/blogs" },
+          ]),
+          collectionSchema,
+        ]}
+      />
       <Navbar />
       <main className="flex-1 overflow-x-clip pt-32 pb-20">
         <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-16">

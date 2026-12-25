@@ -42,6 +42,7 @@ type SectionProps = {
 };
 
 export function DigitalMarketingHero({ id, embedded = false, altBg = false }: SectionProps = {}) {
+  const TitleTag = embedded ? 'h3' : 'h1';
   const currentAccent = 'text-[#E7651A]';
   const currentHoverAccent = 'hover:text-[#E7651A]';
   const currentHoverBorder = 'hover:border-[#E7651A]';
@@ -69,9 +70,9 @@ export function DigitalMarketingHero({ id, embedded = false, altBg = false }: Se
             <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-slate-400 mb-4">
               {cap.eyebrow}
             </p>
-            <h3 className="text-[clamp(2.5rem,4vw,3.5rem)] font-bold tracking-tight leading-[1.1] text-black mb-6">
+            <TitleTag className="text-[clamp(2.5rem,4vw,3.5rem)] font-bold tracking-tight leading-[1.1] text-black mb-6">
               {cap.title}
-            </h3>
+            </TitleTag>
             <p className="text-[17px] leading-relaxed max-w-lg mb-10 animate-shimmer font-medium">
               {cap.description}
             </p>

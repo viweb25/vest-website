@@ -1,12 +1,14 @@
 import i18n from './index';
 import {
   DEFAULT_LANGUAGE,
+  GEO_CACHE_STORAGE_KEY,
   GEO_COUNTRY_CACHE_KEY,
   MANUAL_COUNTRY_STORAGE_KEY,
   MANUAL_LANGUAGE_STORAGE_KEY,
   SupportedLanguage,
   detectGeoLanguage,
   isSupportedLanguage,
+  mapCountryToLanguage,
   normalizeLanguageCode,
 } from './geoLanguage';
 
@@ -39,7 +41,27 @@ export function getManualLanguage(): SupportedLanguage | null {
 }
 
 /**
- * Reads Priority 2: Language specified in the URL (?lang=es, #lang=fr, or /es/... prefix).
+ * Reads explicit crawlable URL prefix language (/de/..., /es/..., /ar/..., /fr/...).
+ */
+export function getPathLanguage(): SupportedLanguage | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const firstSegment = window.location.pathname.split('/').filter(Boolean)[0]?.toLowerCase();
+    if (
+      firstSegment &&
+      firstSegment !== DEFAULT_LANGUAGE &&
+      isSupportedLanguage(firstSegment)
+    ) {
+      return normalizeLanguageCode(firstSegment);
+    }
+  } catch {
+    // Ignore malformed URLs
+  }
+  return null;
+}
+
+/**
+ * Reads Priority 2: Language or country specified in the URL (?lang=de, ?country=DE, #lang=fr, or /es/... prefix).
  */
 export function getUrlLanguage(): SupportedLanguage | null {
   if (typeof window === 'undefined') return null;
@@ -49,6 +71,19 @@ export function getUrlLanguage(): SupportedLanguage | null {
     const queryLang = params.get('lang');
     if (queryLang && isSupportedLanguage(queryLang)) {
       return normalizeLanguageCode(queryLang);
+    }
+
+    const queryCountry = params.get('country');
+    if (queryCountry && /^[A-Za-z]{2}$/.test(queryCountry.trim())) {
+      const code = queryCountry.trim().toUpperCase();
+      const mapped = mapCountryToLanguage(code);
+      if (mapped) {
+        try {
+          window.sessionStorage.setItem(GEO_COUNTRY_CACHE_KEY, code);
+          window.sessionStorage.setItem(GEO_CACHE_STORAGE_KEY, mapped);
+        } catch {}
+        return mapped;
+      }
     }
 
     if (window.location.hash) {
@@ -92,6 +127,7 @@ export function getBrowserLanguage(): SupportedLanguage | null {
 function applyDocumentLanguage(lang: SupportedLanguage): void {
   if (typeof document === 'undefined') return;
   document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   document.documentElement.dataset.lang = lang;
   window.dispatchEvent(new CustomEvent('vest:language-resolved'));
 }
@@ -163,6 +199,14 @@ export async function setManualLanguage(
  * 5. English fallback
  */
 export async function initializeLanguage(): Promise<LanguageResolution> {
+  // Explicit localized route prefix (/de/..., /es/..., /ar/..., /fr/...) takes precedence
+  // so crawlers and direct localized URL visitors always receive the exact URL language.
+  const pathLang = getPathLanguage();
+  if (pathLang) {
+    await applyLanguage(pathLang);
+    return { language: pathLang, source: 'url' };
+  }
+
   // 1. User's manually selected language (highest priority, never overridden)
   const manualLang = getManualLanguage();
   if (manualLang) {

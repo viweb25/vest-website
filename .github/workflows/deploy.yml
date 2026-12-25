@@ -1,4 +1,3 @@
-
 name: Deploy Frontend to Hostinger
 
 on:
@@ -19,7 +18,7 @@ jobs:
   deploy:
     name: Build and Deploy Frontend
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 30
 
     steps:
       # 1. Checkout repository
@@ -63,71 +62,50 @@ jobs:
           fi
 
           echo "Frontend build verified successfully"
-
           echo "Total build size:"
           du -sh out
-
           echo "Total number of files:"
           find out -type f | wc -l
 
-          echo "Largest folders:"
-          du -h --max-depth=2 out | sort -hr | head -20
+      # 6. Install SSH & rsync tools
+      - name: Install SSH and rsync tools
+        if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
+        run: sudo apt-get update && sudo apt-get install -y sshpass rsync
 
-          echo "Contents of out:"
-          ls -la out
-
-      # 6. Deploy to vestinnovations.com
+      # 7. Deploy to vestinnovations.com via SSH/rsync (port 65002)
       - name: Deploy to vestinnovations.com
         id: deploy_com
         if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.6
-        with:
-          server: ${{ secrets.FTP_COM_SERVER }}
-          username: ${{ secrets.FTP_COM_USERNAME }}
-          password: ${{ secrets.FTP_COM_PASSWORD }}
-          protocol: ftps
-          port: 21
-          server-dir: ${{ secrets.FTP_COM_DIRECTORY }}
-          local-dir: ./out/
-          dangerous-clean-slate: false
-          timeout: 600000
-          log-level: verbose
+        env:
+          SSHPASS: ${{ secrets.SSH_PASSWORD }}
+        run: |
+          sshpass -e rsync -rlptvz --omit-dir-times --delete-after --exclude='.well-known/' \
+            -e "ssh -p ${{ secrets.SSH_PORT }} -o StrictHostKeyChecking=no -o ConnectTimeout=30" \
+            ./out/ "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:domains/vestinnovations.com/public_html/"
 
-      # 7. Deploy to vestinnovations.in
+      # 8. Deploy to vestinnovations.in via SSH/rsync (port 65002)
       - name: Deploy to vestinnovations.in
         id: deploy_in
         if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.6
-        with:
-          server: ${{ secrets.FTP_IN_SERVER }}
-          username: ${{ secrets.FTP_IN_USERNAME }}
-          password: ${{ secrets.FTP_IN_PASSWORD }}
-          protocol: ftps
-          port: 21
-          server-dir: ${{ secrets.FTP_IN_DIRECTORY }}
-          local-dir: ./out/
-          dangerous-clean-slate: false
-          timeout: 600000
-          log-level: verbose
+        env:
+          SSHPASS: ${{ secrets.SSH_PASSWORD }}
+        run: |
+          sshpass -e rsync -rlptvz --omit-dir-times --delete-after --exclude='.well-known/' \
+            -e "ssh -p ${{ secrets.SSH_PORT }} -o StrictHostKeyChecking=no -o ConnectTimeout=30" \
+            ./out/ "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:domains/vestinnovations.in/public_html/"
 
-      # 8. Deploy to vestsolution.com
+      # 9. Deploy to vestsolution.com via SSH/rsync (port 65002)
       - name: Deploy to vestsolution.com
         id: deploy_old
         if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.6
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          port: 21
-          server-dir: /public_html/
-          local-dir: ./out/
-          dangerous-clean-slate: false
-          timeout: 600000
-          log-level: verbose
+        env:
+          SSHPASS: ${{ secrets.SSH_PASSWORD }}
+        run: |
+          sshpass -e rsync -rlptvz --omit-dir-times --delete-after --exclude='.well-known/' \
+            -e "ssh -p ${{ secrets.SSH_PORT }} -o StrictHostKeyChecking=no -o ConnectTimeout=30" \
+            ./out/ "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:domains/vestsolution.com/public_html/"
 
-      # 9. Deployment summary
+      # 10. Deployment summary
       - name: Deployment summary
         if: ${{ always() }}
         run: |

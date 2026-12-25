@@ -5,7 +5,7 @@ import { I18nextProvider } from 'react-i18next';
 import { usePathname } from 'next/navigation';
 import i18n from '@/src/i18n';
 import { initializeLanguage } from '@/src/i18n/initializeLanguage';
-import { normalizeLanguageCode, SupportedLanguage } from '@/src/i18n/geoLanguage';
+import { isSupportedLanguage, normalizeLanguageCode, SupportedLanguage } from '@/src/i18n/geoLanguage';
 import { DomTranslatorController } from '@/src/i18n/domTranslator';
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
@@ -19,6 +19,10 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
 
     const handleLanguageChanged = (lng: string) => {
       const normalized = normalizeLanguageCode(lng);
+      if (typeof document !== 'undefined') {
+        document.documentElement.lang = normalized;
+        document.documentElement.dir = normalized === 'ar' ? 'rtl' : 'ltr';
+      }
       void controller.setLanguage(normalized);
     };
 
@@ -36,6 +40,18 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
+    // Sync localized route prefix (/de/..., /es/..., /ar/..., /fr/...) when navigating
+    const firstSeg = pathname?.split('/').filter(Boolean)[0]?.toLowerCase();
+    if (firstSeg && firstSeg !== 'en' && isSupportedLanguage(firstSeg)) {
+      const routeLang = normalizeLanguageCode(firstSeg);
+      if (i18n.language !== routeLang) {
+        void i18n.changeLanguage(routeLang);
+      } else if (typeof document !== 'undefined') {
+        document.documentElement.lang = routeLang;
+        document.documentElement.dir = routeLang === 'ar' ? 'rtl' : 'ltr';
+      }
+    }
+
     // Re-apply full-page translation smoothly after client-side route navigation & lazy mounts
     const controller = translatorRef.current;
     if (!controller) return;

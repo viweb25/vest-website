@@ -1,6 +1,9 @@
 {
   "nav": {
     "home": "HOME",
+    "labview": "LabVIEW Engineering",
+    "plc": "PLC Programming",
+    "labviewAi": "LabVIEW + AI",
     "systems": "Systems",
     "technology": "Technology",
     "products": "Products",

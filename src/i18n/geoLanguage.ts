@@ -1,4 +1,16 @@
-export const SUPPORTED_LANGUAGES = ['en', 'es', 'ar', 'fr', 'de'] as const;
+export const SUPPORTED_LANGUAGES = [
+  'en',
+  'de',
+  'es',
+  'ar',
+  'fr',
+  'zh',
+  'ja',
+  'ko',
+  'nl',
+  'pt',
+  'it',
+] as const;
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
 
 export const DEFAULT_LANGUAGE: SupportedLanguage = 'en';
@@ -9,28 +21,105 @@ export const GEO_CACHE_STORAGE_KEY = 'vest_geo_lang';
 export const GEO_COUNTRY_CACHE_KEY = 'vest_geo_country';
 
 /**
- * Production country-code to language mapping.
- * - India (IN), United States (US), United Kingdom (GB) -> English (en)
- * - Mexico (MX), Spain (ES) -> Spanish (es)
- * - UAE / Dubai (AE), Saudi Arabia (SA), Qatar (QA) -> Arabic (ar)
- * - France (FR) -> French (fr)
- * - Germany (DE) -> German (de)
+ * Global country-code to language mapping.
+ * Unmapped countries gracefully default to English ('en').
  */
 export const COUNTRY_LANGUAGE_MAP: Record<string, SupportedLanguage> = {
+  // English markets
   IN: 'en',
   US: 'en',
   GB: 'en',
   UK: 'en',
-  MX: 'es',
+  CA: 'en',
+  AU: 'en',
+  NZ: 'en',
+  SG: 'en',
+  IE: 'en',
+  ZA: 'en',
+  PH: 'en',
+  NG: 'en',
+  KE: 'en',
+  MY: 'en',
+  // German markets
+  DE: 'de',
+  AT: 'de',
+  CH: 'de',
+  LI: 'de',
+  // Spanish markets
   ES: 'es',
+  MX: 'es',
+  CO: 'es',
+  AR: 'es',
+  CL: 'es',
+  PE: 'es',
+  EC: 'es',
+  CR: 'es',
+  PA: 'es',
+  UY: 'es',
+  VE: 'es',
+  BO: 'es',
+  PY: 'es',
+  GT: 'es',
+  DO: 'es',
+  HN: 'es',
+  SV: 'es',
+  NI: 'es',
+  CU: 'es',
+  PR: 'es',
+  // Arabic markets
   AE: 'ar',
   SA: 'ar',
   QA: 'ar',
+  KW: 'ar',
+  BH: 'ar',
+  OM: 'ar',
+  JO: 'ar',
+  EG: 'ar',
+  IQ: 'ar',
+  LB: 'ar',
+  MA: 'ar',
+  DZ: 'ar',
+  TN: 'ar',
+  LY: 'ar',
+  YE: 'ar',
+  SD: 'ar',
+  PS: 'ar',
+  // French markets
   FR: 'fr',
-  DE: 'de',
+  BE: 'fr',
+  LU: 'fr',
+  MC: 'fr',
+  // Chinese markets
+  CN: 'zh',
+  TW: 'zh',
+  HK: 'zh',
+  MO: 'zh',
+  // Japanese, Korean, Dutch, Portuguese, Italian
+  JP: 'ja',
+  KR: 'ko',
+  NL: 'nl',
+  SR: 'nl',
+  BR: 'pt',
+  PT: 'pt',
+  AO: 'pt',
+  MZ: 'pt',
+  IT: 'it',
+  SM: 'it',
 };
 
-export type CountryFlagCode = 'US' | 'ES' | 'MX' | 'AE' | 'FR' | 'DE';
+export type CountryFlagCode =
+  | 'US'
+  | 'DE'
+  | 'ES'
+  | 'MX'
+  | 'AE'
+  | 'FR'
+  | 'CN'
+  | 'JP'
+  | 'KR'
+  | 'NL'
+  | 'BR'
+  | 'IT';
 
 export interface LanguageOption {
   id: string;
@@ -43,17 +132,39 @@ export interface LanguageOption {
 
 export const LANGUAGE_OPTIONS: LanguageOption[] = [
   { id: 'en-US', code: 'en', countryCode: 'US', label: 'English', nativeLabel: 'English', flagLabel: 'EN' },
+  { id: 'de-DE', code: 'de', countryCode: 'DE', label: 'German', nativeLabel: 'Deutsch', flagLabel: 'DE' },
   { id: 'es-ES', code: 'es', countryCode: 'ES', label: 'Spanish (Spain)', nativeLabel: 'Español', flagLabel: 'ES' },
   { id: 'es-MX', code: 'es', countryCode: 'MX', label: 'Spanish (Mexico)', nativeLabel: 'México', flagLabel: 'MX' },
   { id: 'ar-AE', code: 'ar', countryCode: 'AE', label: 'Arabic', nativeLabel: 'العربية', flagLabel: 'AR' },
   { id: 'fr-FR', code: 'fr', countryCode: 'FR', label: 'French', nativeLabel: 'Français', flagLabel: 'FR' },
-  { id: 'de-DE', code: 'de', countryCode: 'DE', label: 'German', nativeLabel: 'Deutsch', flagLabel: 'DE' },
+  { id: 'zh-CN', code: 'zh', countryCode: 'CN', label: 'Chinese', nativeLabel: '中文', flagLabel: 'ZH' },
+  { id: 'ja-JP', code: 'ja', countryCode: 'JP', label: 'Japanese', nativeLabel: '日本語', flagLabel: 'JA' },
+  { id: 'ko-KR', code: 'ko', countryCode: 'KR', label: 'Korean', nativeLabel: '한국어', flagLabel: 'KO' },
+  { id: 'nl-NL', code: 'nl', countryCode: 'NL', label: 'Dutch', nativeLabel: 'Nederlands', flagLabel: 'NL' },
+  { id: 'pt-BR', code: 'pt', countryCode: 'BR', label: 'Portuguese', nativeLabel: 'Português', flagLabel: 'PT' },
+  { id: 'it-IT', code: 'it', countryCode: 'IT', label: 'Italian', nativeLabel: 'Italiano', flagLabel: 'IT' },
 ];
+
+const LOCALE_PREFIX_REGEX = new RegExp(
+  `^/(${SUPPORTED_LANGUAGES.filter((l) => l !== DEFAULT_LANGUAGE).join('|')})(?=/|$)`,
+  'i'
+);
+
+export function hasLocalePrefix(pathname?: string | null): boolean {
+  if (!pathname) return false;
+  return LOCALE_PREFIX_REGEX.test(pathname);
+}
+
+export function stripLocalePrefix(pathname?: string | null): string {
+  if (!pathname) return '/';
+  const stripped = pathname.replace(LOCALE_PREFIX_REGEX, '');
+  return stripped || '/';
+}
 
 export function isSupportedLanguage(lang?: string | null): lang is SupportedLanguage {
   if (!lang) return false;
-  const normalized = normalizeLanguageCode(lang);
-  return (SUPPORTED_LANGUAGES as readonly string[]).includes(normalized);
+  const base = lang.toLowerCase().trim().split(/[-_]/)[0];
+  return (SUPPORTED_LANGUAGES as readonly string[]).includes(base);
 }
 
 export function normalizeLanguageCode(lang?: string | null): SupportedLanguage {
@@ -88,10 +199,29 @@ async function fetchWithTimeout(url: string, timeoutMs = 2500): Promise<Response
   }
 }
 
+function getFirstPartyGeoEndpoint(): string {
+  const customGeoEndpoint = process.env.NEXT_PUBLIC_GEO_API_URL;
+  if (customGeoEndpoint) {
+    return customGeoEndpoint;
+  }
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+  if (apiUrl) {
+    return `${apiUrl.replace(/\/+$/, '')}/geo`;
+  }
+  if (
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+  ) {
+    return '/api/geo';
+  }
+  return 'https://api-backend.vestinnovations.com/api/geo';
+}
+
 /**
  * Detects the visitor's country code cleanly without exposing private API keys.
- * Checks optional trusted header endpoint if configured, then falls back to
- * key-free public HTTPS GeoIP providers, caching the result per browser session.
+ * Queries our first-party /api/geo endpoint first (immune to adblockers and
+ * 3rd-party rate limits), then falls back to key-free public HTTPS GeoIP
+ * providers, caching confirmed results per browser session.
  */
 export async function detectVisitorCountryCode(): Promise<string | null> {
   if (typeof window === 'undefined') return null;
@@ -105,36 +235,43 @@ export async function detectVisitorCountryCode(): Promise<string | null> {
     // Ignore storage access errors in restricted environments
   }
 
-  // 1. Optional trusted server/CDN header endpoint (e.g. Cloudflare/Vercel worker proxy)
-  const customGeoEndpoint = process.env.NEXT_PUBLIC_GEO_API_URL;
-  if (customGeoEndpoint) {
-    try {
-      const res = await fetchWithTimeout(customGeoEndpoint, 2000);
-      if (res.ok) {
-        const headerCountry =
-          res.headers.get('cf-ipcountry') ||
-          res.headers.get('x-vercel-ip-country') ||
-          res.headers.get('cloudfront-viewer-country');
-        if (headerCountry && /^[A-Za-z]{2}$/.test(headerCountry)) {
-          const code = headerCountry.toUpperCase();
-          try {
-            window.sessionStorage.setItem(GEO_COUNTRY_CACHE_KEY, code);
-          } catch {}
-          return code;
-        }
-        const data = (await res.json()) as { country?: string; countryCode?: string; country_code?: string };
-        const parsed = data.country || data.countryCode || data.country_code;
-        if (parsed && /^[A-Za-z]{2}$/.test(parsed)) {
-          const code = parsed.toUpperCase();
-          try {
-            window.sessionStorage.setItem(GEO_COUNTRY_CACHE_KEY, code);
-          } catch {}
-          return code;
-        }
+  // 1. First-party /api/geo backend or configured trusted CDN header endpoint
+  const firstPartyEndpoint = getFirstPartyGeoEndpoint();
+  try {
+    const res = await fetchWithTimeout(firstPartyEndpoint, 2200);
+    if (res.ok) {
+      const headerCountry =
+        res.headers.get('cf-ipcountry') ||
+        res.headers.get('x-vercel-ip-country') ||
+        res.headers.get('cloudfront-viewer-country');
+      if (
+        headerCountry &&
+        /^[A-Za-z]{2}$/.test(headerCountry) &&
+        headerCountry.toUpperCase() !== 'XX' &&
+        headerCountry.toUpperCase() !== 'T1'
+      ) {
+        const code = headerCountry.toUpperCase();
+        try {
+          window.sessionStorage.setItem(GEO_COUNTRY_CACHE_KEY, code);
+        } catch {}
+        return code;
       }
-    } catch {
-      // Fall through to public HTTPS GeoIP providers
+      const data = (await res.json()) as {
+        country?: string | null;
+        countryCode?: string | null;
+        country_code?: string | null;
+      };
+      const parsed = data.countryCode || data.country || data.country_code;
+      if (parsed && /^[A-Za-z]{2}$/.test(parsed)) {
+        const code = parsed.toUpperCase();
+        try {
+          window.sessionStorage.setItem(GEO_COUNTRY_CACHE_KEY, code);
+        } catch {}
+        return code;
+      }
     }
+  } catch {
+    // Fall through to public HTTPS GeoIP providers
   }
 
   // 2. Public zero-key HTTPS GeoIP providers with graceful failure handling

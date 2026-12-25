@@ -1,12 +1,15 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   motion,
   useReducedMotion,
   useScroll,
   useTransform,
 } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
+import { DEFAULT_LANGUAGE, normalizeLanguageCode } from '@/src/i18n/geoLanguage';
+import { translatePhrase } from '@/src/i18n/domTranslator';
 
 export interface SplitHeadlineLine {
   text: string;
@@ -67,7 +70,33 @@ export function SplitScrollLines({
   lines,
   step = 0.04,
 }: SplitScrollLinesProps) {
+  const { i18n } = useTranslation();
+  const activeLang = normalizeLanguageCode(i18n.language);
+  const [translatedLines, setTranslatedLines] = useState<string[] | null>(null);
   const shouldReduceMotion = useReducedMotion();
+  const linesKey = lines.map((line) => line.text).join('\u0000');
+
+  useEffect(() => {
+    let cancelled = false;
+    if (activeLang === DEFAULT_LANGUAGE) {
+      setTranslatedLines(null);
+      return;
+    }
+
+    const sourceTexts = linesKey ? linesKey.split('\u0000') : [];
+    void Promise.all(sourceTexts.map((text) => translatePhrase(activeLang, text))).then(
+      (resolved) => {
+        if (!cancelled) {
+          setTranslatedLines(resolved);
+        }
+      }
+    );
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeLang, linesKey]);
+
   const { scrollYProgress } = useScroll({
     target: targetRef,
     offset: ['start start', 'end start'],
@@ -88,19 +117,25 @@ export function SplitScrollLines({
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: SPLIT_HERO_CSS }} />
-      {lines.map((line, idx) => (
-        <motion.span
-          key={`${line.text}-${idx}`}
-          aria-hidden="true"
-          style={{
-            x: line.direction === 1 ? rightX : leftX,
-            opacity: headlineOpacity,
-          }}
-          className={`block will-change-transform ${line.className ?? ''}`}
-        >
-          {renderAnimatedLetters(line.text, line.delay ?? idx * 0.2, step)}
-        </motion.span>
-      ))}
+      {lines.map((line, idx) => {
+        const displayText =
+          activeLang === DEFAULT_LANGUAGE
+            ? line.text
+            : translatedLines?.[idx] || line.text;
+        return (
+          <motion.span
+            key={`${activeLang}-${idx}-${line.text}`}
+            aria-hidden="true"
+            style={{
+              x: line.direction === 1 ? rightX : leftX,
+              opacity: headlineOpacity,
+            }}
+            className={`block will-change-transform ${line.className ?? ''}`}
+          >
+            {renderAnimatedLetters(displayText, line.delay ?? idx * 0.2, step)}
+          </motion.span>
+        );
+      })}
     </>
   );
 }

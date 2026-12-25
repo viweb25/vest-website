@@ -1,13 +1,16 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import { ChevronDown, Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import {
   CountryFlagCode,
   LANGUAGE_OPTIONS,
   LanguageOption,
+  hasLocalePrefix,
   normalizeLanguageCode,
+  stripLocalePrefix,
 } from '@/src/i18n/geoLanguage';
 import { getPreferredCountry, setManualLanguage } from '@/src/i18n/initializeLanguage';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -94,6 +97,66 @@ function FlagIcon({ countryCode, className }: { countryCode: CountryFlagCode; cl
           <rect y="9.33" width="20" height="4.67" fill="#FFCE00" />
         </svg>
       );
+
+    case 'CN':
+      return (
+        <svg viewBox="0 0 20 14" width="20" height="14" className={shared} aria-hidden="true">
+          <rect width="20" height="14" fill="#DE2910" />
+          <polygon points="4.2,2.2 4.8,4 6.6,4 5.1,5.1 5.7,6.9 4.2,5.8 2.7,6.9 3.3,5.1 1.8,4 3.6,4" fill="#FFDE00" />
+          <circle cx="8" cy="2.2" r="0.65" fill="#FFDE00" />
+          <circle cx="9.2" cy="3.7" r="0.65" fill="#FFDE00" />
+          <circle cx="9.2" cy="5.5" r="0.65" fill="#FFDE00" />
+          <circle cx="8" cy="7" r="0.65" fill="#FFDE00" />
+        </svg>
+      );
+
+    case 'JP':
+      return (
+        <svg viewBox="0 0 20 14" width="20" height="14" className={shared} aria-hidden="true">
+          <rect width="20" height="14" fill="#FFFFFF" />
+          <circle cx="10" cy="7" r="3.8" fill="#BC002D" />
+        </svg>
+      );
+
+    case 'KR':
+      return (
+        <svg viewBox="0 0 20 14" width="20" height="14" className={shared} aria-hidden="true">
+          <rect width="20" height="14" fill="#FFFFFF" />
+          <circle cx="10" cy="7" r="3.4" fill="#CD2E3A" />
+          <path d="M6.6,7 A3.4,3.4 0 0,0 13.4,7 A1.7,1.7 0 0,0 10,7 A1.7,1.7 0 0,1 6.6,7 Z" fill="#0047A0" />
+          <line x1="3.2" y1="3.5" x2="5.4" y2="2" stroke="#000000" strokeWidth="1" />
+          <line x1="14.6" y1="2" x2="16.8" y2="3.5" stroke="#000000" strokeWidth="1" />
+          <line x1="3.2" y1="10.5" x2="5.4" y2="12" stroke="#000000" strokeWidth="1" />
+          <line x1="14.6" y1="12" x2="16.8" y2="10.5" stroke="#000000" strokeWidth="1" />
+        </svg>
+      );
+
+    case 'NL':
+      return (
+        <svg viewBox="0 0 20 14" width="20" height="14" className={shared} aria-hidden="true">
+          <rect y="0" width="20" height="4.67" fill="#AE1C28" />
+          <rect y="4.67" width="20" height="4.66" fill="#FFFFFF" />
+          <rect y="9.33" width="20" height="4.67" fill="#21468B" />
+        </svg>
+      );
+
+    case 'BR':
+      return (
+        <svg viewBox="0 0 20 14" width="20" height="14" className={shared} aria-hidden="true">
+          <rect width="20" height="14" fill="#009C3B" />
+          <polygon points="10,1.6 17.6,7 10,12.4 2.4,7" fill="#FFDF00" />
+          <circle cx="10" cy="7" r="2.7" fill="#002776" />
+        </svg>
+      );
+
+    case 'IT':
+      return (
+        <svg viewBox="0 0 20 14" width="20" height="14" className={shared} aria-hidden="true">
+          <rect x="0" width="6.67" height="14" fill="#009246" />
+          <rect x="6.67" width="6.66" height="14" fill="#FFFFFF" />
+          <rect x="13.33" width="6.67" height="14" fill="#CE2B37" />
+        </svg>
+      );
   }
 }
 
@@ -102,6 +165,8 @@ export default function LanguageSwitcher({
   onSelectComplete,
 }: LanguageSwitcherProps) {
   const { i18n, t } = useTranslation();
+  const pathname = usePathname();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState<string | null>(null);
 
@@ -126,6 +191,17 @@ export default function LanguageSwitcher({
     await setManualLanguage(opt.code, opt.countryCode);
     setOpen(false);
     onSelectComplete?.();
+
+    if (hasLocalePrefix(pathname)) {
+      const stripped = stripLocalePrefix(pathname);
+      const targetPath =
+        opt.code === 'en'
+          ? stripped
+          : `/${opt.code}${stripped === '/' ? '' : stripped}`;
+      if (targetPath !== pathname) {
+        router.push(targetPath);
+      }
+    }
   };
 
   if (variant === 'drawer-light') {
@@ -183,33 +259,36 @@ export default function LanguageSwitcher({
         align="end"
         sideOffset={10}
         data-no-translate="true"
-        className="w-48 rounded-xl bg-white border border-slate-200 shadow-xl p-1.5 z-[120] text-slate-900"
+        className="w-[340px] rounded-xl bg-white border border-slate-200 shadow-xl p-2 z-[120] text-slate-900"
       >
-        {LANGUAGE_OPTIONS.map((opt) => {
-          const active = opt.id === currentOption.id;
-          return (
-            <button
-              key={opt.id}
-              type="button"
-              onClick={() => void handleSelect(opt)}
-              className={cn(
-                'w-full px-3 py-2 rounded-lg text-left text-xs flex items-center justify-between transition-colors cursor-pointer',
-                active
-                  ? 'bg-orange-50 text-[#E7651A] font-bold'
-                  : 'text-slate-700 hover:bg-slate-50 font-medium'
-              )}
-            >
-              <span className="flex items-center gap-2.5">
-                <FlagIcon countryCode={opt.countryCode} className="w-5 h-3.5" />
-                <span className="font-mono text-[10px] font-bold text-slate-400 w-4">
-                  {opt.flagLabel}
+        <div className="grid grid-cols-2 gap-1">
+          {LANGUAGE_OPTIONS.map((opt) => {
+            const active = opt.id === currentOption.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => void handleSelect(opt)}
+                title={opt.label}
+                className={cn(
+                  'w-full px-2.5 py-2 rounded-lg text-left text-xs flex items-center justify-between transition-colors cursor-pointer',
+                  active
+                    ? 'bg-orange-50 text-[#E7651A] font-bold'
+                    : 'text-slate-700 hover:bg-slate-50 font-medium'
+                )}
+              >
+                <span className="flex items-center gap-2 min-w-0">
+                  <FlagIcon countryCode={opt.countryCode} className="w-5 h-3.5" />
+                  <span className="font-mono text-[10px] font-bold text-slate-400 w-4 shrink-0">
+                    {opt.flagLabel}
+                  </span>
+                  <span className="truncate">{opt.nativeLabel}</span>
                 </span>
-                <span>{opt.nativeLabel}</span>
-              </span>
-              {active && <Check className="size-3.5 text-[#E7651A] shrink-0" />}
-            </button>
-          );
-        })}
+                {active && <Check className="size-3.5 text-[#E7651A] shrink-0" />}
+              </button>
+            );
+          })}
+        </div>
       </PopoverContent>
     </Popover>
   );

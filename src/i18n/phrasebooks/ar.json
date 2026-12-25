@@ -6941,5 +6941,14 @@
   "Desktop Execution Trace Toolkit (DETT)": "أداة تتبع التنفيذ المكتبية (Desktop Execution Trace Toolkit - DETT)",
   "Bridge": "جسر",
   "Waterfall": "شلال",
-  "Desk Setup": "تجهيز المكتب"
+  "Desk Setup": "تجهيز المكتب",
+  "Industrial Control.": "والتحكم الصناعي.",
+  "Check your email!": "تحقق من بريدك الإلكتروني!",
+  "We've sent a verification link to your registered email address. Please check your inbox and verify your email to activate your account.": "لقد أرسلنا رابط تحقق إلى بريدك الإلكتروني المسجل. يرجى مراجعة صندوق الوارد وتأكيد بريدك لتفعيل حسابك.",
+  "Email Verified Successfully!": "تم تأكيد البريد الإلكتروني بنجاح!",
+  "Your email address has been successfully verified. Your account is now active. You can return to the VEST website and log in using your registered credentials.": "تم التحقق من بريدك الإلكتروني بنجاح وأصبح حسابك نشطاً الآن. يمكنك العودة إلى موقع VEST وتسجيل الدخول.",
+  "Back to Login": "العودة لتسجيل الدخول",
+  "Checking email domain and mail server (MX) records...": "جارٍ التحقق من نطاق البريد وسجلات خادم البريد (MX)...",
+  "Valid email domain verified (mail server records found).": "تم التحقق من صحة نطاق البريد الإلكتروني.",
+  "Please enter a valid email address (e.g. name@company.com).": "يرجى إدخال عنوان بريد إلكتروني صالح (مثل name@company.com)."
 }

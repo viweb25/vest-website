@@ -112,7 +112,7 @@ function CheckEmailContent() {
               Didn&apos;t see the email in your Primary inbox?
             </p>
             <p>
-              Please check your <strong>Spam</strong>, <strong>Junk</strong>, or <strong>Promotions</strong> folder. The email comes from VEST Solutions and expires in 24 hours.
+              Please check your <strong>Spam</strong>, <strong>Junk</strong>, or <strong>Promotions</strong> folder. The email comes from VEST Innovations and expires in 24 hours.
             </p>
           </div>
 

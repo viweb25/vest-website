@@ -1,0 +1,411 @@
+{
+  "nav": {
+    "home": "首页",
+    "labview": "LabVIEW 工程",
+    "plc": "PLC 编程",
+    "labviewAi": "LabVIEW + AI",
+    "systems": "系统集成",
+    "technology": "技术服务",
+    "products": "产品中心",
+    "projects": "项目案例",
+    "about": "关于我们",
+    "blog": "技术博客",
+    "contact": "联系我们",
+    "bookDemo": "获取报价",
+    "bookConsultation": "预约咨询",
+    "getQuote": "获取报价",
+    "contacts": "联系方式",
+    "followUs": "关注我们：",
+    "profile": "个人资料",
+    "logout": "退出登录",
+    "language": "语言",
+    "systemsItems": {
+      "labview": {
+        "title": "LabVIEW 工程开发",
+        "description": "定制测试系统、DAQ 数据采集与仪器控制解决方案。"
+      },
+      "plc": {
+        "title": "PLC 编程与工业自动化",
+        "description": "可靠的设备控制、HMI 人机界面及工厂产线集成。"
+      },
+      "ai": {
+        "title": "LabVIEW + AI 智能自动化",
+        "description": "融合机器学习与人工智能的新一代自动化测试系统。"
+      }
+    },
+    "techItems": {
+      "web": {
+        "title": "网站开发",
+        "description": "面向高性能与高扩展性的定制响应式企业网站。"
+      },
+      "software": {
+        "title": "软件开发",
+        "description": "量身打造的稳健企业级软件与管理系统。"
+      },
+      "mobile": {
+        "title": "移动应用开发",
+        "description": "适用于 iOS 与 Android 的原生及跨平台移动体验。"
+      },
+      "cloud": {
+        "title": "云计算与 AI",
+        "description": "新一代云基础设施与深度 AI 集成。"
+      },
+      "marketing": {
+        "title": "数字营销",
+        "description": "数据驱动的技术 SEO 与全球数字化增长策略。"
+      }
+    }
+  },
+  "common": {
+    "home": "首页",
+    "systems": "系统",
+    "about": "关于我们",
+    "blog": "博客",
+    "contact": "联系",
+    "industries": "行业应用",
+    "faq": "常见问题",
+    "products": "产品",
+    "learnMore": "了解更多",
+    "readMore": "阅读更多",
+    "bookDemo": "预约演示",
+    "requestQuote": "请求报价",
+    "talkEngineer": "与工程师交流",
+    "startProject": "启动您的项目"
+  },
+  "hero": {
+    "eyebrow": "工业 · 数字化 · AI",
+    "titleLine1": "以智能科技",
+    "titleLine2": "工程化塑造",
+    "titleAccent": "智能未来",
+    "descriptionPrefix": "VEST Innovations",
+    "description": "提供先进的工程服务、LabVIEW 测试系统、工业自动化、定制软件、AI 视觉检测、云计算及数字化解决方案，助力提升生产力、可靠性、质量与运营效率。",
+    "bookDemo": "预约演示",
+    "exploreSolutions": "探索方案",
+    "featured": {
+      "compactdaq": {
+        "title": "CompactDAQ",
+        "category": "模块化数据采集",
+        "description": "CompactDAQ 系统在任何距离和环境下都能可靠采集与验证数据。便携模块化方案通过网络同步测量，实现近传感器数字化采集。"
+      },
+      "compactrio": {
+        "title": "CompactRIO",
+        "category": "分布式测控系统",
+        "description": "CompactRIO 将高性能实时处理、FPGA 硬件逻辑与信号调理 I/O 模块融为一体，非常适合工业物联网、边缘记录与闭环控制。"
+      },
+      "pxi": {
+        "title": "PXI",
+        "category": "高性能自动化测试",
+        "description": "PXI 是开放的模块化测控平台，结合多通道仪器与亚纳秒级同步能力，用于构建高吞吐量自动化验证与产线测试系统。"
+      }
+    }
+  },
+  "home": {
+    "pipeline": {
+      "heading": "从钢结构到智能决策，",
+      "headingAccent": "一体化互联流程",
+      "lead": "向下滚动，浏览工程化、自动化与数据驱动系统的每个阶段。",
+      "steps": [
+        {
+          "tag": "测试",
+          "title": "LabVIEW 测试系统",
+          "description": "LabVIEW 测试系统负责性能验证、结果记录与自动化检验。",
+          "highlights": ["性能验证", "自动化测试序列", "测试数据记录"]
+        },
+        {
+          "tag": "自动化",
+          "title": "PLC 控制",
+          "description": "PLC 逻辑、安全联锁与 HMI 协调设备可靠安全地运行。",
+          "highlights": ["PLC 逻辑", "设备安全联锁", "HMI 控制"]
+        },
+        {
+          "tag": "测量",
+          "title": "传感器与 DAQ",
+          "description": "传感器与数据采集硬件捕捉真实反映设备运行状态的信号。",
+          "highlights": ["工业传感器", "数据采集硬件", "实时设备信号"]
+        },
+        {
+          "tag": "分析",
+          "title": "AI 模型",
+          "description": "算法模型检测异常、评估设备健康度并识别测试数据趋势。",
+          "highlights": ["异常检测", "状态评估", "设备数据分析"]
+        },
+        {
+          "tag": "互联",
+          "title": "云平台",
+          "description": "数据库、API 与云平台连接跨区域的工厂、实验室与团队。",
+          "highlights": ["云端平台", "API 与数据库", "互联工业系统"]
+        },
+        {
+          "tag": "决策",
+          "title": "移动仪表盘",
+          "description": "实时看板将数据转化为可执行的车间与管理决策。",
+          "highlights": ["实时仪表盘", "移动端访问", "数据驱动决策"]
+        },
+        {
+          "tag": "工程",
+          "title": "工业设备",
+          "description": "工业机械与机器人自动化将精密设计转化为高效产线运行。",
+          "highlights": ["工业机械", "机器人自动化", "工程化设备系统"]
+        }
+      ]
+    },
+    "benefits": {
+      "category": "[ VEST 核心优势 ]",
+      "eyebrow": "为高可靠性而建",
+      "support": "卓越工程实力",
+      "scroll": "向下滚动了解更多 ↓",
+      "enterLabel": "深入了解",
+      "headline": "我们融合工程经验、工业自动化、LabVIEW、AI 与软件开发能力，提供可靠、可扩展且务实的解决方案，全面提升效率、简化运营并支撑长期增长。",
+      "features": [
+        {
+          "title": "工程专业能力",
+          "description": "符合国际制造与施工标准的土木、结构及钢结构详图交付成果。"
+        },
+        {
+          "title": "工业自动化经验",
+          "description": "将物理硬件与可靠软件紧密结合的设备控制、监控及测试系统。"
+        },
+        {
+          "title": "LabVIEW 与 PLC 专长",
+          "description": "涵盖仪器控制、DAQ 采集、顺序逻辑、HMI 及 PLC 与 PC 集成。"
+        },
+        {
+          "title": "AI 与软件工程",
+          "description": "把机器信号转化为业务洞察的数据管道、分析与机器学习模型。"
+        },
+        {
+          "title": "国际化项目交付",
+          "description": "面向亚洲、北美与欧洲团队的清晰沟通与规范技术文档。"
+        },
+        {
+          "title": "远程工程支持",
+          "description": "围绕您的项目周期灵活安排的在线故障排查与应用技术支持。"
+        },
+        {
+          "title": "可扩展技术架构",
+          "description": "从单台测试设备平滑扩展到多工厂企业级平台。"
+        },
+        {
+          "title": "以客户为中心",
+          "description": "需求明确、进度透明且交付完全可维护的完整工程资产。"
+        }
+      ]
+    },
+    "techEcosystem": {
+      "title": "技术与工程生态系统",
+      "description": "我们工程师日常使用的平台、协议与开发语言。技术列举仅说明实际工程能力，不代表官方授权或认证从属关系。"
+    },
+    "faq": {
+      "heading": "您需要了解的一切。",
+      "subtitle": "关于自动化测试架构、硬件集成、项目交付周期与完整源代码归属的清晰解答。",
+      "cta": "有具体项目疑问？与我们的工程师沟通",
+      "items": [
+        {
+          "question": "向贵公司提交项目需求后，下一步流程是什么？",
+          "answer": "提交项目规格或想法后，我们的高级解决方案工程团队将在 24 小时内完成技术可行性评估，并在保密协议（NDA）下预约技术沟通会，确认 NI 硬件、PLC、传感器与通信协议后提供清晰的里程碑报价方案。"
+        },
+        {
+          "question": "贵团队如何保障系统研发的质量与可靠性？",
+          "answer": "我们在每个阶段贯彻模块化硬件抽象层（HAL/MAL）、DQMH 与 Actor Framework 架构规范、自动化回归测试及 HIL 仿真，并在发货前完成出厂验收测试（FAT）及现场调试验收（SAT）。"
+        },
+        {
+          "question": "你们已成功交付过哪些典型系统？",
+          "answer": "涵盖汽车 ECU 高速自动化测试设备（ATE）、新能源电池模组产线末端（EOL）测试台、亚毫米级 AI 视觉检测工站、NI CompactDAQ/PXI 多通道采集系统、PLC/SCADA 产线及 VEST ERP 软件。"
+        },
+        {
+          "question": "项目一般需要多长时间完成？",
+          "answer": "开发周期取决于系统复杂度与硬件集成量：软件原型或遗留代码重构通常需要 2 至 4 周；含电气控制柜、夹具及 PLC/SCADA 的整套交钥匙系统通常为 6 至 12 周。"
+        },
+        {
+          "question": "支持哪些硬件平台与工业通信协议？",
+          "answer": "全面支持 NI（PXIe、CompactRIO、CompactDAQ、FlexRIO）与主流 PLC（西门子 S7-1200/1500、罗克韦尔 ControlLogix、欧姆龙、三菱、施耐德），支持 CAN/CAN-FD、Modbus TCP/RTU、EtherNet/IP、PROFINET、OPC UA、GPIB 与 SCPI/VISA。"
+        },
+        {
+          "question": "可以协助升级并重构旧版 LabVIEW 代码吗？",
+          "answer": "可以。重构旧版 LabVIEW 代码是我们的核心优势之一，可消除全局变量冲突与内存泄漏，迁移至清晰的 DQMH 或 Actor Framework 模块并升级至现代 64 位 LabVIEW。"
+        },
+        {
+          "question": "是否提供现场安装调试和培训？",
+          "answer": "是的。我们的工程师可赴现场协助接线校验、传感器标定、FAT/SAT 验收测试，并提供架构文档、操作手册及工程师培训。"
+        },
+        {
+          "question": "知识产权与源代码归属如何约定？",
+          "answer": "客户拥有 100% 完整的知识产权与源代码所有权，验收后交付全部未加密的 LabVIEW 源码（.lvproj）、PLC 程序、HMI 画面及电气原理图，无任何厂商锁定。"
+        }
+      ]
+    }
+  },
+  "engineering": {
+    "hero": {
+      "titleLine1": "规模化工程",
+      "titleLine2": "精准构建",
+      "titleLine3": "现实世界",
+      "description": "VEST Innovations 为国际项目提供土木工程、结构工程、钢结构详图设计、制造图纸及 BOM 物料清单等全套工程交付服务。"
+    },
+    "disciplines": {
+      "heading": "核心工程领域",
+      "description": "面向国际加工制造与现场施工标准的结构化工程文档及钢结构详图包。",
+      "items": [
+        {
+          "title": "土木工程",
+          "desc": "覆盖从总图布局到现场施工全过程的图纸与技术文档。",
+          "services": ["土木工程图纸", "施工文档", "总图规划", "工程文档编制", "工程量计算", "BOQ/BOM 清单支持", "技术规格书"]
+        },
+        {
+          "title": "结构工程",
+          "desc": "针对工厂预制与现场安装优化的结构钢详图。",
+          "services": ["钢结构详图", "结构设计图", "加工制造图", "安装布置图", "节点连接详图", "构件详图", "结构计算文档", "深化施工图"]
+        },
+        {
+          "title": "附属钢结构详图",
+          "desc": "涵盖工业厂房与建筑项目所需的各类次结构钢构件详图。",
+          "services": ["操作平台", "钢楼梯", "防护栏杆", "爬梯", "设备支架", "管道支吊架", "检修走道", "辅助钢构", "工业钢构件"]
+        },
+        {
+          "title": "BOM 与物料清单文档",
+          "desc": "清晰规范的物料清单体系，助力采购与车间生产高效零返工。",
+          "services": ["物料清单 (BOM)", "材料统计", "工程量核算", "下料加工清单", "材料汇总表", "组件明细表", "采购支持文档"]
+        }
+      ]
+    }
+  },
+  "systems": {
+    "hero": {
+      "eyebrow": "系统工程",
+      "titleLine1": "测试。测量。",
+      "titleLine2": "自动化。",
+      "titleLine3": "智能分析。",
+      "description": "VEST Innovations 专注于工业自动化与自动化测试系统，提供从单台仪表测试机柜到全互联智能产线的系统集成方案。",
+      "viewLabviewSuite": "查看 LABVIEW 专属工程方案"
+    },
+    "tabs": {
+      "labview": "LabVIEW 工程开发",
+      "plc": "PLC 编程与工业自动化",
+      "ai": "LabVIEW + AI 智能自动化"
+    },
+    "template": {
+      "tabs": {
+        "overview": "方案概览",
+        "capabilities": "核心能力",
+        "about": "方案详情",
+        "architecture": "系统架构",
+        "hardware": "硬件支持",
+        "process": "实施流程",
+        "faq": "常见问题"
+      },
+      "bookConsultation": "预约咨询",
+      "seeApproach": "查看工程方法"
+    }
+  },
+  "products": {
+    "pageTitle": "浏览全部产品",
+    "searchPlaceholder": "搜索产品...",
+    "filterBy": "筛选",
+    "hardware": "硬件",
+    "software": "软件",
+    "showAll": "显示全部",
+    "showingPrefix": "当前显示",
+    "showingMid": "/",
+    "showingSuffix": "项产品",
+    "reset": "重置",
+    "noResults": "未找到符合条件的产品。",
+    "madeBy": "厂商：",
+    "seeDetails": "查看详情",
+    "liveDemo": "在线演示",
+    "noLiveDemo": "暂无演示",
+    "backToProducts": "返回产品目录",
+    "meta": {
+      "maker": "制造商",
+      "type": "类型",
+      "category": "类别",
+      "status": "状态",
+      "available": "可交付"
+    },
+    "keyFeatures": "核心特性",
+    "specifications": "技术规格",
+    "items": {
+      "compactdaq": { "title": "CompactDAQ", "subtitle": "模块化数据采集系统" },
+      "compactrio": { "title": "CompactRIO", "subtitle": "分布式嵌入式实时测控" },
+      "pxi": { "title": "PXI", "subtitle": "高性能自动化测试平台" },
+      "labview-suite": { "title": "LabVIEW+ Suite", "subtitle": "一体化自动化测试开发套件" },
+      "teststand": { "title": "NI TestStand", "subtitle": "自动化测试序列管理与执行平台" },
+      "erp": { "title": "VEST ERP", "subtitle": "模块化企业资源管理系统" },
+      "repairsync": { "title": "RepairSync", "subtitle": "手机维修门店数字化 SaaS 系统" },
+      "lpgconnect": { "title": "LPGConnect", "subtitle": "液化气经销商库存、配送与账单应用" },
+      "auto-posting": { "title": "n8n Auto Posting", "subtitle": "自动化内容发布工作流" },
+      "puro": { "title": "Puro Firing Box", "subtitle": "工业精密控制硬件" }
+    }
+  },
+  "webDev": {
+    "techHero": {
+      "eyebrow": "技术服务",
+      "titleLine1": "数字产品。",
+      "titleLine2": "智能软件。",
+      "titleLine3": "互联企业。",
+      "description": "由懂工业设备、测试系统与工程数据的全栈研发团队打造 Web、软件、移动应用、云计算与 AI 解决方案。"
+    },
+    "eyebrow": "网站开发",
+    "title": "驱动业务增长的专业网站。",
+    "description": "根据企业需求量身定制的高性能现代化网站，兼具出色视觉体验、搜索优化与高扩展业务转化。",
+    "stats": [
+      { "value": "100+", "label": "已交付项目" },
+      { "value": "4.9", "label": "客户评分 ★" },
+      { "value": "98%", "label": "客户留存率" },
+      { "value": "30+", "label": "服务行业" }
+    ],
+    "items": [
+      { "name": "企业官网", "desc": "彰显品牌实力的专业门户" },
+      { "name": "响应式设计", "desc": "适配所有桌面与移动设备" },
+      { "name": "工业网站", "desc": "聚焦工程制造领域的网络方案" },
+      { "name": "SEO 优化", "desc": "更高全球搜索曝光与获客" },
+      { "name": "B2B 平台", "desc": "支持业务扩张的可扩展架构" },
+      { "name": "API 集成", "desc": "无缝对接第三方系统与云服务" },
+      { "name": "电子商务", "desc": "功能完善的在线商城系统" },
+      { "name": "内容管理 (CMS)", "desc": "灵活便捷的内容编辑管理" },
+      { "name": "Web 应用系统", "desc": "定制企业业务与客户门户" },
+      { "name": "云端部署", "desc": "安全、高可用与弹性扩展" }
+    ],
+    "trustRating": "4.9/5 好评",
+    "trustQuote": "“团队在极短时间内将我们的构想转化为完整的数字化平台与在线门户。”",
+    "ctaPrompt": "需要类似解决方案？"
+  },
+  "footer": {
+    "tagline": "精密工程与智能自动化。为全球企业交付创新的测试、测量与工业自动化系统及软件方案。",
+    "followUs": "关注我们",
+    "coreExpertise": "核心专长",
+    "company": "公司",
+    "quickLinks": "快速链接",
+    "products": "产品",
+    "globalOffices": "全球办公地点",
+    "links": {
+      "labview": "LabVIEW 工程开发",
+      "plc": "PLC 与工业自动化",
+      "ai": "智能自动化 (AI)",
+      "web": "网站开发",
+      "software": "软件开发",
+      "mobile": "移动应用开发",
+      "cloud": "云计算与 AI",
+      "marketing": "数字营销",
+      "services": "全部服务",
+      "caseStudies": "项目案例",
+      "blog": "技术博客",
+      "careers": "加入我们",
+      "about": "关于我们",
+      "contact": "联系我们",
+      "bookDemo": "预约演示 ↗",
+      "products": "产品中心",
+      "industries": "行业应用",
+      "faq": "常见问题",
+      "sitemap": "网站地图",
+      "aiVision": "AI Vision Check"
+    },
+    "legal": {
+      "copyright": "© {{year}} VEST INNOVATIONS® — 精密工程与智能自动化",
+      "privacy": "隐私政策",
+      "terms": "服务条款",
+      "returnPolicy": "退换与退款政策",
+      "cookies": "COOKIE 政策",
+      "sitemap": "网站地图"
+    }
+  }
+}
