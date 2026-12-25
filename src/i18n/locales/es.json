@@ -1,6 +1,9 @@
 {
   "nav": {
     "home": "INICIO",
+    "labview": "Ingeniería LabVIEW",
+    "plc": "Programación PLC",
+    "labviewAi": "LabVIEW + IA",
     "systems": "Sistemas",
     "technology": "Tecnología",
     "products": "Productos",

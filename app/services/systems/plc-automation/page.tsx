@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   motion,
@@ -9,6 +9,9 @@ import {
   useTransform,
   useReducedMotion,
 } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
+import { DEFAULT_LANGUAGE, normalizeLanguageCode } from '@/src/i18n/geoLanguage';
+import { translatePhrase } from '@/src/i18n/domTranslator';
 import Navbar from '@/components/site/Navbar';
 import Footer from '@/components/site/Footer';
 import { PlcHeroConsole } from '@/components/systems/PlcHeroVisual';
@@ -96,6 +99,34 @@ export default function PlcAutomationPage() {
     return 1 - Math.min(1, Math.max(0, (t - 0.72) / 0.28));
   });
 
+  const { i18n } = useTranslation();
+  const activeLang = normalizeLanguageCode(i18n.language);
+  const [heroLines, setHeroLines] = useState<[string, string]>([
+    'PLC Programming &',
+    'Industrial Control.',
+  ]);
+
+  useEffect(() => {
+    let cancelled = false;
+    if (activeLang === DEFAULT_LANGUAGE) {
+      setHeroLines(['PLC Programming &', 'Industrial Control.']);
+      return;
+    }
+
+    void Promise.all([
+      translatePhrase(activeLang, 'PLC Programming &'),
+      translatePhrase(activeLang, 'Industrial Control.'),
+    ]).then(([l1, l2]) => {
+      if (!cancelled) {
+        setHeroLines([l1, l2]);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeLang]);
+
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
@@ -143,28 +174,30 @@ export default function PlcAutomationPage() {
                 </motion.div>
 
                 <h1
-                  aria-label="PLC Programming & Industrial Control."
+                  aria-label={`${heroLines[0]} ${heroLines[1]}`}
                   className="font-black uppercase text-[#0B2340] mb-6"
                   style={{
-                    fontSize: 'clamp(1.75rem, 5vw, 4.25rem)',
+                    fontSize: 'clamp(1.65rem, 4.6vw, 4.25rem)',
                     lineHeight: 0.98,
                     letterSpacing: '-0.035em',
                     WebkitTextStroke: '2px currentColor',
                   }}
                 >
                   <motion.span
+                    key={`plc-l1-${activeLang}`}
                     aria-hidden="true"
                     style={{ x: line1X, opacity: headlineOpacity }}
-                    className="block whitespace-nowrap will-change-transform"
+                    className="block sm:whitespace-nowrap will-change-transform"
                   >
-                    {renderAnimatedLetters('PLC Programming &', 0.08)}
+                    {renderAnimatedLetters(heroLines[0], 0.08)}
                   </motion.span>
                   <motion.span
+                    key={`plc-l2-${activeLang}`}
                     aria-hidden="true"
                     style={{ x: line2X, opacity: headlineOpacity }}
                     className="block text-[#E7651A] will-change-transform"
                   >
-                    {renderAnimatedLetters('Industrial Control.', 0.28)}
+                    {renderAnimatedLetters(heroLines[1], 0.28)}
                   </motion.span>
                 </h1>
 

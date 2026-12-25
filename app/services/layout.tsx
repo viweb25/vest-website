@@ -1,23 +1,22 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { createPageMetadata } from '@/lib/seo';
-import { JsonLd, buildBreadcrumbSchema } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'LabVIEW, PLC, AI & Software Services',
+  title: 'LabVIEW, PLC, Website & Cloud Services',
   description:
-    'Full engineering and technology services by VEST Innovations: LabVIEW, PLC/SCADA, AI vision, software, web, mobile, and steel CAD.',
+    'Global engineering and software services by VEST Innovations: LabVIEW development, PLC/SCADA automation, Next.js web development, AWS/GCP cloud, and CAD.',
   path: '/services',
-  keywords: ['VEST Innovations services', 'LabVIEW development India', 'industrial automation Chennai'],
+  keywords: [
+    'VEST Innovations services',
+    'LabVIEW development',
+    'PLC programming',
+    'website development',
+    'cloud computing services',
+    'industrial automation',
+  ],
 });
 
 export default function ServicesLayout({ children }: { children: React.ReactNode }) {
-  const schemas: Array<Record<string, unknown>> = [];
-  schemas.push(buildBreadcrumbSchema([{'name': 'Home', 'path': '/'}, {'name': 'Services', 'path': '/services'}]));
-  return (
-    <>
-      <JsonLd data={schemas} />
-      {children}
-    </>
-  );
+  return <>{children}</>;
 }

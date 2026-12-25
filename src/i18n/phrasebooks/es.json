@@ -6887,5 +6887,14 @@
   "Software & Technology": "Software y tecnología",
   "Bridge": "Puente",
   "Waterfall": "Cascada",
-  "Desk Setup": "Configuración de escritorio"
+  "Desk Setup": "Configuración de escritorio",
+  "Industrial Control.": "Control Industrial.",
+  "Check your email!": "¡Revisa tu correo electrónico!",
+  "We've sent a verification link to your registered email address. Please check your inbox and verify your email to activate your account.": "Hemos enviado un enlace de verificación a tu correo registrado. Revisa tu bandeja de entrada y verifica tu correo para activar tu cuenta.",
+  "Email Verified Successfully!": "¡Correo verificado con éxito!",
+  "Your email address has been successfully verified. Your account is now active. You can return to the VEST website and log in using your registered credentials.": "Tu dirección de correo electrónico ha sido verificada. Tu cuenta ya está activa. Puedes volver al sitio web de VEST e iniciar sesión.",
+  "Back to Login": "Volver al inicio de sesión",
+  "Checking email domain and mail server (MX) records...": "Verificando el dominio del correo y los registros MX...",
+  "Valid email domain verified (mail server records found).": "Dominio de correo verificado (registros MX encontrados).",
+  "Please enter a valid email address (e.g. name@company.com).": "Por favor ingresa un correo electrónico válido (ej. nombre@empresa.com)."
 }

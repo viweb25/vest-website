@@ -1,6 +1,9 @@
 {
   "nav": {
     "home": "STARTSEITE",
+    "labview": "LabVIEW-Engineering",
+    "plc": "SPS-Programmierung",
+    "labviewAi": "LabVIEW + KI",
     "systems": "Systeme",
     "technology": "Technologie",
     "products": "Produkte",

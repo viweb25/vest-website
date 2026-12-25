@@ -4,11 +4,20 @@ import { createPageMetadata } from '@/lib/seo';
 import { JsonLd, buildBreadcrumbSchema, buildServiceSchema, buildFaqSchema } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'LabVIEW Development Company India',
+  title: 'LabVIEW Development & Engineering Services',
   description:
-    'Certified LabVIEW programmers in Chennai for CompactDAQ, CompactRIO, PXI, ATE benches, DQMH architecture, and instrument control.',
+    'Custom LabVIEW programming, DQMH & Actor Framework, CompactDAQ, CompactRIO FPGA, PXI ATE test stands, and remote LabVIEW consulting by VEST Innovations.',
   path: '/services/labview-engineering',
-  keywords: ['LabVIEW development company India', 'LabVIEW programmer Chennai', 'LabVIEW consulting services', 'LabVIEW test automation'],
+  keywords: [
+    'LabVIEW development',
+    'LabVIEW programming',
+    'LabVIEW engineering',
+    'LabVIEW software development',
+    'LabVIEW development company',
+    'LabVIEW consulting services',
+    'NI LabVIEW solutions',
+    'LabVIEW remote development services',
+  ],
 });
 
 export default function LabviewEngineeringLayout({ children }: { children: React.ReactNode }) {

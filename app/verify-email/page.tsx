@@ -91,7 +91,7 @@ function VerifyEmailContent() {
             V
           </span>
           <span className="text-white font-extrabold text-sm tracking-wide">
-            VEST Solutions
+            VEST Innovations
           </span>
         </div>
         <div className="p-8 sm:p-10">

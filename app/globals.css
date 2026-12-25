@@ -3636,3 +3636,15 @@ html[data-vest-splash="active"] body {
     max-width: min(94vw, 1840px) !important;
   }
 }
+
+/* Multilingual Arabic (RTL) Support */
+html[dir="rtl"] body {
+  direction: rtl;
+}
+
+html[dir="rtl"] pre,
+html[dir="rtl"] code,
+html[dir="rtl"] [dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+}

@@ -101,6 +101,8 @@ export default function BlogDetailsClient({ post, nextPost, nextSlug }: any) {
     const lines = post.content.split('\n');
     const elements: React.ReactNode[] = [];
     let currentList: string[] = [];
+    let inCodeBlock = false;
+    let codeLines: string[] = [];
 
     const flushList = () => {
       if (currentList.length > 0) {
@@ -139,6 +141,31 @@ export default function BlogDetailsClient({ post, nextPost, nextSlug }: any) {
 
     lines.forEach((line: string, i: number) => {
       const trimmed = line.trim();
+
+      if (trimmed.startsWith("```")) {
+        flushList();
+        if (inCodeBlock) {
+          elements.push(
+            <pre
+              key={`pre-${i}`}
+              className="my-6 overflow-x-auto rounded-xl bg-slate-900 p-4 text-xs sm:text-sm font-mono leading-relaxed text-slate-100 text-left"
+            >
+              <code>{codeLines.join('\n')}</code>
+            </pre>
+          );
+          codeLines = [];
+          inCodeBlock = false;
+        } else {
+          inCodeBlock = true;
+        }
+        return;
+      }
+
+      if (inCodeBlock) {
+        codeLines.push(line);
+        return;
+      }
+
       if (!trimmed) {
         flushList();
         return;
@@ -252,6 +279,25 @@ export default function BlogDetailsClient({ post, nextPost, nextSlug }: any) {
                    {post.excerpt}
                  </p>
                  {renderContent()}
+                 {Array.isArray(post.faqs) && post.faqs.length > 0 && (
+                   <section className="mt-10 pt-8 border-t border-slate-200 not-prose text-left">
+                     <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-6">
+                       Frequently Asked Questions
+                     </h2>
+                     <div className="space-y-5">
+                       {post.faqs.map((faq: { question: string; answer: string }, idx: number) => (
+                         <div key={idx} className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5">
+                           <h3 className="text-base sm:text-lg font-bold text-[#0B2340] mb-2">
+                             {faq.question}
+                           </h3>
+                           <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                             {faq.answer}
+                           </p>
+                         </div>
+                       ))}
+                     </div>
+                   </section>
+                 )}
               </div>
             </div>
 

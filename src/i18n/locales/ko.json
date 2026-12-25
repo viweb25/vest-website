@@ -1,0 +1,411 @@
+{
+  "nav": {
+    "home": "홈",
+    "labview": "LabVIEW 엔지니어링",
+    "plc": "PLC 프로그래밍",
+    "labviewAi": "LabVIEW + AI",
+    "systems": "시스템",
+    "technology": "테크놀로지",
+    "products": "제품",
+    "projects": "프로젝트",
+    "about": "회사소개",
+    "blog": "블로그",
+    "contact": "문의하기",
+    "bookDemo": "견적 요청",
+    "bookConsultation": "기술 상담 예약",
+    "getQuote": "견적 받기",
+    "contacts": "연락처",
+    "followUs": "팔로우:",
+    "profile": "프로필",
+    "logout": "로그아웃",
+    "language": "언어",
+    "systemsItems": {
+      "labview": {
+        "title": "LabVIEW 엔지니어링",
+        "description": "맞춤형 자동 테스트 시스템, DAQ 및 계측기 제어 솔루션."
+      },
+      "plc": {
+        "title": "PLC 프로그래밍 및 산업 자동화",
+        "description": "안정적인 설비 제어, HMI 구축 및 공장 생산 라인 통합."
+      },
+      "ai": {
+        "title": "LabVIEW + AI 지능형 자동화",
+        "description": "머신러닝과 AI 기반의 차세대 자동화 검사 및 테스트 시스템."
+      }
+    },
+    "techItems": {
+      "web": {
+        "title": "웹사이트 개발",
+        "description": "확장성과 빠른 속도를 갖춘 맞춤형 반응형 웹 플랫폼 구축."
+      },
+      "software": {
+        "title": "소프트웨어 개발",
+        "description": "비즈니스 요구에 맞춘 견고한 엔터프라이즈 소프트웨어."
+      },
+      "mobile": {
+        "title": "모바일 앱 개발",
+        "description": "iOS 및 Android용 네이티브·크로스 플랫폼 앱 개발."
+      },
+      "cloud": {
+        "title": "클라우드 & AI",
+        "description": "차세대 클라우드 인프라 및 AI 통합 솔루션."
+      },
+      "marketing": {
+        "title": "디지털 마케팅",
+        "description": "테크니컬 SEO 및 데이터 기반 B2B 성장 전략."
+      }
+    }
+  },
+  "common": {
+    "home": "홈",
+    "systems": "시스템",
+    "about": "소개",
+    "blog": "블로그",
+    "contact": "문의",
+    "industries": "적용 산업",
+    "faq": "FAQ",
+    "products": "제품",
+    "learnMore": "자세히 보기",
+    "readMore": "더 읽기",
+    "bookDemo": "데모 예약",
+    "requestQuote": "견적 요청",
+    "talkEngineer": "엔지니어 상담",
+    "startProject": "프로젝트 시작하기"
+  },
+  "hero": {
+    "eyebrow": "산업 · 디지털 · AI",
+    "titleLine1": "지능형 기술로",
+    "titleLine2": "미래 엔지니어링을",
+    "titleAccent": "설계하다",
+    "descriptionPrefix": "VEST Innovations",
+    "description": "첨단 엔지니어링, LabVIEW 테스트 시스템, 산업 자동화, 맞춤형 소프트웨어, AI 비전 검사 및 클라우드 솔루션을 통해 생산성, 신뢰성, 품질을 극대화합니다.",
+    "bookDemo": "데모 예약",
+    "exploreSolutions": "솔루션 살펴보기",
+    "featured": {
+      "compactdaq": {
+        "title": "CompactDAQ",
+        "category": "모듈형 데이터 수집",
+        "description": "CompactDAQ 시스템은 어떤 환경과 거리에서도 정확한 데이터 계측과 검증을 수행하며, 네트워크 동기화 측정을 통해 센서 근접 디지털화를 제공합니다."
+      },
+      "compactrio": {
+        "title": "CompactRIO",
+        "category": "분산 계측 및 제어",
+        "description": "실시간 프로세서, FPGA 하드웨어 로직, 신호 컨디셔닝 I/O 모듈을 통합해 산업용 IoT와 고속 폐루프 제어에 최적화되어 있습니다."
+      },
+      "pxi": {
+        "title": "PXI",
+        "category": "고성능 자동 테스트",
+        "description": "다채널 계측과 서브나노초 동기화를 결합한 개방형 모듈형 플랫폼으로 대량 생산 검증 및 자동화 테스트 시스템을 구현합니다."
+      }
+    }
+  },
+  "home": {
+    "pipeline": {
+      "heading": "설계에서 의사결정까지,",
+      "headingAccent": "하나로 연결된 흐름",
+      "lead": "스크롤하여 엔지니어링, 자동화 및 데이터 기반 시스템의 각 단계를 확인하세요.",
+      "steps": [
+        {
+          "tag": "테스트",
+          "title": "LabVIEW 테스트 시스템",
+          "description": "성능 검증, 테스트 결과 로깅 및 품질 검증을 자동화합니다.",
+          "highlights": ["성능 검증", "자동 테스트 시퀀스", "테스트 데이터 로깅"]
+        },
+        {
+          "tag": "자동화",
+          "title": "PLC 제어",
+          "description": "PLC 로직, 안전 인터록 및 HMI로 설비 공정을 안정적으로 제어합니다.",
+          "highlights": ["PLC 로직", "설비 인터록", "HMI 제어"]
+        },
+        {
+          "tag": "측정",
+          "title": "센서 & DAQ",
+          "description": "산업용 센서와 DAQ 하드웨어가 실제 설비 상태를 나타내는 신호를 수집합니다.",
+          "highlights": ["산업용 센서", "데이터 수집 하드웨어", "실시간 신호 수집"]
+        },
+        {
+          "tag": "분석",
+          "title": "AI 모델",
+          "description": "AI 모델이 이상 징후를 탐지하고 설비 상태와 테스트 패턴을 분석합니다.",
+          "highlights": ["이상 탐지", "설비 상태 진단", "데이터 애널리틱스"]
+        },
+        {
+          "tag": "연결",
+          "title": "클라우드",
+          "description": "데이터베이스, API, 클라우드 플랫폼이 공장, 연구소 및 글로벌 팀을 연결합니다.",
+          "highlights": ["클라우드 플랫폼", "API 및 데이터베이스", "산업 시스템 연결"]
+        },
+        {
+          "tag": "결정",
+          "title": "모바일 대시보드",
+          "description": "현장부터 경영진까지 실시간 대시보드로 신속한 의사결정을 지원합니다.",
+          "highlights": ["실시간 대시보드", "모바일 접근", "데이터 기반 의사결정"]
+        },
+        {
+          "tag": "엔지니어링",
+          "title": "산업 기계",
+          "description": "산업용 설비와 로봇 자동화가 정밀한 설계를 실제 생산 가동으로 연결합니다.",
+          "highlights": ["산업 기계", "로봇 자동화", "통합 설비 시스템"]
+        }
+      ]
+    },
+    "benefits": {
+      "category": "[ VEST 핵심 강점 ]",
+      "eyebrow": "신뢰성 중심 설계",
+      "support": "탁월한 엔지니어링",
+      "scroll": "아래로 스크롤하여 자세히 보기 ↓",
+      "enterLabel": "자세히 보기",
+      "headline": "엔지니어링 전문성, 산업 자동화, LabVIEW, AI 및 소프트웨어 역량을 결합해 효율성을 높이고 운영을 단순화하는 확장 가능한 실용 솔루션을 제공합니다.",
+      "features": [
+        {
+          "title": "엔지니어링 전문성",
+          "description": "국제 제작 및 시공 기준에 맞춘 토목·구조·철골 상세 도면 패키지 제공."
+        },
+        {
+          "title": "산업 자동화 경험",
+          "description": "현장 하드웨어와 안정적인 소프트웨어를 결합한 설비 제어 및 모니터링."
+        },
+        {
+          "title": "LabVIEW & PLC 역량",
+          "description": "계측 제어와 DAQ부터 시퀀스 로직, HMI, PLC-PC 통합까지 완벽 구현."
+        },
+        {
+          "title": "AI 및 소프트웨어 공학",
+          "description": "설비 데이터를 실질적 의사결정으로 전환하는 파이프라인과 머신러닝 모델."
+        },
+        {
+          "title": "글로벌 프로젝트 수행",
+          "description": "아시아, 북미, 유럽 고객사와의 명확한 소통 및 체계적 문서화."
+        },
+        {
+          "title": "원격 엔지니어링 지원",
+          "description": "프로젝트 일정에 맞춘 온라인 트러블슈팅 및 애플리케이션 유지보수."
+        },
+        {
+          "title": "확장 가능한 기술 구조",
+          "description": "단일 장비에서 다중 공장 통합 플랫폼까지 유연하게 확장되는 아키텍처."
+        },
+        {
+          "title": "고객 중심 엔지니어링",
+          "description": "명확한 요구사항 정의, 투명한 진행 공유 및 유지보수 가능한 소스 인계."
+        }
+      ]
+    },
+    "techEcosystem": {
+      "title": "기술 및 엔지니어링 에코시스템",
+      "description": "당사 엔지니어가 활용하는 플랫폼, 프로토콜 및 개발 언어입니다(공식 파트너십 또는 인증 제휴를 의미하지 않습니다)."
+    },
+    "faq": {
+      "heading": "자주 묻는 질문",
+      "subtitle": "자동화 테스트 아키텍처, 하드웨어 통합, 개발 기간 및 소스코드 소유권에 대한 명확한 안내입니다.",
+      "cta": "구체적인 프로젝트 문의가 있으신가요? 엔지니어와 상담하세요",
+      "items": [
+        {
+          "question": "프로젝트 사양을 공유한 후 다음 단계는 어떻게 진행되나요?",
+          "answer": "요구사항을 접수하면 24시간 내에 선임 엔지니어링 팀이 기술 타당성을 검토하고, NDA 하에 기술 미팅을 진행하여 하드웨어·프로토콜 범위를 확정한 뒤 마일스톤 기반 제안서를 제공합니다."
+        },
+        {
+          "question": "개발 품질과 시스템 신뢰성은 어떻게 보장하나요?",
+          "answer": "HAL/MAL 추상화, DQMH 및 Actor Framework 설계 표준, 회귀 테스트, HIL 시뮬레이션을 적용하며 출고 전 FAT와 현장 SAT 검증을 완료합니다."
+        },
+        {
+          "question": "어떤 분야의 시스템을 성공적으로 구축했나요?",
+          "answer": "차량 ECU 고속 ATE, 전기차 배터리 모듈 EOL 테스터, AI 비전 품질 검사 셀, NI CompactDAQ/PXI 계측 시스템, PLC/SCADA 라인, VEST ERP 소프트웨어를 납품해 왔습니다."
+        },
+        {
+          "question": "프로젝트 완료까지 얼마나 걸리나요?",
+          "answer": "프로토타입 및 기존 LabVIEW 리팩토링은 보통 2~4주, 제어반·지그·PLC/SCADA가 포함된 턴키 자동화 시스템은 6~12주 정도 소요됩니다."
+        },
+        {
+          "question": "어떤 하드웨어와 산업용 프로토콜을 지원하나요?",
+          "answer": "NI 플랫폼(PXIe, CompactRIO, CompactDAQ, FlexRIO) 및 Siemens·Allen-Bradley·Omron·Mitsubishi·Schneider PLC와 CAN-FD, OPC UA, PROFINET, EtherNet/IP, Modbus TCP, VISA를 지원합니다."
+        },
+        {
+          "question": "기존 레거시 LabVIEW 코드 현대화도 가능한가요?",
+          "answer": "네. 스파게티 코드, 레이스 컨디션, 메모리 누수를 분석·제거하고 깔끔한 DQMH·64비트 LabVIEW 환경으로 안전하게 마이그레이션합니다."
+        },
+        {
+          "question": "현장 설치, 시운전 및 교육도 지원하나요?",
+          "answer": "네. 글로벌 현장 시운전, 배선 검증, 센서 교정, FAT/SAT 검수 및 운영자 매뉴얼과 교육을 제공합니다."
+        },
+        {
+          "question": "지식재산권(IP)과 소스코드 소유권은 누구에게 있나요?",
+          "answer": "100% 고객에게 귀속됩니다. 완료 시 잠금 해제된 LabVIEW 소스(.lvproj), PLC 래더/ST, HMI 화면 및 전기 도면을 모두 제공합니다."
+        }
+      ]
+    }
+  },
+  "engineering": {
+    "hero": {
+      "titleLine1": "실제 세계를",
+      "titleLine2": "정밀하고 크게",
+      "titleLine3": "설계하다",
+      "description": "VEST Innovations는 글로벌 프로젝트를 위한 토목, 구조, 철골 샵드로잉, 제작 도면 및 BOM 산출 서비스를 제공합니다."
+    },
+    "disciplines": {
+      "heading": "핵심 엔지니어링 분야",
+      "description": "국제 제작 및 현장 시공 표준에 맞춘 구조 엔지니어링 문서와 철골 상세 도면 패키지.",
+      "items": [
+        {
+          "title": "토목 엔지니어링",
+          "desc": "배치 설계부터 시공 완료까지 프로젝트를 지원하는 도면 및 기술 문서.",
+          "services": ["토목 도면", "시공 문서", "배치도", "엔지니어링 문서", "물량 산출", "BOQ/BOM 지원", "기술 시방서"]
+        },
+        {
+          "title": "구조 엔지니어링",
+          "desc": "제작 및 현장 설치에 최적화된 구조 철골 상세 도면.",
+          "services": ["철골 상세 설계", "구조 도면", "철골 제작도", "설치 도면", "접합부 상세", "부재 상세도", "구조 문서", "샵 드로잉"]
+        },
+        {
+          "title": "부대 철골 상세 설계",
+          "desc": "모든 산업 및 건축 프로젝트에 필요한 보조 철골 구조물 상세 설계.",
+          "services": ["작업 플랫폼", "철골 계단", "안전 난간", "사다리", "설비 서포트", "배관 서포트", "보행 통로", "기타 철구조물", "산업용 강재 부품"]
+        },
+        {
+          "title": "BOM 및 자재 문서",
+          "desc": "재작업 없이 자재 조달과 제작을 진행할 수 있도록 체계화된 자재 명세서.",
+          "services": ["자재 명세서 (BOM)", "자재 산출서 (MTO)", "물량 산출", "제작 리스트", "자재 일람표", "구성품 목록", "조달 지원 문서"]
+        }
+      ]
+    }
+  },
+  "systems": {
+    "hero": {
+      "eyebrow": "시스템",
+      "titleLine1": "테스트. 측정.",
+      "titleLine2": "자동화.",
+      "titleLine3": "분석.",
+      "description": "VEST Innovations는 단일 계측 랙부터 연결된 생산 라인까지 산업 자동화 및 테스트 시스템을 구축하는 전문 기업입니다.",
+      "viewLabviewSuite": "LABVIEW 엔지니어링 스위트 보기"
+    },
+    "tabs": {
+      "labview": "LabVIEW 엔지니어링",
+      "plc": "PLC 프로그래밍 및 산업 자동화",
+      "ai": "LabVIEW + AI 지능형 자동화"
+    },
+    "template": {
+      "tabs": {
+        "overview": "개요",
+        "capabilities": "핵심 역량",
+        "about": "소개",
+        "architecture": "아키텍처",
+        "hardware": "지원 하드웨어",
+        "process": "진행 프로세스",
+        "faq": "FAQ"
+      },
+      "bookConsultation": "상담 예약",
+      "seeApproach": "구축 방식 보기"
+    }
+  },
+  "products": {
+    "pageTitle": "전체 제품 보기",
+    "searchPlaceholder": "제품 검색...",
+    "filterBy": "필터",
+    "hardware": "하드웨어",
+    "software": "소프트웨어",
+    "showAll": "전체 보기",
+    "showingPrefix": "전체 중",
+    "showingMid": "/",
+    "showingSuffix": "개 제품 표시",
+    "reset": "초기화",
+    "noResults": "검색 조건과 일치하는 제품이 없습니다.",
+    "madeBy": "제조사:",
+    "seeDetails": "상세 보기",
+    "liveDemo": "라이브 데모",
+    "noLiveDemo": "데모 없음",
+    "backToProducts": "제품 목록으로",
+    "meta": {
+      "maker": "제조사",
+      "type": "유형",
+      "category": "카테고리",
+      "status": "상태",
+      "available": "제공 가능"
+    },
+    "keyFeatures": "주요 기능",
+    "specifications": "제품 사양",
+    "items": {
+      "compactdaq": { "title": "CompactDAQ", "subtitle": "모듈형 데이터 수집 시스템" },
+      "compactrio": { "title": "CompactRIO", "subtitle": "분산형 실시간 및 FPGA 제어" },
+      "pxi": { "title": "PXI", "subtitle": "고성능 자동화 테스트 플랫폼" },
+      "labview-suite": { "title": "LabVIEW+ Suite", "subtitle": "자동 테스트 개발 소프트웨어 스위트" },
+      "teststand": { "title": "NI TestStand", "subtitle": "자동 테스트 시퀀스 관리 플랫폼" },
+      "erp": { "title": "VEST ERP", "subtitle": "기업용 통합 비즈니스 플랫폼" },
+      "repairsync": { "title": "RepairSync", "subtitle": "모바일 수리점 관리 SaaS" },
+      "lpgconnect": { "title": "LPGConnect", "subtitle": "LPG 대리점 재고·판매·정산 앱" },
+      "auto-posting": { "title": "n8n Auto Posting", "subtitle": "콘텐츠 발행 자동화" },
+      "puro": { "title": "Puro Firing Box", "subtitle": "산업용 정밀 제어 하드웨어" }
+    }
+  },
+  "webDev": {
+    "techHero": {
+      "eyebrow": "테크놀로지",
+      "titleLine1": "디지털 제품.",
+      "titleLine2": "지능형 소프트웨어.",
+      "titleLine3": "연결된 비즈니스.",
+      "description": "설비, 테스트 시스템, 엔지니어링 데이터를 깊이 이해하는 팀이 웹, 소프트웨어, 모바일, 클라우드, AI 솔루션을 구축합니다."
+    },
+    "eyebrow": "웹사이트 개발",
+    "title": "비즈니스 성장을 이끄는 웹사이트.",
+    "description": "빠른 성능과 확장성을 갖춘 맞춤형 웹사이트를 설계·개발·배포하여 실질적인 비즈니스 성과를 창출합니다.",
+    "stats": [
+      { "value": "100+", "label": "완료 프로젝트" },
+      { "value": "4.9", "label": "고객 평점 ★" },
+      { "value": "98%", "label": "고객 유지율" },
+      { "value": "30+", "label": "지원 산업군" }
+    ],
+    "items": [
+      { "name": "기업 웹사이트", "desc": "브랜드 신뢰도를 높이는 전문 웹사이트" },
+      { "name": "반응형 디자인", "desc": "모든 기기에서 완벽한 사용자 경험" },
+      { "name": "엔지니어링 웹", "desc": "제조·기술 기업 특화 웹 솔루션" },
+      { "name": "검색엔진 최적화", "desc": "높은 검색 노출과 글로벌 고객 확보" },
+      { "name": "B2B 플랫폼", "desc": "비즈니스 확장을 위한 확장형 아키텍처" },
+      { "name": "API 통합", "desc": "서드파티 및 사내 시스템 완벽 연동" },
+      { "name": "전자상거래", "desc": "풍부한 기능을 갖춘 온라인 스토어" },
+      { "name": "CMS 구축", "desc": "손쉬운 콘텐츠 관리 환경" },
+      { "name": "웹 애플리케이션", "desc": "맞춤형 업무 포털 및 대시보드" },
+      { "name": "클라우드 배포", "desc": "보안성과 안정성이 검증된 클라우드 운영" }
+    ],
+    "trustRating": "4.9/5 고객 만족도",
+    "trustQuote": "\"단순한 아이디어에서 완성도 높은 글로벌 디지털 플랫폼까지 놀라운 속도로 구축해 주었습니다.\"",
+    "ctaPrompt": "이와 같은 솔루션이 필요하신가요?"
+  },
+  "footer": {
+    "tagline": "정밀 엔지니어링 & 지능형 자동화. 글로벌 기업을 위한 혁신적인 테스트·측정 및 산업 자동화 솔루션을 제공합니다.",
+    "followUs": "팔로우",
+    "coreExpertise": "핵심 역량",
+    "company": "회사",
+    "quickLinks": "바로가기",
+    "products": "제품",
+    "globalOffices": "글로벌 오피스",
+    "links": {
+      "labview": "LabVIEW 엔지니어링",
+      "plc": "PLC & 산업 자동화",
+      "ai": "지능형 자동화 (AI)",
+      "web": "웹사이트 개발",
+      "software": "소프트웨어 개발",
+      "mobile": "모바일 앱 개발",
+      "cloud": "클라우드 & AI",
+      "marketing": "디지털 마케팅",
+      "services": "서비스",
+      "caseStudies": "구축 사례",
+      "blog": "블로그",
+      "careers": "채용",
+      "about": "회사소개",
+      "contact": "문의하기",
+      "bookDemo": "데모 예약 ↗",
+      "products": "제품",
+      "industries": "산업 분야",
+      "faq": "FAQ",
+      "sitemap": "사이트맵",
+      "aiVision": "AI Vision Check"
+    },
+    "legal": {
+      "copyright": "© {{year}} VEST INNOVATIONS® — 정밀 엔지니어링 & 지능형 자동화",
+      "privacy": "개인정보 처리방침",
+      "terms": "이용약관",
+      "returnPolicy": "반품 및 환불 정책",
+      "cookies": "쿠키 정책",
+      "sitemap": "사이트맵"
+    }
+  }
+}

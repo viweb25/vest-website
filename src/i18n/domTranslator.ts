@@ -79,6 +79,18 @@ async function loadPhrasebook(lang: SupportedLanguage): Promise<LookupTables | n
           dict = (await import('./phrasebooks/fr.json')).default as PhraseDictionary;
         } else if (lang === 'de') {
           dict = (await import('./phrasebooks/de.json')).default as PhraseDictionary;
+        } else if (lang === 'zh') {
+          dict = (await import('./phrasebooks/zh.json')).default as PhraseDictionary;
+        } else if (lang === 'ja') {
+          dict = (await import('./phrasebooks/ja.json')).default as PhraseDictionary;
+        } else if (lang === 'ko') {
+          dict = (await import('./phrasebooks/ko.json')).default as PhraseDictionary;
+        } else if (lang === 'nl') {
+          dict = (await import('./phrasebooks/nl.json')).default as PhraseDictionary;
+        } else if (lang === 'pt') {
+          dict = (await import('./phrasebooks/pt.json')).default as PhraseDictionary;
+        } else if (lang === 'it') {
+          dict = (await import('./phrasebooks/it.json')).default as PhraseDictionary;
         }
 
         const exact = new Map<string, string>();
@@ -209,6 +221,24 @@ function lookupTranslation(tables: LookupTables, rawText: string, depth = 0): st
   }
 
   return null;
+}
+
+/**
+ * Translates a single English phrase using the active language's phrasebook.
+ * Useful for per-letter animated React components that cannot be translated via DOM text nodes.
+ */
+export async function translatePhrase(
+  lang: SupportedLanguage,
+  rawText: string
+): Promise<string> {
+  if (lang === DEFAULT_LANGUAGE || !rawText) {
+    return rawText;
+  }
+  const tables = await loadPhrasebook(lang);
+  if (!tables) {
+    return rawText;
+  }
+  return lookupTranslation(tables, rawText) ?? rawText;
 }
 
 function preserveWhitespace(rawOriginal: string, translatedCore: string): string {

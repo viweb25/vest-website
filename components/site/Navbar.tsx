@@ -13,6 +13,7 @@ import { UserProfileDropdown } from '@/components/site/UserProfileDropdown';
 import { useAuth } from '@/providers/AuthProvider';
 import VestWordmark from '@/components/site/VestWordmark';
 import LanguageSwitcher from '@/components/site/LanguageSwitcher';
+import { stripLocalePrefix } from '@/src/i18n/geoLanguage';
 import { useTranslation } from 'react-i18next';
 
 const BASE_LINKS: { id: string; labelKey: string; defaultLabel?: string; href?: string }[] = [
@@ -73,7 +74,8 @@ export default function Navbar() {
         if (el && el.getBoundingClientRect().top <= 120) current = id;
       }
 
-      const path = window.location.pathname;
+      const rawPath = window.location.pathname;
+      const path = stripLocalePrefix(rawPath);
       if (path === '/contact') current = 'contact';
       else if (path === '/projects') current = 'projects';
       else if (path === '/about') current = 'about';

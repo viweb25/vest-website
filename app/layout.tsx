@@ -6,8 +6,9 @@ import LogoSplash from '@/components/site/LogoSplash';
 import ChristmasSnow from '@/components/site/ChristmasSnow';
 import ChristmasGarland from '@/components/site/ChristmasGarland';
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
-import { JsonLd, buildLocalBusinessSchemas } from '@/components/seo/JsonLd';
+import { JsonLd, buildLocalBusinessSchemas, buildProfessionalServiceSchema } from '@/components/seo/JsonLd';
 import { SITE_URL } from '@/data/sitemapData';
+import { buildLanguageAlternates, BRAND_NAME, CONFIRMED_CONTACT_EMAIL, LEGAL_ENTITY_NAME } from '@/lib/seo';
 import dynamic from 'next/dynamic';
 
 const InteractiveDotGrid = dynamic(
@@ -17,29 +18,32 @@ const InteractiveDotGrid = dynamic(
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'VEST Innovations | LabVIEW & Industrial Automation India',
+    default: 'VEST Innovations | Global LabVIEW, PLC Automation & Cloud Engineering',
     template: '%s | VEST Innovations',
   },
   description:
-    'VEST Innovations delivers LabVIEW test systems, CompactDAQ/PXI integration, PLC automation, AI vision, and custom software in Chennai, India and Mexico.',
+    'VEST Innovations delivers global LabVIEW development, PLC programming, industrial automation, custom React/Next.js websites, and AWS/GCP cloud solutions.',
   keywords: [
     'VEST Innovations',
-    'VEST Innovations Chennai',
-    'LabVIEW development company India',
-    'LabVIEW programmer Chennai',
-    'PLC programming services Chennai',
-    'AI vision inspection system',
-    'CompactDAQ system integrator India',
-    'CompactRIO programming services',
+    'VEST',
+    'LabVIEW development company',
+    'LabVIEW consulting services',
+    'PLC programming',
+    'Industrial automation',
+    'Website development',
+    'Cloud computing services',
+    'CompactDAQ system integrator',
+    'CompactRIO programming',
     'PXI test system development',
   ],
   alternates: {
     canonical: '/',
+    languages: buildLanguageAlternates('/'),
   },
   openGraph: {
-    title: 'VEST Innovations | LabVIEW & Industrial Automation India',
+    title: 'VEST Innovations | Global LabVIEW, PLC Automation & Cloud Engineering',
     description:
-      'VEST Innovations delivers LabVIEW test systems, CompactDAQ/PXI integration, PLC automation, AI vision, and custom software in Chennai, India and Mexico.',
+      'VEST Innovations delivers global LabVIEW development, PLC programming, industrial automation, custom React/Next.js websites, and AWS/GCP cloud solutions.',
     type: 'website',
     url: SITE_URL,
     siteName: 'VEST Innovations',
@@ -48,15 +52,15 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/images/logo.png`,
         width: 1200,
         height: 630,
-        alt: 'VEST Innovations — Engineering, Test & Intelligent Automation',
+        alt: 'VEST Innovations — Global LabVIEW, PLC Automation & Cloud Engineering',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'VEST Innovations | LabVIEW & Industrial Automation India',
+    title: 'VEST Innovations | Global LabVIEW, PLC Automation & Cloud Engineering',
     description:
-      'VEST Innovations delivers LabVIEW test systems, CompactDAQ/PXI integration, PLC automation, AI vision, and custom software in Chennai, India and Mexico.',
+      'VEST Innovations delivers global LabVIEW development, PLC programming, industrial automation, custom React/Next.js websites, and AWS/GCP cloud solutions.',
     images: [`${SITE_URL}/images/logo.png`],
   },
   icons: {
@@ -104,14 +108,14 @@ export default function RootLayout({
                 '@context': 'https://schema.org',
                 '@type': 'Organization',
                 '@id': `${SITE_URL}/#organization`,
-                name: 'VEST Innovations',
-                legalName: 'VEST Innovations Private Limited',
+                name: BRAND_NAME,
+                legalName: LEGAL_ENTITY_NAME,
                 url: SITE_URL,
                 logo: `${SITE_URL}/images/logo.png`,
-                email: 'admin@vestinnovations.com',
+                email: CONFIRMED_CONTACT_EMAIL,
                 telephone: '+91-88867-11810',
                 description:
-                  'Engineering, industrial automation, LabVIEW automated test systems, AI vision inspection, software, cloud, and digital solutions provider in Chennai, India and Ciudad Juárez, Mexico.',
+                  'Global engineering, LabVIEW automated test systems, PLC programming, industrial automation, custom web software, AWS/GCP cloud, and AI vision provider headquartered in Chennai, India with an office in Ciudad Juárez, Mexico.',
                 address: {
                   '@type': 'PostalAddress',
                   streetAddress: 'G1, No. 10 Bharathi Street, Srinivasa Nagar, New Perungalathur',
@@ -122,18 +126,34 @@ export default function RootLayout({
                 },
                 contactPoint: {
                   '@type': 'ContactPoint',
-                  contactType: 'technical support and engineering enquiries',
-                  email: 'admin@vestinnovations.com',
+                  contactType: 'technical support and global engineering enquiries',
+                  email: CONFIRMED_CONTACT_EMAIL,
                   telephone: '+91-88867-11810',
+                  availableLanguage: [
+                    'English',
+                    'German',
+                    'Spanish',
+                    'Arabic',
+                    'French',
+                    'Chinese',
+                    'Japanese',
+                    'Korean',
+                    'Dutch',
+                    'Portuguese',
+                    'Italian',
+                  ],
                   url: `${SITE_URL}/contact`,
                 },
               },
+              buildProfessionalServiceSchema(),
               ...buildLocalBusinessSchemas(),
               {
                 '@context': 'https://schema.org',
                 '@type': 'WebSite',
-                name: 'VEST Innovations',
+                name: BRAND_NAME,
+                alternateName: 'VEST',
                 url: SITE_URL,
+                inLanguage: ['en', 'de', 'es', 'ar', 'fr', 'zh', 'ja', 'ko', 'nl', 'pt', 'it'],
               },
             ]}
           />

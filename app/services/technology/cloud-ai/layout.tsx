@@ -4,11 +4,20 @@ import { createPageMetadata } from '@/lib/seo';
 import { JsonLd, buildBreadcrumbSchema, buildServiceSchema } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'AI Industrial Automation & Cloud India',
+  title: 'Cloud Services, AWS, GCP & AI Solutions',
   description:
-    'AI industrial automation, cloud telemetry pipelines, predictive maintenance, and vision quality inspection by VEST Innovations.',
+    'Cloud computing services, AWS & Google Cloud infrastructure, cloud-based industrial monitoring, databases, and applied AI by VEST Innovations.',
   path: '/services/technology/cloud-ai',
-  keywords: ['AI industrial automation India', 'AI vision inspection system', 'AI quality inspection manufacturing'],
+  keywords: [
+    'cloud computing services',
+    'cloud application development',
+    'cloud infrastructure',
+    'AWS cloud services',
+    'Google Cloud services',
+    'cloud database solutions',
+    'cloud-based industrial monitoring',
+    'LabVIEW cloud integration',
+  ],
 });
 
 export default function CloudAiLayout({ children }: { children: React.ReactNode }) {

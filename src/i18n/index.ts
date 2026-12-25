@@ -7,6 +7,12 @@ import es from './locales/es.json';
 import ar from './locales/ar.json';
 import fr from './locales/fr.json';
 import de from './locales/de.json';
+import zh from './locales/zh.json';
+import ja from './locales/ja.json';
+import ko from './locales/ko.json';
+import nl from './locales/nl.json';
+import pt from './locales/pt.json';
+import it from './locales/it.json';
 import {
   DEFAULT_LANGUAGE,
   MANUAL_LANGUAGE_STORAGE_KEY,
@@ -19,6 +25,12 @@ export const resources = {
   ar: { translation: ar },
   fr: { translation: fr },
   de: { translation: de },
+  zh: { translation: zh },
+  ja: { translation: ja },
+  ko: { translation: ko },
+  nl: { translation: nl },
+  pt: { translation: pt },
+  it: { translation: it },
 } as const;
 
 if (!i18n.isInitialized) {

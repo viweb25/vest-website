@@ -1,6 +1,9 @@
 {
   "nav": {
     "home": "الرئيسية",
+    "labview": "هندسة LabVIEW",
+    "plc": "برمجة PLC",
+    "labviewAi": "LabVIEW + الذكاء الاصطناعي",
     "systems": "الأنظمة",
     "technology": "التكنولوجيا",
     "products": "المنتجات",

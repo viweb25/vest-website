@@ -6,6 +6,27 @@ interface JsonLdProps {
   data: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
+export const GLOBAL_TARGET_MARKETS = [
+  'India',
+  'Germany',
+  'United States',
+  'United Kingdom',
+  'Canada',
+  'Australia',
+  'France',
+  'Spain',
+  'Mexico',
+  'United Arab Emirates',
+  'Saudi Arabia',
+  'Qatar',
+  'Netherlands',
+  'Switzerland',
+  'Singapore',
+  'Japan',
+  'South Korea',
+  'Global',
+];
+
 export function JsonLd({ data }: JsonLdProps) {
   return (
     <script
@@ -35,13 +56,15 @@ export function buildServiceSchema({
   description,
   path,
   serviceType,
-  areaServed = ['Chennai', 'Tamil Nadu', 'India', 'Mexico', 'Global'],
+  areaServed = GLOBAL_TARGET_MARKETS,
+  inLanguage = 'en',
 }: {
   name: string;
   description: string;
   path: string;
   serviceType?: string;
   areaServed?: string[];
+  inLanguage?: string;
 }) {
   return {
     '@context': 'https://schema.org',
@@ -50,6 +73,7 @@ export function buildServiceSchema({
     description,
     serviceType: serviceType || name,
     url: `${SITE_URL}${path}`,
+    inLanguage,
     areaServed,
     provider: {
       '@type': 'Organization',
@@ -113,6 +137,49 @@ export function buildFaqSchema(
   };
 }
 
+export function buildProfessionalServiceSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': `${SITE_URL}/#professional-service`,
+    name: BRAND_NAME,
+    legalName: LEGAL_ENTITY_NAME,
+    url: SITE_URL,
+    logo: `${SITE_URL}/images/logo.png`,
+    image: `${SITE_URL}/images/logo.png`,
+    email: CONFIRMED_CONTACT_EMAIL,
+    telephone: '+91-88867-11810',
+    description:
+      'Global LabVIEW software development, PLC programming, industrial automation, custom React/Next.js web development, AWS/GCP cloud engineering, and AI vision systems.',
+    areaServed: GLOBAL_TARGET_MARKETS,
+    availableLanguage: [
+      'English',
+      'German',
+      'Spanish',
+      'Arabic',
+      'French',
+      'Chinese',
+      'Japanese',
+      'Korean',
+      'Dutch',
+      'Portuguese',
+      'Italian',
+    ],
+    knowsAbout: [
+      'NI LabVIEW Development',
+      'Automated Test Equipment (ATE)',
+      'PLC Programming & SCADA/HMI',
+      'Industrial Automation & IIoT',
+      'Custom Website & Next.js Development',
+      'Cloud Computing on AWS & Google Cloud',
+      'AI Machine Vision Inspection',
+    ],
+    parentOrganization: {
+      '@id': `${SITE_URL}/#organization`,
+    },
+  };
+}
+
 export function buildLocalBusinessSchemas() {
   return [
     {
@@ -133,7 +200,7 @@ export function buildLocalBusinessSchemas() {
         postalCode: '600063',
         addressCountry: 'IN',
       },
-      areaServed: ['New Perungalathur', 'Tambaram', 'Chennai', 'Tamil Nadu', 'South India', 'India'],
+      areaServed: ['Chennai', 'Tamil Nadu', 'India', 'Global'],
       parentOrganization: {
         '@id': `${SITE_URL}/#organization`,
       },
@@ -147,7 +214,6 @@ export function buildLocalBusinessSchemas() {
       logo: `${SITE_URL}/images/logo.png`,
       image: `${SITE_URL}/images/logo.png`,
       email: CONFIRMED_CONTACT_EMAIL,
-      // TODO: Add verified Mexico office telephone number before publishing
       address: {
         '@type': 'PostalAddress',
         streetAddress: 'Arroz #6734, Granjero',
