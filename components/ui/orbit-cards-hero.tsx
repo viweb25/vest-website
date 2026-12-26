@@ -204,7 +204,7 @@ const P: Panel[] = [
 function inner(k: Panel[4], x: Panel[5], W: string, H: number) {
   if (k === 'card' && Array.isArray(x)) {
     const badgeImg = CARD_BADGE_IMAGES[x[3]];
-    const visual = `<img class="ico-img" src="${badgeImg}" alt="" />`;
+    const visual = `<img class="ico-img" src="${badgeImg}" alt="${x[1]}" />`;
     const hz = x[4]
       ? `background:linear-gradient(90deg,rgba(251,251,250,.96) 38%,rgba(251,251,250,.3)),url(${IMG.h}) center/cover;`
       : '';
@@ -329,7 +329,7 @@ export function OrbitHero({
       <style dangerouslySetInnerHTML={{ __html: FONTS + CSS }} />
       <div className="oh-stage">
         <h1 className="abs h1">
-          <span className="l1">{titleLine1}</span>
+          <span className="l1">{titleLine1}</span>{' '}
           <span className="l2">{titleLine2}</span>
         </h1>
         <p className="abs sub">

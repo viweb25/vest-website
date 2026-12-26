@@ -7,6 +7,8 @@ export const metadata: Metadata = createPageMetadata({
   description:
     'Enterprise LabVIEW test automation, DAQ system integration, and NI PXI/CompactRIO consulting by VEST Innovations.',
   path: '/services/labview-engineering',
+  noIndex: true,
+  follow: true,
 });
 
 export default function LabviewSolutionsAliasLayout({ children }: { children: React.ReactNode }) {

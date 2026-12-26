@@ -76,8 +76,8 @@ export default function EngineeringHero() {
             className="font-black text-black leading-tight tracking-tight"
             style={{ fontSize: 'clamp(2.4rem, 5.5vw, 5rem)' }}
           >
-            {t('engineering.hero.titleLine1')}<br /> {t('engineering.hero.titleLine2')}
-            <br />
+            {t('engineering.hero.titleLine1')} <br /> {t('engineering.hero.titleLine2')}{' '}
+            <br />{' '}
             {t('engineering.hero.titleLine3')}
           </motion.h1>
 

@@ -9,18 +9,18 @@ import {
 } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'PLC Programming & Automation Systems',
+  title: 'PLC Automation Chennai & PLC SCADA Integration',
   description:
-    'Global PLC programming, HMI/SCADA dashboards, control cabinets, and PLC-to-LabVIEW integration for Siemens, Allen-Bradley, Schneider, Omron & Mitsubishi.',
+    'PLC automation in Chennai and global PLC SCADA integration, HMI dashboards, control cabinets, and PLC-to-LabVIEW lines for Siemens, Allen-Bradley, Schneider, Omron & Mitsubishi.',
   path: '/services/systems/plc-automation',
   keywords: [
+    'PLC Automation Chennai',
+    'PLC SCADA Integration',
     'PLC programming',
     'PLC automation',
     'PLC engineering services',
     'PLC HMI development',
-    'PLC integration',
     'industrial control systems',
-    'remote PLC programming services',
   ],
 });
 

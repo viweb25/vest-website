@@ -2,8 +2,12 @@ import type { MetadataRoute } from 'next';
 import { getAllSitemapEntries, SITE_URL } from '@/data/sitemapData';
 import { NON_DEFAULT_SEO_LANGUAGES } from '@/lib/seo';
 
+const SITEMAP_LAST_MODIFIED = process.env.NEXT_PUBLIC_BUILD_DATE
+  ? new Date(process.env.NEXT_PUBLIC_BUILD_DATE)
+  : new Date('2026-12-26T00:00:00.000Z');
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+  const lastModified = SITEMAP_LAST_MODIFIED;
   const baseEntries = getAllSitemapEntries();
   const urls: MetadataRoute.Sitemap = [];
 

@@ -11,6 +11,7 @@ import {
   getLocalizedMeta,
 } from '@/lib/i18nSeo';
 import { LocalizedRouteRenderer } from '@/components/seo/LocalizedRouteRenderer';
+import { JsonLd, buildBreadcrumbSchema } from '@/components/seo/JsonLd';
 
 export const dynamicParams = false;
 
@@ -50,10 +51,16 @@ export default function LocalizedSubPage({
     notFound();
   }
   const subPath = params.slug.join('/');
+  const lang = params.lang as NonDefaultSeoLanguage;
+  const pageTitle = getLocalizedMeta(lang, `/${subPath}`).title;
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: 'Home', path: `/${lang}` },
+    { name: pageTitle, path: `/${lang}/${subPath}` },
+  ]);
   return (
-    <LocalizedRouteRenderer
-      lang={params.lang as NonDefaultSeoLanguage}
-      subPath={subPath}
-    />
+    <>
+      <JsonLd data={breadcrumbSchema} />
+      <LocalizedRouteRenderer lang={lang} subPath={subPath} />
+    </>
   );
 }
