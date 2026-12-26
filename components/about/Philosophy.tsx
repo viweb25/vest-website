@@ -1,40 +1,92 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, MotionValue, useScroll, useTransform } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
+import { DEFAULT_LANGUAGE, normalizeLanguageCode } from '@/src/i18n/geoLanguage';
+import { translatePhrase } from '@/src/i18n/domTranslator';
 import { SectionHeader } from '@/components/ui/section-header';
 import { Play, Pause, Volume2, VolumeX, Maximize } from 'lucide-react';
 
 const text = "We believe in challenging the status quo. We don't just write code; we architect solutions that scale, perform, and inspire. Our philosophy is rooted in the constant pursuit of excellence, where every pixel and every function serves a precise purpose.";
 
+function splitPhilosophyTokens(value: string): { tokens: string[]; spaced: boolean } {
+  if (/\s/.test(value.trim())) {
+    return { tokens: value.trim().split(/\s+/), spaced: true };
+  }
+  return { tokens: Array.from(value.trim()), spaced: false };
+}
+
+function RevealToken({
+  word,
+  start,
+  end,
+  scrollYProgress,
+}: {
+  word: string;
+  start: number;
+  end: number;
+  scrollYProgress: MotionValue<number>;
+}) {
+  const color = useTransform(scrollYProgress, [start, end], ["#cbd5e1", "#0f172a"]);
+  return (
+    <motion.span
+      style={{ color }}
+      className="text-2xl sm:text-3xl md:text-5xl font-sans font-bold tracking-tight"
+    >
+      {word}
+    </motion.span>
+  );
+}
+
 function ScrollRevealText() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const { i18n } = useTranslation();
+  const activeLang = normalizeLanguageCode(i18n.language);
+  const [displayText, setDisplayText] = useState(text);
+
+  useEffect(() => {
+    let cancelled = false;
+    if (activeLang === DEFAULT_LANGUAGE) {
+      setDisplayText(text);
+      return;
+    }
+    void translatePhrase(activeLang, text).then((resolved) => {
+      if (!cancelled) {
+        setDisplayText(resolved);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeLang]);
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start 80%", "end 50%"]
   });
 
-  const words = text.split(" ");
+  const { tokens, spaced } = splitPhilosophyTokens(displayText);
 
   return (
-    <div ref={containerRef} className="py-12 sm:py-16 max-w-5xl mx-auto flex flex-wrap justify-center text-center gap-x-3 gap-y-2">
-      {words.map((word, i) => {
-        const start = i / words.length;
-        const end = start + (1 / words.length);
-        const color = useTransform(
-          scrollYProgress,
-          [start, end],
-          ["#cbd5e1", "#0f172a"]
-        );
-
+    <div
+      ref={containerRef}
+      data-no-translate="true"
+      className={`py-12 sm:py-16 max-w-5xl mx-auto flex flex-wrap justify-center text-center gap-y-2 ${
+        spaced ? 'gap-x-3' : 'gap-x-0.5'
+      }`}
+    >
+      {tokens.map((word, i) => {
+        const start = i / tokens.length;
+        const end = start + (1 / tokens.length);
         return (
-          <motion.span
-            key={i}
-            style={{ color }}
-            className="text-2xl sm:text-3xl md:text-5xl font-sans font-bold tracking-tight"
-          >
-            {word}
-          </motion.span>
+          <RevealToken
+            key={`${activeLang}-${i}`}
+            word={word}
+            start={start}
+            end={end}
+            scrollYProgress={scrollYProgress}
+          />
         );
       })}
     </div>

@@ -126,6 +126,7 @@ export function SplitScrollLines({
           <motion.span
             key={`${activeLang}-${idx}-${line.text}`}
             aria-hidden="true"
+            data-no-translate="true"
             style={{
               x: line.direction === 1 ? rightX : leftX,
               opacity: headlineOpacity,

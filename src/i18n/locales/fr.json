@@ -77,7 +77,7 @@
     "titleLine1": "Façonner",
     "titleLine2": "l'avenir grâce aux",
     "titleAccent": "technologies intelligentes",
-    "descriptionPrefix": "VEST Innovation",
+    "descriptionPrefix": "VEST Innovations",
     "description": "conçoit des solutions d'ingénierie avancée, systèmes de test LabVIEW, automatisation industrielle, logiciels, inspection par vision IA, cloud et plateformes digitales pour optimiser productivité, fiabilité et qualité.",
     "bookDemo": "RÉSERVER UNE DÉMO",
     "exploreSolutions": "EXPLORER LES SOLUTIONS",
@@ -109,43 +109,71 @@
           "tag": "Tester",
           "title": "Système de Test LabVIEW",
           "description": "Les bancs LabVIEW valident les performances, journalisent les mesures et automatisent la vérification.",
-          "highlights": ["Validation des performances", "Séquences automatisées", "Journalisation des essais"]
+          "highlights": [
+            "Validation des performances",
+            "Séquences automatisées",
+            "Journalisation des essais"
+          ]
         },
         {
           "tag": "Automatiser",
           "title": "Contrôle Automate (PLC)",
           "description": "La logique automate, les verrouillages et l'IHM orchestrent les séquences machine avec sûreté.",
-          "highlights": ["Logique automate", "Verrouillages sécurité", "Pilotage IHM"]
+          "highlights": [
+            "Logique automate",
+            "Verrouillages sécurité",
+            "Pilotage IHM"
+          ]
         },
         {
           "tag": "Mesurer",
           "title": "Capteurs & DAQ",
           "description": "Les capteurs et baies d'acquisition capturent les signaux fidèles du comportement machine.",
-          "highlights": ["Capteurs industriels", "Matériel DAQ", "Signaux temps réel"]
+          "highlights": [
+            "Capteurs industriels",
+            "Matériel DAQ",
+            "Signaux temps réel"
+          ]
         },
         {
           "tag": "Analyser",
           "title": "Modèle IA",
           "description": "Les modèles détectent les anomalies, estiment l'état et révèlent les tendances industrielles.",
-          "highlights": ["Détection d'anomalies", "Estimation d'état", "Analytique machine"]
+          "highlights": [
+            "Détection d'anomalies",
+            "Estimation d'état",
+            "Analytique machine"
+          ]
         },
         {
           "tag": "Connecter",
           "title": "Cloud",
           "description": "Bases de données, API et plateformes cloud relient usines, laboratoires et équipes.",
-          "highlights": ["Plateformes cloud", "APIs & bases de données", "Systèmes connectés"]
+          "highlights": [
+            "Plateformes cloud",
+            "APIs & bases de données",
+            "Systèmes connectés"
+          ]
         },
         {
           "tag": "Décider",
           "title": "Tableau de Bord Mobile",
           "description": "Les tableaux de bord transforment les données en décisions, de l'atelier à la direction.",
-          "highlights": ["Tableaux temps réel", "Accès mobile", "Décisions pilotées"]
+          "highlights": [
+            "Tableaux temps réel",
+            "Accès mobile",
+            "Décisions pilotées"
+          ]
         },
         {
           "tag": "Concevoir",
           "title": "Machines & Robotique",
           "description": "Les machines industrielles et la robotique mettent les conceptions d'ingénierie en mouvement.",
-          "highlights": ["Machines industrielles", "Automatisation robotisée", "Systèmes sur mesure"]
+          "highlights": [
+            "Machines industrielles",
+            "Automatisation robotisée",
+            "Systèmes sur mesure"
+          ]
         }
       ]
     },
@@ -249,22 +277,57 @@
         {
           "title": "Génie Civil",
           "desc": "Plans et documentation accompagnant le projet de l'implantation à la construction.",
-          "services": ["Plans de Génie Civil", "Dossiers d'Exécution", "Plans d'Implantation", "Documentation Technique", "Métrés Quantitatifs", "Support BOQ / BOM", "Notes Techniques"]
+          "services": [
+            "Plans de Génie Civil",
+            "Dossiers d'Exécution",
+            "Plans d'Implantation",
+            "Documentation Technique",
+            "Métrés Quantitatifs",
+            "Support BOQ / BOM",
+            "Notes Techniques"
+          ]
         },
         {
           "title": "Ingénierie Structurelle",
           "desc": "Plans de charpente métallique prêts pour la fabrication en atelier et le montage.",
-          "services": ["Détails Charpente Acier", "Plans Structurels", "Plans de Fabrication", "Plans de Montage", "Détails d'Assemblage", "Plans de Barres", "Documentation Structurelle", "Plans d'Atelier"]
+          "services": [
+            "Détails Charpente Acier",
+            "Plans Structurels",
+            "Plans de Fabrication",
+            "Plans de Montage",
+            "Détails d'Assemblage",
+            "Plans de Barres",
+            "Documentation Structurelle",
+            "Plans d'Atelier"
+          ]
         },
         {
           "title": "Serrurerie & Métallerie",
           "desc": "Plans de détail pour les ouvrages métalliques secondaires de vos sites industriels.",
-          "services": ["Plateformes", "Escaliers", "Garde-corps", "Échelles", "Supports d'Équipements", "Supports Tuyauterie", "Passerelles", "Ouvrages Divers", "Composants Acier"]
+          "services": [
+            "Plateformes",
+            "Escaliers",
+            "Garde-corps",
+            "Échelles",
+            "Supports d'Équipements",
+            "Supports Tuyauterie",
+            "Passerelles",
+            "Ouvrages Divers",
+            "Composants Acier"
+          ]
         },
         {
           "title": "Nomenclatures BOM & Matériaux",
           "desc": "Données matériaux structurées pour fluidifier achats et fabrication sans reprise.",
-          "services": ["Nomenclatures (BOM)", "Relevés Matériaux", "Métrés", "Listes de Débit", "Tableaux Matériaux", "Listes Composants", "Dossiers Achats"]
+          "services": [
+            "Nomenclatures (BOM)",
+            "Relevés Matériaux",
+            "Métrés",
+            "Listes de Débit",
+            "Tableaux Matériaux",
+            "Listes Composants",
+            "Dossiers Achats"
+          ]
         }
       ]
     }
@@ -378,22 +441,64 @@
     "title": "Des sites web moteurs de croissance.",
     "description": "Sites modernes et performants adaptés à votre activité. Nous concevons, développons et déployons des solutions web évolutives aux résultats mesurables.",
     "stats": [
-      { "value": "100+", "label": "PROJETS LIVRÉS" },
-      { "value": "4.9", "label": "NOTE CLIENT ★" },
-      { "value": "98%", "label": "FIDÉLITÉ CLIENT" },
-      { "value": "30+", "label": "SECTEURS COUVERTS" }
+      {
+        "value": "100+",
+        "label": "PROJETS LIVRÉS"
+      },
+      {
+        "value": "4.9",
+        "label": "NOTE CLIENT ★"
+      },
+      {
+        "value": "98%",
+        "label": "FIDÉLITÉ CLIENT"
+      },
+      {
+        "value": "30+",
+        "label": "SECTEURS COUVERTS"
+      }
     ],
     "items": [
-      { "name": "Sites Institutionnels", "desc": "Vitrine professionnelle à votre image" },
-      { "name": "Design Réactif", "desc": "Parfait sur ordinateur, tablette et mobile" },
-      { "name": "Sites d'Ingénierie", "desc": "Solutions web dédiées à l'industrie" },
-      { "name": "SEO", "desc": "Meilleure visibilité et nouveaux clients" },
-      { "name": "Plateformes B2B", "desc": "Portails évolutifs pour votre croissance" },
-      { "name": "Intégration API", "desc": "Connexion fluide à vos services tiers" },
-      { "name": "E-Commerce", "desc": "Boutiques en ligne complètes" },
-      { "name": "CMS", "desc": "Gestion de contenu simple et rapide" },
-      { "name": "Applications Web", "desc": "Outils web métier sur mesure" },
-      { "name": "Déploiement Cloud", "desc": "Sécurisé, évolutif et haute disponibilité" }
+      {
+        "name": "Sites Institutionnels",
+        "desc": "Vitrine professionnelle à votre image"
+      },
+      {
+        "name": "Design Réactif",
+        "desc": "Parfait sur ordinateur, tablette et mobile"
+      },
+      {
+        "name": "Sites d'Ingénierie",
+        "desc": "Solutions web dédiées à l'industrie"
+      },
+      {
+        "name": "SEO",
+        "desc": "Meilleure visibilité et nouveaux clients"
+      },
+      {
+        "name": "Plateformes B2B",
+        "desc": "Portails évolutifs pour votre croissance"
+      },
+      {
+        "name": "Intégration API",
+        "desc": "Connexion fluide à vos services tiers"
+      },
+      {
+        "name": "E-Commerce",
+        "desc": "Boutiques en ligne complètes"
+      },
+      {
+        "name": "CMS",
+        "desc": "Gestion de contenu simple et rapide"
+      },
+      {
+        "name": "Applications Web",
+        "desc": "Outils web métier sur mesure"
+      },
+      {
+        "name": "Déploiement Cloud",
+        "desc": "Sécurisé, évolutif et haute disponibilité"
+      }
     ],
     "trustRating": "4.9/5 sur Trustpilot",
     "trustQuote": "\"Leur travail est remarquable. Nous sommes passés d'une idée simple à une présence digitale complète en quelques mois.\"",

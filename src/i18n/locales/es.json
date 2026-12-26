@@ -77,7 +77,7 @@
     "titleLine1": "Ingeniería del",
     "titleLine2": "futuro mediante",
     "titleAccent": "tecnología inteligente",
-    "descriptionPrefix": "VEST Innovation",
+    "descriptionPrefix": "VEST Innovations",
     "description": "ofrece ingeniería avanzada, sistemas de prueba LabVIEW, automatización industrial, software, inspección por visión con IA, nube y soluciones digitales diseñadas para mejorar productividad, confiabilidad, calidad y eficiencia operativa.",
     "bookDemo": "RESERVAR DEMO",
     "exploreSolutions": "EXPLORAR SOLUCIONES",
@@ -109,43 +109,71 @@
           "tag": "Probar",
           "title": "Sistema de Pruebas LabVIEW",
           "description": "Los sistemas LabVIEW validan rendimiento, registran resultados y automatizan la verificación.",
-          "highlights": ["Validación de rendimiento", "Secuencias automatizadas", "Registro de datos"]
+          "highlights": [
+            "Validación de rendimiento",
+            "Secuencias automatizadas",
+            "Registro de datos"
+          ]
         },
         {
           "tag": "Automatizar",
           "title": "Control PLC",
           "description": "La lógica PLC, el enclavamiento y HMI coordinan secuencias de máquina de forma segura.",
-          "highlights": ["Lógica PLC", "Enclavamiento de máquinas", "Control HMI"]
+          "highlights": [
+            "Lógica PLC",
+            "Enclavamiento de máquinas",
+            "Control HMI"
+          ]
         },
         {
           "tag": "Medir",
           "title": "Sensores y DAQ",
           "description": "Sensores y hardware de adquisición capturan las señales que describen el comportamiento real.",
-          "highlights": ["Sensores industriales", "Hardware DAQ", "Señales en tiempo real"]
+          "highlights": [
+            "Sensores industriales",
+            "Hardware DAQ",
+            "Señales en tiempo real"
+          ]
         },
         {
           "tag": "Analizar",
           "title": "Modelo de IA",
           "description": "Los modelos detectan anomalías, estiman condición y revelan patrones en datos de máquina.",
-          "highlights": ["Detección de anomalías", "Estimación de estado", "Analítica industrial"]
+          "highlights": [
+            "Detección de anomalías",
+            "Estimación de estado",
+            "Analítica industrial"
+          ]
         },
         {
           "tag": "Conectar",
           "title": "Nube",
           "description": "Bases de datos, APIs y nube conectan plantas, laboratorios y equipos entre regiones.",
-          "highlights": ["Plataformas en la nube", "APIs y bases de datos", "Sistemas conectados"]
+          "highlights": [
+            "Plataformas en la nube",
+            "APIs y bases de datos",
+            "Sistemas conectados"
+          ]
         },
         {
           "tag": "Decidir",
           "title": "Panel Móvil",
           "description": "Los paneles transforman los datos en decisiones desde la planta hasta la dirección.",
-          "highlights": ["Paneles en tiempo real", "Acceso móvil", "Decisiones con datos"]
+          "highlights": [
+            "Paneles en tiempo real",
+            "Acceso móvil",
+            "Decisiones con datos"
+          ]
         },
         {
           "tag": "Diseñar",
           "title": "Maquinaria",
           "description": "La maquinaria industrial y robótica llevan los diseños de ingeniería al movimiento.",
-          "highlights": ["Maquinaria industrial", "Automatización robótica", "Sistemas diseñados"]
+          "highlights": [
+            "Maquinaria industrial",
+            "Automatización robótica",
+            "Sistemas diseñados"
+          ]
         }
       ]
     },
@@ -249,22 +277,57 @@
         {
           "title": "Ingeniería Civil",
           "desc": "Planos y documentación que acompañan el proyecto desde el diseño hasta la construcción.",
-          "services": ["Planos de Ingeniería Civil", "Documentación Constructiva", "Planos de Disposición", "Documentación Técnica", "Cómputo de Cantidades", "Soporte BOQ / BOM", "Memorias Técnicas"]
+          "services": [
+            "Planos de Ingeniería Civil",
+            "Documentación Constructiva",
+            "Planos de Disposición",
+            "Documentación Técnica",
+            "Cómputo de Cantidades",
+            "Soporte BOQ / BOM",
+            "Memorias Técnicas"
+          ]
         },
         {
           "title": "Ingeniería Estructural",
           "desc": "Detallado de acero estructural y planos preparados para fabricación y montaje.",
-          "services": ["Detallado de Acero Estructural", "Planos Estructurales", "Planos de Fabricación", "Planos de Montaje", "Detalle de Conexiones", "Detalle de Miembros", "Documentación Estructural", "Planos de Taller"]
+          "services": [
+            "Detallado de Acero Estructural",
+            "Planos Estructurales",
+            "Planos de Fabricación",
+            "Planos de Montaje",
+            "Detalle de Conexiones",
+            "Detalle de Miembros",
+            "Documentación Estructural",
+            "Planos de Taller"
+          ]
         },
         {
           "title": "Detallado de Acero Misceláneo",
           "desc": "Detallado para elementos metálicos secundarios esenciales en proyectos industriales y edificios.",
-          "services": ["Plataformas", "Escaleras", "Barandillas", "Escalas", "Soportes de Equipos", "Soportes de Tuberías", "Pasarelas", "Estructuras Misceláneas", "Componentes Metálicos"]
+          "services": [
+            "Plataformas",
+            "Escaleras",
+            "Barandillas",
+            "Escalas",
+            "Soportes de Equipos",
+            "Soportes de Tuberías",
+            "Pasarelas",
+            "Estructuras Misceláneas",
+            "Componentes Metálicos"
+          ]
         },
         {
           "title": "BOM y Documentación de Materiales",
           "desc": "Información de materiales organizada para que compras y fabricación avancen sin retrabajos.",
-          "services": ["Lista de Materiales (BOM)", "Cómputo de Materiales", "Mediciones", "Listas de Fabricación", "Programas de Materiales", "Listas de Componentes", "Documentación de Compras"]
+          "services": [
+            "Lista de Materiales (BOM)",
+            "Cómputo de Materiales",
+            "Mediciones",
+            "Listas de Fabricación",
+            "Programas de Materiales",
+            "Listas de Componentes",
+            "Documentación de Compras"
+          ]
         }
       ]
     }
@@ -378,22 +441,64 @@
     "title": "Sitios web que impulsan negocios.",
     "description": "Sitios web modernos y de alto rendimiento adaptados a su empresa. Diseñamos, desarrollamos y desplegamos soluciones web escalables con resultados reales.",
     "stats": [
-      { "value": "100+", "label": "PROYECTOS ENTREGADOS" },
-      { "value": "4.9", "label": "CALIFICACIÓN ★" },
-      { "value": "98%", "label": "RETENCIÓN DE CLIENTES" },
-      { "value": "30+", "label": "INDUSTRIAS" }
+      {
+        "value": "100+",
+        "label": "PROYECTOS ENTREGADOS"
+      },
+      {
+        "value": "4.9",
+        "label": "CALIFICACIÓN ★"
+      },
+      {
+        "value": "98%",
+        "label": "RETENCIÓN DE CLIENTES"
+      },
+      {
+        "value": "30+",
+        "label": "INDUSTRIAS"
+      }
     ],
     "items": [
-      { "name": "Sitios Corporativos", "desc": "Presencia web profesional para su marca" },
-      { "name": "Diseño Responsivo", "desc": "Perfecto en todos los dispositivos" },
-      { "name": "Webs de Ingeniería", "desc": "Soluciones enfocadas en la industria" },
-      { "name": "SEO", "desc": "Mayor visibilidad y más clientes" },
-      { "name": "Plataformas B2B", "desc": "Plataformas escalables de crecimiento" },
-      { "name": "Integración de APIs", "desc": "Conexión fluida con terceros" },
-      { "name": "Comercio Electrónico", "desc": "Tiendas en línea completas" },
-      { "name": "CMS", "desc": "Gestión de contenidos sencilla" },
-      { "name": "Aplicaciones Web", "desc": "Apps web a la medida de su negocio" },
-      { "name": "Despliegue en la Nube", "desc": "Seguro, escalable y confiable" }
+      {
+        "name": "Sitios Corporativos",
+        "desc": "Presencia web profesional para su marca"
+      },
+      {
+        "name": "Diseño Responsivo",
+        "desc": "Perfecto en todos los dispositivos"
+      },
+      {
+        "name": "Webs de Ingeniería",
+        "desc": "Soluciones enfocadas en la industria"
+      },
+      {
+        "name": "SEO",
+        "desc": "Mayor visibilidad y más clientes"
+      },
+      {
+        "name": "Plataformas B2B",
+        "desc": "Plataformas escalables de crecimiento"
+      },
+      {
+        "name": "Integración de APIs",
+        "desc": "Conexión fluida con terceros"
+      },
+      {
+        "name": "Comercio Electrónico",
+        "desc": "Tiendas en línea completas"
+      },
+      {
+        "name": "CMS",
+        "desc": "Gestión de contenidos sencilla"
+      },
+      {
+        "name": "Aplicaciones Web",
+        "desc": "Apps web a la medida de su negocio"
+      },
+      {
+        "name": "Despliegue en la Nube",
+        "desc": "Seguro, escalable y confiable"
+      }
     ],
     "trustRating": "4.9/5 en Trustpilot",
     "trustQuote": "\"Su trabajo ha sido fenomenal. Pasamos de una idea simple a una presencia digital completa en pocos meses.\"",

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import { getLocalizedApiMessage, resolveRequestLanguage } from '@/lib/apiLocale';
 
 interface ConsultationRequestBody {
   name?: string;
@@ -29,6 +30,7 @@ function escapeHtml(value: string): string {
 }
 
 export async function POST(request: Request) {
+  const lang = resolveRequestLanguage(request);
   try {
     const body = (await request.json()) as ConsultationRequestBody;
 
@@ -48,14 +50,14 @@ export async function POST(request: Request) {
 
     if (!name || !companyName || !email || !phone) {
       return NextResponse.json(
-        { success: false, error: 'Name, company name, email, and phone number are required.' },
+        { success: false, language: lang, error: getLocalizedApiMessage('required_contact_fields', lang) },
         { status: 400 }
       );
     }
 
     if (!EMAIL_RE.test(email)) {
       return NextResponse.json(
-        { success: false, error: 'Please provide a valid email address.' },
+        { success: false, language: lang, error: getLocalizedApiMessage('invalid_email', lang) },
         { status: 400 }
       );
     }
@@ -63,7 +65,7 @@ export async function POST(request: Request) {
     const digitsOnly = phone.replace(/[^\d]/g, '');
     if (digitsOnly.length < 6 || digitsOnly.length > 15) {
       return NextResponse.json(
-        { success: false, error: 'Please provide a valid phone number.' },
+        { success: false, language: lang, error: getLocalizedApiMessage('invalid_phone', lang) },
         { status: 400 }
       );
     }
@@ -148,6 +150,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         success: true,
+        language: lang,
         referenceId,
         delivery: hasMailConfig ? 'email' : 'recorded',
       },
@@ -156,7 +159,7 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error('Error processing technical consultation request:', error);
     return NextResponse.json(
-      { success: false, error: 'Unable to submit consultation request right now.' },
+      { success: false, language: lang, error: getLocalizedApiMessage('consultation_failed', lang) },
       { status: 500 }
     );
   }

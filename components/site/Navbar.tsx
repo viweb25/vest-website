@@ -370,7 +370,7 @@ export default function Navbar() {
       <div className={cn('w-full transition-all duration-300', scrolled ? 'py-1' : 'py-2')}>
         <nav
           className={cn(
-            'relative mx-2.5 sm:mx-6 md:mx-auto flex items-center justify-between lg:gap-4 xl:gap-6 2xl:gap-8 px-3.5 sm:px-6 transition-all duration-300',
+            'relative mx-2.5 sm:mx-6 md:mx-auto flex items-center justify-between lg:gap-3 xl:gap-4 2xl:gap-7 px-3.5 sm:px-5 transition-all duration-300',
             scrolled
               ? 'max-w-[1440px] glass-strong py-2 md:py-2 border border-slate-200/80 rounded-2xl md:rounded-full shadow-md'
               : 'max-w-[1440px] bg-transparent border border-transparent py-2 md:py-1.5 rounded-2xl md:rounded-full shadow-none'
@@ -397,7 +397,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <ul ref={desktopNavRef} className="hidden lg:flex items-center gap-2.5 xl:gap-4 2xl:gap-6 text-[12px] xl:text-[13.5px] 2xl:text-[14.5px] font-semibold text-[var(--ink-soft)]">
+          <ul ref={desktopNavRef} className="hidden lg:flex items-center min-w-0 gap-2 xl:gap-3 2xl:gap-5 text-[11.5px] xl:text-[12.5px] 2xl:text-[14px] font-semibold text-[var(--ink-soft)]">
             {LINKS.map((l) => (
               <li key={l.id} className="relative">
                 {l.href ? (

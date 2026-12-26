@@ -77,7 +77,7 @@
     "titleLine1": "Engineering the",
     "titleLine2": "future through",
     "titleAccent": "intelligent technology",
-    "descriptionPrefix": "VEST Innovation",
+    "descriptionPrefix": "VEST Innovations",
     "description": "delivers advanced engineering, LabVIEW test systems, industrial automation, software, AI vision inspection, cloud, and digital solutions designed to improve productivity, reliability, quality, and operational efficiency.",
     "bookDemo": "BOOK A DEMO",
     "exploreSolutions": "EXPLORE SOLUTIONS",
@@ -109,43 +109,71 @@
           "tag": "Test",
           "title": "LabVIEW Test System",
           "description": "LabVIEW test systems validate performance, log results and automate verification.",
-          "highlights": ["Performance validation", "Automated test sequences", "Test data logging"]
+          "highlights": [
+            "Performance validation",
+            "Automated test sequences",
+            "Test data logging"
+          ]
         },
         {
           "tag": "Automate",
           "title": "PLC Control",
           "description": "PLC logic, interlocking and HMI coordinate machine sequences reliably and safely.",
-          "highlights": ["PLC logic", "Machine interlocking", "HMI control"]
+          "highlights": [
+            "PLC logic",
+            "Machine interlocking",
+            "HMI control"
+          ]
         },
         {
           "tag": "Measure",
           "title": "Sensors & DAQ",
           "description": "Sensors and data acquisition hardware capture the signals that describe real machine behaviour.",
-          "highlights": ["Industrial sensors", "Data acquisition hardware", "Real-time machine signals"]
+          "highlights": [
+            "Industrial sensors",
+            "Data acquisition hardware",
+            "Real-time machine signals"
+          ]
         },
         {
           "tag": "Analyze",
           "title": "AI Model",
           "description": "Models detect anomalies, estimate condition and surface patterns in machine and test data.",
-          "highlights": ["Anomaly detection", "Condition estimation", "Machine data analytics"]
+          "highlights": [
+            "Anomaly detection",
+            "Condition estimation",
+            "Machine data analytics"
+          ]
         },
         {
           "tag": "Connect",
           "title": "Cloud",
           "description": "Databases, APIs and cloud platforms connect plants, labs and teams across regions.",
-          "highlights": ["Cloud platforms", "APIs & databases", "Connected industrial systems"]
+          "highlights": [
+            "Cloud platforms",
+            "APIs & databases",
+            "Connected industrial systems"
+          ]
         },
         {
           "tag": "Decide",
           "title": "Mobile Dashboard",
           "description": "Dashboards turn data into decisions, from the plant floor to the management review.",
-          "highlights": ["Real-time dashboards", "Mobile access", "Data-driven decisions"]
+          "highlights": [
+            "Real-time dashboards",
+            "Mobile access",
+            "Data-driven decisions"
+          ]
         },
         {
           "tag": "Engineer",
           "title": "Machine",
           "description": "Industrial machinery and robotic automation bring engineered designs into motion.",
-          "highlights": ["Industrial machinery", "Robotic automation", "Engineered machine systems"]
+          "highlights": [
+            "Industrial machinery",
+            "Robotic automation",
+            "Engineered machine systems"
+          ]
         }
       ]
     },
@@ -249,22 +277,57 @@
         {
           "title": "Civil Engineering",
           "desc": "Drawings and documentation that carry a project from layout to construction.",
-          "services": ["Civil Engineering Drawings", "Construction Documentation", "Layout Drawings", "Engineering Documentation", "Quantity Take-Off", "BOQ / BOM Support", "Technical Documentation"]
+          "services": [
+            "Civil Engineering Drawings",
+            "Construction Documentation",
+            "Layout Drawings",
+            "Engineering Documentation",
+            "Quantity Take-Off",
+            "BOQ / BOM Support",
+            "Technical Documentation"
+          ]
         },
         {
           "title": "Structural Engineering",
           "desc": "Structural steel detailing and drawings prepared for fabrication and erection.",
-          "services": ["Structural Steel Detailing", "Structural Drawings", "Steel Fabrication Drawings", "Erection Drawings", "Connection Detailing", "Member Detailing", "Structural Documentation", "Shop Drawings"]
+          "services": [
+            "Structural Steel Detailing",
+            "Structural Drawings",
+            "Steel Fabrication Drawings",
+            "Erection Drawings",
+            "Connection Detailing",
+            "Member Detailing",
+            "Structural Documentation",
+            "Shop Drawings"
+          ]
         },
         {
           "title": "Miscellaneous Steel Detailing",
           "desc": "Detailing for the many secondary steel items every industrial and building project needs.",
-          "services": ["Platforms", "Staircases", "Handrails", "Ladders", "Equipment Supports", "Pipe Supports", "Walkways", "Miscellaneous Structures", "Industrial Steel Components"]
+          "services": [
+            "Platforms",
+            "Staircases",
+            "Handrails",
+            "Ladders",
+            "Equipment Supports",
+            "Pipe Supports",
+            "Walkways",
+            "Miscellaneous Structures",
+            "Industrial Steel Components"
+          ]
         },
         {
           "title": "BOM & Material Documentation",
           "desc": "Material information organised so procurement and fabrication can move without rework.",
-          "services": ["Bill of Materials", "Material Take-Off", "Quantity Take-Off", "Fabrication Lists", "Material Schedules", "Component Lists", "Procurement Support Documentation"]
+          "services": [
+            "Bill of Materials",
+            "Material Take-Off",
+            "Quantity Take-Off",
+            "Fabrication Lists",
+            "Material Schedules",
+            "Component Lists",
+            "Procurement Support Documentation"
+          ]
         }
       ]
     }
@@ -378,22 +441,64 @@
     "title": "Websites that drive business.",
     "description": "Modern, high-performance websites tailored for your business needs. We design, develop and deploy scalable web solutions that look great and deliver real results.",
     "stats": [
-      { "value": "100+", "label": "PROJECTS DELIVERED" },
-      { "value": "4.9", "label": "CLIENT RATING ★" },
-      { "value": "98%", "label": "CLIENT RETENTION" },
-      { "value": "30+", "label": "INDUSTRIES SERVED" }
+      {
+        "value": "100+",
+        "label": "PROJECTS DELIVERED"
+      },
+      {
+        "value": "4.9",
+        "label": "CLIENT RATING ★"
+      },
+      {
+        "value": "98%",
+        "label": "CLIENT RETENTION"
+      },
+      {
+        "value": "30+",
+        "label": "INDUSTRIES SERVED"
+      }
     ],
     "items": [
-      { "name": "Corporate Websites", "desc": "Professional websites for your brand" },
-      { "name": "Responsive Design", "desc": "Perfect on all devices" },
-      { "name": "Engineering Websites", "desc": "Industry-focused web solutions" },
-      { "name": "SEO", "desc": "Higher visibility, more customers" },
-      { "name": "B2B Websites", "desc": "Scalable platforms for business growth" },
-      { "name": "API Integration", "desc": "Seamless third-party integration" },
-      { "name": "E-Commerce", "desc": "Feature-rich online stores" },
-      { "name": "CMS", "desc": "Easy content management" },
-      { "name": "Web Applications", "desc": "Custom web applications for your needs" },
-      { "name": "Cloud Deployment", "desc": "Secure, scalable and reliable" }
+      {
+        "name": "Corporate Websites",
+        "desc": "Professional websites for your brand"
+      },
+      {
+        "name": "Responsive Design",
+        "desc": "Perfect on all devices"
+      },
+      {
+        "name": "Engineering Websites",
+        "desc": "Industry-focused web solutions"
+      },
+      {
+        "name": "SEO",
+        "desc": "Higher visibility, more customers"
+      },
+      {
+        "name": "B2B Websites",
+        "desc": "Scalable platforms for business growth"
+      },
+      {
+        "name": "API Integration",
+        "desc": "Seamless third-party integration"
+      },
+      {
+        "name": "E-Commerce",
+        "desc": "Feature-rich online stores"
+      },
+      {
+        "name": "CMS",
+        "desc": "Easy content management"
+      },
+      {
+        "name": "Web Applications",
+        "desc": "Custom web applications for your needs"
+      },
+      {
+        "name": "Cloud Deployment",
+        "desc": "Secure, scalable and reliable"
+      }
     ],
     "trustRating": "4.9/5 on Trustpilot",
     "trustQuote": "\"Their work has been phenomenal. We went from a simple concept to a complete digital presence in just a few months.\"",

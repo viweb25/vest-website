@@ -1,8 +1,11 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { Lightbulb, Ruler, PenTool, Factory, Building, ArrowRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { DEFAULT_LANGUAGE, normalizeLanguageCode } from '@/src/i18n/geoLanguage';
+import { translatePhrase } from '@/src/i18n/domTranslator';
 import { SectionHeader } from '@/components/ui/section-header';
 
 const STEPS = [
@@ -53,6 +56,45 @@ const STEPS = [
   },
 ];
 
+function TranslatedStepHeading({ title }: { title: string }) {
+  const { i18n } = useTranslation();
+  const activeLang = normalizeLanguageCode(i18n.language);
+  const [translated, setTranslated] = useState(title);
+
+  useEffect(() => {
+    let cancelled = false;
+    if (activeLang === DEFAULT_LANGUAGE) {
+      setTranslated(title);
+      return;
+    }
+    void translatePhrase(activeLang, title).then((resolved) => {
+      if (!cancelled) setTranslated(resolved);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeLang, title]);
+
+  const spaceIdx = translated.indexOf(' ');
+  const firstWord = spaceIdx === -1 ? translated : translated.slice(0, spaceIdx);
+  const restWords = spaceIdx === -1 ? '' : translated.slice(spaceIdx + 1);
+
+  return (
+    <h3
+      data-no-translate="true"
+      className="relative z-10 text-4xl md:text-5xl font-bold text-[#0B2340] mb-6 tracking-tight leading-tight"
+    >
+      {firstWord}
+      {restWords ? (
+        <>
+          {' '}
+          <span className="text-[#E7651A]">{restWords}</span>
+        </>
+      ) : null}
+    </h3>
+  );
+}
+
 export default function EngineeringWorkflow() {
   const containerRef = useRef(null);
 
@@ -92,7 +134,6 @@ export default function EngineeringWorkflow() {
             {STEPS.map((step, i) => {
               const Icon = step.icon;
               const isEven = i % 2 === 0;
-              const [firstWord, ...restWords] = step.title.split(' ');
 
               return (
                 <motion.div
@@ -165,9 +206,7 @@ export default function EngineeringWorkflow() {
                       {step.label}
                     </div>
 
-                    <h3 className="relative z-10 text-4xl md:text-5xl font-bold text-[#0B2340] mb-6 tracking-tight leading-tight">
-                      {firstWord} <span className="text-[#E7651A]">{restWords.join(' ')}</span>
-                    </h3>
+                    <TranslatedStepHeading title={step.title} />
 
                     <p className={`relative z-10 text-[#536578] font-medium leading-relaxed text-[16px] mb-10 max-w-[46ch] ${isEven ? 'md:ml-auto' : ''}`}>
                       {step.desc}

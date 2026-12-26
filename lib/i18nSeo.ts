@@ -19,6 +19,19 @@ const STATIC_LOCALIZED_META: Record<
   Partial<Record<NonDefaultSeoLanguage, LocalizedMetaEntry>>
 > = {
   '/': {
+    ta: {
+      title: 'LabVIEW, PLC தானியக்கம் & கிளவுட் பொறியியல்',
+      description:
+        'VEST Innovations உலகளாவிய நிறுவனங்களுக்கு LabVIEW சோதனை அமைப்புகள், PLC நிரலாக்கம், தொழில்துறை தானியக்கம், React/Next.js இணையதளங்கள் மற்றும் AWS/GCP கிளவுட் தீர்வுகளை வழங்குகிறது.',
+      keywords: [
+        'VEST Innovations',
+        'LabVIEW மேம்பாடு',
+        'PLC நிரலாக்கம்',
+        'தொழில்துறை தானியக்கம்',
+        'இணையதள மேம்பாடு',
+        'கிளவுட் சேவைகள்',
+      ],
+    },
     de: {
       title: 'LabVIEW, SPS-Automation & Cloud-Engineering',
       description:
@@ -593,6 +606,7 @@ const STATIC_LOCALIZED_META: Record<
 };
 
 const LANG_LABEL_SUFFIX: Record<NonDefaultSeoLanguage, string> = {
+  ta: 'தமிழ்',
   de: 'Deutsch',
   es: 'Español',
   ar: 'العربية',
@@ -606,6 +620,7 @@ const LANG_LABEL_SUFFIX: Record<NonDefaultSeoLanguage, string> = {
 };
 
 const LANG_SERVICE_PREFIX: Record<NonDefaultSeoLanguage, string> = {
+  ta: 'பொறியியல் சேவை:',
   de: 'Technischer Service:',
   es: 'Servicio técnico:',
   ar: 'خدمة هندسية:',
@@ -619,6 +634,7 @@ const LANG_SERVICE_PREFIX: Record<NonDefaultSeoLanguage, string> = {
 };
 
 const LANG_PRODUCT_PREFIX: Record<NonDefaultSeoLanguage, string> = {
+  ta: 'தளம் & தயாரிப்பு:',
   de: 'Plattform & Produkt:',
   es: 'Plataforma y producto:',
   ar: 'المنتج والمنصة:',
@@ -632,6 +648,7 @@ const LANG_PRODUCT_PREFIX: Record<NonDefaultSeoLanguage, string> = {
 };
 
 const LANG_BLOG_PREFIX: Record<NonDefaultSeoLanguage, string> = {
+  ta: 'தொழில்நுட்ப வழிகாட்டி:',
   de: 'Fachartikel:',
   es: 'Guía técnica:',
   ar: 'مقال تقني:',

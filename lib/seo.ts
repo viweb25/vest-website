@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
 import { SITE_URL } from '@/data/sitemapData';
 
-export const SEO_LANGUAGES = ['en', 'de', 'es', 'ar', 'fr', 'zh', 'ja', 'ko', 'nl', 'pt', 'it'] as const;
+export const SEO_LANGUAGES = ['en', 'ta', 'de', 'es', 'ar', 'fr', 'zh', 'ja', 'ko', 'nl', 'pt', 'it'] as const;
 export type SeoLanguage = (typeof SEO_LANGUAGES)[number];
 
-export const NON_DEFAULT_SEO_LANGUAGES = ['de', 'es', 'ar', 'fr', 'zh', 'ja', 'ko', 'nl', 'pt', 'it'] as const;
+export const NON_DEFAULT_SEO_LANGUAGES = ['ta', 'de', 'es', 'ar', 'fr', 'zh', 'ja', 'ko', 'nl', 'pt', 'it'] as const;
 export type NonDefaultSeoLanguage = (typeof NON_DEFAULT_SEO_LANGUAGES)[number];
 
 const OG_LOCALE_MAP: Record<SeoLanguage, string> = {
   en: 'en_US',
+  ta: 'ta_IN',
   de: 'de_DE',
   es: 'es_ES',
   ar: 'ar_AE',
@@ -57,6 +58,7 @@ export function buildLanguageAlternates(path: string): Record<string, string> {
   const canonicalUrl = buildLocalizedUrl(path, 'en');
   return {
     en: canonicalUrl,
+    ta: buildLocalizedUrl(path, 'ta'),
     de: buildLocalizedUrl(path, 'de'),
     es: buildLocalizedUrl(path, 'es'),
     ar: buildLocalizedUrl(path, 'ar'),

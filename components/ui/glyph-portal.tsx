@@ -31,6 +31,8 @@ export type GlyphPortalProps = {
   fontWeight?: number;
   annotations?: boolean;
   enterLabel?: string;
+  /** Keep the portal heading word untranslated across all locales. */
+  noTranslateWord?: boolean;
   className?: string;
   style?: GlyphPortalStyle;
   /** Called once per rendered scroll frame, never through React state. */
@@ -89,7 +91,7 @@ function scrollParent(element: HTMLElement): HTMLElement | null {
 export default function GlyphPortal({
   word = "SUBLIME", focusChar, interactive = true, background, front, children, scrollLength = 2.4,
   fontFamily = DEFAULT_FONT, fontWeight = 900, annotations = false,
-  enterLabel = "Enter section", className, style, onProgress,
+  enterLabel = "Enter section", noTranslateWord = false, className, style, onProgress,
 }: GlyphPortalProps) {
   const uid = `gp-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const clipId = `${uid}-clip`;
@@ -341,8 +343,14 @@ export default function GlyphPortal({
   }, [text, focusChar, interactive, fontFamily, weight, length, clipId, hasFront]);
 
   return (
-    <section ref={sectionRef} id={uid} className={className} aria-label={text}
-      style={{ "--gp-length": length, "--gp-characters": Array.from(text).length, ...style } as CSSProperties}>
+    <section
+      ref={sectionRef}
+      id={uid}
+      className={className}
+      aria-label={noTranslateWord ? undefined : text}
+      aria-labelledby={noTranslateWord ? `${uid}-word-label` : undefined}
+      style={{ "--gp-length": length, "--gp-characters": Array.from(text).length, ...style } as CSSProperties}
+    >
       <style>{`
         ${q}{--gp-paper:#fff;--gp-ink:#0c1212;--gp-field:#E7651A;--gp-foreground:#fbfbfa;position:relative;isolation:isolate;background:var(--gp-paper);color:var(--gp-ink);font-family:Arial,sans-serif;}
         ${q}>[data-gp-viewport]{position:absolute;inset:0 auto auto 0;height:100vh;height:100svh;width:0;pointer-events:none;visibility:hidden;}
@@ -388,28 +396,67 @@ export default function GlyphPortal({
       `}</style>
       {/* JS reveals only measured geometry. The unmeasured poster is reserved for no-JS. */}
       <noscript><style>{`${q} [data-gp-fallback]{display:grid}${q} [data-gp-hint]{display:none}`}</style></noscript>
+      {noTranslateWord && (
+        <span
+          id={`${uid}-word-label`}
+          data-no-translate="true"
+          translate="no"
+          aria-hidden="true"
+          style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)", whiteSpace: "nowrap" }}
+        >
+          {text}
+        </span>
+      )}
       <div data-gp-viewport aria-hidden="true" />
       <div data-gp-pin>
         <div data-gp-field aria-hidden="true" {...({ inert: "true" } as any)}>
           {background ?? <div data-gp-default-field style={{ position: "absolute", inset: 0, transform: "scale(var(--gp-field-scale,1))", background: "radial-gradient(circle at 18% 12%, rgba(255,145,77,0.85), transparent 36%), radial-gradient(circle at 82% 20%, rgba(251,251,250,0.15), transparent 28%), radial-gradient(circle at 48% 78%, rgba(184,71,8,0.7), transparent 44%), linear-gradient(135deg,#E7651A 0%,#d45511 48%,#9e3906 100%)" }} />}
         </div>
-        <svg data-gp-art aria-hidden="true" focusable="false">
+        <svg
+          data-gp-art
+          aria-hidden="true"
+          focusable="false"
+          data-no-translate={noTranslateWord ? "true" : undefined}
+        >
           <defs>
             <clipPath id={clipId} clipPathUnits="userSpaceOnUse">
-              <text data-gp-glyph x="0" y="0" style={{ fontFamily, fontWeight: weight, fontSize: 100, fontKerning: "none", fontVariantLigatures: "none", letterSpacing: 0 }}>{text}</text>
+              <text
+                data-gp-glyph
+                x="0"
+                y="0"
+                data-no-translate={noTranslateWord ? "true" : undefined}
+                style={{ fontFamily, fontWeight: weight, fontSize: 100, fontKerning: "none", fontVariantLigatures: "none", letterSpacing: 0 }}
+              >
+                {text}
+              </text>
             </clipPath>
           </defs>
           <g data-gp-marks style={{ visibility: annotations ? "visible" : "hidden" }}><path /></g>
         </svg>
-        <div data-gp-choices role="radiogroup" aria-label="Choose the letter to enter through" {...({ inert: "true" } as any)}>
+        <div
+          data-gp-choices
+          role="radiogroup"
+          aria-label="Choose the letter to enter through"
+          data-no-translate={noTranslateWord ? "true" : undefined}
+          translate={noTranslateWord ? "no" : undefined}
+          {...({ inert: "true" } as any)}
+        >
           {characters.map(({ char, index }, i) => <button type="button" role="radio" aria-checked="false" tabIndex={-1} data-gp-letter={index} key={index} aria-label={`${char}, letter ${i + 1} of ${characters.length}`} />)}
         </div>
         <label data-gp-touch-picker><span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)" }}>Entry letter</span><select data-gp-select defaultValue="">
           <option value="" disabled>Choose a letter</option>
-          {characters.map(({ char, index }, i) => <option key={index} value={index}>{i + 1} · {char}</option>)}
+          {characters.map(({ char, index }, i) => <option key={index} value={index} data-no-translate={noTranslateWord ? "true" : undefined} translate={noTranslateWord ? "no" : undefined}>{i + 1} · {char}</option>)}
         </select></label>
         {front && <div data-gp-front>{front}</div>}
-        <span data-gp-fallback aria-hidden="true" style={{ fontFamily, fontWeight: weight }}>{text}</span>
+        <span
+          data-gp-fallback
+          aria-hidden="true"
+          data-no-translate={noTranslateWord ? "true" : undefined}
+          translate={noTranslateWord ? "no" : undefined}
+          style={{ fontFamily, fontWeight: weight }}
+        >
+          {text}
+        </span>
         <div data-gp-caption>
           <span data-gp-hint aria-hidden="true">{interactive ? "Scroll to enter." : annotations ? "A passage through type" : ""}</span>
           <a data-gp-enter href={`#${uid}-content`}>{enterLabel}<span aria-hidden="true">↘</span></a>
