@@ -3,6 +3,7 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 import { initReactI18next } from 'react-i18next';
 
 import en from './locales/en.json';
+import ta from './locales/ta.json';
 import es from './locales/es.json';
 import ar from './locales/ar.json';
 import fr from './locales/fr.json';
@@ -21,6 +22,7 @@ import {
 
 export const resources = {
   en: { translation: en },
+  ta: { translation: ta },
   es: { translation: es },
   ar: { translation: ar },
   fr: { translation: fr },
@@ -55,6 +57,18 @@ if (!i18n.isInitialized) {
       lookupQuerystring: 'lang',
       lookupLocalStorage: MANUAL_LANGUAGE_STORAGE_KEY,
       caches: [],
+    },
+    saveMissing: true,
+    missingKeyHandler: (lngs, _ns, key) => {
+      if (typeof window === 'undefined') return;
+      const win = window as unknown as {
+        __VEST_MISSING_I18N_KEYS__?: Record<string, string[]>;
+      };
+      win.__VEST_MISSING_I18N_KEYS__ = win.__VEST_MISSING_I18N_KEYS__ || {};
+      for (const lng of lngs) {
+        const list = (win.__VEST_MISSING_I18N_KEYS__[lng] ||= []);
+        if (!list.includes(key)) list.push(key);
+      }
     },
     react: {
       useSuspense: false,

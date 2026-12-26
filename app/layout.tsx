@@ -81,6 +81,18 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Google Tag Manager / Analytics */}
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-NSNS2RZP"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html:
@@ -131,6 +143,7 @@ export default function RootLayout({
                   telephone: '+91-88867-11810',
                   availableLanguage: [
                     'English',
+                    'Tamil',
                     'German',
                     'Spanish',
                     'Arabic',
@@ -153,7 +166,7 @@ export default function RootLayout({
                 name: BRAND_NAME,
                 alternateName: 'VEST',
                 url: SITE_URL,
-                inLanguage: ['en', 'de', 'es', 'ar', 'fr', 'zh', 'ja', 'ko', 'nl', 'pt', 'it'],
+                inLanguage: ['en', 'ta', 'de', 'es', 'ar', 'fr', 'zh', 'ja', 'ko', 'nl', 'pt', 'it'],
               },
             ]}
           />

@@ -77,7 +77,7 @@
     "titleLine1": "Die Zukunft",
     "titleLine2": "gestalten mit",
     "titleAccent": "intelligenter Technologie",
-    "descriptionPrefix": "VEST Innovation",
+    "descriptionPrefix": "VEST Innovations",
     "description": "liefert fortschrittliches Engineering, LabVIEW-Prüfsysteme, Industrieautomation, Software, KI-Bildverarbeitung sowie Cloud- und Digitallösungen für mehr Produktivität, Zuverlässigkeit und Qualität.",
     "bookDemo": "DEMO BUCHEN",
     "exploreSolutions": "LÖSUNGEN ENTDECKEN",
@@ -109,43 +109,71 @@
           "tag": "Prüfen",
           "title": "LabVIEW-Prüfsystem",
           "description": "LabVIEW-Prüfsysteme validieren Leistung, protokollieren Ergebnisse und automatisieren Tests.",
-          "highlights": ["Leistungsvalidierung", "Automatisierte Testabläufe", "Messdatenprotokollierung"]
+          "highlights": [
+            "Leistungsvalidierung",
+            "Automatisierte Testabläufe",
+            "Messdatenprotokollierung"
+          ]
         },
         {
           "tag": "Automatisieren",
           "title": "SPS-Steuerung",
           "description": "SPS-Logik, Verriegelungen und HMI koordinieren Maschinenabläufe sicher und zuverlässig.",
-          "highlights": ["SPS-Logik", "Maschinenverriegelung", "HMI-Bedienung"]
+          "highlights": [
+            "SPS-Logik",
+            "Maschinenverriegelung",
+            "HMI-Bedienung"
+          ]
         },
         {
           "tag": "Messen",
           "title": "Sensorik & DAQ",
           "description": "Sensoren und Datenerfassung erfassen die physikalischen Signale des realen Anlagenverhaltens.",
-          "highlights": ["Industriesensoren", "DAQ-Hardware", "Echtzeit-Signale"]
+          "highlights": [
+            "Industriesensoren",
+            "DAQ-Hardware",
+            "Echtzeit-Signale"
+          ]
         },
         {
           "tag": "Analysieren",
           "title": "KI-Modell",
           "description": "Modelle erkennen Anomalien, schätzen Zustände und decken Muster in Maschinendaten auf.",
-          "highlights": ["Anomalieerkennung", "Zustandsbewertung", "Maschinendatenanalyse"]
+          "highlights": [
+            "Anomalieerkennung",
+            "Zustandsbewertung",
+            "Maschinendatenanalyse"
+          ]
         },
         {
           "tag": "Verbinden",
           "title": "Cloud",
           "description": "Datenbanken, APIs und Cloud-Plattformen vernetzen Werke, Labore und Standorte weltweit.",
-          "highlights": ["Cloud-Plattformen", "APIs & Datenbanken", "Vernetzte Systeme"]
+          "highlights": [
+            "Cloud-Plattformen",
+            "APIs & Datenbanken",
+            "Vernetzte Systeme"
+          ]
         },
         {
           "tag": "Entscheiden",
           "title": "Mobiles Dashboard",
           "description": "Dashboards verwandeln Rohdaten in klare Entscheidungen – von der Werkhalle bis zum Management.",
-          "highlights": ["Echtzeit-Dashboards", "Mobiler Zugriff", "Datenbasierte Entscheidungen"]
+          "highlights": [
+            "Echtzeit-Dashboards",
+            "Mobiler Zugriff",
+            "Datenbasierte Entscheidungen"
+          ]
         },
         {
           "tag": "Konstruieren",
           "title": "Maschine & Robotik",
           "description": "Industriemaschinen und Robotik setzen technische Konstruktionen präzise in Bewegung um.",
-          "highlights": ["Industriemaschinen", "Roboterautomation", "Systemkonstruktion"]
+          "highlights": [
+            "Industriemaschinen",
+            "Roboterautomation",
+            "Systemkonstruktion"
+          ]
         }
       ]
     },
@@ -249,22 +277,57 @@
         {
           "title": "Bauingenieurwesen",
           "desc": "Zeichnungen und Dokumentationen vom Lageplan bis zur Bauausführung.",
-          "services": ["Bauingenieur-Zeichnungen", "Ausführungsdokumentation", "Lagepläne", "Technische Dokumentation", "Mengenermittlung", "BOQ / BOM-Unterstützung", "Projektberichte"]
+          "services": [
+            "Bauingenieur-Zeichnungen",
+            "Ausführungsdokumentation",
+            "Lagepläne",
+            "Technische Dokumentation",
+            "Mengenermittlung",
+            "BOQ / BOM-Unterstützung",
+            "Projektberichte"
+          ]
         },
         {
           "title": "Tragwerks- & Stahlbauplanung",
           "desc": "Stahlbau-Detailkonstruktion und Zeichnungen für Fertigung und Montage.",
-          "services": ["Stahlbau-Detaillierung", "Tragwerkspläne", "Fertigungszeichnungen", "Montagepläne", "Anschlussdetails", "Bauteilzeichnungen", "Stahlbaudokumentation", "Werkstattzeichnungen"]
+          "services": [
+            "Stahlbau-Detaillierung",
+            "Tragwerkspläne",
+            "Fertigungszeichnungen",
+            "Montagepläne",
+            "Anschlussdetails",
+            "Bauteilzeichnungen",
+            "Stahlbaudokumentation",
+            "Werkstattzeichnungen"
+          ]
         },
         {
           "title": "Sekundärstahl-Detaillierung",
           "desc": "Detailplanung für sekundäre Stahlbauteile in Industrie- und Bauprojekten.",
-          "services": ["Bühnen & Podeste", "Treppen", "Geländer", "Leitern", "Gerätehalterungen", "Rohrhalterungen", "Laufstege", "Sonderkonstruktionen", "Industriestahlbauteile"]
+          "services": [
+            "Bühnen & Podeste",
+            "Treppen",
+            "Geländer",
+            "Leitern",
+            "Gerätehalterungen",
+            "Rohrhalterungen",
+            "Laufstege",
+            "Sonderkonstruktionen",
+            "Industriestahlbauteile"
+          ]
         },
         {
           "title": "Stücklisten & Materialdokumentation",
           "desc": "Sauber strukturierte Materialdaten für Einkauf und Fertigung ohne Nacharbeit.",
-          "services": ["Stücklisten (BOM)", "Materialauszüge", "Mengenermittlungen", "Fertigungslisten", "Materiallisten", "Komponentenlisten", "Beschaffungsunterlagen"]
+          "services": [
+            "Stücklisten (BOM)",
+            "Materialauszüge",
+            "Mengenermittlungen",
+            "Fertigungslisten",
+            "Materiallisten",
+            "Komponentenlisten",
+            "Beschaffungsunterlagen"
+          ]
         }
       ]
     }
@@ -378,22 +441,64 @@
     "title": "Websites, die Wachstum antreiben.",
     "description": "Moderne, leistungsstarke Websites für Ihr Unternehmen. Wir gestalten, entwickeln und betreiben skalierbare Weblösungen mit messbarem Erfolg.",
     "stats": [
-      { "value": "100+", "label": "GELIEFERTE PROJEKTE" },
-      { "value": "4.9", "label": "KUNDENBEWERTUNG ★" },
-      { "value": "98%", "label": "KUNDENBINDUNG" },
-      { "value": "30+", "label": "BRANCHEN" }
+      {
+        "value": "100+",
+        "label": "GELIEFERTE PROJEKTE"
+      },
+      {
+        "value": "4.9",
+        "label": "KUNDENBEWERTUNG ★"
+      },
+      {
+        "value": "98%",
+        "label": "KUNDENBINDUNG"
+      },
+      {
+        "value": "30+",
+        "label": "BRANCHEN"
+      }
     ],
     "items": [
-      { "name": "Unternehmenswebsites", "desc": "Professioneller Webauftritt für Ihre Marke" },
-      { "name": "Responsives Design", "desc": "Perfekt auf jedem Endgerät" },
-      { "name": "Engineering-Websites", "desc": "Industrieorientierte Weblösungen" },
-      { "name": "SEO", "desc": "Mehr Sichtbarkeit und neue Kunden" },
-      { "name": "B2B-Plattformen", "desc": "Skalierbare digitale Geschäftsplattformen" },
-      { "name": "API-Integration", "desc": "Nahtlose Drittanbieter-Anbindung" },
-      { "name": "E-Commerce", "desc": "Leistungsstarke Online-Shops" },
-      { "name": "CMS", "desc": "Einfache Inhaltsverwaltung" },
-      { "name": "Webapplikationen", "desc": "Maßgeschneiderte Web-Apps für Ihren Bedarf" },
-      { "name": "Cloud-Deployment", "desc": "Sicher, skalierbar und hochverfügbar" }
+      {
+        "name": "Unternehmenswebsites",
+        "desc": "Professioneller Webauftritt für Ihre Marke"
+      },
+      {
+        "name": "Responsives Design",
+        "desc": "Perfekt auf jedem Endgerät"
+      },
+      {
+        "name": "Engineering-Websites",
+        "desc": "Industrieorientierte Weblösungen"
+      },
+      {
+        "name": "SEO",
+        "desc": "Mehr Sichtbarkeit und neue Kunden"
+      },
+      {
+        "name": "B2B-Plattformen",
+        "desc": "Skalierbare digitale Geschäftsplattformen"
+      },
+      {
+        "name": "API-Integration",
+        "desc": "Nahtlose Drittanbieter-Anbindung"
+      },
+      {
+        "name": "E-Commerce",
+        "desc": "Leistungsstarke Online-Shops"
+      },
+      {
+        "name": "CMS",
+        "desc": "Einfache Inhaltsverwaltung"
+      },
+      {
+        "name": "Webapplikationen",
+        "desc": "Maßgeschneiderte Web-Apps für Ihren Bedarf"
+      },
+      {
+        "name": "Cloud-Deployment",
+        "desc": "Sicher, skalierbar und hochverfügbar"
+      }
     ],
     "trustRating": "4.9/5 auf Trustpilot",
     "trustQuote": "\"Die Zusammenarbeit war herausragend. Von einer ersten Idee sind wir in wenigen Monaten zu einer starken digitalen Präsenz gewachsen.\"",

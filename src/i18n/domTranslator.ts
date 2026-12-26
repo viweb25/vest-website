@@ -64,6 +64,24 @@ function isSkippableString(trimmed: string): boolean {
   return false;
 }
 
+const NON_ENGLISH_SCRIPT_REGEX = /[\u0B80-\u0BFF\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF\u0600-\u06FF]/;
+
+function isLikelyNonEnglish(value: string): boolean {
+  return NON_ENGLISH_SCRIPT_REGEX.test(value);
+}
+
+function recordMissingPhrase(lang: SupportedLanguage, phrase: string): void {
+  if (typeof window === 'undefined' || !phrase || phrase.length > 220) return;
+  const win = window as unknown as {
+    __VEST_MISSING_PHRASES__?: Record<string, string[]>;
+  };
+  win.__VEST_MISSING_PHRASES__ = win.__VEST_MISSING_PHRASES__ || {};
+  const list = (win.__VEST_MISSING_PHRASES__[lang] ||= []);
+  if (list.length < 500 && !list.includes(phrase)) {
+    list.push(phrase);
+  }
+}
+
 async function loadPhrasebook(lang: SupportedLanguage): Promise<LookupTables | null> {
   if (lang === DEFAULT_LANGUAGE) return null;
 
@@ -71,7 +89,9 @@ async function loadPhrasebook(lang: SupportedLanguage): Promise<LookupTables | n
     lookupCache[lang] = (async () => {
       try {
         let dict: PhraseDictionary = {};
-        if (lang === 'es') {
+        if (lang === 'ta') {
+          dict = (await import('./phrasebooks/ta.json')).default as PhraseDictionary;
+        } else if (lang === 'es') {
           dict = (await import('./phrasebooks/es.json')).default as PhraseDictionary;
         } else if (lang === 'ar') {
           dict = (await import('./phrasebooks/ar.json')).default as PhraseDictionary;
@@ -124,21 +144,41 @@ async function loadPhrasebook(lang: SupportedLanguage): Promise<LookupTables | n
   return lookupCache[lang] ?? null;
 }
 
+function rawDirectLookup(tables: LookupTables, candidate: string): string | null {
+  const exact = tables.exact.get(candidate);
+  if (exact) return exact;
+
+  const lower = tables.lower.get(candidate.toLowerCase());
+  if (lower) return lower;
+
+  return null;
+}
+
 function directLookup(tables: LookupTables, norm: string): string | null {
   if (!norm || norm.length < 2) return null;
 
-  const exact = tables.exact.get(norm);
-  if (exact) return exact;
+  const direct = rawDirectLookup(tables, norm);
+  if (direct) return direct;
 
-  const lower = tables.lower.get(norm.toLowerCase());
-  if (lower) return lower;
+  // Fallback when copy uses "VEST Innovations" while phrasebook entry has "VEST Innovation" (or vice versa)
+  if (/\bVEST\s+Innovations?\b/i.test(norm)) {
+    const hasPlural = /\bVEST\s+Innovations\b/i.test(norm);
+    const swapped = hasPlural
+      ? norm.replace(/\bVEST\s+Innovations\b/gi, 'VEST Innovation')
+      : norm.replace(/\bVEST\s+Innovation\b/gi, 'VEST Innovations');
+    const swappedHit = rawDirectLookup(tables, swapped);
+    if (swappedHit) {
+      return hasPlural
+        ? swappedHit.replace(/\bVEST\s+Innovation(?!s)\b/g, 'VEST Innovations')
+        : swappedHit;
+    }
+  }
 
   const punctMatch = norm.match(/^(.+?)([:!?.,…]+)$/);
   if (punctMatch) {
     const [, body, punct] = punctMatch;
     const trimmedBody = body.trim();
-    const translatedBody =
-      tables.exact.get(trimmedBody) ?? tables.lower.get(trimmedBody.toLowerCase());
+    const translatedBody = directLookup(tables, trimmedBody);
     if (translatedBody) {
       return `${translatedBody}${punct}`;
     }
@@ -156,8 +196,8 @@ function lookupTranslation(tables: LookupTables, rawText: string, depth = 0): st
 
   if (depth >= 2) return null;
 
-  // Check copyright line pattern: "© 2026 VEST Innovation. All Rights Reserved."
-  const copyrightMatch = norm.match(/^(©\s*\d{4}\s+VEST\s+Innovation\.?\s*)(.+)$/i);
+  // Check copyright line pattern: "© 2026 VEST Innovations. All Rights Reserved."
+  const copyrightMatch = norm.match(/^(©\s*\d{4}\s+VEST\s+Innovations?\.?\s*)(.+)$/i);
   if (copyrightMatch) {
     const tailTranslated = directLookup(tables, copyrightMatch[2].trim());
     if (tailTranslated) {
@@ -174,6 +214,18 @@ function lookupTranslation(tables: LookupTables, rawText: string, depth = 0): st
     if (tLabel !== label || tRest !== rest) {
       return `${tLabel} ${num}${sep === ':' ? ': ' : ` ${sep} `}${tRest}`;
     }
+  }
+
+  // Check standalone "Step N" or "Step N of M"
+  const stepCountMatch = norm.match(/^Step\s+(\d+)(?:\s+of\s+(\d+))?$/i);
+  if (stepCountMatch) {
+    const [, current, total] = stepCountMatch;
+    const tStep = directLookup(tables, 'Step') ?? 'Step';
+    if (total) {
+      const tOf = directLookup(tables, 'of') ?? '/';
+      return `${tStep} ${current} ${tOf} ${total}`;
+    }
+    return `${tStep} ${current}`;
   }
 
   // Check known dynamic prefixes (e.g. "Consult on Aerospace & Defense")
@@ -260,15 +312,35 @@ function isElementExcluded(el: Element | null): boolean {
   return false;
 }
 
-function getOrUpdateOriginalText(node: Text): string {
+function getOrUpdateOriginalText(node: Text, activeLang: SupportedLanguage): string | null {
   const current = node.nodeValue ?? '';
   const prevOrig = originalTextMap.get(node);
   const lastApplied = lastAppliedTextMap.get(node);
 
-  // If React re-rendered this Text node with fresh text different from both its original
-  // and our last translation write, record the new text as the source.
-  if (prevOrig === undefined || (current !== prevOrig && current !== lastApplied)) {
+  // If React rendered non-English text directly (via useTranslation / translatePhrase),
+  // stop tracking this node in DomTranslatorController so it stays strictly React-managed.
+  if (current !== lastApplied && current !== prevOrig && isLikelyNonEnglish(current)) {
+    originalTextMap.delete(node);
+    lastAppliedTextMap.delete(node);
+    trackedTextNodes.delete(node);
+    return null;
+  }
+
+  // If a node had no prior English source and activeLang is already non-English, avoid capturing
+  // already-translated React text if empty or identical to non-English content.
+  if (prevOrig === undefined) {
+    if (activeLang !== DEFAULT_LANGUAGE && isLikelyNonEnglish(current)) {
+      return null;
+    }
     originalTextMap.set(node, current);
+    trackedTextNodes.add(node);
+    return current;
+  }
+
+  // React re-rendered fresh English text different from both original and our last write
+  if (current !== prevOrig && current !== lastApplied) {
+    originalTextMap.set(node, current);
+    lastAppliedTextMap.delete(node);
     trackedTextNodes.add(node);
     return current;
   }
@@ -276,7 +348,11 @@ function getOrUpdateOriginalText(node: Text): string {
   return prevOrig;
 }
 
-function getOrUpdateOriginalAttr(el: Element, attr: string): string | null {
+function getOrUpdateOriginalAttr(
+  el: Element,
+  attr: string,
+  activeLang: SupportedLanguage
+): string | null {
   const current = el.getAttribute(attr);
   if (current === null) return null;
 
@@ -293,8 +369,25 @@ function getOrUpdateOriginalAttr(el: Element, attr: string): string | null {
 
   const prevOrig = origAttrs.get(attr);
   const lastVal = lastAttrs.get(attr);
-  if (prevOrig === undefined || (current !== prevOrig && current !== lastVal)) {
+
+  if (current !== lastVal && current !== prevOrig && isLikelyNonEnglish(current)) {
+    origAttrs.delete(attr);
+    lastAttrs.delete(attr);
+    return null;
+  }
+
+  if (prevOrig === undefined) {
+    if (activeLang !== DEFAULT_LANGUAGE && isLikelyNonEnglish(current)) {
+      return null;
+    }
     origAttrs.set(attr, current);
+    trackedElements.add(el);
+    return current;
+  }
+
+  if (current !== prevOrig && current !== lastVal) {
+    origAttrs.set(attr, current);
+    lastAttrs.delete(attr);
     trackedElements.add(el);
     return current;
   }
@@ -306,35 +399,60 @@ function restoreEnglish(): void {
   trackedTextNodes.forEach((node) => {
     if (!node.isConnected) {
       trackedTextNodes.delete(node);
+      originalTextMap.delete(node);
+      lastAppliedTextMap.delete(node);
       return;
     }
     const orig = originalTextMap.get(node);
-    if (orig !== undefined && node.nodeValue !== orig) {
+    const lastApplied = lastAppliedTextMap.get(node);
+    if (
+      orig !== undefined &&
+      lastApplied !== undefined &&
+      node.nodeValue === lastApplied &&
+      node.nodeValue !== orig
+    ) {
       node.nodeValue = orig;
-      lastAppliedTextMap.set(node, orig);
+    }
+    lastAppliedTextMap.delete(node);
+    if (lastApplied === undefined) {
+      originalTextMap.delete(node);
+      trackedTextNodes.delete(node);
     }
   });
 
   trackedElements.forEach((el) => {
     if (!el.isConnected) {
       trackedElements.delete(el);
+      originalAttrMap.delete(el);
+      lastAppliedAttrMap.delete(el);
       return;
     }
     const origAttrs = originalAttrMap.get(el);
     const lastAttrs = lastAppliedAttrMap.get(el);
-    if (!origAttrs) return;
+    if (!origAttrs || !lastAttrs) return;
     origAttrs.forEach((origVal, attr) => {
-      if (el.getAttribute(attr) !== origVal) {
+      const lastVal = lastAttrs.get(attr);
+      if (
+        lastVal !== undefined &&
+        el.getAttribute(attr) === lastVal &&
+        el.getAttribute(attr) !== origVal
+      ) {
         el.setAttribute(attr, origVal);
-        lastAttrs?.set(attr, origVal);
       }
+      lastAttrs.delete(attr);
     });
   });
 
-  if (typeof document !== 'undefined' && originalDocTitle && document.title !== originalDocTitle) {
+  if (
+    typeof document !== 'undefined' &&
+    originalDocTitle &&
+    lastAppliedDocTitle &&
+    document.title === lastAppliedDocTitle &&
+    document.title !== originalDocTitle
+  ) {
     document.title = originalDocTitle;
-    lastAppliedDocTitle = originalDocTitle;
   }
+  lastAppliedDocTitle = null;
 }
 
 export class DomTranslatorController {
@@ -410,7 +528,9 @@ export class DomTranslatorController {
       if (
         document.title &&
         (originalDocTitle === null ||
-          (document.title !== originalDocTitle && document.title !== lastAppliedDocTitle))
+          (document.title !== originalDocTitle &&
+            document.title !== lastAppliedDocTitle &&
+            !isLikelyNonEnglish(document.title)))
       ) {
         originalDocTitle = document.title;
       }
@@ -419,6 +539,9 @@ export class DomTranslatorController {
         if (translatedTitle && document.title !== translatedTitle) {
           document.title = translatedTitle;
           lastAppliedDocTitle = translatedTitle;
+        } else if (!translatedTitle && lastAppliedDocTitle && document.title === lastAppliedDocTitle) {
+          document.title = originalDocTitle;
+          lastAppliedDocTitle = null;
         }
       }
 
@@ -431,7 +554,8 @@ export class DomTranslatorController {
 
         if (isElementExcluded(textNode.parentElement)) continue;
 
-        const orig = getOrUpdateOriginalText(textNode);
+        const orig = getOrUpdateOriginalText(textNode, lang);
+        if (orig === null) continue;
         const trimmed = normalizeWhitespace(orig);
         if (isSkippableString(trimmed)) continue;
 
@@ -442,16 +566,30 @@ export class DomTranslatorController {
             textNode.nodeValue = nextValue;
             lastAppliedTextMap.set(textNode, nextValue);
           }
+        } else {
+          // Ensure switching from another non-English language never leaves stale text
+          if (lastAppliedTextMap.has(textNode) && textNode.nodeValue !== orig) {
+            textNode.nodeValue = orig;
+            lastAppliedTextMap.delete(textNode);
+          } else if (!lastAppliedTextMap.has(textNode)) {
+            originalTextMap.delete(textNode);
+            trackedTextNodes.delete(textNode);
+          }
+          recordMissingPhrase(lang, trimmed);
         }
       }
 
-      // Translate placeholder, aria-label, title attributes
-      const selector = TRANSLATABLE_ATTRS.map((a) => `[${a}]`).join(',');
+      // Translate placeholder, aria-label, title attributes (+ OPTGROUP label)
+      const selector = `${TRANSLATABLE_ATTRS.map((a) => `[${a}]`).join(',')},optgroup[label]`;
       const attrElements = document.body.querySelectorAll(selector);
       attrElements.forEach((el) => {
         if (isElementExcluded(el)) return;
-        for (const attr of TRANSLATABLE_ATTRS) {
-          const origVal = getOrUpdateOriginalAttr(el, attr);
+        const attrs =
+          el.tagName === 'OPTGROUP'
+            ? ([...TRANSLATABLE_ATTRS, 'label'] as const)
+            : TRANSLATABLE_ATTRS;
+        for (const attr of attrs) {
+          const origVal = getOrUpdateOriginalAttr(el, attr, lang);
           if (!origVal) continue;
           const trimmed = normalizeWhitespace(origVal);
           if (!trimmed || !/[A-Za-z]{2,}/.test(trimmed)) continue;
@@ -459,6 +597,9 @@ export class DomTranslatorController {
           if (translated && el.getAttribute(attr) !== translated) {
             el.setAttribute(attr, translated);
             lastAppliedAttrMap.get(el)?.set(attr, translated);
+          } else if (!translated && lastAppliedAttrMap.get(el)?.has(attr) && el.getAttribute(attr) !== origVal) {
+            el.setAttribute(attr, origVal);
+            lastAppliedAttrMap.get(el)?.delete(attr);
           }
         }
       });

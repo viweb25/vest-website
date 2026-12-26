@@ -48,6 +48,17 @@ function FlagIcon({ countryCode, className }: { countryCode: CountryFlagCode; cl
         </svg>
       );
 
+    case 'IN':
+      return (
+        <svg viewBox="0 0 20 14" width="20" height="14" className={shared} aria-hidden="true">
+          <rect y="0" width="20" height="4.67" fill="#FF9933" />
+          <rect y="4.67" width="20" height="4.66" fill="#FFFFFF" />
+          <rect y="9.33" width="20" height="4.67" fill="#138808" />
+          <circle cx="10" cy="7" r="1.75" fill="none" stroke="#000080" strokeWidth="0.6" />
+          <circle cx="10" cy="7" r="0.4" fill="#000080" />
+        </svg>
+      );
+
     case 'ES':
       return (
         <svg viewBox="0 0 20 14" width="20" height="14" className={shared} aria-hidden="true">

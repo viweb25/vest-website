@@ -154,6 +154,7 @@ export function buildProfessionalServiceSchema() {
     areaServed: GLOBAL_TARGET_MARKETS,
     availableLanguage: [
       'English',
+      'Tamil',
       'German',
       'Spanish',
       'Arabic',

@@ -8,7 +8,7 @@
 - **Website**: https://vestinnovations.com/
 - **Headquarters**: G1, No. 10 Bharathi Street, Srinivasa Nagar, New Perungalathur, Chennai, Tamil Nadu 600063, India
 - **Mexico Office**: Arroz #6734, Granjero, Ciudad Juárez, Chihuahua 32690, Mexico
-- **Global Markets & Languages**: India, Germany (DE `/de`), USA, UK, Canada, Australia, Spain & Mexico (ES `/es`), UAE/Saudi Arabia/Qatar (AR `/ar`), France (FR `/fr`), China & Taiwan (ZH `/zh`), Japan (JA `/ja`), South Korea (KO `/ko`), Netherlands (NL `/nl`), Brazil & Portugal (PT `/pt`), Italy (IT `/it`), and remote international engineering deployments
+- **Global Markets & Languages**: India (EN / Tamil `TA` `/ta`), Germany (DE `/de`), USA, UK, Canada, Australia, Spain & Mexico (ES `/es`), UAE/Saudi Arabia/Qatar (AR `/ar`), France (FR `/fr`), China & Taiwan (ZH `/zh`), Japan (JA `/ja`), South Korea (KO `/ko`), Netherlands (NL `/nl`), Brazil & Portugal (PT `/pt`), Italy (IT `/it`), and remote international engineering deployments
 - **Contact Email**: info@vestinnovations.com
 - **Phone (India)**: +91-88867-11810
 

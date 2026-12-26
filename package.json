@@ -8,7 +8,8 @@
     "postbuild": "node scripts/postbuild.js",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "audit:i18n": "node scripts/audit_i18n.js"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.3.1",

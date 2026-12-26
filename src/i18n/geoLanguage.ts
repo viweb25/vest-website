@@ -1,5 +1,6 @@
 export const SUPPORTED_LANGUAGES = [
   'en',
+  'ta',
   'de',
   'es',
   'ar',
@@ -109,6 +110,7 @@ export const COUNTRY_LANGUAGE_MAP: Record<string, SupportedLanguage> = {
 
 export type CountryFlagCode =
   | 'US'
+  | 'IN'
   | 'DE'
   | 'ES'
   | 'MX'
@@ -132,6 +134,7 @@ export interface LanguageOption {
 
 export const LANGUAGE_OPTIONS: LanguageOption[] = [
   { id: 'en-US', code: 'en', countryCode: 'US', label: 'English', nativeLabel: 'English', flagLabel: 'EN' },
+  { id: 'ta-IN', code: 'ta', countryCode: 'IN', label: 'Tamil', nativeLabel: 'தமிழ்', flagLabel: 'TA' },
   { id: 'de-DE', code: 'de', countryCode: 'DE', label: 'German', nativeLabel: 'Deutsch', flagLabel: 'DE' },
   { id: 'es-ES', code: 'es', countryCode: 'ES', label: 'Spanish (Spain)', nativeLabel: 'Español', flagLabel: 'ES' },
   { id: 'es-MX', code: 'es', countryCode: 'MX', label: 'Spanish (Mexico)', nativeLabel: 'México', flagLabel: 'MX' },

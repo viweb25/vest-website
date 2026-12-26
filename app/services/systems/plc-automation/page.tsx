@@ -175,6 +175,7 @@ export default function PlcAutomationPage() {
 
                 <h1
                   aria-label={`${heroLines[0]} ${heroLines[1]}`}
+                  data-no-translate="true"
                   className="font-black uppercase text-[#0B2340] mb-6"
                   style={{
                     fontSize: 'clamp(1.65rem, 4.6vw, 4.25rem)',

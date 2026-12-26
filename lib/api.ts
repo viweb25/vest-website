@@ -1,4 +1,18 @@
 import axios from 'axios';
+import i18n from '@/src/i18n';
+import { DEFAULT_LANGUAGE, MANUAL_LANGUAGE_STORAGE_KEY, normalizeLanguageCode } from '@/src/i18n/geoLanguage';
+
+function getActiveLanguageHeader(): string {
+  if (typeof window !== 'undefined') {
+    try {
+      const saved = window.localStorage.getItem(MANUAL_LANGUAGE_STORAGE_KEY);
+      if (saved) return normalizeLanguageCode(saved);
+    } catch {
+      // Ignore storage access errors
+    }
+  }
+  return normalizeLanguageCode(i18n?.language || DEFAULT_LANGUAGE);
+}
 
 const getApiBaseUrl = () => {
   if (process.env.NEXT_PUBLIC_API_URL) {
@@ -13,6 +27,14 @@ const getApiBaseUrl = () => {
 const api = axios.create({
   baseURL: getApiBaseUrl(),
   withCredentials: true, // Important to send cookies
+});
+
+api.interceptors.request.use((config) => {
+  const activeLang = getActiveLanguageHeader();
+  config.headers = config.headers || {};
+  config.headers['Accept-Language'] = activeLang;
+  config.headers['X-Language'] = activeLang;
+  return config;
 });
 
 let isRefreshing = false;

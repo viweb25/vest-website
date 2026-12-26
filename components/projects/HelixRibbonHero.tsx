@@ -2,6 +2,9 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { useTranslation } from "react-i18next";
+import { DEFAULT_LANGUAGE, normalizeLanguageCode } from "@/src/i18n/geoLanguage";
+import { translatePhrase } from "@/src/i18n/domTranslator";
 
 
 
@@ -221,6 +224,31 @@ export default function HelixRibbonHero({
   const countRef = React.useRef<HTMLDivElement | null>(null);
   const footRef = React.useRef<HTMLDivElement | null>(null);
   const gridRef = React.useRef<HTMLDivElement | null>(null);
+  const { i18n } = useTranslation();
+  const activeLang = normalizeLanguageCode(i18n.language);
+  const [translatedGreeting, setTranslatedGreeting] = React.useState(greeting);
+  const [translatedName, setTranslatedName] = React.useState(name);
+
+  React.useEffect(() => {
+    let cancelled = false;
+    if (activeLang === DEFAULT_LANGUAGE) {
+      setTranslatedGreeting(greeting);
+      setTranslatedName(name);
+      return;
+    }
+    void Promise.all([
+      translatePhrase(activeLang, greeting),
+      translatePhrase(activeLang, name),
+    ]).then(([tGreeting, tName]) => {
+      if (!cancelled) {
+        setTranslatedGreeting(tGreeting);
+        setTranslatedName(tName);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeLang, greeting, name]);
 
   // The ribbon's lower end leaves the screen last, while the grid lands, so
   // the grid's six sit at its upper end and are gone before their tiles arrive.
@@ -704,7 +732,7 @@ export default function HelixRibbonHero({
       window.removeEventListener("keydown", onUser);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [ready, reduced, autoPlay, greeting, name, ribbon.length, tiles, showInternalNav]);
+  }, [ready, reduced, autoPlay, translatedGreeting, translatedName, ribbon.length, tiles, showInternalNav]);
 
   const letters = (text: string, delay0: number) =>
     Array.from(text).map((c, i) => (
@@ -721,8 +749,8 @@ export default function HelixRibbonHero({
       </span>
     ));
 
-  const firstWord = greeting.split(" ")[0];
-  const restWords = greeting.slice(firstWord.length);
+  const firstWord = translatedGreeting.split(" ")[0];
+  const restWords = translatedGreeting.slice(firstWord.length);
 
   return (
     <section
@@ -735,7 +763,7 @@ export default function HelixRibbonHero({
         ["--hrh-accent" as string]: accent,
         ["--hrh-surface" as string]: surface,
       }}
-      aria-label={`${greeting} ${name} — VEST Innovations Case Studies`}
+      aria-label={`${translatedGreeting} ${translatedName}`}
     >
       {fontHref && <link rel="stylesheet" href={fontHref} />}
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
@@ -756,8 +784,9 @@ export default function HelixRibbonHero({
             <h1
               ref={l1Ref}
               className="hrh-line"
+              data-no-translate="true"
               style={{ margin: 0 }}
-              aria-label={`${greeting} ${name}`}
+              aria-label={`${translatedGreeting} ${translatedName}`}
             >
               <span data-lead="" style={{ display: "inline-block" }}>
                 {letters(firstWord + (restWords ? " " : ""), 0.08)}
@@ -768,7 +797,7 @@ export default function HelixRibbonHero({
                   0.08 + (firstWord.length + 1) * 0.045
                 )
                 : null}
-              <span className="sr-only"> {name} — VEST Innovations Case Studies</span>
+              <span className="sr-only"> {translatedName}</span>
             </h1>
 
             <div ref={portRef} className="hrh-port">
@@ -786,8 +815,9 @@ export default function HelixRibbonHero({
               ref={l2Ref}
               className="hrh-line hrh-line-accent"
               aria-hidden="true"
+              data-no-translate="true"
             >
-              {letters(name, 0.3)}
+              {letters(translatedName, 0.3)}
             </div>
 
             <div

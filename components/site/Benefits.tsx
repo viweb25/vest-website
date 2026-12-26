@@ -49,7 +49,8 @@ export default function Benefits(props: Partial<typeof settings>) {
         @container(min-width:1024px){[data-slipstream-features]{grid-template-columns:repeat(4,minmax(0,1fr));gap:3.5rem;}}
       `}</style>
       <GlyphPortal
-        word={s.word}
+        word="BENEFITS"
+        noTranslateWord
         fontFamily={face}
         fontWeight={700}
         style={{ fontFamily: face }}

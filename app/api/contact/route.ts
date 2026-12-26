@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import { getLocalizedApiMessage, resolveRequestLanguage } from '@/lib/apiLocale';
 
 export async function POST(request: Request) {
   try {
@@ -44,9 +45,13 @@ export async function POST(request: Request) {
 
     await transporter.sendMail(mailOptions);
 
-    return NextResponse.json({ success: true }, { status: 200 });
+    return NextResponse.json({ success: true, language: resolveRequestLanguage(request) }, { status: 200 });
   } catch (error) {
     console.error('Error sending email:', error);
-    return NextResponse.json({ success: false, error: 'Failed to send email' }, { status: 500 });
+    const lang = resolveRequestLanguage(request);
+    return NextResponse.json(
+      { success: false, language: lang, error: getLocalizedApiMessage('email_send_failed', lang) },
+      { status: 500 }
+    );
   }
 }
