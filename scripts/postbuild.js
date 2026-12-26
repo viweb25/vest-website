@@ -33,4 +33,33 @@ for (const entry of entries) {
   }
 }
 
+// 3. Patch initial SSR <html lang="en"> (and dir="rtl" for Arabic) across localized static exports
+const NON_DEFAULT_LANGS = ['ta', 'de', 'es', 'ar', 'fr', 'zh', 'ja', 'ko', 'nl', 'pt', 'it'];
+function patchHtmlLangAttributes(filePath, lang) {
+  let html = fs.readFileSync(filePath, 'utf8');
+  const replacement = lang === 'ar' ? `<html lang="ar" dir="rtl"` : `<html lang="${lang}"`;
+  const updated = html.replace(/<html\b([^>]*?)\blang="en"([^>]*)>/i, (_, before, after) => {
+    const combined = `${before}${after}`.replace(/\sdir="[^"]*"/i, '');
+    return `${replacement}${combined}>`;
+  });
+  if (updated !== html) {
+    fs.writeFileSync(filePath, updated, 'utf8');
+  }
+}
+
+function walkHtmlFiles(dir, onFile) {
+  if (!fs.existsSync(dir)) return;
+  for (const item of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, item.name);
+    if (item.isDirectory()) walkHtmlFiles(full, onFile);
+    else if (item.isFile() && item.name.endsWith('.html')) onFile(full);
+  }
+}
+
+for (const lang of NON_DEFAULT_LANGS) {
+  const topHtml = path.join(outDir, `${lang}.html`);
+  if (fs.existsSync(topHtml)) patchHtmlLangAttributes(topHtml, lang);
+  walkHtmlFiles(path.join(outDir, lang), (fp) => patchHtmlLangAttributes(fp, lang));
+}
+
 console.log('Postbuild static setup completed successfully.');

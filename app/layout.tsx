@@ -1,10 +1,33 @@
 import './globals.css';
 import type { Metadata } from 'next';
+import Script from 'next/script';
+import { Inter, Space_Grotesk, Space_Mono } from 'next/font/google';
 import { AuthProvider } from '@/providers/AuthProvider';
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const spaceMono = Space_Mono({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-mono',
+  display: 'swap',
+});
 import { I18nProvider } from '@/providers/I18nProvider';
 import LogoSplash from '@/components/site/LogoSplash';
-import ChristmasSnow from '@/components/site/ChristmasSnow';
-import ChristmasGarland from '@/components/site/ChristmasGarland';
+import NewYearDecor from '@/components/site/NewYearDecor';
+import NewYearGarland from '@/components/site/NewYearGarland';
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
 import { JsonLd, buildLocalBusinessSchemas, buildProfessionalServiceSchema } from '@/components/seo/JsonLd';
 import { SITE_URL } from '@/data/sitemapData';
@@ -79,34 +102,27 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${inter.variable} ${spaceGrotesk.variable} ${spaceMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        {/* Google Tag Manager / Analytics */}
-        <script
-          async
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-NSNS2RZP"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());`,
-          }}
-        />
         <script
           dangerouslySetInnerHTML={{
             __html:
               "try{document.documentElement.dataset.vestSplash=sessionStorage.getItem('vest_splash_shown')?'done':'active';}catch{document.documentElement.dataset.vestSplash='done';}",
           }}
         />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="use-credentials" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-          rel="stylesheet"
-        />
       </head>
       <body className="bg-white text-[var(--ink)] antialiased">
+        <Script
+          id="gtm-script"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NSNS2RZP');`,
+          }}
+        />
         <GoogleAnalytics />
 
         {/* Global Interactive Background System */}
@@ -171,8 +187,8 @@ gtag('js', new Date());`,
             ]}
           />
           <LogoSplash />
-          <ChristmasGarland />
-          <ChristmasSnow />
+          <NewYearDecor />
+          <NewYearGarland />
           {children}
         </AuthProvider>
         </I18nProvider>

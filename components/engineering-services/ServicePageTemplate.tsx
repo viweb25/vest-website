@@ -184,7 +184,7 @@ function OverviewSection({ overview }: { overview: ServicePageData['overview'] }
               </span>
             </motion.div>
 
-            <motion.h1
+            <motion.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -199,7 +199,7 @@ function OverviewSection({ overview }: { overview: ServicePageData['overview'] }
               }}
             >
               {overview.title}
-            </motion.h1>
+            </motion.h2>
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -231,9 +231,9 @@ function OverviewSection({ overview }: { overview: ServicePageData['overview'] }
                       <div className="text-black group-hover:scale-110 transition-transform duration-300 transform origin-left">
                         <Icon size={28} strokeWidth={1.5} />
                       </div>
-                      <h4 className="text-[13px] font-black text-slate-900 uppercase tracking-wider group-hover:text-[#0066FF] transition-colors duration-300">
+                      <h3 className="text-[13px] font-black text-slate-900 uppercase tracking-wider group-hover:text-[#0066FF] transition-colors duration-300">
                         {item.title}
-                      </h4>
+                      </h3>
                     </div>
                     <p className="text-[13px] text-slate-500 font-medium leading-relaxed">
                       {item.subtitle}

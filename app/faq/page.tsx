@@ -275,7 +275,7 @@ export default function FAQPage() {
           {filteredFaqs.length === 0 ? (
             <div className="text-center py-16 bg-slate-50 rounded-2xl border border-slate-200">
               <HelpCircle className="w-12 h-12 text-slate-400 mx-auto mb-3" />
-              <h3 className="text-lg font-bold text-slate-900 mb-1">No matching questions found</h3>
+              <h2 className="text-lg font-bold text-slate-900 mb-1">No matching questions found</h2>
               <p className="text-sm text-slate-600 mb-6">
                 Try searching with different keywords or browse all categories.
               </p>
@@ -315,9 +315,9 @@ export default function FAQPage() {
                         <span className="text-[11px] font-bold uppercase tracking-wider text-[#E7651A] block mb-1.5">
                           {faq.category}
                         </span>
-                        <h3 className="text-base sm:text-lg lg:text-xl font-bold text-[#0B2340] leading-snug group-hover:text-[#E7651A] transition-colors">
+                        <h2 className="text-base sm:text-lg lg:text-xl font-bold text-[#0B2340] leading-snug group-hover:text-[#E7651A] transition-colors">
                           {faq.question}
-                        </h3>
+                        </h2>
                       </div>
 
                       {/* Toggle Indicator Button */}
@@ -385,7 +385,7 @@ export default function FAQPage() {
               </span>
               <h2 className="font-display text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight mb-4 leading-tight">
                 Have a Complex System <br />
-                Question We Didn't Cover?
+                Question We Didn&apos;t Cover?
               </h2>
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-8">
                 Speak directly with our Certified LabVIEW Architects (CLA) and industrial automation specialists. We evaluate your sensor schedules, instrument protocols, and timing budgets under NDA.

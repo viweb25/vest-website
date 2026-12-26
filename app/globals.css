@@ -2,11 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
+/* SplitScrollHeadline animation styles (kept out of <h1> DOM to avoid crawler CSS text leakage) */
+.split-hero-ch {
+  display: inline-block;
+  animation: split-hero-rise 0.7s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+
+@keyframes split-hero-rise {
+  from {
+    transform: translateY(42%);
+    filter: blur(8px);
+    opacity: 0.15;
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split-hero-ch {
+    animation: none !important;
+  }
+}
+
 @layer base {
   :root {
-    --font-sans: 'Inter', system-ui, sans-serif;
-    --font-display: 'Space Grotesk', system-ui, sans-serif;
-    --font-mono: 'Space Mono', Consolas, ui-monospace, monospace;
     /* Official VEST Website Color Guide Palette */
     --bg: #FFFFFF;
     --surface: #F4F6F8;
@@ -3570,51 +3595,18 @@ html[data-vest-splash="active"] body {
   50% { transform: scale(1.035); }
 }
 
-/* Top Utility Bar Marquee (runs left-to-right) */
-@keyframes navbar-utility-marquee {
-  0% {
-    transform: translateX(-50%);
-  }
-  100% {
-    transform: translateX(0);
-  }
+@keyframes ny-marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
 }
 
-.navbar-utility-marquee {
-  display: flex;
-  width: max-content;
-  animation: navbar-utility-marquee 22s linear infinite;
-}
-
-.navbar-utility-marquee:hover {
-  animation-play-state: paused;
-}
-
-@keyframes festive-twinkle {
-  0%, 100% {
-    opacity: 0.45;
-    transform: scale(0.92);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.08);
-  }
-}
-
-.festive-twinkle {
-  animation: festive-twinkle 3.2s ease-in-out infinite;
-}
-
-.festive-twinkle-delayed {
-  animation: festive-twinkle 3.8s ease-in-out 1.4s infinite;
+.animate-ny-marquee-right {
+  animation: ny-marquee-right 20s linear infinite;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .navbar-utility-marquee {
-    animation: none;
-  }
-  .festive-twinkle,
-  .festive-twinkle-delayed {
+  .animate-ny-marquee-right {
     animation: none;
   }
   .logo-splash-play * {
