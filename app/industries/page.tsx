@@ -427,9 +427,9 @@ export default function IndustriesPage() {
                       </div>
 
                       {/* Title & Tagline */}
-                      <h3 className="text-xl sm:text-2xl font-black text-[#0B2340] tracking-tight mb-2">
+                      <h2 className="text-xl sm:text-2xl font-black text-[#0B2340] tracking-tight mb-2">
                         {sector.name}
-                      </h3>
+                      </h2>
                       <p className="text-xs sm:text-sm font-semibold text-[#E7651A] mb-3">
                         {sector.tagline}
                       </p>
@@ -455,10 +455,10 @@ export default function IndustriesPage() {
 
                       {/* Key Applications List */}
                       <div className="mb-6">
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-1.5">
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-1.5">
                           <Sliders className="w-3.5 h-3.5 text-slate-500" />
                           <span>Core Applications & Test Workflows</span>
-                        </h4>
+                        </h3>
                         <ul className="space-y-2">
                           {sector.applications.map((app, appIdx) => (
                             <li key={appIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">

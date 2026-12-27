@@ -206,7 +206,7 @@ export default function Footer() {
                   {t('footer.links.services')}
                 </Link>
                 <a
-                  href="/case-studies"
+                  href="/projects"
                   className="flex items-center gap-2.5 text-slate-300 hover:text-[#E7651A] transition-colors group text-[13px] xl:text-[13.5px] font-medium"
                 >
                   <FileText size={17} className="text-[#8DABC8] group-hover:text-[#E7651A] transition-colors shrink-0" />
@@ -329,7 +329,7 @@ export default function Footer() {
                   width={496}
                   height={280}
                   className="w-full h-auto object-cover rounded-2xl"
-                  priority
+                  loading="lazy"
                 />
               </Link>
             </div>

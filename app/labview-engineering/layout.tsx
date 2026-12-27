@@ -7,6 +7,8 @@ export const metadata: Metadata = createPageMetadata({
   description:
     'Custom LabVIEW software engineering, CompactDAQ/CompactRIO/PXI integration, and automated test systems in Chennai and Mexico.',
   path: '/services/labview-engineering',
+  noIndex: true,
+  follow: true,
 });
 
 export default function LabviewRootAliasLayout({ children }: { children: React.ReactNode }) {

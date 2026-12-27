@@ -3,15 +3,16 @@ import type { Metadata } from 'next';
 import { createPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'LabVIEW + AI & Industrial Automation',
+  title: 'Industrial Automation India, AI Vision & LabVIEW + AI',
   description:
-    'Global LabVIEW AI integration, PLC automation, SCADA/HMI development, Industrial IoT, and smart factory systems engineered by VEST Innovations.',
+    'Industrial automation India, AI Vision Inspection, LabVIEW + AI automated test cells, SCADA/HMI integration, and smart factory engineering by VEST Innovations.',
   path: '/services/systems',
   keywords: [
+    'Industrial Automation India',
+    'AI Vision Inspection',
     'LabVIEW AI integration',
     'LabVIEW and PLC integration',
     'AI industrial automation',
-    'industrial automation',
     'smart factory solutions',
     'industrial monitoring systems',
   ],

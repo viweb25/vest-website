@@ -28,6 +28,67 @@ const BASE_LINKS: { id: string; labelKey: string; defaultLabel?: string; href?: 
   { id: 'contact', labelKey: 'nav.contact', href: '/contact' },
 ];
 
+function NewYearTickerIcons({ kind }: { kind: 'popper' | 'flutes' | 'burst' }) {
+  if (kind === 'popper') {
+    return (
+      <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" aria-hidden="true">
+        <path d="M4 20 L10 9 L15 14 Z" fill="#D9B25F" />
+        <path d="M6.5 15.5 L12.5 11.5" stroke="#071727" strokeWidth="1.2" />
+        <path d="M13 7 L16 3 M17 10 L21 8 M16 14 L20 16" stroke="#F4D584" strokeWidth="1.4" strokeLinecap="round" />
+        <circle cx="19" cy="4" r="1" fill="#F4D584" />
+        <circle cx="21" cy="12" r="1" fill="#FFFFFF" />
+      </svg>
+    );
+  }
+  if (kind === 'flutes') {
+    return (
+      <svg viewBox="0 0 26 24" className="w-4 h-4 shrink-0" aria-hidden="true">
+        <path d="M6 4 L9 4 L8.5 12 C8.3 13.5 6.7 13.5 6.5 12 Z" fill="#F3CF72" stroke="#F6E5AF" strokeWidth="1.1" />
+        <path d="M7.5 13 L7.5 20 M5.5 20 L9.5 20" stroke="#E6C87A" strokeWidth="1.3" strokeLinecap="round" />
+        <path d="M17 4 L20 4 L19.5 12 C19.3 13.5 17.7 13.5 17.5 12 Z" fill="#F3CF72" stroke="#F6E5AF" strokeWidth="1.1" />
+        <path d="M18.5 13 L18.5 20 M16.5 20 L20.5 20" stroke="#E6C87A" strokeWidth="1.3" strokeLinecap="round" />
+        <circle cx="13" cy="2.5" r="0.9" fill="#FFFFFF" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0" aria-hidden="true">
+      {Array.from({ length: 12 }, (_, idx) => (
+        <line
+          key={idx}
+          x1="12"
+          y1="12"
+          x2="12"
+          y2={idx % 2 === 0 ? '2.5' : '5'}
+          stroke={idx % 2 === 0 ? '#E6C87A' : '#B89448'}
+          strokeWidth="1.2"
+          strokeLinecap="round"
+          transform={`rotate(${idx * 30} 12 12)`}
+        />
+      ))}
+      <circle cx="12" cy="12" r="1.5" fill="#F4D584" />
+    </svg>
+  );
+}
+
+function NewYearTickerSegment() {
+  return (
+    <div className="flex items-center gap-3.5 px-4 whitespace-nowrap shrink-0 select-none">
+      <NewYearTickerIcons kind="popper" />
+      <NewYearTickerIcons kind="flutes" />
+      <span className="text-[12px] lg:text-[12.5px] font-bold tracking-[0.09em] text-[#DFC278] uppercase">
+        HAPPY NEW YEAR 2027
+      </span>
+      <NewYearTickerIcons kind="burst" />
+      <span className="text-[12px] lg:text-[12.5px] font-bold tracking-[0.09em] text-[#DFC278] uppercase">
+        HAPPY HOLIDAYS
+      </span>
+      <NewYearTickerIcons kind="flutes" />
+      <NewYearTickerIcons kind="popper" />
+    </div>
+  );
+}
+
 export default function Navbar() {
   const { t } = useTranslation();
   const LINKS = BASE_LINKS.map((l) => ({
@@ -116,245 +177,52 @@ export default function Navbar() {
         !isVisible && !open ? '-translate-y-full opacity-0' : 'translate-y-0 opacity-100'
       )}
     >
-      {/* Top Utility Bar (All Screen Sizes: Merry Christmas Banner + Desktop Contact/Actions) */}
+      {/* Top Utility Bar (Desktop Only) */}
       <div
         className={cn(
-          'relative block w-full bg-gradient-to-r from-[#071528] via-[#0D213F] to-[#071528] text-slate-200 border-b border-[#E6C27A]/25 transition-all duration-300 overflow-hidden',
-          scrolled ? 'max-h-0 opacity-0 py-0 border-transparent pointer-events-none' : 'max-h-24 opacity-100 py-1.5 sm:py-2.5 lg:py-3.5'
+          'hidden md:block w-full bg-[#071727] text-slate-300 border-b border-white/10 transition-all duration-300 overflow-hidden',
+          scrolled ? 'max-h-0 opacity-0 py-0 border-transparent pointer-events-none' : 'max-h-14 opacity-100 py-2 sm:py-2.5'
         )}
       >
-        {/* Festive Fairy Lights, Holly, Ornaments, Snowflakes & Golden Sparkles Backdrop */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          {/* Left Draped Fairy Lights, Holly & Hanging Gold Ornament (kept clear of center text lane) */}
-          <svg
-            className="absolute left-0 top-0 h-full w-[110px] sm:w-[190px] lg:w-[280px] opacity-90 [mask-image:linear-gradient(to_right,black_72%,transparent)]"
-            viewBox="0 0 280 64"
-            fill="none"
-            preserveAspectRatio="xMinYMid slice"
-          >
-            <defs>
-              <radialGradient id="bulb-glow-l" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#FFF7CC" stopOpacity="1" />
-                <stop offset="45%" stopColor="#F5C451" stopOpacity="0.65" />
-                <stop offset="100%" stopColor="#F5C451" stopOpacity="0" />
-              </radialGradient>
-            </defs>
-            {/* Top corner curved wire */}
-            <path d="M-4 2 Q52 22 118 4 T236 6" stroke="#B69148" strokeWidth="0.9" strokeOpacity="0.65" />
-            {[
-              [14, 9],
-              [42, 13],
-              [70, 12],
-              [98, 7],
-              [136, 4],
-              [176, 8],
-              [216, 6],
-            ].map(([cx, cy], idx) => (
-              <g key={idx}>
-                <circle cx={cx} cy={cy} r="7.5" fill="url(#bulb-glow-l)" />
-                <ellipse cx={cx} cy={cy} rx="2.2" ry="3.1" fill="#FFF3B8" />
-              </g>
-            ))}
-            {/* Bottom corner subtle garland + gold bauble + holly */}
-            <path d="M-4 58 Q68 46 146 61" stroke="#B69148" strokeWidth="0.85" strokeOpacity="0.45" />
-            <circle cx="34" cy="54" r="6" fill="url(#bulb-glow-l)" />
-            <circle cx="34" cy="54" r="2" fill="#FFF3B8" />
-            <circle cx="96" cy="55" r="5.5" fill="url(#bulb-glow-l)" />
-            <circle cx="96" cy="55" r="1.8" fill="#FFF3B8" />
-            {/* Small gold bauble tucked near outer corner */}
-            <line x1="256" y1="0" x2="256" y2="12" stroke="#C8A252" strokeWidth="0.7" />
-            <circle cx="256" cy="17" r="4.8" fill="#D4A64A" />
-            <circle cx="254.5" cy="15.5" r="1.4" fill="#FFF3C4" fillOpacity="0.65" />
-            {/* Left holly leaf + berries */}
-            <path d="M2 27 C9 22, 17 25, 15 33 C8 35, 3 33, 2 27Z" fill="#1F6F43" />
-            <path d="M6 34 C13 31, 19 37, 15 43 C8 42, 4 38, 6 34Z" fill="#185A35" />
-            <circle cx="12" cy="32" r="2.1" fill="#DC2626" />
-            <circle cx="16" cy="35" r="1.9" fill="#EF4444" />
-            <circle cx="195" cy="48" r="1.3" fill="#FFFFFF" fillOpacity="0.32" />
-            <circle cx="242" cy="42" r="1.5" fill="#FDE68A" fillOpacity="0.35" />
-          </svg>
-
-          {/* Right Draped Fairy Lights, Holly & Hanging Red Ornament */}
-          <svg
-            className="absolute right-0 top-0 h-full w-[110px] sm:w-[190px] lg:w-[280px] opacity-90 [mask-image:linear-gradient(to_left,black_72%,transparent)]"
-            viewBox="0 0 280 64"
-            fill="none"
-            preserveAspectRatio="xMaxYMid slice"
-          >
-            <defs>
-              <radialGradient id="bulb-glow-r" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#FFF7CC" stopOpacity="1" />
-                <stop offset="45%" stopColor="#F5C451" stopOpacity="0.65" />
-                <stop offset="100%" stopColor="#F5C451" stopOpacity="0" />
-              </radialGradient>
-            </defs>
-            {/* Top corner curved wire */}
-            <path d="M44 6 Q162 4 218 14 T284 4" stroke="#B69148" strokeWidth="0.9" strokeOpacity="0.65" />
-            {[
-              [64, 6],
-              [104, 8],
-              [144, 5],
-              [182, 8],
-              [212, 12],
-              [240, 12],
-              [266, 8],
-            ].map(([cx, cy], idx) => (
-              <g key={idx}>
-                <circle cx={cx} cy={cy} r="7.5" fill="url(#bulb-glow-r)" />
-                <ellipse cx={cx} cy={cy} rx="2.2" ry="3.1" fill="#FFF3B8" />
-              </g>
-            ))}
-            {/* Bottom curved garland */}
-            <path d="M134 61 Q212 46 284 58" stroke="#B69148" strokeWidth="0.85" strokeOpacity="0.45" />
-            <circle cx="184" cy="55" r="5.5" fill="url(#bulb-glow-r)" />
-            <circle cx="184" cy="55" r="1.8" fill="#FFF3B8" />
-            <circle cx="246" cy="54" r="6" fill="url(#bulb-glow-r)" />
-            <circle cx="246" cy="54" r="2" fill="#FFF3B8" />
-            {/* Small red bauble tucked clear of text */}
-            <line x1="24" y1="0" x2="24" y2="12" stroke="#C8A252" strokeWidth="0.7" />
-            <circle cx="24" cy="17" r="4.6" fill="#B91C1C" />
-            <circle cx="22.6" cy="15.6" r="1.3" fill="#FCA5A5" fillOpacity="0.65" />
-            {/* Right holly leaf + berries */}
-            <path d="M278 27 C271 22, 263 25, 265 33 C272 35, 277 33, 278 27Z" fill="#1F6F43" />
-            <path d="M274 34 C267 31, 261 37, 265 43 C272 42, 276 38, 274 34Z" fill="#185A35" />
-            <circle cx="268" cy="32" r="2.1" fill="#DC2626" />
-            <circle cx="264" cy="35" r="1.9" fill="#EF4444" />
-            <circle cx="85" cy="48" r="1.3" fill="#FFFFFF" fillOpacity="0.32" />
-            <circle cx="42" cy="42" r="1.5" fill="#FDE68A" fillOpacity="0.35" />
-          </svg>
-
-          {/* Ambient Detailed Crystalline Snowflakes, Slender 4-Point Stars & Snow Bokeh */}
-          <div className="block absolute inset-x-[4%] md:inset-x-[12%] lg:inset-x-[18%] inset-y-0">
-            <svg className="w-full h-full" viewBox="0 0 720 64" fill="none" preserveAspectRatio="none">
-              <g stroke="#DCE4F0" strokeOpacity="0.34" strokeWidth="0.9" strokeLinecap="round">
-                {/* Snowflake 1 */}
-                <g transform="translate(68 14)">
-                  <path d="M0-9v18M-7.8-4.5l15.6 9M7.8-4.5l-15.6 9" />
-                  <path d="M-2-6.5L0-4.5L2-6.5M-2 6.5L0 4.5L2 6.5M-6.6-1.8l2.5-.6-.5-2.5M6.6 1.8l-2.5.6.5 2.5M6.6-1.8l-2.5-.6.5-2.5M-6.6 1.8l2.5.6-.5 2.5" />
-                </g>
-                {/* Snowflake 2 */}
-                <g transform="translate(278 50) scale(0.85)">
-                  <path d="M0-9v18M-7.8-4.5l15.6 9M7.8-4.5l-15.6 9" />
-                  <path d="M-2-6.5L0-4.5L2-6.5M-2 6.5L0 4.5L2 6.5" />
-                </g>
-                {/* Snowflake 3 */}
-                <g transform="translate(465 13) scale(0.9)">
-                  <path d="M0-9v18M-7.8-4.5l15.6 9M7.8-4.5l-15.6 9" />
-                  <path d="M-2-6.5L0-4.5L2-6.5M-2 6.5L0 4.5L2 6.5" />
-                </g>
-                {/* Snowflake 4 */}
-                <g transform="translate(636 49) scale(0.8)">
-                  <path d="M0-9v18M-7.8-4.5l15.6 9M7.8-4.5l-15.6 9" />
-                </g>
-              </g>
-              {/* Slender Golden 4-Point Sparkle Stars */}
-              <path
-                d="M172 6 L173.4 11.6 L179 13 L173.4 14.4 L172 20 L170.6 14.4 L165 13 L170.6 11.6 Z"
-                fill="#F5D08A"
-                className="festive-twinkle"
-              />
-              <path
-                d="M368 44 L369.2 48.8 L374 50 L369.2 51.2 L368 56 L366.8 51.2 L362 50 L366.8 48.8 Z"
-                fill="#F5D08A"
-                className="festive-twinkle-delayed"
-              />
-              <path
-                d="M558 7 L559.4 12.6 L565 14 L559.4 15.4 L558 21 L556.6 15.4 L551 14 L556.6 12.6 Z"
-                fill="#F5D08A"
-                className="festive-twinkle"
-              />
-              <circle cx="122" cy="48" r="1.4" fill="#FFFFFF" fillOpacity="0.26" />
-              <circle cx="222" cy="18" r="1.2" fill="#FDE68A" fillOpacity="0.34" />
-              <circle cx="412" cy="48" r="1.5" fill="#FFFFFF" fillOpacity="0.24" />
-              <circle cx="596" cy="44" r="1.3" fill="#FDE68A" fillOpacity="0.32" />
-            </svg>
-          </div>
-        </div>
-
-        <div className="relative z-10 mx-auto max-w-[1440px] px-2 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4 text-[12px] sm:text-[13.5px] lg:text-[14px] font-medium tracking-wide">
-          {/* Left: Contact Info (Desktop) */}
-          <div className="hidden lg:flex items-center gap-6 sm:gap-7 shrink-0 rounded-full bg-[#071528]/55 px-3 py-1 backdrop-blur-[1px]">
+        <div className="mx-auto max-w-[1440px] px-6 sm:px-8 flex items-center justify-between gap-4 text-[13px] sm:text-[13.5px] font-medium tracking-wide">
+          {/* Left: Contact Info */}
+          <div className="flex items-center gap-6 sm:gap-7 shrink-0">
             <a
               href="tel:+918886711810"
-              className="flex items-center gap-2 text-slate-100 hover:text-white transition-colors group"
+              className="flex items-center gap-2 text-slate-300 hover:text-white transition-colors group"
             >
-              <Phone className="size-4 text-[#E7651A] group-hover:scale-110 transition-transform" />
+              <Phone className="size-3.5 sm:size-4 text-[#E7651A] group-hover:scale-110 transition-transform" />
               <span>+91-88867-11810</span>
             </a>
-            <span className="w-px h-4 bg-white/20" />
+            <span className="w-px h-3.5 bg-white/20" />
             <a
               href="mailto:info@vestinnovations.com"
-              className="flex items-center gap-2 text-slate-100 hover:text-white transition-colors group"
+              className="flex items-center gap-2 text-slate-300 hover:text-white transition-colors group"
             >
-              <Mail className="size-4 text-[#E7651A] group-hover:scale-110 transition-transform" />
+              <Mail className="size-3.5 sm:size-4 text-[#E7651A] group-hover:scale-110 transition-transform" />
               <span>info@vestinnovations.com</span>
             </a>
           </div>
 
-          {/* Center: Running Holiday Ticker (Gold Santa + Only "MERRY CHRISTMAS" + Glowing Tree + Snowflakes/Stars) */}
+          {/* Center: Running New Year Ticker (Left -> Right) */}
           <div
-            className="flex flex-1 min-w-0 mx-0 sm:mx-2 lg:mx-3 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
-            aria-label="Merry Christmas"
+            aria-hidden="true"
+            className="flex-1 min-w-0 overflow-hidden"
+            style={{
+              maskImage: 'linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)',
+              WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)',
+            }}
           >
-            <div className="navbar-utility-marquee flex items-center whitespace-nowrap">
-              {[0, 1].map((loopIdx) => (
-                <div key={loopIdx} className="flex items-center shrink-0" aria-hidden={loopIdx === 1}>
-                  {Array.from({ length: 4 }).map((_, itemIdx) => (
-                    <span
-                      key={itemIdx}
-                      className="inline-flex items-center gap-2 sm:gap-3.5 px-3 sm:px-5"
-                    >
-                      <Image
-                        src="/images/santa-sleigh.png"
-                        alt=""
-                        width={48}
-                        height={26}
-                        className="h-5 sm:h-6 lg:h-[26px] w-auto object-contain shrink-0 drop-shadow-[0_1px_6px_rgba(230,194,122,0.3)]"
-                      />
-                      <span
-                        className="text-[11px] min-[375px]:text-xs sm:text-sm lg:text-[15.5px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#E6C27A] drop-shadow-[0_1px_6px_rgba(230,194,122,0.3)]"
-                        style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
-                      >
-                        MERRY CHRISTMAS
-                      </span>
-                      <Image
-                        src="/images/christmas-tree.png"
-                        alt=""
-                        width={32}
-                        height={38}
-                        className="h-6 sm:h-8 lg:h-9 w-auto object-contain shrink-0 drop-shadow-[0_2px_8px_rgba(245,208,138,0.32)]"
-                      />
-                      <svg
-                        className="ml-0.5 sm:ml-1.5 w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C9D3E0]/80 shrink-0"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.4"
-                        strokeLinecap="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M12 2v20M4.93 6.5l14.14 11M19.07 6.5L4.93 17.5" />
-                        <path d="M10 4l2 2 2-2M10 20l2-2 2 2M5 9l2.5-.5L8 6M19 15l-2.5.5L16 18M19 9l-2.5-.5L16 6M5 15l2.5.5L8 18" />
-                      </svg>
-                      <svg
-                        className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#F5D08A] shrink-0 festive-twinkle"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        aria-hidden="true"
-                      >
-                        <path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10Z" />
-                      </svg>
-                    </span>
-                  ))}
-                </div>
-              ))}
+            <div className="flex w-max items-center animate-ny-marquee-right">
+              <NewYearTickerSegment />
+              <NewYearTickerSegment />
             </div>
           </div>
 
-          {/* Right: Engineering Consultation & Language Selector (Tablet & Desktop) */}
-          <div className="hidden md:flex items-center gap-4 lg:gap-5 shrink-0 rounded-full bg-[#071528]/55 px-3 py-1 backdrop-blur-[1px]">
+          {/* Right: Engineering Consultation & Language Selector */}
+          <div className="flex items-center gap-5 shrink-0">
             <LanguageSwitcher variant="utility-dark" />
-            <span className="w-px h-4 bg-white/20" />
+            <span className="w-px h-3.5 bg-white/20" />
             <Link
               href="/book"
               prefetch={true}
@@ -380,20 +248,31 @@ export default function Navbar() {
           <Link
             href="/"
             prefetch={true}
-            className="flex items-center gap-0.5 transition-opacity hover:opacity-85 select-none shrink-0"
+            className="flex items-center gap-2 sm:gap-2.5 transition-opacity hover:opacity-85 select-none shrink-0"
           >
             <Image
-              src="/images/navbar-christmas-logo.png"
+              src="/images/logo.png"
               alt="VEST Innovations Logo"
-              width={51}
-              height={46}
-              className="h-[34px] min-[375px]:h-[38px] w-auto sm:h-[42px] lg:h-[46px] object-contain"
+              width={44}
+              height={44}
+              className="h-[34px] w-[34px] min-[375px]:h-[38px] min-[375px]:w-[38px] lg:h-[42px] lg:w-[42px] object-contain"
               priority
             />
-            <VestWordmark
-              variant="navy"
-              className="h-[20px] min-[375px]:h-[23px] sm:h-[26px] lg:h-[28px] w-auto"
-            />
+            <span className="relative inline-flex items-center">
+              <VestWordmark
+                variant="navy"
+                className="h-[22px] min-[375px]:h-[24px] sm:h-[26px] lg:h-[28px] w-auto"
+              />
+              <Image
+                src="/images/new-year/party-hat.png"
+                alt=""
+                width={667}
+                height={728}
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute -top-[13px] -right-[13px] min-[375px]:-top-[14px] min-[375px]:-right-[14px] sm:-top-[15px] sm:-right-[15px] lg:-top-[16px] lg:-right-[16px] w-[26px] min-[375px]:w-[28px] sm:w-[30px] lg:w-[32px] h-auto rotate-[4deg] drop-shadow-[0_2px_4px_rgba(11,35,64,0.2)]"
+                priority
+              />
+            </span>
           </Link>
 
           {/* Desktop Navigation Links */}
@@ -508,19 +387,29 @@ export default function Navbar() {
                       href="/"
                       prefetch={true}
                       onClick={() => setOpen(false)}
-                      className="flex items-center gap-0.5 select-none"
+                      className="flex items-center gap-2.5 select-none"
                     >
                       <Image
-                        src="/images/navbar-christmas-logo.png"
+                        src="/images/logo.png"
                         alt="VEST Innovations Logo"
-                        width={40}
-                        height={36}
-                        className="h-9 w-auto object-contain"
+                        width={32}
+                        height={32}
+                        className="h-8 w-8 object-contain"
                       />
-                      <VestWordmark
-                        variant="navy"
-                        className="h-[20px] w-auto"
-                      />
+                      <span className="relative inline-flex items-center">
+                        <VestWordmark
+                          variant="navy"
+                          className="h-[20px] w-auto"
+                        />
+                        <Image
+                          src="/images/new-year/party-hat.png"
+                          alt=""
+                          width={667}
+                          height={728}
+                          aria-hidden="true"
+                          className="pointer-events-none select-none absolute -top-[12px] -right-[12px] w-[24px] h-auto rotate-[4deg] drop-shadow-[0_2px_4px_rgba(11,35,64,0.2)]"
+                        />
+                      </span>
                     </Link>
                     <button
                       type="button"

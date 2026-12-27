@@ -38,7 +38,13 @@ import {
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import dynamic from 'next/dynamic';
 import AboutAlpha from '@/components/site/About';
+
+const CoreServicesCubesCanvas = dynamic(
+  () => import('@/components/animations/CoreServicesCubesCanvas'),
+  { ssr: false }
+);
 
 // Extend Window interface for our custom dot color variable
 declare global {
@@ -416,6 +422,9 @@ export default function ScrollStorySection() {
           style={{ transition: 'none' }}
         />
 
+        {/* 3D Rubik's-Cube Matrix Canvas for Core Services Intro */}
+        <CoreServicesCubesCanvas sectionRef={sectionRef} introRef={introRef} />
+
         {/* --- EDGE PROGRESS INDICATOR --- */}
         <div className="hidden sm:flex absolute right-4 sm:right-10 top-1/2 -translate-y-1/2 flex-col items-center gap-4 z-50">
           <div className="w-[1px] h-24 bg-current opacity-20 relative">
@@ -435,7 +444,7 @@ export default function ScrollStorySection() {
         </div>
 
         {/* --- MAIN CONTENT AREA --- */}
-        <div className="absolute inset-0 w-full h-full flex flex-col items-center justify-center pointer-events-none">
+        <div className="absolute inset-0 z-10 w-full h-full flex flex-col items-center justify-center pointer-events-none">
 
           {/* 1. INTRO STATE */}
           <div

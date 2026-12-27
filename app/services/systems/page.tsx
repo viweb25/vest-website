@@ -64,7 +64,7 @@ export default function SystemsPage() {
       />
       <Navbar />
 
-      <main className="flex flex-col relative z-10 pt-48 sm:pt-52 lg:pt-44">
+      <main className="flex flex-col relative z-10 pt-20 sm:pt-24 lg:pt-28">
         {/* 1. Hero & Isometric VEST Integration Hub */}
         <AiAutomation />
 

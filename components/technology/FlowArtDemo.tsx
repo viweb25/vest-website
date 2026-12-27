@@ -160,9 +160,9 @@ export function FlowArtDemo() {
       <FlowSection aria-label="Who we are" style={{ backgroundColor: '#ffffffff', color: '#000' }}>
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#E7651A]">Who we are</p>
         <div>
-          <h1 className="text-[clamp(2.5rem,6.5vw,7.5rem)] font-extrabold leading-[0.95] uppercase tracking-tight w-full text-[#0B2340]">
+          <h2 className="text-[clamp(2.5rem,6.5vw,7.5rem)] font-extrabold leading-[0.95] uppercase tracking-tight w-full text-[#0B2340]">
             Engineering & Technology Excellence
-          </h1>
+          </h2>
         </div>
         <p className="mt-1 sm:mt-2 md:mt-auto max-w-[65ch] text-[clamp(1rem,1.75vw,1.4rem)] font-normal leading-relaxed text-slate-700">
           We are a technology and engineering solutions company helping businesses transform ideas into reliable, scalable and innovative solutions. From software development and digital experiences to industrial engineering, automation, cloud and AI, we combine technical expertise with practical innovation to build solutions that drive business growth and digital transformation.

@@ -3,6 +3,8 @@ import type { Metadata } from 'next';
 import { createPageMetadata } from '@/lib/seo';
 import { JsonLd, buildBreadcrumbSchema } from '@/components/seo/JsonLd';
 
+import { SITE_URL } from '@/data/sitemapData';
+
 export const metadata: Metadata = createPageMetadata({
   title: 'About VEST Innovations Chennai & Mexico',
   description:
@@ -14,6 +16,13 @@ export const metadata: Metadata = createPageMetadata({
 export default function AboutLayout({ children }: { children: React.ReactNode }) {
   const schemas: Array<Record<string, unknown>> = [];
   schemas.push(buildBreadcrumbSchema([{'name': 'Home', 'path': '/'}, {'name': 'About Us', 'path': '/about'}]));
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'About VEST Innovations',
+    url: `${SITE_URL}/about`,
+    mainEntity: { '@id': `${SITE_URL}/#organization` },
+  });
   return (
     <>
       <JsonLd data={schemas} />

@@ -28,6 +28,7 @@ interface PageSeoOptions {
   path: string;
   keywords?: string[];
   noIndex?: boolean;
+  follow?: boolean;
   type?: 'website' | 'article';
   image?: string;
   lang?: SeoLanguage;
@@ -79,6 +80,7 @@ export function createPageMetadata({
   path,
   keywords,
   noIndex = false,
+  follow,
   type = 'website',
   image = DEFAULT_OG_IMAGE,
   lang = 'en',
@@ -128,7 +130,7 @@ export function createPageMetadata({
       ? {
           robots: {
             index: false,
-            follow: false,
+            follow: follow ?? false,
           },
         }
       : {}),

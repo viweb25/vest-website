@@ -4,6 +4,11 @@ Options -Indexes
 
 RewriteEngine On
 
+# Legacy & alias URL 301 redirects
+RewriteRule ^blog/?$ /blogs [R=301,L,NC]
+RewriteRule ^case-studies/?$ /projects [R=301,L,NC]
+RewriteRule ^demo/?$ /book [R=301,L,NC]
+
 # 1. Serve real files directly
 RewriteCond %{REQUEST_FILENAME} -f
 RewriteRule ^ - [L]

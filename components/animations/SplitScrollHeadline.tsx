@@ -114,9 +114,17 @@ export function SplitScrollLines({
     return 1 - Math.min(1, Math.max(0, (t - 0.72) / 0.28));
   });
 
+  const fullSrText = lines
+    .map((line, idx) =>
+      activeLang === DEFAULT_LANGUAGE
+        ? line.text
+        : translatedLines?.[idx] || line.text
+    )
+    .join(' ');
+
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: SPLIT_HERO_CSS }} />
+      <span className="sr-only">{fullSrText}</span>
       {lines.map((line, idx) => {
         const displayText =
           activeLang === DEFAULT_LANGUAGE

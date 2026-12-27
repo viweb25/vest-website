@@ -164,6 +164,11 @@ const STATIC_LOCALIZED_META: Record<
     },
   },
   '/about': {
+    ta: {
+      title: 'VEST Innovations பற்றி — சென்னை & மெக்சிகோ பொறியியல் மையம்',
+      description:
+        'சென்னை தாம்பரம் மற்றும் மெக்சிகோ மையங்களில் இருந்து LabVIEW, PLC, AI மற்றும் மென்பொருள் பொறியியல் சேவைகள்.',
+    },
     de: {
       title: 'Über VEST Innovations | Engineering & Automation',
       description:
@@ -208,6 +213,11 @@ const STATIC_LOCALIZED_META: Record<
     },
   },
   '/services/labview-engineering': {
+    ta: {
+      title: 'LabVIEW மென்பொருள் & சோதனை அமைப்பு பொறியியல் — சென்னை, இந்தியா',
+      description:
+        'சென்னை மற்றும் இந்தியா முழுவதும் LabVIEW DQMH, Actor Framework, CompactDAQ, CompactRIO, PXI மற்றும் TestStand ஆட்டோமேஷன் சேவைகள்.',
+    },
     de: {
       title: 'LabVIEW-Entwicklung & Prüfsystem-Engineering',
       description:
@@ -230,6 +240,11 @@ const STATIC_LOCALIZED_META: Record<
     },
   },
   '/services/systems': {
+    ta: {
+      title: 'LabVIEW + AI & தொழில்துறை ஆட்டோமேஷன் — இந்தியா',
+      description:
+        'LabVIEW + AI ஒருங்கிணைப்பு, AI விஷன் ஆய்வு, SCADA/HMI மற்றும் ஸ்மார்ட் தொழிற்சாலை ஆட்டோமேஷன் தீர்வுகள்.',
+    },
     de: {
       title: 'LabVIEW + KI & Industrielle Automation',
       description:
@@ -252,6 +267,11 @@ const STATIC_LOCALIZED_META: Record<
     },
   },
   '/services/systems/plc-automation': {
+    ta: {
+      title: 'PLC புரோகிராமிங் & SCADA ஆட்டோமேஷன் — சென்னை',
+      description:
+        'சென்னை மற்றும் உலகளாவிய Siemens, Allen-Bradley, Schneider, Omron & Mitsubishi PLC, HMI/SCADA மற்றும் LabVIEW ஒருங்கிணைப்பு.',
+    },
     de: {
       title: 'SPS-Programmierung & Automatisierungssysteme',
       description:
@@ -664,6 +684,20 @@ const LANG_BLOG_PREFIX: Record<NonDefaultSeoLanguage, string> = {
 const ROUTE_FALLBACK_ENGLISH_TITLES: Record<string, string> = {
   '/about': 'About Us — Global Engineering & Automation Team',
   '/services': 'Engineering, LabVIEW, PLC, Web & Cloud Services',
+  '/services/labview-engineering': 'LabVIEW Development Services India & Chennai',
+  '/services/systems': 'Industrial Automation India, AI Vision & LabVIEW + AI',
+  '/services/systems/plc-automation': 'PLC Automation Chennai & PLC SCADA Integration',
+  '/services/engineering': 'Structural, Civil Engineering & Steel Detailing Services',
+  '/services/structural-engineering': 'Structural Steel Detailing & 3D Connection Engineering',
+  '/services/civil-engineering': 'Civil Engineering, Layouts & Technical CAD Drafting',
+  '/services/miscellaneous-steel-detailing': 'Miscellaneous Steel Detailing & Fabrication Drawings',
+  '/services/bom-material-documentation': 'BOM Schedules & Material Take-Off Documentation',
+  '/services/technology': 'Website, Enterprise Software, Mobile & Cloud AI Solutions',
+  '/services/technology/website-development': 'Website, React & Next.js Development Services',
+  '/services/technology/software-development': 'Custom Software, ERP & Enterprise Web Applications',
+  '/services/technology/mobile-app-development': 'Mobile App Development — iOS, Android & Field Telemetry',
+  '/services/technology/cloud-ai': 'Cloud Computing (AWS & GCP) & Applied AI Vision Solutions',
+  '/services/technology/digital-marketing': 'Industrial B2B Digital Marketing & Technical SEO',
   '/products': 'Hardware & Software Products — CompactDAQ, CompactRIO, PXI, VEST ERP',
   '/projects': 'Industrial Automation, LabVIEW & Software Case Studies',
   '/blogs': 'Engineering Blog — LabVIEW, PLC, AI & Cloud Guides',
@@ -671,7 +705,39 @@ const ROUTE_FALLBACK_ENGLISH_TITLES: Record<string, string> = {
   '/faq': 'Frequently Asked Questions — LabVIEW, PLC, IP & Turnkey Delivery',
   '/pricing': 'Engagement Models & Pricing — VEST Innovations',
   '/book': 'Book Engineering Consultation & Request a Quote',
-  '/contact': 'Contact VEST Innovations Global Engineering Teams',
+  '/careers': 'Careers at VEST Innovations — Chennai & Global Engineering Roles',
+  '/contact': 'Contact VEST Innovations Chennai & Mexico Engineering Teams',
+  '/sitemap': 'HTML Sitemap Directory — VEST Innovations',
+  '/privacy-policy': 'Privacy Policy — VEST Innovations',
+  '/cookies': 'Cookie Policy — VEST Innovations',
+  '/terms-and-conditions': 'Terms and Conditions — VEST Innovations',
+  '/return-policy': 'Return and Refund Policy — VEST Innovations',
+};
+
+const PRODUCT_TITLE_MAP: Record<string, string> = {
+  compactdaq: 'NI CompactDAQ Integration & Data Acquisition',
+  compactrio: 'NI CompactRIO FPGA & Real-Time Control',
+  pxi: 'NI PXI High-Speed Automated Test Platform',
+  'labview-suite': 'LabVIEW+ Suite Test & Measurement Software',
+  teststand: 'NI TestStand Automated Test Management',
+  repairsync: 'RepairSync Repair Shop Management Platform',
+  lpgconnect: 'LPGConnect Cylinder Distribution & Safety SaaS',
+  erp: 'VEST ERP Enterprise Resource Planning',
+  'auto-posting': 'n8n Automated Social & Content Workflows',
+  puro: 'Puro Ceramic & Industrial Firing Telemetry',
+};
+
+const PROJECT_TITLE_MAP: Record<string, string> = {
+  '1': 'Automated Functional Test Station',
+  '2': 'Hardware-in-the-Loop (HIL) Test Bench',
+  '3': 'Industrial Machine Automation with HMI',
+  '4': 'Production Monitoring & SCADA Data Logging',
+  '5': 'Predictive Maintenance & DAQ Analytics',
+  '6': 'AI Machine Vision Inspection System',
+  '7': 'Structural Steel Detailing Package',
+  '8': 'Miscellaneous Steel & BOM Documentation',
+  '9': 'Industrial Field Telemetry Mobile App',
+  '10': 'Modular Enterprise ERP Platform',
 };
 
 export function getLocalizedMeta(
@@ -720,9 +786,19 @@ export function getLocalizedMeta(
 
   if (path.startsWith('/products/')) {
     const id = path.replace('/products/', '');
+    const productTitle = PRODUCT_TITLE_MAP[id] || id.toUpperCase();
     return {
-      title: `${id.toUpperCase()} — ${LANG_LABEL_SUFFIX[lang]}`,
-      description: `${LANG_PRODUCT_PREFIX[lang]} ${id} — NI & VEST Innovations enterprise hardware & software.`,
+      title: `${productTitle} (${LANG_LABEL_SUFFIX[lang]})`,
+      description: `${LANG_PRODUCT_PREFIX[lang]} ${productTitle} — NI & VEST Innovations enterprise hardware & software.`,
+    };
+  }
+
+  if (path.startsWith('/projects/')) {
+    const id = path.replace('/projects/', '');
+    const projectTitle = PROJECT_TITLE_MAP[id] || `Case Study #${id}`;
+    return {
+      title: `${projectTitle} (${LANG_LABEL_SUFFIX[lang]})`,
+      description: `${LANG_SERVICE_PREFIX[lang]} ${projectTitle} — VEST Innovations engineering & automation case study.`,
     };
   }
 
@@ -731,7 +807,7 @@ export function getLocalizedMeta(
   if (pageLabel) {
     return {
       title: `${pageLabel} (${LANG_LABEL_SUFFIX[lang]})`,
-      description: `${homeFallback.description}`,
+      description: `${LANG_SERVICE_PREFIX[lang]} ${pageLabel}. ${homeFallback.description}`,
     };
   }
 

@@ -20,12 +20,19 @@ interface ProductSeoEntry {
 
 const PRODUCT_META: Record<string, ProductSeoEntry> = {
   compactdaq: {
-    title: "NI CompactDAQ Data Acquisition India",
+    title: "NI CompactDAQ Integration & Data Acquisition India",
     name: "CompactDAQ Modular Data Acquisition System",
     image: "/CompactDAQ and LabVIEW Monitoring Setup.png",
     category: "Modular Data Acquisition Hardware",
     description:
-      "CompactDAQ USB and Ethernet data acquisition systems integrated by VEST Innovations with C-Series I/O modules for sensor and electrical validation.",
+      "CompactDAQ integration and USB/Ethernet/TSN data acquisition systems engineered by VEST Innovations with C-Series I/O modules for sensor and electrical validation.",
+    keywords: [
+      "CompactDAQ Integration",
+      "NI CompactDAQ India",
+      "CompactDAQ LabVIEW",
+      "C-Series DAQ integration",
+      "VEST Innovations CompactDAQ",
+    ],
     faqs: [
       {
         question: "What measurements does NI CompactDAQ support?",
@@ -88,13 +95,14 @@ const PRODUCT_META: Record<string, ProductSeoEntry> = {
       "Unified LabVIEW, TestStand, and DIAdem workflows engineered by VEST Innovations for automated sequencing, driver abstraction, and TDMS analytics.",
   },
   teststand: {
-    title: "NI TestStand Automated Test Platform",
+    title: "LabVIEW TestStand Development & Automated Test Platform",
     name: "NI TestStand",
     image: "/NI TestStand Laptop Workstation.png",
     category: "Automated Test Management Software",
     description:
-      "NI TestStand automated test management and execution platform by VEST Innovations for structured sequences, limit checks, LVC/panel tests, and reporting.",
+      "LabVIEW TestStand development and NI TestStand automated test management by VEST Innovations for parallel sequences, limit checks, LVC/panel tests, and SQL/ATML reporting.",
     keywords: [
+      "LabVIEW TestStand Development",
       "NI TestStand",
       "TestStand automated test management",
       "TestStand sequence development",

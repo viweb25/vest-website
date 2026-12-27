@@ -4,19 +4,19 @@ import { createPageMetadata } from '@/lib/seo';
 import { JsonLd, buildBreadcrumbSchema, buildServiceSchema, buildFaqSchema } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'LabVIEW Development & Engineering Services',
+  title: 'LabVIEW Development Services India & Chennai',
   description:
-    'Custom LabVIEW programming, DQMH & Actor Framework, CompactDAQ, CompactRIO FPGA, PXI ATE test stands, and remote LabVIEW consulting by VEST Innovations.',
+    'LabVIEW development services in India and Chennai: DQMH & Actor Framework, CompactDAQ, CompactRIO FPGA, PXI ATE test stands, TestStand sequencing, and remote LabVIEW engineering.',
   path: '/services/labview-engineering',
   keywords: [
+    'LabVIEW Development Services India',
+    'LabVIEW Engineering Chennai',
+    'LabVIEW TestStand Development',
     'LabVIEW development',
     'LabVIEW programming',
-    'LabVIEW engineering',
     'LabVIEW software development',
-    'LabVIEW development company',
     'LabVIEW consulting services',
     'NI LabVIEW solutions',
-    'LabVIEW remote development services',
   ],
 });
 

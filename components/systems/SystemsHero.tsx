@@ -94,8 +94,8 @@ export default function SystemsHero() {
             className="font-black text-black leading-tight tracking-tight"
             style={{ fontSize: 'clamp(2.4rem, 5.5vw, 5rem)' }}
           >
-            {t('systems.hero.titleLine1')}<br />
-            {t('systems.hero.titleLine2')}<br />
+            {t('systems.hero.titleLine1')} <br />{' '}
+            {t('systems.hero.titleLine2')} <br />{' '}
             {t('systems.hero.titleLine3')}
           </motion.h1>
 
@@ -125,7 +125,7 @@ export default function SystemsHero() {
               <span>{t('common.requestQuote')}</span>
             </Link>
             <Link
-              href="/demo?service=LabVIEW%20Development"
+              href="/book?service=LabVIEW%20Development"
               className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-transparent hover:bg-transparent border-1.5 border-[#0B2340] hover:border-[#E7651A] text-[#0B2340] hover:text-[#E7651A] text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] rounded-none transition-all active:scale-95 group shadow-none"
             >
               <MonitorPlay size={17} className="text-[#0B2340] group-hover:text-[#E7651A] transition-colors" />

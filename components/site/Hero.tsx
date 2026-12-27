@@ -69,7 +69,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative w-full bg-white text-slate-900 overflow-hidden pt-[196px] sm:pt-[220px] lg:pt-44 xl:pt-48 pb-8 lg:pb-10 min-h-[85svh] lg:min-h-[100dvh] flex items-center"
+      className="relative w-full bg-white text-slate-900 overflow-hidden pt-28 sm:pt-36 lg:pt-36 xl:pt-40 pb-8 lg:pb-10 min-h-[85svh] lg:min-h-[100dvh] flex items-center"
     >
       {/* Background Soft Glow & Curved Technological Waves (Matching Reference Image) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden -z-0">
@@ -117,26 +117,6 @@ export default function Hero() {
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
             className="relative lg:col-span-5 xl:col-span-5 flex flex-col items-start text-left z-20"
           >
-            {/* Bottom-Left Holly & Berries Sprig under BOOK A DEMO */}
-            <Image
-              src="/images/hero-holly-corner.png"
-              alt=""
-              width={165}
-              height={149}
-              aria-hidden="true"
-              className="hidden sm:block pointer-events-none select-none absolute -left-8 lg:-left-11 -bottom-16 lg:-bottom-20 w-[135px] lg:w-[162px] h-auto z-0"
-            />
-
-            {/* Christmas Tree & Gifts tucked close to the right side of EXPLORE SOLUTIONS */}
-            <Image
-              src="/images/hero-christmas-tree-gifts.png"
-              alt=""
-              width={205}
-              height={272}
-              aria-hidden="true"
-              className="hidden lg:block pointer-events-none select-none absolute right-2 xl:-right-2 -bottom-14 xl:-bottom-16 w-[175px] xl:w-[205px] h-auto z-10"
-            />
-
             {/* Eyebrow Tagline */}
             <div className="relative z-20 inline-flex items-center gap-2.5 mb-5 sm:mb-6">
               <span className="text-[11px] sm:text-[12px] font-extrabold uppercase tracking-[0.22em] text-[#536578]">
@@ -156,34 +136,23 @@ export default function Hero() {
               <strong className="text-[#0B2340] font-semibold">{t('hero.descriptionPrefix')}</strong> {t('hero.description')}
             </p>
 
-            {/* CTA Buttons + Responsive Mobile/Tablet Christmas Tree */}
-            <div className="relative z-20 flex items-end justify-between gap-2 sm:gap-4 w-full max-w-[540px] lg:max-w-none">
-              <div className="flex flex-wrap items-center gap-2.5 sm:gap-4 min-w-0">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 sm:gap-2.5 px-4 min-[380px]:px-6 sm:px-7 py-3 sm:py-3.5 bg-transparent hover:bg-transparent border-1.5 border-[#0B2340] hover:border-[#E7651A] text-[#0B2340] hover:text-[#E7651A] text-[11px] sm:text-sm font-extrabold uppercase tracking-[0.09em] sm:tracking-[0.12em] rounded-none transition-all active:scale-95 group shadow-none"
-                >
-                  <span>{t('hero.bookDemo')}</span>
-                  <ArrowUpRight size={16} className="text-[#0B2340] group-hover:text-[#E7651A] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
-                </Link>
+            {/* CTA Buttons (Sharp Rectangular Engineering Box Style) */}
+            <div className="relative z-20 flex flex-wrap items-center gap-3 sm:gap-4">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-7 py-3 sm:py-3.5 bg-transparent hover:bg-transparent border-1.5 border-[#0B2340] hover:border-[#E7651A] text-[#0B2340] hover:text-[#E7651A] text-xs sm:text-sm font-extrabold uppercase tracking-[0.1em] sm:tracking-[0.12em] rounded-none transition-all active:scale-95 group shadow-none"
+              >
+                <span>{t('hero.bookDemo')}</span>
+                <ArrowUpRight size={17} className="text-[#0B2340] group-hover:text-[#E7651A] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
+              </Link>
 
-                <Link
-                  href="/services/systems"
-                  className="inline-flex items-center gap-2 sm:gap-2.5 px-4 min-[380px]:px-6 sm:px-7 py-3 sm:py-3.5 bg-transparent hover:bg-transparent border-1.5 border-[#0B2340] hover:border-[#E7651A] text-[#0B2340] hover:text-[#E7651A] text-[11px] sm:text-sm font-extrabold uppercase tracking-[0.09em] sm:tracking-[0.12em] rounded-none transition-all active:scale-95 group shadow-none"
-                >
-                  <span>{t('hero.exploreSolutions')}</span>
-                  <ArrowUpRight size={16} className="text-[#0B2340] group-hover:text-[#E7651A] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
-                </Link>
-              </div>
-
-              <Image
-                src="/images/hero-christmas-tree-gifts.png"
-                alt=""
-                width={205}
-                height={272}
-                aria-hidden="true"
-                className="lg:hidden pointer-events-none select-none shrink-0 w-[98px] min-[375px]:w-[122px] min-[420px]:w-[142px] sm:w-[175px] md:w-[195px] h-auto -mb-2 sm:-mb-4"
-              />
+              <Link
+                href="/services/systems"
+                className="inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-7 py-3 sm:py-3.5 bg-transparent hover:bg-transparent border-1.5 border-[#0B2340] hover:border-[#E7651A] text-[#0B2340] hover:text-[#E7651A] text-xs sm:text-sm font-extrabold uppercase tracking-[0.1em] sm:tracking-[0.12em] rounded-none transition-all active:scale-95 group shadow-none"
+              >
+                <span>{t('hero.exploreSolutions')}</span>
+                <ArrowUpRight size={17} className="text-[#0B2340] group-hover:text-[#E7651A] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
+              </Link>
             </div>
           </motion.div>
 
