@@ -1,18 +1,22 @@
 import type { MetadataRoute } from 'next';
+import { blogContent } from '@/data/blogContent';
 import { getAllSitemapEntries, SITE_URL } from '@/data/sitemapData';
 import { NON_DEFAULT_SEO_LANGUAGES } from '@/lib/seo';
 
-const SITEMAP_LAST_MODIFIED = process.env.NEXT_PUBLIC_BUILD_DATE
-  ? new Date(process.env.NEXT_PUBLIC_BUILD_DATE)
-  : new Date('2026-12-26T00:00:00.000Z');
+// Only blog posts have a known date. Other pages omit lastmod rather than report a false one.
+function getLastModified(href: string): string | undefined {
+  return href.startsWith('/blogs/')
+    ? blogContent[href.slice('/blogs/'.length)]?.isoDate
+    : undefined;
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = SITEMAP_LAST_MODIFIED;
   const baseEntries = getAllSitemapEntries();
   const urls: MetadataRoute.Sitemap = [];
 
   for (const entry of baseEntries) {
     const suffix = entry.href === '/' ? '' : entry.href;
+    const lastModified = getLastModified(entry.href);
     urls.push({
       url: `${SITE_URL}${suffix}`,
       lastModified,
