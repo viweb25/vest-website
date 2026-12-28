@@ -77,7 +77,7 @@ export const metadata: Metadata = {
     siteName: 'VEST Innovations',
     images: [
       {
-        url: `${SITE_URL}/images/logo.png`,
+        url: `${SITE_URL}/images/og-default.jpg`,
         width: 1200,
         height: 630,
         alt: 'VEST Innovations — Global LabVIEW, PLC Automation & Cloud Engineering',
@@ -89,7 +89,7 @@ export const metadata: Metadata = {
     title: 'VEST Innovations | Global LabVIEW, PLC Automation & Cloud Engineering',
     description:
       'VEST Innovations delivers global LabVIEW development, PLC programming, industrial automation, custom React/Next.js websites, and AWS/GCP cloud solutions.',
-    images: [`${SITE_URL}/images/logo.png`],
+    images: [`${SITE_URL}/images/og-default.jpg`],
   },
   icons: {
     icon: [
