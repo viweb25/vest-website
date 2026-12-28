@@ -20,7 +20,7 @@ interface ProductSeoEntry {
 
 const PRODUCT_META: Record<string, ProductSeoEntry> = {
   compactdaq: {
-    title: "NI CompactDAQ Integration & Data Acquisition India",
+    title: "NI CompactDAQ Integration India",
     name: "CompactDAQ Modular Data Acquisition System",
     image: "/CompactDAQ and LabVIEW Monitoring Setup.png",
     category: "Modular Data Acquisition Hardware",
@@ -95,7 +95,7 @@ const PRODUCT_META: Record<string, ProductSeoEntry> = {
       "Unified LabVIEW, TestStand, and DIAdem workflows engineered by VEST Innovations for automated sequencing, driver abstraction, and TDMS analytics.",
   },
   teststand: {
-    title: "LabVIEW TestStand Development & Automated Test Platform",
+    title: "LabVIEW TestStand Development India",
     name: "NI TestStand",
     image: "/NI TestStand Laptop Workstation.png",
     category: "Automated Test Management Software",
@@ -177,7 +177,7 @@ const PRODUCT_META: Record<string, ProductSeoEntry> = {
       "Precision industrial firing control hardware engineered by VEST Innovations for repeatable automated test sequences.",
   },
   "cellpulse-eol": {
-    title: "CellPulse EOL — Automated Battery Cell Validation Bench",
+    title: "CellPulse EOL Battery Cell Test Bench",
     name: "CellPulse EOL Automated Battery Cell Validation Bench",
     image: "/CellPulse EOL Battery Validation Bench.jpg",
     category: "Battery & EV Automated Test Equipment",

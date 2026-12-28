@@ -4,7 +4,7 @@ import { createPageMetadata } from '@/lib/seo';
 import { JsonLd, buildBreadcrumbSchema, buildServiceSchema, buildFaqSchema } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'LabVIEW Development Services India & Chennai',
+  title: 'LabVIEW Development Services India',
   description:
     'LabVIEW development services in India and Chennai: DQMH & Actor Framework, CompactDAQ, CompactRIO FPGA, PXI ATE test stands, TestStand sequencing, and remote LabVIEW engineering.',
   path: '/services/labview-engineering',

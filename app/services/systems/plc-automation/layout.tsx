@@ -9,7 +9,7 @@ import {
 } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'PLC Automation Chennai & PLC SCADA Integration',
+  title: 'PLC & SCADA Automation Chennai',
   description:
     'PLC automation in Chennai and global PLC SCADA integration, HMI dashboards, control cabinets, and PLC-to-LabVIEW lines for Siemens, Allen-Bradley, Schneider, Omron & Mitsubishi.',
   path: '/services/systems/plc-automation',
