@@ -725,6 +725,7 @@ const PRODUCT_TITLE_MAP: Record<string, string> = {
   erp: 'VEST ERP Enterprise Resource Planning',
   'auto-posting': 'n8n Automated Social & Content Workflows',
   puro: 'Puro Ceramic & Industrial Firing Telemetry',
+  'cellpulse-eol': 'CellPulse EOL — Automated Battery Cell Validation Bench',
 };
 
 const PROJECT_TITLE_MAP: Record<string, string> = {
@@ -828,6 +829,7 @@ export const PRODUCT_IDS = [
   'erp',
   'auto-posting',
   'puro',
+  'cellpulse-eol',
 ] as const;
 
 export const PROJECT_IDS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'] as const;

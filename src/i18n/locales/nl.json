@@ -109,43 +109,71 @@
           "tag": "Testen",
           "title": "LabVIEW Testsystemen",
           "description": "LabVIEW-testsystemen valideren prestaties, loggen resultaten en automatiseren verificatie.",
-          "highlights": ["Prestatievalidatie", "Geautomatiseerde testsequenties", "Testdata logging"]
+          "highlights": [
+            "Prestatievalidatie",
+            "Geautomatiseerde testsequenties",
+            "Testdata logging"
+          ]
         },
         {
           "tag": "Automatiseren",
           "title": "PLC-besturing",
           "description": "PLC-logica, veiligheidsvergrendelingen en HMI coördineren machinebewegingen veilig en betrouwbaar.",
-          "highlights": ["PLC-logica", "Machinevergrendeling", "HMI-bediening"]
+          "highlights": [
+            "PLC-logica",
+            "Machinevergrendeling",
+            "HMI-bediening"
+          ]
         },
         {
           "tag": "Meten",
           "title": "Sensoren & DAQ",
           "description": "Sensoren en data-acquisitiehardware leggen de signalen vast die het werkelijke machinegedrag beschrijven.",
-          "highlights": ["Industriële sensoren", "Data-acquisitiehardware", "Realtime machinesignalen"]
+          "highlights": [
+            "Industriële sensoren",
+            "Data-acquisitiehardware",
+            "Realtime machinesignalen"
+          ]
         },
         {
           "tag": "Analyseren",
           "title": "AI-modellen",
           "description": "Modellen detecteren anomalieën, beoordelen conditie en signaleren patronen in machine- en testdata.",
-          "highlights": ["Anomaliedetectie", "Conditiebeoordeling", "Machinedata-analyse"]
+          "highlights": [
+            "Anomaliedetectie",
+            "Conditiebeoordeling",
+            "Machinedata-analyse"
+          ]
         },
         {
           "tag": "Verbinden",
           "title": "Cloudplatform",
           "description": "Databases, API's en cloudplatformen verbinden fabrieken, laboratoria en teams over regio's heen.",
-          "highlights": ["Cloudplatformen", "API's & databases", "Verbonden industriële systemen"]
+          "highlights": [
+            "Cloudplatformen",
+            "API's & databases",
+            "Verbonden industriële systemen"
+          ]
         },
         {
           "tag": "Beslissen",
           "title": "Mobiel Dashboard",
           "description": "Dashboards zetten data om in actiegerichte inzichten, van de fabrieksvloer tot het managementoverzicht.",
-          "highlights": ["Realtime dashboards", "Mobiele toegang", "Datagedreven beslissingen"]
+          "highlights": [
+            "Realtime dashboards",
+            "Mobiele toegang",
+            "Datagedreven beslissingen"
+          ]
         },
         {
           "tag": "Engineering",
           "title": "Industriële Machines",
           "description": "Industriële machines en robotautomatisering brengen technische ontwerpen nauwkeurig in beweging.",
-          "highlights": ["Industriële machines", "Robotautomatisering", "Geëngineerde machinesystemen"]
+          "highlights": [
+            "Industriële machines",
+            "Robotautomatisering",
+            "Geëngineerde machinesystemen"
+          ]
         }
       ]
     },
@@ -249,22 +277,57 @@
         {
           "title": "Civiele Techniek",
           "desc": "Tekeningen en documentatie die een project begeleiden van lay-out tot uitvoering.",
-          "services": ["Civiele ontwerptekeningen", "Uitvoeringsdocumentatie", "Lay-outtekeningen", "Technische documentatie", "Hoeveelhedenstaten", "BOQ / BOM-ondersteuning", "Besteksrapportages"]
+          "services": [
+            "Civiele ontwerptekeningen",
+            "Uitvoeringsdocumentatie",
+            "Lay-outtekeningen",
+            "Technische documentatie",
+            "Hoeveelhedenstaten",
+            "BOQ / BOM-ondersteuning",
+            "Besteksrapportages"
+          ]
         },
         {
           "title": "Constructieve Engineering",
           "desc": "Constructiestaal-detaillering en tekeningen voorbereid voor werkplaatsfabricage en montage.",
-          "services": ["Staaldetailtekeningen", "Constructietekeningen", "Werkplaatstekeningen", "Montagetekeningen", "Verbindingsdetails", "Profieltekeningen", "Constructiedocumentatie", "Shop Drawings"]
+          "services": [
+            "Staaldetailtekeningen",
+            "Constructietekeningen",
+            "Werkplaatstekeningen",
+            "Montagetekeningen",
+            "Verbindingsdetails",
+            "Profieltekeningen",
+            "Constructiedocumentatie",
+            "Shop Drawings"
+          ]
         },
         {
           "title": "Secundaire Staaldetaillering",
           "desc": "Detailtekeningen voor alle secundaire staalonderdelen die industrie- en bouwprojecten vereisen.",
-          "services": ["Bordessen & Platforms", "Trappen", "Leuningwerk", "Ladders", "Apparatuursteunen", "Leidingondersteuningen", "Loopbruggen", "Divers Staalwerk", "Industriële Staalcomponenten"]
+          "services": [
+            "Bordessen & Platforms",
+            "Trappen",
+            "Leuningwerk",
+            "Ladders",
+            "Apparatuursteunen",
+            "Leidingondersteuningen",
+            "Loopbruggen",
+            "Divers Staalwerk",
+            "Industriële Staalcomponenten"
+          ]
         },
         {
           "title": "BOM & Materiaaldocumentatie",
           "desc": "Overzichtelijke materiaalgegevens zodat inkoop en fabricage direct door kunnen zonder faalkosten.",
-          "services": ["Stuklijsten (BOM)", "Materiaalstaten", "Hoeveelhedenberekening", "Zaag- en fabricagelijsten", "Materiaaloverzichten", "Onderdelenlijsten", "Inkoopondersteuning"]
+          "services": [
+            "Stuklijsten (BOM)",
+            "Materiaalstaten",
+            "Hoeveelhedenberekening",
+            "Zaag- en fabricagelijsten",
+            "Materiaaloverzichten",
+            "Onderdelenlijsten",
+            "Inkoopondersteuning"
+          ]
         }
       ]
     }
@@ -324,16 +387,50 @@
     "keyFeatures": "Belangrijkste kenmerken",
     "specifications": "Specificaties",
     "items": {
-      "compactdaq": { "title": "CompactDAQ", "subtitle": "Modulaire Data-acquisitie" },
-      "compactrio": { "title": "CompactRIO", "subtitle": "Gedistribueerde Meting & Besturing" },
-      "pxi": { "title": "PXI", "subtitle": "High-Performance Testplatform" },
-      "labview-suite": { "title": "LabVIEW+ Suite", "subtitle": "Ontwikkelsoftware voor Geautomatiseerde Testsystemen" },
-      "teststand": { "title": "NI TestStand", "subtitle": "Platform voor Testbeheer & Uitvoering" },
-      "erp": { "title": "VEST ERP", "subtitle": "Modulaire Bedrijfsplatformsoftware" },
-      "repairsync": { "title": "RepairSync", "subtitle": "Software voor Mobiele Reparatiewinkels" },
-      "lpgconnect": { "title": "LPGConnect", "subtitle": "Voorraad-, Verkoop- & Facturatie-app voor LPG-distributeurs" },
-      "auto-posting": { "title": "n8n Auto Posting", "subtitle": "Geautomatiseerde Content-workflow" },
-      "puro": { "title": "Puro Firing Box", "subtitle": "Industriële Precisiebesturingshardware" }
+      "compactdaq": {
+        "title": "CompactDAQ",
+        "subtitle": "Modulaire Data-acquisitie"
+      },
+      "compactrio": {
+        "title": "CompactRIO",
+        "subtitle": "Gedistribueerde Meting & Besturing"
+      },
+      "pxi": {
+        "title": "PXI",
+        "subtitle": "High-Performance Testplatform"
+      },
+      "labview-suite": {
+        "title": "LabVIEW+ Suite",
+        "subtitle": "Ontwikkelsoftware voor Geautomatiseerde Testsystemen"
+      },
+      "teststand": {
+        "title": "NI TestStand",
+        "subtitle": "Platform voor Testbeheer & Uitvoering"
+      },
+      "erp": {
+        "title": "VEST ERP",
+        "subtitle": "Modulaire Bedrijfsplatformsoftware"
+      },
+      "repairsync": {
+        "title": "RepairSync",
+        "subtitle": "Software voor Mobiele Reparatiewinkels"
+      },
+      "lpgconnect": {
+        "title": "LPGConnect",
+        "subtitle": "Voorraad-, Verkoop- & Facturatie-app voor LPG-distributeurs"
+      },
+      "auto-posting": {
+        "title": "n8n Auto Posting",
+        "subtitle": "Geautomatiseerde Content-workflow"
+      },
+      "puro": {
+        "title": "Puro Firing Box",
+        "subtitle": "Industriële Precisiebesturingshardware"
+      },
+      "cellpulse-eol": {
+        "title": "CellPulse EOL",
+        "subtitle": "Geautomatiseerde Batterijcel-Validatietestbank"
+      }
     }
   },
   "webDev": {
@@ -348,22 +445,64 @@
     "title": "Websites die groei aandrijven.",
     "description": "Moderne, snelle websites op maat voor uw organisatie. Wij ontwerpen, bouwen en lanceren schaalbare weboplossingen die overtuigen en resultaat opleveren.",
     "stats": [
-      { "value": "100+", "label": "PROJECTEN OPGELEVERD" },
-      { "value": "4.9", "label": "KLANTBEOORDELING ★" },
-      { "value": "98%", "label": "KLANTBEHOUD" },
-      { "value": "30+", "label": "BEDIENDE BRANCHES" }
+      {
+        "value": "100+",
+        "label": "PROJECTEN OPGELEVERD"
+      },
+      {
+        "value": "4.9",
+        "label": "KLANTBEOORDELING ★"
+      },
+      {
+        "value": "98%",
+        "label": "KLANTBEHOUD"
+      },
+      {
+        "value": "30+",
+        "label": "BEDIENDE BRANCHES"
+      }
     ],
     "items": [
-      { "name": "Bedrijfswebsites", "desc": "Professionele uitstraling voor uw merk" },
-      { "name": "Responsief Design", "desc": "Perfect op elk apparaat" },
-      { "name": "Engineering Websites", "desc": "Industrie-gerichte weboplossingen" },
-      { "name": "SEO-geoptimaliseerd", "desc": "Hogere vindbaarheid, meer klanten" },
-      { "name": "B2B Platformen", "desc": "Schaalbare portalen voor bedrijfsgroei" },
-      { "name": "API-integratie", "desc": "Naadloze koppeling met externe systemen" },
-      { "name": "E-commerce", "desc": "Complete, veilige online winkels" },
-      { "name": "Contentbeheer", "desc": "Eenvoudig zelf inhoud beheren" },
-      { "name": "Webapplicaties", "desc": "Maatwerk webapps voor uw processen" },
-      { "name": "Cloud Deployment", "desc": "Veilig, schaalbaar en betrouwbaar" }
+      {
+        "name": "Bedrijfswebsites",
+        "desc": "Professionele uitstraling voor uw merk"
+      },
+      {
+        "name": "Responsief Design",
+        "desc": "Perfect op elk apparaat"
+      },
+      {
+        "name": "Engineering Websites",
+        "desc": "Industrie-gerichte weboplossingen"
+      },
+      {
+        "name": "SEO-geoptimaliseerd",
+        "desc": "Hogere vindbaarheid, meer klanten"
+      },
+      {
+        "name": "B2B Platformen",
+        "desc": "Schaalbare portalen voor bedrijfsgroei"
+      },
+      {
+        "name": "API-integratie",
+        "desc": "Naadloze koppeling met externe systemen"
+      },
+      {
+        "name": "E-commerce",
+        "desc": "Complete, veilige online winkels"
+      },
+      {
+        "name": "Contentbeheer",
+        "desc": "Eenvoudig zelf inhoud beheren"
+      },
+      {
+        "name": "Webapplicaties",
+        "desc": "Maatwerk webapps voor uw processen"
+      },
+      {
+        "name": "Cloud Deployment",
+        "desc": "Veilig, schaalbaar en betrouwbaar"
+      }
     ],
     "trustRating": "4.9/5 Beoordeling",
     "trustQuote": "\"Het team heeft ons idee razendsnel omgezet in een volwaardig online platform.\"",

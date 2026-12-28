@@ -426,6 +426,10 @@
       "puro": {
         "title": "Puro Firing Box",
         "subtitle": "Proprietäre Industriehardware"
+      },
+      "cellpulse-eol": {
+        "title": "CellPulse EOL",
+        "subtitle": "Automatisierter Batteriezellen-End-of-Line-Prüfstand"
       }
     }
   },

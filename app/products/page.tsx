@@ -77,6 +77,19 @@ const productsData = [
     )
   },
   {
+    id: "cellpulse-eol",
+    title: "CellPulse EOL",
+    subtitle: "Automated Battery Cell Validation Bench",
+    maker: "VEST Innovations",
+    makerAvatar: "/images/logo.png",
+    featured: true,
+    liveLink: "/products/cellpulse-eol",
+    tags: ["Hardware", "Battery ATE", "LabVIEW"],
+    imageMock: (
+      <img src="/CellPulse EOL Battery Validation Bench.jpg" alt="CellPulse EOL Automated Battery Cell Validation Bench by VEST Innovations" className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+    )
+  },
+  {
     id: "erp",
     title: "VEST ERP",
     subtitle: "Enterprise Business Platform",

@@ -1,28 +1,33 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import Script from 'next/script';
-import { Inter, Space_Grotesk, Space_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 import { AuthProvider } from '@/providers/AuthProvider';
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+const inter = localFont({
+  src: './fonts/inter-latin.woff2',
+  weight: '300 700',
   variable: '--font-sans',
   display: 'swap',
+  fallback: ['system-ui', 'sans-serif'],
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const spaceGrotesk = localFont({
+  src: './fonts/space-grotesk-latin.woff2',
+  weight: '400 700',
   variable: '--font-display',
   display: 'swap',
+  fallback: ['system-ui', 'sans-serif'],
 });
 
-const spaceMono = Space_Mono({
-  subsets: ['latin'],
-  weight: ['400', '700'],
+const spaceMono = localFont({
+  src: [
+    { path: './fonts/space-mono-400-latin.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/space-mono-700-latin.woff2', weight: '700', style: 'normal' },
+  ],
   variable: '--font-mono',
   display: 'swap',
+  fallback: ['Consolas', 'ui-monospace', 'monospace'],
 });
 import { I18nProvider } from '@/providers/I18nProvider';
 import LogoSplash from '@/components/site/LogoSplash';

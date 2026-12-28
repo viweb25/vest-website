@@ -176,6 +176,34 @@ const PRODUCT_META: Record<string, ProductSeoEntry> = {
     description:
       "Precision industrial firing control hardware engineered by VEST Innovations for repeatable automated test sequences.",
   },
+  "cellpulse-eol": {
+    title: "CellPulse EOL — Automated Battery Cell Validation Bench",
+    name: "CellPulse EOL Automated Battery Cell Validation Bench",
+    image: "/CellPulse EOL Battery Validation Bench.jpg",
+    category: "Battery & EV Automated Test Equipment",
+    description:
+      "CellPulse EOL by VEST Innovations is a turnkey battery cell end-of-line automated validation system for high-speed OCV, 4-wire Kelvin AC-IR/DC-IR, insulation leakage, and traceability.",
+    keywords: [
+      "CellPulse EOL",
+      "Battery Cell End-of-Line Validation",
+      "EV Battery Cell ATE",
+      "OCV IR Battery Cell Testing",
+      "LabVIEW Battery Cell Sorting System",
+      "VEST Innovations CellPulse",
+    ],
+    faqs: [
+      {
+        question: "Which battery cell form factors does CellPulse EOL validate?",
+        answer:
+          "CellPulse EOL supports quick-change pneumatic and servo fixtures for cylindrical (18650, 21700, 4680), prismatic, and pouch cells.",
+      },
+      {
+        question: "How does CellPulse EOL synchronize test results with factory MES?",
+        answer:
+          "Integrated barcode/2D QR scanning pairs each cell serial ID with OCV, AC-IR/DC-IR, insulation resistance, and Pass/Bin grade records for direct SQL, CSV, or REST MES traceability.",
+      },
+    ],
+  },
 };
 
 export function generateStaticParams() {

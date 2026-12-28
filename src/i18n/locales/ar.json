@@ -426,6 +426,10 @@
       "puro": {
         "title": "Puro Firing Box",
         "subtitle": "أجهزة تحكم صناعية خاصة"
+      },
+      "cellpulse-eol": {
+        "title": "CellPulse EOL",
+        "subtitle": "منصة اختبار وتحقق آلي لخلايا البطاريات"
       }
     }
   },

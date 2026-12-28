@@ -109,43 +109,71 @@
           "tag": "Testar",
           "title": "Sistema de Teste LabVIEW",
           "description": "Sistemas de teste em LabVIEW validam desempenho, registram resultados e automatizam verificações.",
-          "highlights": ["Validação de desempenho", "Sequências automatizadas de teste", "Registro de dados de teste"]
+          "highlights": [
+            "Validação de desempenho",
+            "Sequências automatizadas de teste",
+            "Registro de dados de teste"
+          ]
         },
         {
           "tag": "Automatizar",
           "title": "Controle PLC",
           "description": "Lógica PLC, intertravamentos e IHM coordenam sequências de máquinas com segurança e precisão.",
-          "highlights": ["Lógica PLC", "Intertravamento de máquinas", "Controle IHM"]
+          "highlights": [
+            "Lógica PLC",
+            "Intertravamento de máquinas",
+            "Controle IHM"
+          ]
         },
         {
           "tag": "Medir",
           "title": "Sensores e DAQ",
           "description": "Sensores e hardware de aquisição de dados capturam os sinais que descrevem o comportamento real das máquinas.",
-          "highlights": ["Sensores industriais", "Hardware de aquisição de dados", "Sinais de máquina em tempo real"]
+          "highlights": [
+            "Sensores industriais",
+            "Hardware de aquisição de dados",
+            "Sinais de máquina em tempo real"
+          ]
         },
         {
           "tag": "Analisar",
           "title": "Modelo de IA",
           "description": "Modelos detectam anomalias, estimam condições operacionais e revelam padrões em dados industriais e de teste.",
-          "highlights": ["Detecção de anomalias", "Estimativa de condição", "Análise de dados de máquinas"]
+          "highlights": [
+            "Detecção de anomalias",
+            "Estimativa de condição",
+            "Análise de dados de máquinas"
+          ]
         },
         {
           "tag": "Conectar",
           "title": "Plataforma Cloud",
           "description": "Bancos de dados, APIs e plataformas em nuvem interconectam fábricas, laboratórios e equipes entre regiões.",
-          "highlights": ["Plataformas em nuvem", "APIs e bancos de dados", "Sistemas industriais conectados"]
+          "highlights": [
+            "Plataformas em nuvem",
+            "APIs e bancos de dados",
+            "Sistemas industriais conectados"
+          ]
         },
         {
           "tag": "Decidir",
           "title": "Painel Móvel",
           "description": "Painéis em tempo real transformam dados em decisões do chão de fábrica à diretoria.",
-          "highlights": ["Dashboards em tempo real", "Acesso móvel", "Decisões orientadas por dados"]
+          "highlights": [
+            "Dashboards em tempo real",
+            "Acesso móvel",
+            "Decisões orientadas por dados"
+          ]
         },
         {
           "tag": "Engenharia",
           "title": "Equipamento Industrial",
           "description": "Maquinário industrial e automação robótica transformam projetos de engenharia em movimento produtivo.",
-          "highlights": ["Maquinário industrial", "Automação robótica", "Sistemas de máquinas projetados"]
+          "highlights": [
+            "Maquinário industrial",
+            "Automação robótica",
+            "Sistemas de máquinas projetados"
+          ]
         }
       ]
     },
@@ -249,22 +277,57 @@
         {
           "title": "Engenharia Civil",
           "desc": "Desenhos e documentos técnicos que acompanham o projeto do layout inicial até a construção.",
-          "services": ["Desenhos de engenharia civil", "Documentação de construção", "Plantas de implantação", "Documentação técnica", "Levantamento de quantidades", "Apoio em BOQ / BOM", "Relatórios técnicos"]
+          "services": [
+            "Desenhos de engenharia civil",
+            "Documentação de construção",
+            "Plantas de implantação",
+            "Documentação técnica",
+            "Levantamento de quantidades",
+            "Apoio em BOQ / BOM",
+            "Relatórios técnicos"
+          ]
         },
         {
           "title": "Engenharia Estrutural",
           "desc": "Detalhamento de estruturas metálicas e desenhos preparados para fabricação e montagem em campo.",
-          "services": ["Detalhamento estrutural metálico", "Plantas estruturais", "Desenhos de fabricação", "Planos de montagem", "Detalhes de ligações", "Desenhos de peças e perfis", "Documentação estrutural", "Desenhos executivos de oficina"]
+          "services": [
+            "Detalhamento estrutural metálico",
+            "Plantas estruturais",
+            "Desenhos de fabricação",
+            "Planos de montagem",
+            "Detalhes de ligações",
+            "Desenhos de peças e perfis",
+            "Documentação estrutural",
+            "Desenhos executivos de oficina"
+          ]
         },
         {
           "title": "Detalhamento Metálico Secundário",
           "desc": "Detalhamento de todos os elementos metálicos auxiliares essenciais em projetos industriais e prediais.",
-          "services": ["Plataformas", "Escadas metálicas", "Guarda-corpos e corrimãos", "Escadas marinheiro", "Suportes de equipamentos", "Suportes de tubulação", "Passarelas de acesso", "Estruturas auxiliares", "Componentes metálicos industriais"]
+          "services": [
+            "Plataformas",
+            "Escadas metálicas",
+            "Guarda-corpos e corrimãos",
+            "Escadas marinheiro",
+            "Suportes de equipamentos",
+            "Suportes de tubulação",
+            "Passarelas de acesso",
+            "Estruturas auxiliares",
+            "Componentes metálicos industriais"
+          ]
         },
         {
           "title": "BOM e Documentação de Materiais",
           "desc": "Informações de materiais organizadas para agilizar compras e fabricação sem retrabalho.",
-          "services": ["Lista de Materiais (BOM)", "Quantitativo de materiais", "Levantamento quantitativo", "Listas de corte e fabricação", "Cronogramas de materiais", "Listas de componentes", "Documentação de apoio a compras"]
+          "services": [
+            "Lista de Materiais (BOM)",
+            "Quantitativo de materiais",
+            "Levantamento quantitativo",
+            "Listas de corte e fabricação",
+            "Cronogramas de materiais",
+            "Listas de componentes",
+            "Documentação de apoio a compras"
+          ]
         }
       ]
     }
@@ -324,16 +387,50 @@
     "keyFeatures": "Principais Recursos",
     "specifications": "Especificações",
     "items": {
-      "compactdaq": { "title": "CompactDAQ", "subtitle": "Aquisição Modular de Dados" },
-      "compactrio": { "title": "CompactRIO", "subtitle": "Medição e Controle Distribuídos" },
-      "pxi": { "title": "PXI", "subtitle": "Plataforma de Teste de Alto Desempenho" },
-      "labview-suite": { "title": "LabVIEW+ Suite", "subtitle": "Software de Desenvolvimento para Sistemas de Teste Automatizados" },
-      "teststand": { "title": "NI TestStand", "subtitle": "Plataforma de Gestão e Execução de Testes Automatizados" },
-      "erp": { "title": "VEST ERP", "subtitle": "Plataforma Modular de Gestão Empresarial" },
-      "repairsync": { "title": "RepairSync", "subtitle": "Software para Assistências Técnicas de Celulares" },
-      "lpgconnect": { "title": "LPGConnect", "subtitle": "Aplicativo de Estoque, Vendas e Faturamento para Revendas de GLP" },
-      "auto-posting": { "title": "n8n Auto Posting", "subtitle": "Automação Inteligente de Conteúdo" },
-      "puro": { "title": "Puro Firing Box", "subtitle": "Hardware Industrial de Controle de Precisão" }
+      "compactdaq": {
+        "title": "CompactDAQ",
+        "subtitle": "Aquisição Modular de Dados"
+      },
+      "compactrio": {
+        "title": "CompactRIO",
+        "subtitle": "Medição e Controle Distribuídos"
+      },
+      "pxi": {
+        "title": "PXI",
+        "subtitle": "Plataforma de Teste de Alto Desempenho"
+      },
+      "labview-suite": {
+        "title": "LabVIEW+ Suite",
+        "subtitle": "Software de Desenvolvimento para Sistemas de Teste Automatizados"
+      },
+      "teststand": {
+        "title": "NI TestStand",
+        "subtitle": "Plataforma de Gestão e Execução de Testes Automatizados"
+      },
+      "erp": {
+        "title": "VEST ERP",
+        "subtitle": "Plataforma Modular de Gestão Empresarial"
+      },
+      "repairsync": {
+        "title": "RepairSync",
+        "subtitle": "Software para Assistências Técnicas de Celulares"
+      },
+      "lpgconnect": {
+        "title": "LPGConnect",
+        "subtitle": "Aplicativo de Estoque, Vendas e Faturamento para Revendas de GLP"
+      },
+      "auto-posting": {
+        "title": "n8n Auto Posting",
+        "subtitle": "Automação Inteligente de Conteúdo"
+      },
+      "puro": {
+        "title": "Puro Firing Box",
+        "subtitle": "Hardware Industrial de Controle de Precisão"
+      },
+      "cellpulse-eol": {
+        "title": "CellPulse EOL",
+        "subtitle": "Bancada Automatizada de Validação de Células de Bateria"
+      }
     }
   },
   "webDev": {
@@ -348,22 +445,64 @@
     "title": "Sites que impulsionam negócios.",
     "description": "Sites modernos e de alta velocidade sob medida para sua empresa. Projetamos, desenvolvemos e publicamos plataformas escaláveis que geram resultados reais.",
     "stats": [
-      { "value": "100+", "label": "PROJETOS ENTREGUES" },
-      { "value": "4.9", "label": "AVALIAÇÃO DOS CLIENTES ★" },
-      { "value": "98%", "label": "RETENÇÃO DE CLIENTES" },
-      { "value": "30+", "label": "SETORES ATENDIDOS" }
+      {
+        "value": "100+",
+        "label": "PROJETOS ENTREGUES"
+      },
+      {
+        "value": "4.9",
+        "label": "AVALIAÇÃO DOS CLIENTES ★"
+      },
+      {
+        "value": "98%",
+        "label": "RETENÇÃO DE CLIENTES"
+      },
+      {
+        "value": "30+",
+        "label": "SETORES ATENDIDOS"
+      }
     ],
     "items": [
-      { "name": "Sites Corporativos", "desc": "Presença digital profissional para sua marca" },
-      { "name": "Design Responsivo", "desc": "Experiência perfeita em qualquer tela" },
-      { "name": "Sites para Engenharia", "desc": "Soluções digitais focadas na indústria" },
-      { "name": "Otimizado para SEO", "desc": "Maior visibilidade orgânica e mais clientes" },
-      { "name": "Plataformas B2B", "desc": "Estruturas escaláveis para crescer negócios" },
-      { "name": "Integração via API", "desc": "Conexão fluida com sistemas externos" },
-      { "name": "E-commerce", "desc": "Lojas virtuais completas e seguras" },
-      { "name": "Gestão de Conteúdo", "desc": "Administração simples e prática de páginas" },
-      { "name": "Aplicações Web", "desc": "Sistemas web sob medida para sua operação" },
-      { "name": "Deploy em Cloud", "desc": "Seguro, escalável e de alta disponibilidade" }
+      {
+        "name": "Sites Corporativos",
+        "desc": "Presença digital profissional para sua marca"
+      },
+      {
+        "name": "Design Responsivo",
+        "desc": "Experiência perfeita em qualquer tela"
+      },
+      {
+        "name": "Sites para Engenharia",
+        "desc": "Soluções digitais focadas na indústria"
+      },
+      {
+        "name": "Otimizado para SEO",
+        "desc": "Maior visibilidade orgânica e mais clientes"
+      },
+      {
+        "name": "Plataformas B2B",
+        "desc": "Estruturas escaláveis para crescer negócios"
+      },
+      {
+        "name": "Integração via API",
+        "desc": "Conexão fluida com sistemas externos"
+      },
+      {
+        "name": "E-commerce",
+        "desc": "Lojas virtuais completas e seguras"
+      },
+      {
+        "name": "Gestão de Conteúdo",
+        "desc": "Administração simples e prática de páginas"
+      },
+      {
+        "name": "Aplicações Web",
+        "desc": "Sistemas web sob medida para sua operação"
+      },
+      {
+        "name": "Deploy em Cloud",
+        "desc": "Seguro, escalável e de alta disponibilidade"
+      }
     ],
     "trustRating": "4.9/5 Avaliação",
     "trustQuote": "\"A equipe transformou nossa ideia em um site completo e profissional em tempo recorde.\"",
