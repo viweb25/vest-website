@@ -426,6 +426,10 @@
       "puro": {
         "title": "Puro Firing Box",
         "subtitle": "Matériel Industriel Propriétaire"
+      },
+      "cellpulse-eol": {
+        "title": "CellPulse EOL",
+        "subtitle": "Banc Automatisé de Validation de Cellules Batterie"
       }
     }
   },

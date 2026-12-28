@@ -157,6 +157,35 @@ const getProductData = (id: string) => {
       )
     },
     {
+      id: "cellpulse-eol",
+      title: "CellPulse EOL",
+      type: "Battery Cell Automated Test Equipment",
+      category: "EV & Energy Storage ATE",
+      status: "Available",
+      maker: "VEST Innovations",
+      lead: "High-Throughput End-of-Line Verification for EV & Energy Storage Cells\n\nCellPulse EOL is a custom-engineered automated validation workstation built by VEST Innovations on NI DAQ hardware and LabVIEW sequencing. Designed for gigafactories, module pack lines, and R&D qualification labs, it executes rapid Open-Circuit Voltage (OCV), four-wire Kelvin AC/DC internal resistance (IR), and high-voltage insulation screening before grading and serializing every battery cell for dispatch or pack assembly.",
+      features: [
+        "High-Precision Microvolt OCV Screening",
+        "4-Wire Kelvin AC-IR & DC-IR Measurement",
+        "High-Voltage Sidewall Insulation & HiPot Check",
+        "Interchangeable Cylindrical, Prismatic & Pouch Fixtures",
+        "Multi-Bin Voltage & Resistance Grade Sorting",
+        "Integrated 1D/2D Barcode Serial Traceability",
+        "LabVIEW & NI TestStand Deterministic Sequencing",
+        "SQL, TDMS & Factory MES Telemetry Sync"
+      ],
+      primaryCta: { label: "Request a CellPulse EOL Quote", href: "/book?product=cellpulse-eol" },
+      secondaryCta: { label: "Schedule ATE Consultation", href: "/book?product=cellpulse-eol" },
+      imageSubtitle: "BATTERY CELL END-OF-LINE VALIDATION PLATFORM",
+      imageMock: (
+        <img
+          src="/CellPulse EOL Battery Validation Bench.jpg"
+          alt="CellPulse EOL Automated Battery Cell Validation Bench by VEST Innovations"
+          className="w-full h-full object-contain object-center"
+        />
+      )
+    },
+    {
       id: "erp",
       title: "VEST ERP",
       type: "Business Management Platform",
@@ -1558,6 +1587,160 @@ function ProductInDepthSpecs({ productId, isMobile = false }: { productId: strin
         </div>
       )}
 
+      {/* ─── CellPulse EOL Automated Battery Cell Validation System ─── */}
+      {productId === 'cellpulse-eol' && (
+        <div className={paddedWrapperClass}>
+          {/* 1. Core Validation Subsystems */}
+          <div className="space-y-5">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
+                Core Validation Subsystems
+              </span>
+              <h3 className={sectionHeadingClass}>CellPulse EOL Engineering Architecture</h3>
+            </div>
+            <div className="divide-y divide-slate-300 border-y border-slate-300">
+              {[
+                {
+                  num: "01",
+                  title: "4-Wire Kelvin AC-IR & DC-IR Measurement",
+                  desc: "Separate force and sense spring-loaded gold probes eliminate fixture lead impedance for repeatable milliohm internal resistance readings."
+                },
+                {
+                  num: "02",
+                  title: "Microvolt Open-Circuit Voltage Verification",
+                  desc: "High-resolution isolated differential sampling detects subtle self-discharge and voltage drift against programmable tolerance bands."
+                },
+                {
+                  num: "03",
+                  title: "High-Voltage Insulation & Sidewall Screening",
+                  desc: "Automated dielectric withstand and casing-to-terminal leakage checks catch separator flaws and wrap defects prior to module stacking."
+                },
+                {
+                  num: "04",
+                  title: "Quick-Change Pneumatic Contact Fixture",
+                  desc: "Interchangeable nested cartridges with light curtains and dual-hand safety interlocks accommodate cylindrical, pouch, or prismatic tabs."
+                },
+                {
+                  num: "05",
+                  title: "Automated Grade Binning & Pack Matching",
+                  desc: "Real-time Pass/Fail evaluation groups passing cells into tight voltage and internal-resistance bins to maximize downstream pack balance."
+                },
+                {
+                  num: "06",
+                  title: "Barcode Traceability & Factory MES Sync",
+                  desc: "Fixed overhead 1D/2D scanners bind each cell serial ID to complete test telemetry with automatic SQL, CSV, and REST MES logging."
+                }
+              ].map((feat) => (
+                <div key={feat.num} className="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline">
+                  <div className="md:col-span-5 flex items-baseline gap-2.5">
+                    <span className="font-mono text-xs font-black text-[#E7651A]">{feat.num}</span>
+                    <h4 className="text-sm sm:text-base font-bold text-[#0B2340]">{feat.title}</h4>
+                  </div>
+                  <p className="md:col-span-7 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    {feat.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 2. Supported Formats & Chemistries */}
+          <div className="space-y-4 border-t border-slate-300 pt-10">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
+                Cell Compatibility
+              </span>
+              <h3 className={sectionHeadingClass}>Multi-Format EV &amp; ESS Cell Compatibility</h3>
+              <p className="text-sm sm:text-base text-slate-600 mt-1.5">
+                Fixture tooling and programmable test profiles adapt quickly across production cell geometries and chemistries:
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+              <div className="bg-white p-5 border border-slate-300 shadow-sm space-y-2.5">
+                <h4 className="text-sm font-extrabold uppercase tracking-wider text-[#0B2340]">
+                  Cell Form Factors
+                </h4>
+                <ul className="space-y-2 text-xs sm:text-sm text-slate-700 font-medium">
+                  <li className="flex items-start gap-2"><span className="text-[#E7651A] font-black">•</span><span>Cylindrical Cells (18650, 21700, 32700, 4680)</span></li>
+                  <li className="flex items-start gap-2"><span className="text-[#E7651A] font-black">•</span><span>Prismatic Aluminum Hard-Case EV Cells</span></li>
+                  <li className="flex items-start gap-2"><span className="text-[#E7651A] font-black">•</span><span>Laminate Pouch Cells with Ultrasonic Tab Clamps</span></li>
+                </ul>
+              </div>
+              <div className="bg-white p-5 border border-slate-300 shadow-sm space-y-2.5">
+                <h4 className="text-sm font-extrabold uppercase tracking-wider text-[#0B2340]">
+                  Supported Chemistries
+                </h4>
+                <ul className="space-y-2 text-xs sm:text-sm text-slate-700 font-medium">
+                  <li className="flex items-start gap-2"><span className="text-[#E7651A] font-black">•</span><span>Lithium Iron Phosphate (LFP / LiFePO4)</span></li>
+                  <li className="flex items-start gap-2"><span className="text-[#E7651A] font-black">•</span><span>Nickel Manganese Cobalt &amp; NCA (NMC / NCA)</span></li>
+                  <li className="flex items-start gap-2"><span className="text-[#E7651A] font-black">•</span><span>LTO, Sodium-Ion &amp; Pilot Solid-State Cells</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          {/* 3. 4-Stage Deterministic Validation Flow */}
+          <div className="space-y-5 border-t border-slate-300 pt-10">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
+                Execution Sequence
+              </span>
+              <h3 className={sectionHeadingClass}>4-Stage Automated Cycle Sequence</h3>
+            </div>
+            <div className="border-l-2 border-[#E7651A] pl-5 sm:pl-7 space-y-5">
+              {[
+                {
+                  step: "01. Optical Barcode Intake",
+                  desc: "Overhead 2D scanner captures the cell serial code and loads the matching chemistry and upper/lower specification recipe."
+                },
+                {
+                  step: "02. Pneumatic Clamping & Contact Check",
+                  desc: "Safety light-curtain check passes and servo/pneumatic jaws engage 4-wire Kelvin probes with continuous contact-continuity verification."
+                },
+                {
+                  step: "03. Simultaneous OCV, IR & Insulation Test",
+                  desc: "LabVIEW coordinates isolated precision DMM, AC-IR milliohmmeter, and HiPot instruments under sub-second deterministic timing."
+                },
+                {
+                  step: "04. Pass/Fail Binning & MES Record Commit",
+                  desc: "Clear PASS/FAIL and bin grade display on the operator HMI while every parameter writes atomically to SQL, TDMS, and MES queues."
+                }
+              ].map((item) => (
+                <div key={item.step}>
+                  <h4 className="text-sm sm:text-base font-bold text-[#0B2340]">{item.step}</h4>
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed mt-1">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 4. Factory Throughput Benefits */}
+          <div className="space-y-4 border-t border-slate-300 pt-10">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
+                Production Impact
+              </span>
+              <h3 className={sectionHeadingClass}>Built for 24/7 Production Throughput</h3>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1 text-xs sm:text-sm text-slate-800 font-semibold">
+              {[
+                "Repeatable kelvin probe accuracy across continuous plant shifts",
+                "Zero manual data entry with automated QR serial binding",
+                "Rapid recipe changeover between cell capacities and form factors",
+                "Hardware emergency stop, light curtains & acrylic operator guarding",
+                "Modular NI PXI / CompactDAQ architecture ready for conveyor integration",
+                "Turnkey commissioning, Gage R&R support & calibration utilities"
+              ].map((benefit) => (
+                <div key={benefit} className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#E7651A] shrink-0 mt-0.5" strokeWidth={2.5} />
+                  <span>{benefit}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* ─── VEST ERP Distinct Tabbed Architecture, Visual Showcase, Matrix & Rollout Timeline ─── */}
       {productId === 'erp' && <VestErpInDepthSpecs wrapperClass={paddedWrapperClass} />}
 
@@ -1932,7 +2115,7 @@ function ProductInDepthSpecs({ productId, isMobile = false }: { productId: strin
       )}
 
       {/* ─── Visible Product FAQs matching FAQPage JSON-LD ─── */}
-      {(productId === 'compactdaq' || productId === 'compactrio' || productId === 'pxi') && (
+      {(productId === 'compactdaq' || productId === 'compactrio' || productId === 'pxi' || productId === 'cellpulse-eol') && (
         <div className={paddedWrapperClass}>
           <div className="bg-white p-5 sm:p-6 border border-slate-300 shadow-sm space-y-4">
             <h3 className="text-lg sm:text-xl font-bold text-[#0B2340] uppercase tracking-tight">
@@ -1959,6 +2142,17 @@ function ProductInDepthSpecs({ productId, isMobile = false }: { productId: strin
                     {
                       q: 'Does VEST Innovations program both LabVIEW Real-Time and FPGA targets?',
                       a: 'Yes, our engineers build full LabVIEW Real-Time and Xilinx FPGA bitfiles, deterministic PID loops, and industrial protocol interfaces on CompactRIO.',
+                    },
+                  ]
+                : productId === 'cellpulse-eol'
+                ? [
+                    {
+                      q: 'Which battery cell form factors does CellPulse EOL validate?',
+                      a: 'CellPulse EOL supports quick-change pneumatic and servo fixtures for cylindrical (18650, 21700, 4680), prismatic, and pouch cells.',
+                    },
+                    {
+                      q: 'How does CellPulse EOL synchronize test results with factory MES?',
+                      a: 'Integrated barcode/2D QR scanning pairs each cell serial ID with OCV, AC-IR/DC-IR, insulation resistance, and Pass/Bin grade records for direct SQL, CSV, or REST MES traceability.',
                     },
                   ]
                 : [

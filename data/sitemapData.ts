@@ -227,6 +227,14 @@ const PRODUCTS_PAGES: SitemapRouteItem[] = [
     changeFrequency: 'monthly',
   },
   {
+    title: 'CellPulse EOL',
+    href: '/products/cellpulse-eol',
+    description:
+      'Turnkey EV battery cell end-of-line validation bench for high-speed OCV, 4-wire Kelvin AC-IR/DC-IR, insulation screening, and grade binning.',
+    priority: 0.85,
+    changeFrequency: 'monthly',
+  },
+  {
     title: 'VEST ERP',
     href: '/products/erp',
     description:
