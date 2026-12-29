@@ -12,6 +12,71 @@ import { trackProductInteraction } from '@/lib/analytics'
 
 const productsData = [
   {
+    id: "ai-vision-tester",
+    title: "AI Vision PCB Tester",
+    subtitle: "Inline Automated Optical & AI Inspection",
+    maker: "VEST Innovations",
+    makerAvatar: "/images/logo.png",
+    featured: true,
+    liveLink: "/products/ai-vision-tester",
+    tags: ["Hardware", "AI Vision", "LabVIEW"],
+    imageMock: (
+      <img src="/ai-vision-pcb-inspection-station.jpg" alt="AI Vision PCB Inspection Tester evaluating an assembled circuit board by VEST Innovations" className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+    )
+  },
+  {
+    id: "ecu-functional-tester",
+    title: "ECU Functional Tester",
+    subtitle: "Black-Box Automotive & EV Module Validation",
+    maker: "VEST Innovations",
+    makerAvatar: "/images/logo.png",
+    featured: true,
+    liveLink: "/products/ecu-functional-tester",
+    tags: ["Hardware", "Automotive ATE", "LabVIEW"],
+    imageMock: (
+      <img src="/automotive-ecu-functional-tester-rack.jpg" alt="ECU Functional Tester rack connected to a sealed automotive control module by VEST Innovations" className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+    )
+  },
+  {
+    id: "end-of-line-tester",
+    title: "End-of-Line (EOL) Tester",
+    subtitle: "High-Throughput PCBA & Unit Verification",
+    maker: "VEST Innovations",
+    makerAvatar: "/images/logo.png",
+    featured: true,
+    liveLink: "/products/end-of-line-tester",
+    tags: ["Hardware", "Production ATE", "NI TestStand"],
+    imageMock: (
+      <img src="/pcba-end-of-line-eol-test-station.jpg" alt="End-of-Line PCBA spring-pin test station by VEST Innovations" className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+    )
+  },
+  {
+    id: "radio-frequency-tester",
+    title: "Radio Frequency (RF) Tester",
+    subtitle: "Shielded Wireless & Telematics Validation",
+    maker: "VEST Innovations",
+    makerAvatar: "/images/logo.png",
+    featured: true,
+    liveLink: "/products/radio-frequency-tester",
+    tags: ["Hardware", "RF & Wireless ATE", "LabVIEW"],
+    imageMock: (
+      <img src="/shielded-rf-test-chamber-ate.jpg" alt="Shielded Radio Frequency RF test chamber and analyzer setup by VEST Innovations" className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+    )
+  },
+  {
+    id: "vehicle-test-bench",
+    title: "Vehicle Test Bench",
+    subtitle: "Multi-Subsystem Harness & Load Integration",
+    maker: "VEST Innovations",
+    makerAvatar: "/images/logo.png",
+    featured: true,
+    liveLink: "/products/vehicle-test-bench",
+    tags: ["Hardware", "HIL & Bench ATE", "CAN / LIN"],
+    imageMock: (
+      <img src="/automotive-vehicle-subsystem-test-bench.jpg" alt="Modular Automotive Vehicle Test Bench with ECU harness breakout panels by VEST Innovations" className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+    )
+  },
+  {
     id: "compactdaq",
     title: "CompactDAQ",
     subtitle: "Modular Data Acquisition",

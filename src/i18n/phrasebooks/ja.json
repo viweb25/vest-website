@@ -382,13 +382,9 @@
   "OUR TEAM": "私たちのチーム",
   "Built by People Who Care.": "思いやりのある人々によって築かれました。",
   "We are a diverse group of passionate thinkers and makers. Our strength lies in our collaboration and our shared commitment to pushing the boundaries of what's possible.": "私たちは情熱的な思考者とクリエイターの多様なグループです。私たちの強みは、コラボレーションと、可能性の限界を押し広げるという共通のコミットメントにあります。",
-  "Alex Rivera": "アレックス・リベラ",
   "Founder & CEO": "創業者兼CEO",
-  "Sarah Chen": "サラ・チェン",
   "Head of Design": "デザイン責任者",
-  "Marcus Johnson": "マーカス・ジョンソン",
   "Lead Engineer": "リードエンジニア",
-  "Elena Rodriguez": "エレナ・ロドリゲス",
   "Product Manager": "プロダクトマネージャー",
   "The Future Is": "未来は",
   "Yours To Shape.": "あなた自身の手で形作るもの。",
@@ -8787,5 +8783,9 @@
   "Which battery cell form factors does CellPulse EOL validate?": "CellPulse EOL はどのバッテリーセル形状の検査に対応していますか？",
   "CellPulse EOL supports quick-change pneumatic and servo fixtures for cylindrical (18650, 21700, 4680), prismatic, and pouch cells.": "CellPulse EOL は、円筒型（18650・21700・4680）、角型、パウチ型セル向けのクイックチェンジ空圧・サーボ治具に対応しています。",
   "How does CellPulse EOL synchronize test results with factory MES?": "CellPulse EOL は試験結果を工場の MES とどのように同期しますか？",
-  "Integrated barcode/2D QR scanning pairs each cell serial ID with OCV, AC-IR/DC-IR, insulation resistance, and Pass/Bin grade records for direct SQL, CSV, or REST MES traceability.": "統合バーコード／2D QR スキャンにより、各セルのシリアル ID と OCV、AC-IR/DC-IR、絶縁抵抗、Pass/Bin 等級記録を紐付け、SQL・CSV・REST MES へ直接連携します。"
+  "Integrated barcode/2D QR scanning pairs each cell serial ID with OCV, AC-IR/DC-IR, insulation resistance, and Pass/Bin grade records for direct SQL, CSV, or REST MES traceability.": "統合バーコード／2D QR スキャンにより、各セルのシリアル ID と OCV、AC-IR/DC-IR、絶縁抵抗、Pass/Bin 等級記録を紐付け、SQL・CSV・REST MES へ直接連携します。",
+  "Nivas SR": "Nivas SR",
+  "Sadhana shree S": "Sadhana shree S",
+  "Rahul .R": "Rahul .R",
+  "Silambarasan S": "Silambarasan S"
 }

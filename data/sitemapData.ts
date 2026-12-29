@@ -235,6 +235,46 @@ const PRODUCTS_PAGES: SitemapRouteItem[] = [
     changeFrequency: 'monthly',
   },
   {
+    title: 'AI Vision PCB Tester',
+    href: '/products/ai-vision-tester',
+    description:
+      'Automated optical and AI machine-vision PCBA inspection system for inline defect screening and serialized traceability.',
+    priority: 0.85,
+    changeFrequency: 'monthly',
+  },
+  {
+    title: 'ECU Functional Tester',
+    href: '/products/ecu-functional-tester',
+    description:
+      'Black-box automotive and EV ECU functional test rack for BMS, VCU, MCU, and DC-DC validation over CAN, CAN-FD, and LIN.',
+    priority: 0.85,
+    changeFrequency: 'monthly',
+  },
+  {
+    title: 'End-of-Line (EOL) Tester',
+    href: '/products/end-of-line-tester',
+    description:
+      'Pneumatic spring-pin bed-of-nails EOL test station combining electrical probing, bootloader flashing, and MES traceability.',
+    priority: 0.85,
+    changeFrequency: 'monthly',
+  },
+  {
+    title: 'Radio Frequency (RF) Tester',
+    href: '/products/radio-frequency-tester',
+    description:
+      'Shielded RF chamber ATE system for repeatable wireless, IoT, and automotive telematics production validation.',
+    priority: 0.85,
+    changeFrequency: 'monthly',
+  },
+  {
+    title: 'Vehicle Test Bench',
+    href: '/products/vehicle-test-bench',
+    description:
+      'Modular aluminum integration bench uniting OEM vehicle harnesses, ECUs, DIN breakout panels, and programmable loads.',
+    priority: 0.85,
+    changeFrequency: 'monthly',
+  },
+  {
     title: 'VEST ERP',
     href: '/products/erp',
     description:

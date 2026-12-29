@@ -430,6 +430,26 @@
       "cellpulse-eol": {
         "title": "CellPulse EOL",
         "subtitle": "Automated Battery Cell Validation Bench"
+      },
+      "ai-vision-tester": {
+        "title": "AI Vision PCB Tester",
+        "subtitle": "Inline Automated Optical & AI Inspection"
+      },
+      "ecu-functional-tester": {
+        "title": "ECU Functional Tester",
+        "subtitle": "Black-Box Automotive & EV Module Validation"
+      },
+      "end-of-line-tester": {
+        "title": "End-of-Line (EOL) Tester",
+        "subtitle": "High-Throughput PCBA & Unit Verification"
+      },
+      "radio-frequency-tester": {
+        "title": "Radio Frequency (RF) Tester",
+        "subtitle": "Shielded Wireless & Telematics Validation"
+      },
+      "vehicle-test-bench": {
+        "title": "Vehicle Test Bench",
+        "subtitle": "Multi-Subsystem Harness & Load Integration"
       }
     }
   },

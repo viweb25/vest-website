@@ -382,13 +382,9 @@
   "OUR TEAM": "NOSSA EQUIPE",
   "Built by People Who Care.": "Construído por Pessoas que se Importam.",
   "We are a diverse group of passionate thinkers and makers. Our strength lies in our collaboration and our shared commitment to pushing the boundaries of what's possible.": "Somos um grupo diverso de pensadores e criadores apaixonados. Nossa força reside em nossa colaboração e em nosso compromisso compartilhado de expandir os limites do que é possível.",
-  "Alex Rivera": "Alex Rivera",
   "Founder & CEO": "Fundador e CEO",
-  "Sarah Chen": "Sarah Chen",
   "Head of Design": "Chefe de Design",
-  "Marcus Johnson": "Marcus Johnson",
   "Lead Engineer": "Engenheiro Líder",
-  "Elena Rodriguez": "Elena Rodriguez",
   "Product Manager": "Gerente de Produto",
   "The Future Is": "O Futuro É",
   "Yours To Shape.": "Seu para Moldar.",
@@ -8787,5 +8783,9 @@
   "Which battery cell form factors does CellPulse EOL validate?": "Quais formatos de célula de bateria o CellPulse EOL valida?",
   "CellPulse EOL supports quick-change pneumatic and servo fixtures for cylindrical (18650, 21700, 4680), prismatic, and pouch cells.": "O CellPulse EOL oferece suporte a dispositivos pneumáticos e servo de troca rápida para células cilíndricas (18650, 21700, 4680), prismáticas e pouch.",
   "How does CellPulse EOL synchronize test results with factory MES?": "Como o CellPulse EOL sincroniza os resultados de teste com o MES da fábrica?",
-  "Integrated barcode/2D QR scanning pairs each cell serial ID with OCV, AC-IR/DC-IR, insulation resistance, and Pass/Bin grade records for direct SQL, CSV, or REST MES traceability.": "A leitura integrada de código de barras/QR 2D associa cada ID serial aos registros de OCV, AC-IR/DC-IR, isolação e grau Pass/Bin para rastreabilidade SQL, CSV ou REST MES."
+  "Integrated barcode/2D QR scanning pairs each cell serial ID with OCV, AC-IR/DC-IR, insulation resistance, and Pass/Bin grade records for direct SQL, CSV, or REST MES traceability.": "A leitura integrada de código de barras/QR 2D associa cada ID serial aos registros de OCV, AC-IR/DC-IR, isolação e grau Pass/Bin para rastreabilidade SQL, CSV ou REST MES.",
+  "Nivas SR": "Nivas SR",
+  "Sadhana shree S": "Sadhana shree S",
+  "Rahul .R": "Rahul .R",
+  "Silambarasan S": "Silambarasan S"
 }

@@ -382,13 +382,9 @@
   "OUR TEAM": "我们的团队",
   "Built by People Who Care.": "由充满关怀的团队打造。",
   "We are a diverse group of passionate thinkers and makers. Our strength lies in our collaboration and our shared commitment to pushing the boundaries of what's possible.": "我们是一群多元化、充满热情的思考者和创造者。我们的力量在于协作，以及对突破可能边界的共同承诺。",
-  "Alex Rivera": "亚历克斯·里韦拉",
   "Founder & CEO": "创始人兼首席执行官",
-  "Sarah Chen": "莎拉·陈",
   "Head of Design": "设计总监",
-  "Marcus Johnson": "马库斯·约翰逊",
   "Lead Engineer": "首席工程师",
-  "Elena Rodriguez": "埃莱娜·罗德里格斯",
   "Product Manager": "产品经理",
   "The Future Is": "未来由",
   "Yours To Shape.": "您来塑造。",
@@ -8786,5 +8782,9 @@
   "Which battery cell form factors does CellPulse EOL validate?": "CellPulse EOL 支持检测哪些封装形态的电池电芯？",
   "CellPulse EOL supports quick-change pneumatic and servo fixtures for cylindrical (18650, 21700, 4680), prismatic, and pouch cells.": "CellPulse EOL 支持针对圆柱（18650、21700、4680）、方形及软包电芯的快速切换气动与伺服测试夹具。",
   "How does CellPulse EOL synchronize test results with factory MES?": "CellPulse EOL 如何将测试结果与工厂 MES 系统同步？",
-  "Integrated barcode/2D QR scanning pairs each cell serial ID with OCV, AC-IR/DC-IR, insulation resistance, and Pass/Bin grade records for direct SQL, CSV, or REST MES traceability.": "集成条码/2D QR 扫码将每颗电芯序列号与 OCV、AC-IR/DC-IR、绝缘电阻及 Pass/Bin 等级记录关联，支持直接写入 SQL、CSV 或 REST MES 追溯系统。"
+  "Integrated barcode/2D QR scanning pairs each cell serial ID with OCV, AC-IR/DC-IR, insulation resistance, and Pass/Bin grade records for direct SQL, CSV, or REST MES traceability.": "集成条码/2D QR 扫码将每颗电芯序列号与 OCV、AC-IR/DC-IR、绝缘电阻及 Pass/Bin 等级记录关联，支持直接写入 SQL、CSV 或 REST MES 追溯系统。",
+  "Nivas SR": "Nivas SR",
+  "Sadhana shree S": "Sadhana shree S",
+  "Rahul .R": "Rahul .R",
+  "Silambarasan S": "Silambarasan S"
 }

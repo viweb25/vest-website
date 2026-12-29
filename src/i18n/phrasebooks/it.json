@@ -382,13 +382,9 @@
   "OUR TEAM": "IL NOSTRO TEAM",
   "Built by People Who Care.": "Costruito da Persone che Ci Tengono.",
   "We are a diverse group of passionate thinkers and makers. Our strength lies in our collaboration and our shared commitment to pushing the boundaries of what's possible.": "Siamo un gruppo eterogeneo di pensatori e creatori appassionati. La nostra forza risiede nella collaborazione e nell'impegno condiviso nel superare i confini di ciò che è possibile.",
-  "Alex Rivera": "Alex Rivera",
   "Founder & CEO": "Fondatore e CEO",
-  "Sarah Chen": "Sarah Chen",
   "Head of Design": "Responsabile del Design",
-  "Marcus Johnson": "Marcus Johnson",
   "Lead Engineer": "Ingegnere Capo",
-  "Elena Rodriguez": "Elena Rodriguez",
   "Product Manager": "Product Manager",
   "The Future Is": "Il Futuro È",
   "Yours To Shape.": "Tuo da Plasmare.",
@@ -8787,5 +8783,9 @@
   "Which battery cell form factors does CellPulse EOL validate?": "Quali formati di celle batteria valida CellPulse EOL?",
   "CellPulse EOL supports quick-change pneumatic and servo fixtures for cylindrical (18650, 21700, 4680), prismatic, and pouch cells.": "CellPulse EOL supporta fixture pneumatiche e servo a cambio rapido per celle cilindriche (18650, 21700, 4680), prismatiche e pouch.",
   "How does CellPulse EOL synchronize test results with factory MES?": "Come sincronizza CellPulse EOL i risultati dei test con il MES di fabbrica?",
-  "Integrated barcode/2D QR scanning pairs each cell serial ID with OCV, AC-IR/DC-IR, insulation resistance, and Pass/Bin grade records for direct SQL, CSV, or REST MES traceability.": "La scansione integrata barcode/QR 2D associa ogni seriale cella a OCV, AC-IR/DC-IR, resistenza di isolamento e grado Pass/Bin per tracciabilità diretta SQL, CSV o REST MES."
+  "Integrated barcode/2D QR scanning pairs each cell serial ID with OCV, AC-IR/DC-IR, insulation resistance, and Pass/Bin grade records for direct SQL, CSV, or REST MES traceability.": "La scansione integrata barcode/QR 2D associa ogni seriale cella a OCV, AC-IR/DC-IR, resistenza di isolamento e grado Pass/Bin per tracciabilità diretta SQL, CSV o REST MES.",
+  "Nivas SR": "Nivas SR",
+  "Sadhana shree S": "Sadhana shree S",
+  "Rahul .R": "Rahul .R",
+  "Silambarasan S": "Silambarasan S"
 }

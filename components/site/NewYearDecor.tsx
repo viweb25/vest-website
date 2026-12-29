@@ -25,9 +25,10 @@ interface ConfettiPiece {
 
 const CSS = `
 .ny-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
+.ny-canvas--contained { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 45; }
 `;
 
-function Celebration() {
+function Celebration({ contained = false }: { contained?: boolean }) {
   const ref = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -56,8 +57,10 @@ function Celebration() {
 
     const resize = () => {
       const ratio = window.devicePixelRatio || 1;
-      width = window.innerWidth;
-      height = window.innerHeight;
+      const parent = canvas.parentElement;
+      width = contained && parent ? parent.clientWidth : window.innerWidth;
+      height = contained && parent ? parent.clientHeight : window.innerHeight;
+      if (width <= 0 || height <= 0) return;
       canvas.width = width * ratio;
       canvas.height = height * ratio;
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -128,21 +131,31 @@ function Celebration() {
 
     resize();
     window.addEventListener('resize', resize);
+    const parentEl = canvas.parentElement;
+    const ro = contained && parentEl ? new ResizeObserver(resize) : null;
+    if (ro && parentEl) ro.observe(parentEl);
     frame = requestAnimationFrame(draw);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener('resize', resize);
+      ro?.disconnect();
     };
-  }, []);
+  }, [contained]);
 
-  return <canvas ref={ref} className="ny-canvas" aria-hidden="true" />;
+  return (
+    <canvas
+      ref={ref}
+      className={contained ? 'ny-canvas--contained' : 'ny-canvas'}
+      aria-hidden="true"
+    />
+  );
 }
 
-export default function NewYearDecor() {
+export default function NewYearDecor({ contained = false }: { contained?: boolean }) {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
-      <Celebration />
+      <Celebration contained={contained} />
     </>
   );
 }

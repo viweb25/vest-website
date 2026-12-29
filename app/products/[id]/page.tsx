@@ -204,6 +204,146 @@ const PRODUCT_META: Record<string, ProductSeoEntry> = {
       },
     ],
   },
+  "ai-vision-tester": {
+    title: "AI Vision PCB Inspection System",
+    name: "AI Vision PCB Tester",
+    image: "/ai-vision-pcb-inspection-station.jpg",
+    category: "AI Machine Vision Automated Test Equipment",
+    description:
+      "AI Vision PCB Tester by VEST Innovations uses industrial cameras, structured LED lighting, and LabVIEW vision pipelines for inline PCBA defect screening.",
+    keywords: [
+      "AI Vision PCB Tester",
+      "AI Vision Inspection India",
+      "PCBA Defect Detection ATE",
+      "LabVIEW Machine Vision Inspection",
+      "Inline SMT Optical Tester",
+      "VEST Innovations Vision ATE",
+    ],
+    faqs: [
+      {
+        question: "What assembly defects can the AI Vision PCB Tester detect on populated boards?",
+        answer:
+          "Inspection recipes screen for missing or skewed components, polarity and pin-1 orientation errors, lifted leads, solder bridging, marking checks, and connector seating.",
+      },
+      {
+        question: "How is illumination calibrated against factory ambient light?",
+        answer:
+          "An enclosed aluminum-and-acrylic inspection hood with programmable ring lighting blocks overhead factory glare so inference scoring stays repeatable across shifts.",
+      },
+    ],
+  },
+  "ecu-functional-tester": {
+    title: "ECU Functional Tester Automotive & EV",
+    name: "ECU Functional Tester",
+    image: "/automotive-ecu-functional-tester-rack.jpg",
+    category: "Automotive & EV Control Unit ATE",
+    description:
+      "ECU Functional Tester by VEST Innovations validates sealed BMS, VCU, MCU, and DC-DC controllers using real-time I/O simulation, CAN/LIN, and NI TestStand.",
+    keywords: [
+      "ECU Functional Tester",
+      "Automotive ECU ATE India",
+      "BMS VCU MCU Functional Validation",
+      "CAN CAN-FD ECU Test Rack",
+      "LabVIEW TestStand ECU Tester",
+      "VEST Innovations ECU ATE",
+    ],
+    faqs: [
+      {
+        question: "Which sealed control modules can the ECU Functional Tester validate?",
+        answer:
+          "The platform scales across EV Battery Management Systems (BMS), Vehicle Control Units (VCU), Motor Control Units (MCU), DC-DC converters, and engine ECUs.",
+      },
+      {
+        question: "Does the station verify diagnostic bus traffic and hardware fault limits?",
+        answer:
+          "Yes. Programmable NI DAQ and PXI channels stimulate analog, PWM, and sensor lines while NI-XNET verifies CAN, CAN-FD, LIN, and fault protection cut-offs.",
+      },
+    ],
+  },
+  "end-of-line-tester": {
+    title: "End-of-Line (EOL) PCBA Test System",
+    name: "End-of-Line (EOL) Tester",
+    image: "/pcba-end-of-line-eol-test-station.jpg",
+    category: "Production End-of-Line Automated Test Equipment",
+    description:
+      "End-of-Line (EOL) Tester by VEST Innovations executes pneumatic spring-pin probing, firmware flashing, electrical limit checks, and MES serial traceability.",
+    keywords: [
+      "End-of-Line Tester",
+      "PCBA EOL Test System India",
+      "Spring-Pin Bed-of-Nails ATE",
+      "Bootloader Firmware Flashing Station",
+      "NI TestStand EOL Traceability",
+      "VEST Innovations EOL Tester",
+    ],
+    faqs: [
+      {
+        question: "Can electrical probing and bootloader firmware flashing run in one clamping cycle?",
+        answer:
+          "Yes. After unpowered short screening, the EOL station flashes production firmware over JTAG, SWD, or CAN and executes functional verification before releasing the fixture.",
+      },
+      {
+        question: "How are operator safety and First Pass Yield traceability enforced?",
+        answer:
+          "Dual-hand push buttons or light curtains guard pneumatic bed-of-nails probing, while SQL/CSV/REST MES hooks allow pass barcode printing only after full test completion.",
+      },
+    ],
+  },
+  "radio-frequency-tester": {
+    title: "Radio Frequency (RF) Test Chamber",
+    name: "Radio Frequency (RF) Tester",
+    image: "/shielded-rf-test-chamber-ate.jpg",
+    category: "RF & Wireless Automated Test Equipment",
+    description:
+      "Radio Frequency (RF) Tester by VEST Innovations combines shielded RF enclosures, SMA coupling, and automated PXI/LabVIEW sweeps for wireless and TCU modules.",
+    keywords: [
+      "Radio Frequency Tester",
+      "Shielded RF Test Chamber ATE",
+      "Wireless Module Production Tester",
+      "Automotive Telematics RF Validation",
+      "PXI RF LabVIEW Automation",
+      "VEST Innovations RF ATE",
+    ],
+    faqs: [
+      {
+        question: "Why use an RF-shielded test box for wireless factory testing?",
+        answer:
+          "Machined enclosures with conductive gaskets, RF absorber lining, and filtered DC/data feedthroughs block ambient plant wireless noise for consistent measurements.",
+      },
+      {
+        question: "Which connected devices can be validated inside the RF chamber?",
+        answer:
+          "Custom nests support automotive Telematics Control Units (TCUs), BLE/Wi-Fi IoT modules, RF key fobs, and multi-antenna gateways via coaxial or near-field coupling.",
+      },
+    ],
+  },
+  "vehicle-test-bench": {
+    title: "Vehicle Subsystem & HIL Test Bench",
+    name: "Vehicle Test Bench",
+    image: "/automotive-vehicle-subsystem-test-bench.jpg",
+    category: "Automotive Subsystem & HIL Test Equipment",
+    description:
+      "Vehicle Test Bench by VEST Innovations integrates OEM harnesses, DIN signal breakouts, DC loads, and CAN/LIN taps for automotive and EV lab validation.",
+    keywords: [
+      "Vehicle Test Bench",
+      "Automotive Subsystem Integration Bench",
+      "EV Powertrain HIL Test Rig",
+      "Wiring Harness Breakout Bench",
+      "CompactDAQ LabVIEW Vehicle Bench",
+      "VEST Innovations Test Bench",
+    ],
+    faqs: [
+      {
+        question: "How does a Vehicle Test Bench differ from a factory End-of-Line station?",
+        answer:
+          "Instead of sealed single-unit production screening, a Vehicle Test Bench mounts multiple interconnected ECUs, OEM harnesses, DIN breakouts, and loads openly for R&D debugging and regression.",
+      },
+      {
+        question: "Can engineers inject harness faults and probe signals without cutting wires?",
+        answer:
+          "Yes. Front-mounted DIN breakout blocks and fault-insertion switches let teams probe lines with oscilloscopes or introduce open/short faults non-destructively.",
+      },
+    ],
+  },
 };
 
 export function generateStaticParams() {

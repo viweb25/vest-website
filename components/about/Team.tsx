@@ -7,24 +7,34 @@ import { Twitter, Linkedin, Github } from 'lucide-react';
 
 const teamMembers = [
   {
-    name: "Alex Rivera",
+    name: "Nivas SR",
     role: "Founder & CEO",
-    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=800&q=80",
+    image: "/images/team/nivas-sr.jpg",
   },
   {
-    name: "Sarah Chen",
-    role: "Head of Design",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80",
+    name: "Sadhana shree S",
+    role: "Accounts Manager",
+    image: "/images/team/sadhana-shree-s.png",
   },
   {
-    name: "Marcus Johnson",
-    role: "Lead Engineer",
-    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=800&q=80",
+    name: "Rahul .R",
+    role: ".NET Developer",
+    image: "/images/team/rahul-r.jpg",
   },
   {
-    name: "Elena Rodriguez",
-    role: "Product Manager",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=800&q=80",
+    name: "Silambarasan S",
+    role: "LABVIEW AND TESTSTAND ENGINEER",
+    image: "/images/team/silambarasan-s.jpg",
+  },
+  {
+    name: "Sasikala",
+    role: "Junior HR",
+    image: "/images/team/sasikala.jpg",
+  },
+  {
+    name: "Kirthika V",
+    role: "AI ML Developer",
+    image: "/images/team/kirthika-v.jpg",
   },
 ];
 
@@ -59,7 +69,7 @@ export default function Team() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-8 sm:mt-12 lg:mt-16"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-8 sm:mt-12 lg:mt-16"
           >
             {teamMembers.map((member, i) => (
               <motion.div 
@@ -67,11 +77,11 @@ export default function Team() {
                 variants={itemVariants}
                 className="group cursor-pointer"
               >
-                <div className="relative aspect-[3/4] rounded-2xl overflow-hidden mb-6 bg-slate-200">
+                <div className="relative aspect-[3/4] rounded-2xl overflow-hidden mb-6 bg-slate-100 border border-slate-200/80">
                   <img 
                     src={member.image} 
                     alt={member.name}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
                   />
                   
                   {/* Hover Overlay */}

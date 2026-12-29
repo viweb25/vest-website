@@ -6946,13 +6946,9 @@
   "From our engineering headquarters near Tambaram, Chennai and our team in Ciudad Juárez, Mexico, our teams architect modular LabVIEW test stations (CompactDAQ, CompactRIO, PXI), deterministic PLC & SCADA cells, AI Vision Check inspection systems, and enterprise SaaS platforms built with complete source-code ownership.": "من مقرنا الهندسي بالقرب من تامبارام في تشيناي وفريقنا في سيوداد خواريز بالمكسيك، يقوم مهندسونا بتصميم محطات اختبار LabVIEW وحدوية (CompactDAQ، CompactRIO، PXI)، وخلايا PLC و SCADA حتمية، وأنظمة فحص بالرؤية الحاسوبية AI Vision Check، ومنصات برمجية سحابية (SaaS) للمؤسسات مبنية بملكية كاملة للكود المصدري.",
   "Most companies coordinate separate contractors for automated test benches, factory PLCs, and internal business software. VEST Innovations unifies all three under one engineering roof.": "تنسق معظم الشركات مقاولين منفصلين لمنصات الاختبار الآلية، وPLCs الخاصة بالمصانع، وبرمجيات الأعمال الداخلية. بينما توحد VEST Innovations الثلاثة جميعاً تحت سقف هندسي واحد.",
   "Chennai HQ & Mexico": "المقر الرئيسي في تشيناي والمكسيك",
-  "Alex Rivera": "أليكس ريفيرا",
   "Founder & CEO": "المؤسس والرئيس التنفيذي",
-  "Sarah Chen": "سارة تشين",
   "Head of Design": "رئيسة التصميم",
-  "Marcus Johnson": "ماركوس جونسون",
   "Lead Engineer": "مهندس رئيسي",
-  "Elena Rodriguez": "إيلينا رودريغيز",
   "Product Manager": "مديرة المنتج",
   "Global Locations": "المواقع العالمية",
   "VEST Innovations — India": "VEST Innovations — الهند",
@@ -8888,5 +8884,9 @@
   "Which battery cell form factors does CellPulse EOL validate?": "ما أشكال خلايا البطاريات التي يتحقق منها نظام CellPulse EOL؟",
   "CellPulse EOL supports quick-change pneumatic and servo fixtures for cylindrical (18650, 21700, 4680), prismatic, and pouch cells.": "يدعم CellPulse EOL مثبتات هوائية ومؤازرة سريعة التبديل للخلايا الأسطوانية (18650 و21700 و4680) والمنشورية والكيسية.",
   "How does CellPulse EOL synchronize test results with factory MES?": "كيف يزامن نظام CellPulse EOL نتائج الاختبار مع نظام MES للمصنع؟",
-  "Integrated barcode/2D QR scanning pairs each cell serial ID with OCV, AC-IR/DC-IR, insulation resistance, and Pass/Bin grade records for direct SQL, CSV, or REST MES traceability.": "يربط المسح المدمج للباركود/QR ثنائي الأبعاد كل رقم تسلسلي بقيم OCV وAC-IR/DC-IR ومقاومة العزل وتصنيف النجاح للكتابة المباشرة في SQL أو CSV أو REST MES."
+  "Integrated barcode/2D QR scanning pairs each cell serial ID with OCV, AC-IR/DC-IR, insulation resistance, and Pass/Bin grade records for direct SQL, CSV, or REST MES traceability.": "يربط المسح المدمج للباركود/QR ثنائي الأبعاد كل رقم تسلسلي بقيم OCV وAC-IR/DC-IR ومقاومة العزل وتصنيف النجاح للكتابة المباشرة في SQL أو CSV أو REST MES.",
+  "Nivas SR": "Nivas SR",
+  "Sadhana shree S": "Sadhana shree S",
+  "Rahul .R": "Rahul .R",
+  "Silambarasan S": "Silambarasan S"
 }

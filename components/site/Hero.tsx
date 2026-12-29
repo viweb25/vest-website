@@ -1,11 +1,37 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ChevronLeft, ChevronRight, Maximize2, Play, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import NewYearGarland from '@/components/site/NewYearGarland';
+import NewYearDecor from '@/components/site/NewYearDecor';
+
+const HERO_VIDEOS = [
+  {
+    id: 'innovations-film',
+    tag: '01 VEST Innovations',
+    title: 'VEST Innovations — Engineering What\'s Next',
+    src: 'https://res.cloudinary.com/ymk97lcd/video/upload/v1798526074/VEST_Innovations_film.mp4',
+    poster: '/Industrial Technology Automation Ecosystem.png',
+  },
+  {
+    id: 'rf-cable-bench',
+    tag: '02 RF & Cable Bench',
+    title: 'VEST RF & Cable Test Bench',
+    src: 'https://res.cloudinary.com/ymk97lcd/video/upload/v1798526112/VEST_RF_cable_test_bench_film.mp4',
+    poster: '/shielded-rf-test-chamber-ate.jpg',
+  },
+  {
+    id: 'automation-suite',
+    tag: '03 Automation Suite',
+    title: 'LabVIEW Test & Data Acquisition',
+    src: 'https://res.cloudinary.com/ymk97lcd/video/upload/v1798552050/Digital_Twin_Test_Bench.mp4',
+    poster: '/CompactDAQ and LabVIEW Monitoring Setup.png',
+  },
+];
 
 const FEATURED_PRODUCTS = [
   {
@@ -40,7 +66,16 @@ const FEATURED_PRODUCTS = [
 export default function Hero() {
   const { t } = useTranslation();
   const productSliderRef = useRef<HTMLDivElement>(null);
+  const monitorVideoRef = useRef<HTMLVideoElement>(null);
+  const previewVideoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+
   const [activeProductIdx, setActiveProductIdx] = useState(0);
+  const [activeVideoIdx, setActiveVideoIdx] = useState(0);
+  const [isDeckHovered, setIsDeckHovered] = useState(false);
+  const [isMonitorOpen, setIsMonitorOpen] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(true);
+
+  const activeVideo = HERO_VIDEOS[activeVideoIdx];
 
   const featuredProducts = FEATURED_PRODUCTS.map((p) => ({
     ...p,
@@ -48,6 +83,77 @@ export default function Hero() {
     category: t(`hero.featured.${p.id}.category`, { defaultValue: p.category }),
     description: t(`hero.featured.${p.id}.description`, { defaultValue: p.description }),
   }));
+
+  useEffect(() => {
+    if (isMonitorOpen || isDeckHovered) return;
+    const id = setInterval(() => {
+      setActiveVideoIdx((prev) => (prev + 1) % HERO_VIDEOS.length);
+    }, 4200);
+    return () => clearInterval(id);
+  }, [isMonitorOpen, isDeckHovered]);
+
+  useEffect(() => {
+    previewVideoRefs.current.forEach((v, i) => {
+      if (!v) return;
+      if (i === activeVideoIdx) {
+        v.muted = true;
+        v.play().catch(() => { });
+      } else {
+        v.pause();
+      }
+    });
+  }, [activeVideoIdx]);
+
+  useEffect(() => {
+    if (!isMonitorOpen) return;
+    const vid = monitorVideoRef.current;
+    if (!vid) return;
+    vid.currentTime = 0;
+    vid.muted = false;
+    vid.play()
+      .then(() => setIsPlaying(true))
+      .catch(() => {
+        vid.muted = true;
+        vid.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+      });
+  }, [isMonitorOpen, activeVideoIdx]);
+
+  useEffect(() => {
+    previewVideoRefs.current.forEach((v, i) => {
+      if (!v) return;
+      if (i === activeVideoIdx) {
+        v.muted = true;
+        v.play().catch(() => { });
+      } else {
+        v.pause();
+      }
+    });
+  }, [activeVideoIdx]);
+
+  useEffect(() => {
+    if (!isMonitorOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isMonitorOpen]);
+
+  const togglePlay = () => {
+    const vid = monitorVideoRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      vid.play().then(() => setIsPlaying(true)).catch(() => { });
+    } else {
+      vid.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const openMonitor = (idx = activeVideoIdx) => {
+    setActiveVideoIdx(idx);
+    setIsMonitorOpen(true);
+  };
 
   const handleProductScroll = () => {
     const el = productSliderRef.current;
@@ -66,130 +172,264 @@ export default function Hero() {
     el.scrollTo({ left: idx * cardWidth, behavior: 'smooth' });
     setActiveProductIdx(idx);
   };
+
   return (
-    <section
-      id="home"
-      className="relative w-full bg-white text-slate-900 overflow-hidden pt-28 sm:pt-36 lg:pt-36 xl:pt-40 pb-8 lg:pb-10 min-h-[85svh] lg:min-h-[100dvh] flex items-center"
-    >
-      {/* Background Soft Glow & Curved Technological Waves (Matching Reference Image) */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden -z-0">
-        {/* Soft Radial Ambient Glow behind the isometric ecosystem */}
-        <div className="absolute top-[45%] right-[5%] -translate-y-1/2 w-[700px] lg:w-[900px] h-[600px] bg-[radial-gradient(ellipse_at_center,rgba(231,101,26,0.08)_0%,rgba(11,35,64,0.03)_40%,rgba(255,255,255,0)_70%)]" />
+    <section id="home" className="relative w-full bg-white text-slate-900 overflow-hidden">
+      {/* ================= HERO BANNER (Pure White Background + Full-Size Editorial Layout + NY Decor) ================= */}
+      <div className="relative w-full bg-white overflow-hidden pt-24 sm:pt-28 lg:pt-[132px]">
+        <NewYearGarland />
+        <NewYearDecor contained />
+        {/* Interactive Foreground Stage */}
+        <div className="relative z-10 max-w-[1620px] mx-auto px-5 sm:px-8 lg:px-10 pt-3 pb-0 sm:pt-4 sm:pb-0 lg:pt-4 lg:pb-0">
+          <div className="w-full">
+            {/* TOP ROW: Wide Bold Display Heading */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+              className="mb-2 lg:mb-2"
+            >
+              <h1 className="text-[clamp(2.5rem,7.2vw,5.75rem)] font-black tracking-[-0.04em] leading-[0.94] text-[#0B2340] uppercase">
+                <span className="text-[#E7651A]">V</span>EST INNOVATIONS
+              </h1>
+            </motion.div>
 
-        {/* Ambient technological concentric wave arcs (Top Right behind robotic hand) */}
-        <svg
-          className="absolute -top-12 -right-12 w-[800px] h-[800px] opacity-40 text-slate-200"
-          viewBox="0 0 800 800"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <circle cx="700" cy="150" r="320" stroke="currentColor" strokeWidth="1" strokeDasharray="6 6" />
-          <circle cx="700" cy="150" r="460" stroke="currentColor" strokeWidth="1.2" />
-          <circle cx="700" cy="150" r="620" stroke="currentColor" strokeWidth="0.8" />
-          <circle cx="700" cy="150" r="780" stroke="currentColor" strokeWidth="1" strokeDasharray="8 8" />
-        </svg>
+            {/* SECOND ROW: Sub-heading + Summary + Deck Switcher Left | Animated 3-Card Video Deck Right */}
+            <div className="w-full grid grid-cols-1 lg:grid-cols-12 items-start gap-8 lg:gap-8">
+              {/* LEFT COLUMN: Subhead + Summary + Square Arrow Video Switcher */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.08 }}
+                className="lg:col-span-4 flex flex-col items-start text-left max-w-md lg:self-center"
+              >
+                <p className="text-[clamp(1.4rem,3vw,2.45rem)] font-black tracking-[-0.03em] leading-[1.05] text-[#0B2340] uppercase">
+                  Engineering What&apos;s Next.
+                </p>
 
-        {/* Subtle Bottom Grid Floor Shadow */}
-        <div
-          className="absolute bottom-0 inset-x-0 h-40 opacity-30"
-          style={{
-            backgroundImage: `
-              linear-gradient(to right, rgba(203, 213, 225, 0.6) 1px, transparent 1px),
-              linear-gradient(to bottom, rgba(203, 213, 225, 0.6) 1px, transparent 1px)
-            `,
-            backgroundSize: '64px 32px',
-            transform: 'perspective(480px) rotateX(60deg)',
-            transformOrigin: 'bottom center',
-            maskImage: 'linear-gradient(to bottom, transparent 0%, black 60%, black 100%)',
-            WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 60%, black 100%)',
-          }}
-        />
+                <p className="text-sm sm:text-[15px] text-[#536578] leading-relaxed mt-5">
+                  {t('hero.descriptionPrefix')} {t('hero.description')}
+                </p>
+
+                <p className="text-sm sm:text-[15px] text-[#536578] leading-relaxed mt-3.5">
+                  From NI CompactDAQ, CompactRIO, and PXI automated test benches to PLC control panels, AI defect screening, and custom cloud software, our engineers build turnkey hardware and software built for continuous global manufacturing.
+                </p>
+
+                {/* Square Arrow-Only Video Switcher Control */}
+                <div className="mt-7 inline-flex items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveVideoIdx((prev) => (prev - 1 + HERO_VIDEOS.length) % HERO_VIDEOS.length)
+                    }
+                    aria-label="Previous video"
+                    className="w-10 h-10 rounded-lg bg-white border border-slate-200 text-[#0B2340] hover:bg-[#E7651A] hover:border-[#E7651A] hover:text-white shadow-sm flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                  >
+                    <ChevronLeft size={16} />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveVideoIdx((prev) => (prev + 1) % HERO_VIDEOS.length)
+                    }
+                    aria-label="Next video"
+                    className="w-10 h-10 rounded-lg bg-[#0B2340] text-white hover:bg-[#E7651A] shadow-sm flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                  >
+                    <ChevronRight size={16} />
+                  </button>
+                </div>
+              </motion.div>
+
+              {/* RIGHT COLUMN: Animated 3-Card Symmetric Fan Deck (Taller & Wider) */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.94, x: 24 }}
+                animate={{ opacity: 1, scale: 1, x: 0 }}
+                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.12 }}
+                className="lg:col-span-8 relative z-20 flex flex-col items-center lg:items-end mt-1 lg:-mt-2 pb-4 sm:pb-5 lg:pb-5"
+              >
+                <div
+                  onMouseEnter={() => setIsDeckHovered(true)}
+                  onMouseLeave={() => setIsDeckHovered(false)}
+                  className="relative w-full max-w-none pl-4 pr-4 sm:pl-8 sm:pr-6 lg:pl-8 lg:pr-6 pt-0 pb-2"
+                  style={{ perspective: '1200px' }}
+                >
+                  <div
+                    className="relative w-full aspect-video"
+                    style={{ transformStyle: 'preserve-3d' }}
+                  >
+                    {HERO_VIDEOS.map((vid, idx) => {
+                      const offset = (idx - activeVideoIdx + HERO_VIDEOS.length) % HERO_VIDEOS.length;
+                      const isFront = offset === 0;
+                      const isRight = offset === 1;
+
+                      const xPct = isFront ? '0%' : isRight ? '12%' : '-12%';
+                      const yPx = isFront ? 0 : 10;
+                      const scale = isFront ? 1 : 0.88;
+                      const rotateDeg = isFront ? 0 : isRight ? 3.5 : -3.5;
+                      const zIndex = isFront ? 30 : isRight ? 20 : 15;
+
+                      return (
+                        <motion.div
+                          key={vid.id}
+                          animate={{
+                            x: xPct,
+                            y: yPx,
+                            scale,
+                            rotate: rotateDeg,
+                            opacity: isFront ? 1 : 0.92,
+                          }}
+                          transition={{
+                            type: 'spring',
+                            stiffness: 185,
+                            damping: 22,
+                            mass: 0.9,
+                          }}
+                          style={{
+                            zIndex,
+                            transformOrigin: 'center center',
+                          }}
+                          onClick={() => {
+                            if (isFront) {
+                              openMonitor(idx);
+                            } else {
+                              setActiveVideoIdx(idx);
+                            }
+                          }}
+                          role="button"
+                          tabIndex={0}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              if (isFront) openMonitor(idx);
+                              else setActiveVideoIdx(idx);
+                            }
+                          }}
+                          aria-label={isFront ? `Play ${vid.title}` : `Focus ${vid.tag}`}
+                          className={`absolute inset-0 rounded-[22px] sm:rounded-[26px] overflow-hidden cursor-pointer select-none bg-white transition-shadow duration-300 ${isFront
+                              ? 'group shadow-[0_24px_60px_-12px_rgba(0,0,0,0.18)]'
+                              : 'shadow-[0_14px_36px_-10px_rgba(0,0,0,0.12)] hover:brightness-105'
+                            }`}
+                        >
+                          <video
+                            ref={(el) => {
+                              previewVideoRefs.current[idx] = el;
+                            }}
+                            src={vid.src}
+                            poster={vid.poster}
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            preload="auto"
+                            className={`w-full h-full object-contain object-center bg-black transition-opacity duration-500 ${isFront ? '' : 'brightness-90'
+                              }`}
+                          />
+
+                          <div
+                            className={`absolute inset-0 pointer-events-none transition-colors ${isFront
+                                ? 'bg-gradient-to-t from-[#060918]/20 via-transparent to-black/5 group-hover:bg-transparent'
+                                : 'bg-[#060918]/15'
+                              }`}
+                          />
+
+                          {/* Expand Pill Only on Front Card */}
+                          {isFront && (
+                            <div className="hidden sm:flex items-center gap-1.5 absolute top-4 right-4 px-3.5 py-1.5 rounded-full bg-white/90 text-[#0B2340] text-xs font-bold shadow-sm backdrop-blur-sm">
+                              <Maximize2 size={12} />
+                              <span>Click to expand</span>
+                            </div>
+                          )}
+                        </motion.div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      {/* Main Container */}
-      <div className="relative z-10 max-w-[1840px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 py-4">
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-6 xl:gap-8">
-
-          {/* ================= LEFT COLUMN: Headline, Intro & Actions (~45%) ================= */}
+      {/* ================= CENTERED VIDEO POPUP MODAL (Stays Locked In Viewport) ================= */}
+      <AnimatePresence>
+        {isMonitorOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="relative lg:col-span-5 xl:col-span-5 flex flex-col items-start text-left z-20"
+            key="video-popup"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeVideo.title}
+            className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
           >
-            {/* Eyebrow Tagline */}
-            <div className="relative z-20 inline-flex items-center gap-2.5 mb-5 sm:mb-6">
-              <span className="text-[11px] sm:text-[12px] font-extrabold uppercase tracking-[0.22em] text-[#536578]">
-                {t('hero.eyebrow')}
-              </span>
-            </div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => {
+                e.stopPropagation();
+                togglePlay();
+              }}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === ' ' || e.key === 'Enter') {
+                  e.preventDefault();
+                  togglePlay();
+                }
+              }}
+              aria-label={isPlaying ? 'Pause video' : 'Play video'}
+              className="relative w-full max-w-[1180px] max-h-[88vh] aspect-video rounded-2xl overflow-hidden bg-black shadow-2xl cursor-pointer select-none"
+            >
+              <video
+                ref={monitorVideoRef}
+                key={activeVideo.src}
+                src={activeVideo.src}
+                autoPlay
+                loop
+                playsInline
+                preload="auto"
+                onPlay={() => setIsPlaying(true)}
+                onPause={() => setIsPlaying(false)}
+                className="w-full h-full object-contain object-center"
+              />
 
-            {/* Main Headline (Exact typography & line breaks from user reference) */}
-            <h1 className="relative z-20 text-[clamp(1.9rem,8.5vw,2.75rem)] sm:text-5xl lg:text-[46px] xl:text-[54px] font-black tracking-[-0.03em] text-[#0B2340] leading-[1.08] mb-5 sm:mb-6">
-              {t('hero.titleLine1')} <br />
-              {t('hero.titleLine2')} <br />
-              <span className="text-[#E7651A]">{t('hero.titleAccent')}</span>
-            </h1>
-
-            {/* Description Paragraph */}
-            <p className="relative z-20 text-[14px] sm:text-[15px] xl:text-[16px] text-[#536578] leading-relaxed font-normal max-w-[480px] mb-8 sm:mb-10">
-              <strong className="text-[#0B2340] font-semibold">{t('hero.descriptionPrefix')}</strong> {t('hero.description')}
-            </p>
-
-            {/* CTA Buttons (Sharp Rectangular Engineering Box Style) */}
-            <div className="relative z-20 flex flex-wrap items-center gap-3 sm:gap-4">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-7 py-3 sm:py-3.5 bg-transparent hover:bg-transparent border-1.5 border-[#0B2340] hover:border-[#E7651A] text-[#0B2340] hover:text-[#E7651A] text-xs sm:text-sm font-extrabold uppercase tracking-[0.1em] sm:tracking-[0.12em] rounded-none transition-all active:scale-95 group shadow-none"
+              {/* Single Close Button */}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setIsMonitorOpen(false);
+                }}
+                aria-label="Close expanded video"
+                className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-30 w-10 h-10 rounded-full bg-white/95 hover:bg-[#E7651A] text-[#0B2340] hover:text-white shadow-lg flex items-center justify-center transition-colors cursor-pointer"
               >
-                <span>{t('hero.bookDemo')}</span>
-                <ArrowUpRight size={17} className="text-[#0B2340] group-hover:text-[#E7651A] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
-              </Link>
+                <X size={18} strokeWidth={2.5} />
+              </button>
 
-              <Link
-                href="/services/systems"
-                className="inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-7 py-3 sm:py-3.5 bg-transparent hover:bg-transparent border-1.5 border-[#0B2340] hover:border-[#E7651A] text-[#0B2340] hover:text-[#E7651A] text-xs sm:text-sm font-extrabold uppercase tracking-[0.1em] sm:tracking-[0.12em] rounded-none transition-all active:scale-95 group shadow-none"
-              >
-                <span>{t('hero.exploreSolutions')}</span>
-                <ArrowUpRight size={17} className="text-[#0B2340] group-hover:text-[#E7651A] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
-              </Link>
-            </div>
+              {!isPlaying && (
+                <div className="absolute inset-0 bg-black/25 flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-full bg-white/95 text-[#0B2340] shadow-xl flex items-center justify-center">
+                    <Play size={24} className="ml-1 fill-current" />
+                  </div>
+                </div>
+              )}
+            </motion.div>
           </motion.div>
+        )}
+      </AnimatePresence>
 
-          {/* ================= RIGHT COLUMN: Prominent Isometric IIoT Factory Ecosystem (~55%) ================= */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96, x: 20 }}
-            animate={{ opacity: 1, scale: 1, x: 0 }}
-            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-            className="lg:col-span-7 xl:col-span-7 relative flex items-center justify-center lg:justify-end my-4 sm:my-6 lg:my-0 z-10 overflow-visible w-full"
-          >
-            {/* Glowing Floor Pedestal Reflection under platforms (Shifted right with graphic) */}
-            <div className="absolute -bottom-4 sm:-bottom-11 left-1/2 lg:left-[64%] -translate-x-1/2 w-80 sm:w-[460px] lg:w-[580px] h-24 sm:h-28 bg-[#E7651A]/20 rounded-full blur-2xl sm:blur-3xl pointer-events-none" />
-
-            <div className="relative w-full mx-auto lg:mx-0 flex items-center justify-center lg:justify-end">
-              <div className="relative w-full max-w-[520px] sm:max-w-none flex items-center justify-center lg:justify-end">
-                <Image
-                  src="/Industrial Technology Automation Ecosystem.png"
-                  alt="Isometric IIoT Factory Ecosystem - VEST Innovations"
-                  width={1536}
-                  height={1024}
-                  priority
-                  className="w-full lg:w-[108%] xl:w-[112%] lg:max-w-none lg:-mr-8 xl:-mr-12 2xl:-mr-14 lg:translate-x-3 xl:translate-x-4 h-auto max-h-[440px] sm:max-h-[560px] lg:max-h-[640px] xl:max-h-[760px] 2xl:max-h-[840px] object-contain lg:object-right select-none pointer-events-none drop-shadow-[0_20px_40px_rgba(11,35,64,0.1)]"
-                />
-              </div>
-            </div>
-          </motion.div>
-
-        </div>
-
-        {/* ================= 3 FEATURED PRODUCTS SHOWCASE (Products Page Top 3) ================= */}
+      {/* ================= 3 FEATURED PRODUCTS SHOWCASE (CompactDAQ, CompactRIO, PXI) ================= */}
+      <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-8 lg:px-12 pt-3 pb-12 sm:pt-4 sm:pb-14 lg:pt-5 lg:pb-16">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.3 }}
-          className="mt-16 sm:mt-20 lg:mt-24 pt-4"
+          transition={{ duration: 0.7, delay: 0.2 }}
         >
-          {/* Products Container: Horizontal Slide Carousel on Mobile, 3-Col Grid on Desktop */}
           <div
             ref={productSliderRef}
             onScroll={handleProductScroll}
@@ -202,9 +442,7 @@ export default function Hero() {
                 href={prod.href}
                 className="group flex flex-col items-center cursor-pointer select-none w-[82vw] max-w-[340px] md:w-auto shrink-0 snap-center md:snap-align-none"
               >
-                {/* White Rounded Card Box with Hover Description Overlay */}
                 <div className="relative w-full aspect-[16/10] sm:aspect-[16/9.5] bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-[0_4px_20px_-4px_rgba(11,35,64,0.06)] group-hover:border-slate-300 group-hover:shadow-[0_16px_36px_-6px_rgba(11,35,64,0.14)] group-hover:-translate-y-1.5 transition-all duration-300 overflow-hidden">
-                  {/* Default State: Full Product Image (Contain to show 100% of the image without side cropping) */}
                   <div className="absolute inset-0 flex items-center justify-center p-2.5 sm:p-3">
                     <div className="relative w-full h-full">
                       <Image
@@ -217,14 +455,10 @@ export default function Hero() {
                     </div>
                   </div>
 
-                  {/* Hover Overlay: Light Frosted Card with Black Text over Full Product Image */}
                   <div className="absolute inset-0 bg-white/80 backdrop-blur-[3px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 sm:p-6 flex flex-col justify-between z-20">
-                    {/* Black Description Text */}
                     <p className="relative z-10 text-black text-xs sm:text-[13px] md:text-[13.5px] leading-relaxed font-medium">
                       {prod.description}
                     </p>
-
-                    {/* Read More Button with » icon */}
                     <div className="relative z-10 flex justify-end items-center mt-2">
                       <span className="text-[#E7651A] font-bold text-xs sm:text-sm inline-flex items-center gap-1 transition-colors">
                         {t('common.readMore')} <span className="text-base">&raquo;</span>
@@ -233,7 +467,6 @@ export default function Hero() {
                   </div>
                 </div>
 
-                {/* Typography Below Card */}
                 <div className="mt-4 sm:mt-5 text-center">
                   <h3 className="text-base sm:text-lg font-bold text-[#0B2340] group-hover:text-[#E7651A] transition-colors leading-snug">
                     {prod.title}
@@ -246,7 +479,6 @@ export default function Hero() {
             ))}
           </div>
 
-          {/* Slider Pagination Bars (Mobile Only - Hidden on Desktop) */}
           <div className="flex md:hidden items-center justify-center gap-2 mt-6">
             {FEATURED_PRODUCTS.map((_, idx) => (
               <button
@@ -254,9 +486,7 @@ export default function Hero() {
                 type="button"
                 onClick={() => scrollToProduct(idx)}
                 aria-label={`Go to slide ${idx + 1}`}
-                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${activeProductIdx === idx
-                  ? 'w-10 bg-[#E7651A]'
-                  : 'w-7 bg-slate-300 hover:bg-slate-400'
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${activeProductIdx === idx ? 'w-10 bg-[#E7651A]' : 'w-7 bg-slate-300 hover:bg-slate-400'
                   }`}
               />
             ))}

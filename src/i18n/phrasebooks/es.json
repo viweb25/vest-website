@@ -6891,13 +6891,9 @@
   "From our engineering headquarters near Tambaram, Chennai and our team in Ciudad Juárez, Mexico, our teams architect modular LabVIEW test stations (CompactDAQ, CompactRIO, PXI), deterministic PLC & SCADA cells, AI Vision Check inspection systems, and enterprise SaaS platforms built with complete source-code ownership.": "Desde nuestra sede de ingeniería cerca de Tambaram, Chennai, y nuestro equipo en Ciudad Juárez, México, nuestros equipos diseñan estaciones de prueba LabVIEW modulares (CompactDAQ, CompactRIO, PXI), celdas deterministas de PLC y SCADA, sistemas de inspección de visión artificial AI Vision Check y plataformas SaaS empresariales construidas con propiedad total del código fuente.",
   "Most companies coordinate separate contractors for automated test benches, factory PLCs, and internal business software. VEST Innovations unifies all three under one engineering roof.": "La mayoría de las empresas coordinan contratistas separados para bancos de prueba automatizados, PLCs de fábrica y software empresarial interno. VEST Innovations unifica los tres bajo un mismo techo de ingeniería.",
   "Chennai HQ & Mexico": "Sede en Chennai y México",
-  "Alex Rivera": "Alex Rivera",
   "Founder & CEO": "Fundador y Director Ejecutivo (CEO)",
-  "Sarah Chen": "Sarah Chen",
   "Head of Design": "Jefa de Diseño",
-  "Marcus Johnson": "Marcus Johnson",
   "Lead Engineer": "Ingeniero Líder",
-  "Elena Rodriguez": "Elena Rodriguez",
   "Product Manager": "Gerente de Productos",
   "Global Locations": "Ubicaciones Globales",
   "India": "India",
@@ -8894,5 +8890,9 @@
   "Which battery cell form factors does CellPulse EOL validate?": "¿Qué formatos de celda de batería valida CellPulse EOL?",
   "CellPulse EOL supports quick-change pneumatic and servo fixtures for cylindrical (18650, 21700, 4680), prismatic, and pouch cells.": "CellPulse EOL admite fijaciones neumáticas y servo de cambio rápido para celdas cilíndricas (18650, 21700, 4680), prismáticas y pouch.",
   "How does CellPulse EOL synchronize test results with factory MES?": "¿Cómo sincroniza CellPulse EOL los resultados de prueba con el MES de fábrica?",
-  "Integrated barcode/2D QR scanning pairs each cell serial ID with OCV, AC-IR/DC-IR, insulation resistance, and Pass/Bin grade records for direct SQL, CSV, or REST MES traceability.": "El escaneo integrado de código de barras/QR 2D vincula cada serial con OCV, AC-IR/DC-IR, resistencia de aislamiento y grado Pass/Bin hacia SQL, CSV o REST MES."
+  "Integrated barcode/2D QR scanning pairs each cell serial ID with OCV, AC-IR/DC-IR, insulation resistance, and Pass/Bin grade records for direct SQL, CSV, or REST MES traceability.": "El escaneo integrado de código de barras/QR 2D vincula cada serial con OCV, AC-IR/DC-IR, resistencia de aislamiento y grado Pass/Bin hacia SQL, CSV o REST MES.",
+  "Nivas SR": "Nivas SR",
+  "Sadhana shree S": "Sadhana shree S",
+  "Rahul .R": "Rahul .R",
+  "Silambarasan S": "Silambarasan S"
 }
