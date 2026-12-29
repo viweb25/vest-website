@@ -186,6 +186,151 @@ const getProductData = (id: string) => {
       )
     },
     {
+      id: "ai-vision-tester",
+      title: "AI Vision PCB Tester",
+      type: "AI Machine Vision Inspection ATE",
+      category: "Optical & AI Vision ATE",
+      status: "Available",
+      maker: "VEST Innovations",
+      lead: "Automated Optical & AI Defect Screening for Populated Circuit Boards\n\nBuilt by VEST Innovations on industrial cameras, enclosed LED illumination, and LabVIEW vision pipelines, the AI Vision PCB Tester checks component presence, polarity orientation, markings, and solder defects across high-mix and high-volume SMT and mixed-technology assemblies before enclosure integration.",
+      features: [
+        "Enclosed Anti-Glare Brushed Aluminum Inspection Bay",
+        "Programmable Multi-Angle Ring LED Illumination",
+        "Component Presence, Skew & Tombstone Screening",
+        "Diode Polarity & IC Pin-1 Orientation Verification",
+        "Solder Joint & Fine-Pitch Lead Inspection",
+        "1D/2D Barcode Serial Binding & Recipe Switching",
+        "Annotated Defect Crop Image Archiving",
+        "SMEMA Conveyor & Plant MES Database Integration"
+      ],
+      primaryCta: { label: "Request an AI Vision Quote", href: "/book?product=ai-vision-tester" },
+      secondaryCta: { label: "Schedule Vision ATE Consultation", href: "/book?product=ai-vision-tester" },
+      imageSubtitle: "AUTOMATED AI VISION PCB INSPECTION",
+      imageMock: (
+        <img
+          src="/ai-vision-pcb-inspection-station.jpg"
+          alt="AI Vision PCB Inspection Tester evaluating an assembled circuit board by VEST Innovations"
+          className="w-full h-full object-cover object-center"
+        />
+      )
+    },
+    {
+      id: "ecu-functional-tester",
+      title: "ECU Functional Tester",
+      type: "Black-Box Automotive & EV Control ATE",
+      category: "Automotive & EV Testing",
+      status: "Available",
+      maker: "VEST Innovations",
+      lead: "Post-Enclosure Validation for Automotive & EV Electronic Control Units\n\nEngineered by VEST Innovations using NI PXI/CompactDAQ instrumentation, protective relay matrices, and NI TestStand sequencing, the ECU Functional Tester interfaces directly through sealed production connectors to emulate vehicle sensors, validate CAN/CAN-FD/LIN communication, apply real electrical loads, and test fault recovery.",
+      features: [
+        "Sealed Connector Black-Box Functional Validation",
+        "BMS, VCU, MCU, DC-DC & Engine ECU Compatibility",
+        "Analog, Digital & PWM Sensor Input Simulation",
+        "CAN, CAN-FD, LIN, RS422 & SENT Bus Verification",
+        "Short-to-Battery, Short-to-Ground & Open-Line Faults",
+        "Representative Inductive & Resistive Load Switching",
+        "Single-DUT Fixture & Parallel Multi-Cavity Racks",
+        "NI TestStand & LabVIEW MES Pass/Fail Traceability"
+      ],
+      primaryCta: { label: "Request an ECU Tester Quote", href: "/book?product=ecu-functional-tester" },
+      secondaryCta: { label: "Schedule ECU ATE Consultation", href: "/book?product=ecu-functional-tester" },
+      imageSubtitle: "SEALED ECU BLACK-BOX VALIDATION",
+      imageMock: (
+        <img
+          src="/automotive-ecu-functional-tester-rack.jpg"
+          alt="ECU Functional Tester rack connected to a sealed automotive control module by VEST Innovations"
+          className="w-full h-full object-cover object-center"
+        />
+      )
+    },
+    {
+      id: "end-of-line-tester",
+      title: "End-of-Line (EOL) Tester",
+      type: "Production Bed-of-Nails & Functional ATE",
+      category: "Production Line ATE",
+      status: "Available",
+      maker: "VEST Innovations",
+      lead: "Final Electrical Probing, Flashing & Traceability Prior to Dispatch\n\nDesigned by VEST Innovations for electronics assembly floors, the End-of-Line (EOL) Tester pairs pneumatic spring-pin bed-of-nails fixtures with isolated NI measurement hardware and NI TestStand automation to run unpowered short checks, bootloader programming, functional I/O tests, and pass-only serialization.",
+      features: [
+        "Pneumatic Spring-Loaded Pin Bed-of-Nails Fixtures",
+        "Unpowered Short & Open Rail Safety Pre-Checks",
+        "Integrated JTAG, SWD & Bus Bootloader Flashing",
+        "Voltage, Current, PWM & Analog Tolerance Verification",
+        "Interlocked Enclosure & Two-Hand Start Protection",
+        "Quick-Change Auto-ID Cassette Tooling Options",
+        "Multi-UP Panel Parallel Testing for High JPH Lines",
+        "Automated Barcode Printing & SQL/MES Sync"
+      ],
+      primaryCta: { label: "Request an EOL Tester Quote", href: "/book?product=end-of-line-tester" },
+      secondaryCta: { label: "Schedule EOL ATE Consultation", href: "/book?product=end-of-line-tester" },
+      imageSubtitle: "FINAL PRODUCTION VERIFICATION STATION",
+      imageMock: (
+        <img
+          src="/pcba-end-of-line-eol-test-station.jpg"
+          alt="End-of-Line PCBA spring-pin test station by VEST Innovations"
+          className="w-full h-full object-cover object-center"
+        />
+      )
+    },
+    {
+      id: "radio-frequency-tester",
+      title: "Radio Frequency (RF) Tester",
+      type: "Shielded Wireless & Telematics ATE",
+      category: "RF & Wireless ATE",
+      status: "Available",
+      maker: "VEST Innovations",
+      lead: "Isolated Chamber Validation for Wireless Modules & Telematics Hardware\n\nBuilt by VEST Innovations around gasketed RF-shielded enclosures, pyramidal internal absorbers, and precision coaxial instrumentation, the Radio Frequency (RF) Tester eliminates factory wireless interference so transmit power, receiver sensitivity, and functional DC checks stay repeatable across production shifts.",
+      features: [
+        "Machined RF-Shielded Test Enclosure with Gaskets",
+        "Pyramidal RF Absorber Cavity Damping",
+        "Filtered DC Power, CAN, USB & Ethernet Bulkheads",
+        "Low-Loss SMA Coaxial & Near-Field Antenna Coupling",
+        "Multi-Port RF Path Switching (GNSS, Cellular, BLE, Wi-Fi)",
+        "Unified DC Power-Up & Wireless Link Test Sequences",
+        "Manual Benchtop Latch & Pneumatic Lid Formats",
+        "LabVIEW Automated Trace Logging & Serialization"
+      ],
+      primaryCta: { label: "Request an RF Tester Quote", href: "/book?product=radio-frequency-tester" },
+      secondaryCta: { label: "Schedule RF ATE Consultation", href: "/book?product=radio-frequency-tester" },
+      imageSubtitle: "SHIELDED RF & WIRELESS VALIDATION",
+      imageMock: (
+        <img
+          src="/shielded-rf-test-chamber-ate.jpg"
+          alt="Shielded Radio Frequency RF test chamber and analyzer setup by VEST Innovations"
+          className="w-full h-full object-cover object-center"
+        />
+      )
+    },
+    {
+      id: "vehicle-test-bench",
+      title: "Vehicle Test Bench",
+      type: "Automotive Subsystem Integration & HIL Rig",
+      category: "Lab & HIL Validation",
+      status: "Available",
+      maker: "VEST Innovations",
+      lead: "Full Vehicle-Harness Integration Inside an Accessible Laboratory Rig\n\nEngineered by VEST Innovations on modular T-slot aluminum framing, vehicle-grade wiring looms, DIN signal breakouts, and lower-bay programmable DC power racks, the Vehicle Test Bench lets automotive and EV R&D teams test interconnected ECUs, harnesses, and loads together without a prototype chassis.",
+      features: [
+        "Modular T-Slot Aluminum Mobile Integration Frame",
+        "Authentic OEM Vehicle Wiring Loom & Connector Layout",
+        "Front-Panel DIN Terminal & Banana Jack Breakouts",
+        "Lower-Bay Programmable DC Supply & Load Banks",
+        "Fused Protection, Toggle Faults & Emergency Stop",
+        "Multi-Module CAN, CAN-FD & LIN Bus Tap Ports",
+        "Open Lab Debug & Scripted Regression Modes",
+        "Expandable Harness Plates for Platform Updates"
+      ],
+      primaryCta: { label: "Request a Test Bench Quote", href: "/book?product=vehicle-test-bench" },
+      secondaryCta: { label: "Schedule Bench ATE Consultation", href: "/book?product=vehicle-test-bench" },
+      imageSubtitle: "AUTOMOTIVE SUBSYSTEM INTEGRATION BENCH",
+      imageMock: (
+        <img
+          src="/automotive-vehicle-subsystem-test-bench.jpg"
+          alt="Modular Automotive Vehicle Test Bench with ECU harness breakout panels by VEST Innovations"
+          className="w-full h-full object-cover object-center"
+        />
+      )
+    },
+    {
       id: "erp",
       title: "VEST ERP",
       type: "Business Management Platform",
@@ -1644,7 +1789,60 @@ function ProductInDepthSpecs({ productId, isMobile = false }: { productId: strin
             </div>
           </div>
 
-          {/* 2. Supported Formats & Chemistries */}
+          {/* 2. Extra Visual Deep-Dives (2 Images + Content) */}
+          <div className="space-y-4 border-t border-slate-300 pt-10">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
+                Fixture &amp; Probe Engineering
+              </span>
+              <h3 className={sectionHeadingClass}>4-Wire Kelvin Contact Nest &amp; Guarded Access</h3>
+            </div>
+            <div className="w-full overflow-hidden border border-slate-300 bg-[#f2f2f2]">
+              <img
+                src="/cellpulse-eol-kelvin-probe-fixture.jpg"
+                alt="VEST Innovations CellPulse EOL 4-wire gold Kelvin probe nest testing cylindrical and prismatic battery cells"
+                className="w-full max-h-[380px] object-cover object-center"
+              />
+            </div>
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+              Engineered by VEST Innovations, the CellPulse EOL contact block isolates force current probes from sense voltage pins to remove cable and contact-resistance error during milliohm AC-IR sweeps. Quick-change insulated cartridges accommodate cylindrical, prismatic, and pouch tabs behind polycarbonate light-curtain guards.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {['4-Wire Kelvin Probes', 'Dual-Hand Interlock', 'Quick-Change Cartridges', 'Milliohm Repeatability'].map((tag) => (
+                <span key={tag} className="px-3 py-1 bg-white text-slate-800 text-xs font-semibold border border-slate-300 shadow-sm">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-4 border-t border-slate-300 pt-10">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
+                Battery Cycler &amp; Telemetry
+              </span>
+              <h3 className={sectionHeadingClass}>Cell-to-Module Cycling &amp; Pack Grading Control</h3>
+            </div>
+            <div className="w-full py-3 px-4 overflow-hidden border border-slate-300 bg-[#f2f2f2] flex items-center justify-center">
+              <img
+                src="/EV Battery and Powertrain Test Bench.png"
+                alt="VEST Innovations CellPulse EOL high-current EV battery validation and cycler bench"
+                className="w-full max-h-[380px] object-contain object-center mix-blend-multiply"
+              />
+            </div>
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+              Powered by VEST Innovations LabVIEW sequencing and NI measurement instrumentation, every passing cell is graded by OCV, impedance, and insulation resistance before downstream EV module assembly. Full unit telemetry and barcode IDs write automatically to factory SQL and MES databases.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {['VEST Innovations LabVIEW', 'NI PXI & CompactDAQ', 'Auto Grade Binning', 'SQL / MES Traceability'].map((tag) => (
+                <span key={tag} className="px-3 py-1 bg-white text-slate-800 text-xs font-semibold border border-slate-300 shadow-sm">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* 3. Supported Formats & Chemistries */}
           <div className="space-y-4 border-t border-slate-300 pt-10">
             <div>
               <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
@@ -1734,6 +1932,521 @@ function ProductInDepthSpecs({ productId, isMobile = false }: { productId: strin
                 <div key={benefit} className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#E7651A] shrink-0 mt-0.5" strokeWidth={2.5} />
                   <span>{benefit}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ─── AI Vision PCB Inspection Tester ─── */}
+      {productId === 'ai-vision-tester' && (
+        <div className={paddedWrapperClass}>
+          <div className="space-y-5">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
+                Optical Inspection Architecture
+              </span>
+              <h3 className={sectionHeadingClass}>AI Vision PCB Screening Subsystems</h3>
+            </div>
+            <div className="divide-y divide-slate-300 border-y border-slate-300">
+              {[
+                { num: "01", title: "Enclosed Anti-Glare Optical Hood", desc: "Rigid brushed-aluminum and acrylic bay shields inspection zones from variable overhead plant lighting." },
+                { num: "02", title: "Structured Multi-Angle Ring Illumination", desc: "Programmable LED zones highlight solder fillets, silkscreen markings, and shiny lead surfaces clearly." },
+                { num: "03", title: "Component & Polarity Verification", desc: "Identifies missing parts, tombstones, skew, reversed diodes, and IC pin-1 orientation faults." },
+                { num: "04", title: "Solder Joint & Connector Screening", desc: "Evaluates fine-pitch solder bridges, header pin straightness, and variant build switches." },
+                { num: "05", title: "Recipe-Driven Multi-Board Changeover", desc: "Barcode scanning switches inspection coordinates and pass thresholds automatically per PCB part number." },
+                { num: "06", title: "Annotated Defect Capture & MES Sync", desc: "Saves pass/fail results alongside cropped defect images tied directly to each board serial code." }
+              ].map((feat) => (
+                <div key={feat.num} className="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline">
+                  <div className="md:col-span-5 flex items-baseline gap-2.5">
+                    <span className="font-mono text-xs font-black text-[#E7651A]">{feat.num}</span>
+                    <h4 className="text-sm sm:text-base font-bold text-[#0B2340]">{feat.title}</h4>
+                  </div>
+                  <p className="md:col-span-7 text-xs sm:text-sm text-slate-700 leading-relaxed">{feat.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="space-y-4 border-t border-slate-300 pt-10">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
+                Edge Vision Inference
+              </span>
+              <h3 className={sectionHeadingClass}>Real-Time ONNX Defect Scoring &amp; Heatmap Verification</h3>
+            </div>
+            <div className="w-full py-3 px-4 overflow-hidden border border-slate-300 bg-[#f2f2f2] flex items-center justify-center">
+              <img
+                src="/AI Machine Vision Inspection Station - clean.png"
+                alt="VEST Innovations AI Machine Vision Inspection Station executing ONNX defect detection and anomaly heatmaps"
+                className="w-full max-h-[380px] object-contain object-center mix-blend-multiply"
+              />
+            </div>
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+              VEST Innovations deploys calibrated industrial optics paired with local ONNX neural models and deterministic pass/fail thresholds. Operators see instant OK/NG counts, anomaly localization heatmaps, and component bounding boxes right on the station display without waiting on cloud round-trips.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {['ONNX Edge Runtime', 'VEST Innovations Optics', 'Anomaly Heatmaps', 'Inline SMEMA Triggering'].map((tag) => (
+                <span key={tag} className="px-3 py-1 bg-white text-slate-800 text-xs font-semibold border border-slate-300 shadow-sm">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="space-y-4 border-t border-slate-300 pt-10">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
+                Unified Line Software
+              </span>
+              <h3 className={sectionHeadingClass}>LabVIEW Vision, PXI &amp; SQL MES Traceability</h3>
+            </div>
+            <div className="w-full py-3 px-4 overflow-hidden border border-slate-300 bg-[#f2f2f2] flex items-center justify-center">
+              <img
+                src="/LabVIEW Vision Inspection Workstation.png"
+                alt="VEST Innovations LabVIEW Vision Inspection Workstation with NI PXI chassis and SQL MES database logging"
+                className="w-full max-h-[380px] object-contain object-center mix-blend-multiply"
+              />
+            </div>
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+              Combined with NI PXI instrumentation inside VEST Innovations software suites, the station fuses optical assembly inspection with live electrical signature checks in a single workcell—committing every board recipe, verdict, and cropped image directly into SQL and plant MES records.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {['LabVIEW Vision', 'NI PXI Synchronization', 'Auto Recipe Switching', 'SQL / MES Audit Log'].map((tag) => (
+                <span key={tag} className="px-3 py-1 bg-white text-slate-800 text-xs font-semibold border border-slate-300 shadow-sm">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="space-y-5 border-t border-slate-300 pt-10">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
+                Execution Sequence
+              </span>
+              <h3 className={sectionHeadingClass}>4-Stage Inline Vision Workflow</h3>
+            </div>
+            <div className="border-l-2 border-[#E7651A] pl-5 sm:pl-7 space-y-5">
+              {[
+                { step: "01. Barcode Intake & Board Nesting", desc: "Operator or SMEMA conveyor indexes the populated PCBA onto datum pins and reads the board serial." },
+                { step: "02. Multi-Angle Illumination Capture", desc: "Overhead industrial optics acquire distortion-free images across defined field-of-view zones." },
+                { step: "03. AI Model & Geometric Scoring", desc: "LabVIEW vision pipelines verify placement, polarity, markings, and solder regions against reference tolerances." },
+                { step: "04. Pass Release & Visual Audit Log", desc: "Operator HMI flags any failed designator visually while logging full verdicts and defect crops to MES." }
+              ].map((item) => (
+                <div key={item.step}>
+                  <h4 className="text-sm sm:text-base font-bold text-[#0B2340]">{item.step}</h4>
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed mt-1">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ─── ECU Functional Tester ─── */}
+      {productId === 'ecu-functional-tester' && (
+        <div className={paddedWrapperClass}>
+          <div className="space-y-5">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
+                Validation Architecture
+              </span>
+              <h3 className={sectionHeadingClass}>ECU Black-Box Test Subsystems</h3>
+            </div>
+            <div className="divide-y divide-slate-300 border-y border-slate-300">
+              {[
+                { num: "01", title: "19-Inch NI PXI & CompactDAQ Rack", desc: "Houses programmable battery/ignition supplies, switching cards, and isolated measurement modules." },
+                { num: "02", title: "Analog, Resistance & PWM Emulation", desc: "Simulates NTC thermistors, speed sensors, throttle pedals, and crank/cam waveforms cleanly." },
+                { num: "03", title: "Vehicle Bus & Diagnostic Verification", desc: "Exercises CAN, CAN-FD, LIN, RS422, and SENT traffic with UDS diagnostic frame checking." },
+                { num: "04", title: "Fault Injection Relay Matrix", desc: "Verifies safe cut-off and DTC reporting under short-to-battery, short-to-ground, and open-circuit faults." },
+                { num: "05", title: "Quick-Latch Harness Fixture", desc: "Ergonomic zero-insertion-force mating block protects production ECU pins across continuous test cycles." },
+                { num: "06", title: "NI TestStand Automated Traceability", desc: "Executes deterministic limit checks with ATML/SQL reporting and parallel multi-DUT expansion options." }
+              ].map((feat) => (
+                <div key={feat.num} className="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline">
+                  <div className="md:col-span-5 flex items-baseline gap-2.5">
+                    <span className="font-mono text-xs font-black text-[#E7651A]">{feat.num}</span>
+                    <h4 className="text-sm sm:text-base font-bold text-[#0B2340]">{feat.title}</h4>
+                  </div>
+                  <p className="md:col-span-7 text-xs sm:text-sm text-slate-700 leading-relaxed">{feat.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="space-y-4 border-t border-slate-300 pt-10">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
+                Bus &amp; Diagnostic Validation
+              </span>
+              <h3 className={sectionHeadingClass}>CAN, CAN-FD, LIN &amp; Automotive Ethernet Monitoring</h3>
+            </div>
+            <div className="w-full py-3 px-4 overflow-hidden border border-slate-300 bg-[#f2f2f2] flex items-center justify-center">
+              <img
+                src="/Automotive Ethernet and CAN Diagnostic Workstation.png"
+                alt="VEST Innovations ECU Functional Tester Automotive Ethernet CAN and LIN diagnostic hardware setup"
+                className="w-full max-h-[380px] object-contain object-center mix-blend-multiply"
+              />
+            </div>
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+              VEST Innovations equips the ECU Functional Tester with industrial NI Automotive Ethernet, CAN/CAN-FD, LIN, and FlexRay transceivers to exercise production controller firmware end-to-end—reading DTC fault memory, verifying frame timing, and confirming wake/sleep current budgets.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {['CAN / CAN-FD & LIN', 'Automotive Ethernet', 'UDS Diagnostics', 'VEST Innovations ATE'].map((tag) => (
+                <span key={tag} className="px-3 py-1 bg-white text-slate-800 text-xs font-semibold border border-slate-300 shadow-sm">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="space-y-4 border-t border-slate-300 pt-10">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
+                Relay &amp; Fault Matrix
+              </span>
+              <h3 className={sectionHeadingClass}>Programmable I/O Stimulus &amp; Fault Switching Hardware</h3>
+            </div>
+            <div className="w-full py-3 px-4 overflow-hidden border border-slate-300 bg-[#f2f2f2] flex items-center justify-center">
+              <img
+                src="/Automated IO Stimulus Matrix.png"
+                alt="VEST Innovations custom automated IO stimulus and fault injection switching matrix boards"
+                className="w-full max-h-[380px] object-contain object-center mix-blend-multiply"
+              />
+            </div>
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+              Custom multilayer switching matrices built by VEST Innovations route programmable analog sensors, PWM signals, short-to-battery/ground faults, and open-circuit injections safely under NI TestStand control—validating ECU hardware protection without manual probe rewiring.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {['Automated Fault Matrix', 'Short / Open Injection', 'Custom PCB Routing', 'NI TestStand Control'].map((tag) => (
+                <span key={tag} className="px-3 py-1 bg-white text-slate-800 text-xs font-semibold border border-slate-300 shadow-sm">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="space-y-5 border-t border-slate-300 pt-10">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
+                Execution Sequence
+              </span>
+              <h3 className={sectionHeadingClass}>4-Stage Functional Test Flow</h3>
+            </div>
+            <div className="border-l-2 border-[#E7651A] pl-5 sm:pl-7 space-y-5">
+              {[
+                { step: "01. Connector Docking & Serial Scan", desc: "Sealed BMS, VCU, or MCU docks into the harness fixture and loads its part-specific TestStand sequence." },
+                { step: "02. Quiescent & Active Current Check", desc: "Controlled battery rails energize the controller while measuring sleep and wake current consumption." },
+                { step: "03. I/O Stimulus & Protocol Check", desc: "Simulated sensor inputs drive real output loads while verifying CAN/LIN telemetry and PWM drivers." },
+                { step: "04. Fault Injection & MES Commit", desc: "Boundary shorts validate safe fault flags before writing full unit parametric records to factory MES." }
+              ].map((item) => (
+                <div key={item.step}>
+                  <h4 className="text-sm sm:text-base font-bold text-[#0B2340]">{item.step}</h4>
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed mt-1">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ─── End-of-Line (EOL) Tester ─── */}
+      {productId === 'end-of-line-tester' && (
+        <div className={paddedWrapperClass}>
+          <div className="space-y-5">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
+                Production Architecture
+              </span>
+              <h3 className={sectionHeadingClass}>End-of-Line Probing &amp; Flashing Subsystems</h3>
+            </div>
+            <div className="divide-y divide-slate-300 border-y border-slate-300">
+              {[
+                { num: "01", title: "Pneumatic Spring-Pin Probe Head", desc: "Precision-guided bed-of-nails plates probe PCB pads reliably without stressing solder joints." },
+                { num: "02", title: "Enclosed Safety Guarding & Interlocks", desc: "Brushed steel and glass enclosure pairs light curtains or dual-hand start switches for operator safety." },
+                { num: "03", title: "Unpowered Short & Open Screening", desc: "Confirms zero power-rail shorts prior to energizing DC supplies and downstream drivers." },
+                { num: "04", title: "Integrated Bootloader Programming", desc: "Flashes production firmware and trim constants over JTAG, SWD, or vehicle buses inside the same nest." },
+                { num: "05", title: "Keyed Quick-Change Cassette Kits", desc: "Reuses the core NI instrumentation cabinet across multiple board assemblies via auto-ID fixture cassettes." },
+                { num: "06", title: "FPY Tracking & Pass-Only Labeling", desc: "Prints serialized barcode/QR labels strictly upon full pass while archiving parametric logs to MES." }
+              ].map((feat) => (
+                <div key={feat.num} className="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline">
+                  <div className="md:col-span-5 flex items-baseline gap-2.5">
+                    <span className="font-mono text-xs font-black text-[#E7651A]">{feat.num}</span>
+                    <h4 className="text-sm sm:text-base font-bold text-[#0B2340]">{feat.title}</h4>
+                  </div>
+                  <p className="md:col-span-7 text-xs sm:text-sm text-slate-700 leading-relaxed">{feat.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="space-y-4 border-t border-slate-300 pt-10">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
+                Probing &amp; Serialization
+              </span>
+              <h3 className={sectionHeadingClass}>Spring-Pin Nest Clamping &amp; Automated QR Binding</h3>
+            </div>
+            <div className="w-full py-3 px-4 overflow-hidden border border-slate-300 bg-[#f2f2f2] flex items-center justify-center">
+              <img
+                src="/Industrial QR Scanning Clamp Machine.png"
+                alt="VEST Innovations End-of-Line spring-pin pogo probe PCB clamping fixture with overhead 2D barcode scanner"
+                className="w-full max-h-[380px] object-contain object-center mix-blend-multiply"
+              />
+            </div>
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+              Each End-of-Line nest engineered by VEST Innovations aligns spring-loaded gold pogo probes over PCBA test pads while fixed optical scanners bind every unit serial number prior to firmware flashing and rail power-up. Keyed cassette tooling swaps rapidly across PCB variants.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {['Spring-Pin Bed-of-Nails', 'Overhead 2D Scanner', 'Quick-Change Cassettes', 'VEST Innovations Tooling'].map((tag) => (
+                <span key={tag} className="px-3 py-1 bg-white text-slate-800 text-xs font-semibold border border-slate-300 shadow-sm">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="space-y-4 border-t border-slate-300 pt-10">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
+                Safety &amp; Factory Cell
+              </span>
+              <h3 className={sectionHeadingClass}>Interlocked Shop-Floor Bay &amp; LabVIEW Pass/Fail Station</h3>
+            </div>
+            <div className="w-full overflow-hidden border border-slate-300 bg-[#f2f2f2]">
+              <img
+                src="/Automated Test System and LabVIEW Workstation.png"
+                alt="VEST Innovations enclosed End-of-Line automated test enclosure with safety light curtains and LabVIEW PASS station"
+                className="w-full max-h-[380px] object-cover object-center"
+              />
+            </div>
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+              Built for continuous manufacturing lines by VEST Innovations, the enclosed production station pairs safety light curtains, pneumatic hold-down interlocks, and multi-color status towers with deterministic LabVIEW PASS/FAIL gating so only fully verified boards proceed to label printing.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {['Safety Light Curtains', 'JTAG / SWD Flashing', 'Pass-Only Labeling', 'First Pass Yield MES'].map((tag) => (
+                <span key={tag} className="px-3 py-1 bg-white text-slate-800 text-xs font-semibold border border-slate-300 shadow-sm">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="space-y-5 border-t border-slate-300 pt-10">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
+                Execution Sequence
+              </span>
+              <h3 className={sectionHeadingClass}>4-Stage Production EOL Flow</h3>
+            </div>
+            <div className="border-l-2 border-[#E7651A] pl-5 sm:pl-7 space-y-5">
+              {[
+                { step: "01. Serial Scan & Safety Clamp", desc: "Barcode intake verifies work order readiness and engages pneumatic spring-pin contact safely." },
+                { step: "02. Resistance & Rail Bring-Up", desc: "Pre-power continuity checks clear before regulated voltage rails power up the board." },
+                { step: "03. Flashing & Functional Verification", desc: "Bootloader image loads cleanly followed by digital, analog, PWM, and communication verification." },
+                { step: "04. Release, Label Print & Sync", desc: "Automatic pass label printing and SQL/REST MES logging keep First Pass Yield auditable." }
+              ].map((item) => (
+                <div key={item.step}>
+                  <h4 className="text-sm sm:text-base font-bold text-[#0B2340]">{item.step}</h4>
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed mt-1">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ─── Radio Frequency (RF) Tester ─── */}
+      {productId === 'radio-frequency-tester' && (
+        <div className={paddedWrapperClass}>
+          <div className="space-y-5">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
+                RF Isolation Architecture
+              </span>
+              <h3 className={sectionHeadingClass}>Shielded Chamber &amp; Measurement Subsystems</h3>
+            </div>
+            <div className="divide-y divide-slate-300 border-y border-slate-300">
+              {[
+                { num: "01", title: "RF-Shielded Machined Enclosure", desc: "Heavy conductive gaskets isolate internal DUT measurements from noisy factory RF bands." },
+                { num: "02", title: "Pyramidal Absorber Cavity Lining", desc: "Minimizes internal wall reflections for stable radiated and near-field antenna testing." },
+                { num: "03", title: "Filtered Power & Data Bulkheads", desc: "Decoupled DC, CAN, USB, and Ethernet feedthroughs prevent cabling from leaking external EMI." },
+                { num: "04", title: "Coaxial SMA & Multi-Antenna Switching", desc: "Low-loss coaxial paths route GNSS, cellular, BLE, and Wi-Fi channels to precision RF analyzers." },
+                { num: "05", title: "Manual Bench & Pneumatic Line Formats", desc: "Available as compact toggle-latch R&D chambers or automated pneumatic production stations." },
+                { num: "06", title: "Combined DC + Wireless Sequencing", desc: "LabVIEW software coordinates current drain, RF calibration, and spectrum pass limits in one run." }
+              ].map((feat) => (
+                <div key={feat.num} className="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline">
+                  <div className="md:col-span-5 flex items-baseline gap-2.5">
+                    <span className="font-mono text-xs font-black text-[#E7651A]">{feat.num}</span>
+                    <h4 className="text-sm sm:text-base font-bold text-[#0B2340]">{feat.title}</h4>
+                  </div>
+                  <p className="md:col-span-7 text-xs sm:text-sm text-slate-700 leading-relaxed">{feat.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="space-y-4 border-t border-slate-300 pt-10">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
+                RF &amp; DC Instrumentation
+              </span>
+              <h3 className={sectionHeadingClass}>Integrated Vector Signal Analyzer &amp; Precision DC Stack</h3>
+            </div>
+            <div className="w-full py-3 px-4 overflow-hidden border border-slate-300 bg-[#f2f2f2] flex items-center justify-center">
+              <img
+                src="/Precision NI Laboratory Instrument Stack.png"
+                alt="VEST Innovations RF Tester NI PXIe-5668 signal analyzer, programmable DC power supply, and CompactDAQ instrument stack"
+                className="w-full max-h-[380px] object-contain object-center mix-blend-multiply"
+              />
+            </div>
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+              VEST Innovations unifies RF spectrum analyzers, vector transceivers, digital multimeters, and programmable DC supplies into a single station. Filtered chamber bulkheads allow clean transmit-power, frequency-accuracy, and current-draw validation without external shop-floor EMI leakage.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {['NI PXIe Signal Analyzer', 'Filtered DC & EMI Ports', 'Coaxial SMA Paths', 'VEST Innovations RF ATE'].map((tag) => (
+                <span key={tag} className="px-3 py-1 bg-white text-slate-800 text-xs font-semibold border border-slate-300 shadow-sm">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="space-y-4 border-t border-slate-300 pt-10">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
+                Automated Calibration
+              </span>
+              <h3 className={sectionHeadingClass}>LabVIEW PXI RF Sequencing &amp; Path-Loss Compensation</h3>
+            </div>
+            <div className="w-full py-3 px-4 overflow-hidden border border-slate-300 bg-[#f2f2f2] flex items-center justify-center">
+              <img
+                src="/LabVIEW PXI Test and Measurement Setup.png"
+                alt="VEST Innovations LabVIEW PXI RF automated test rack with coaxial cabling and live PASS dashboard"
+                className="w-full max-h-[380px] object-contain object-center mix-blend-multiply"
+              />
+            </div>
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+              Automated LabVIEW test executive routines store coaxial fixture path-loss tables per antenna port and band—giving engineering and production teams fast, shift-to-shift repeatability across BLE, Wi-Fi, GNSS, and cellular modules.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {['Path-Loss Calibration', 'BLE / Wi-Fi / GNSS', 'LabVIEW PXIe Executive', 'Serial Trace Archiving'].map((tag) => (
+                <span key={tag} className="px-3 py-1 bg-white text-slate-800 text-xs font-semibold border border-slate-300 shadow-sm">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="space-y-5 border-t border-slate-300 pt-10">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
+                Execution Sequence
+              </span>
+              <h3 className={sectionHeadingClass}>4-Stage Wireless Validation Flow</h3>
+            </div>
+            <div className="border-l-2 border-[#E7651A] pl-5 sm:pl-7 space-y-5">
+              {[
+                { step: "01. Non-Conductive Nest Docking", desc: "Wireless PCB or sealed telematics module seats repeatably inside the absorber cradle." },
+                { step: "02. Gasket Seal & Lid Interlock", desc: "Closing the shielded chamber compresses the RF gasket and triggers the automated sequence." },
+                { step: "03. DC Check & RF Sweep Execution", desc: "Station confirms power draw before running TX power, frequency offset, and RX link checks." },
+                { step: "04. Pass/Fail Grading & Serial Log", desc: "Spectrum measurements and link verdicts archive directly against the device serial ID." }
+              ].map((item) => (
+                <div key={item.step}>
+                  <h4 className="text-sm sm:text-base font-bold text-[#0B2340]">{item.step}</h4>
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed mt-1">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ─── Vehicle Test Bench ─── */}
+      {productId === 'vehicle-test-bench' && (
+        <div className={paddedWrapperClass}>
+          <div className="space-y-5">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
+                Bench Architecture
+              </span>
+              <h3 className={sectionHeadingClass}>Vehicle Subsystem &amp; Breakout Rig</h3>
+            </div>
+            <div className="divide-y divide-slate-300 border-y border-slate-300">
+              {[
+                { num: "01", title: "Modular Extruded Aluminum Rig", desc: "Heavy-duty T-slot frame on locking casters mounts ECUs, relays, and display clusters openly." },
+                { num: "02", title: "Authentic OEM Wiring Harness Layout", desc: "Preserves real connector mating, branch routing, and fuse-box distribution across subsystems." },
+                { num: "03", title: "DIN Breakout & Fault Terminal Strip", desc: "Exposes test points cleanly for oscilloscope probing and non-destructive fault toggles." },
+                { num: "04", title: "Lower-Bay DC Supply & Load Rack", desc: "Provides stable vehicle battery/ignition voltage profiles alongside programmable output loads." },
+                { num: "05", title: "Multi-Controller Network Monitoring", desc: "Integrates CAN, CAN-FD, and LIN bus taps for simultaneous multi-ECU debug and soak capture." },
+                { num: "06", title: "Interactive & Scripted Regression", desc: "Supports manual engineering troubleshooting as well as automated LabVIEW endurance test loops." }
+              ].map((feat) => (
+                <div key={feat.num} className="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline">
+                  <div className="md:col-span-5 flex items-baseline gap-2.5">
+                    <span className="font-mono text-xs font-black text-[#E7651A]">{feat.num}</span>
+                    <h4 className="text-sm sm:text-base font-bold text-[#0B2340]">{feat.title}</h4>
+                  </div>
+                  <p className="md:col-span-7 text-xs sm:text-sm text-slate-700 leading-relaxed">{feat.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="space-y-4 border-t border-slate-300 pt-10">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
+                Vehicle System Emulation
+              </span>
+              <h3 className={sectionHeadingClass}>Full-Loom Powertrain &amp; Subsystem Integration Bay</h3>
+            </div>
+            <div className="w-full py-3 px-4 overflow-hidden border border-slate-300 bg-[#f2f2f2] flex items-center justify-center">
+              <img
+                src="/Automotive Powertrain Test Facility.png"
+                alt="VEST Innovations Automotive Vehicle Test Bench and powertrain subsystem integration facility"
+                className="w-full max-h-[380px] object-contain object-center mix-blend-multiply"
+              />
+            </div>
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+              Designed by VEST Innovations to bridge component rigs and road vehicles, the Vehicle Test Bench links ECUs, instrument clusters, actuators, and authentic OEM harnesses together—enabling controlled brownout, load-step, and interoperability testing indoors.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {['OEM Harness Integration', 'Multi-ECU Soak Testing', 'DIN Breakout Jacks', 'VEST Innovations Rig'].map((tag) => (
+                <span key={tag} className="px-3 py-1 bg-white text-slate-800 text-xs font-semibold border border-slate-300 shadow-sm">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="space-y-4 border-t border-slate-300 pt-10">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
+                Automated Data Logging
+              </span>
+              <h3 className={sectionHeadingClass}>VEST LabVIEW Regression &amp; Waveform Telemetry</h3>
+            </div>
+            <div className="w-full overflow-hidden border border-slate-300 bg-[#f2f2f2]">
+              <img
+                src="/VEST Test Automation Workstation.png"
+                alt="VEST Innovations LabVIEW automation software workstation with CompactDAQ waveform logging chassis"
+                className="w-full max-h-[380px] object-cover object-center"
+              />
+            </div>
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+              Every bench deploys with VEST Innovations LabVIEW test automation software and CompactDAQ/PXI hardware to capture synchronized voltage rails, analog sensor profiles, and CAN/LIN bus frames continuously—accelerating root-cause debugging across platform releases.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {['VEST Automation Suite', 'Synchronized Waveforms', 'CAN / LIN Capture', 'Automated Regression'].map((tag) => (
+                <span key={tag} className="px-3 py-1 bg-white text-slate-800 text-xs font-semibold border border-slate-300 shadow-sm">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="space-y-5 border-t border-slate-300 pt-10">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
+                Execution Sequence
+              </span>
+              <h3 className={sectionHeadingClass}>4-Stage Bench Validation Flow</h3>
+            </div>
+            <div className="border-l-2 border-[#E7651A] pl-5 sm:pl-7 space-y-5">
+              {[
+                { step: "01. Subsystem Mounting & Harness Mate", desc: "ECUs, clusters, and switches clamp onto T-slot rails and plug into the platform loom." },
+                { step: "02. Protected Rail & Breaker Bring-Up", desc: "Lower-bay power racks energize ignition and main battery buses through platform breakers." },
+                { step: "03. Scenario & Fault Stimulation", desc: "Engineers stimulate sensors, voltage dips, or open circuits via breakout switches or automated scripts." },
+                { step: "04. Bus Trace & Waveform Logging", desc: "Network traces and analog measurements capture multi-controller interactions prior to road trials." }
+              ].map((item) => (
+                <div key={item.step}>
+                  <h4 className="text-sm sm:text-base font-bold text-[#0B2340]">{item.step}</h4>
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed mt-1">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -2115,7 +2828,7 @@ function ProductInDepthSpecs({ productId, isMobile = false }: { productId: strin
       )}
 
       {/* ─── Visible Product FAQs matching FAQPage JSON-LD ─── */}
-      {(productId === 'compactdaq' || productId === 'compactrio' || productId === 'pxi' || productId === 'cellpulse-eol') && (
+      {(productId === 'compactdaq' || productId === 'compactrio' || productId === 'pxi' || productId === 'cellpulse-eol' || productId === 'ai-vision-tester' || productId === 'ecu-functional-tester' || productId === 'end-of-line-tester' || productId === 'radio-frequency-tester' || productId === 'vehicle-test-bench') && (
         <div className={paddedWrapperClass}>
           <div className="bg-white p-5 sm:p-6 border border-slate-300 shadow-sm space-y-4">
             <h3 className="text-lg sm:text-xl font-bold text-[#0B2340] uppercase tracking-tight">
@@ -2153,6 +2866,61 @@ function ProductInDepthSpecs({ productId, isMobile = false }: { productId: strin
                     {
                       q: 'How does CellPulse EOL synchronize test results with factory MES?',
                       a: 'Integrated barcode/2D QR scanning pairs each cell serial ID with OCV, AC-IR/DC-IR, insulation resistance, and Pass/Bin grade records for direct SQL, CSV, or REST MES traceability.',
+                    },
+                  ]
+                : productId === 'ai-vision-tester'
+                ? [
+                    {
+                      q: 'What assembly defects can the AI Vision PCB Tester detect on populated boards?',
+                      a: 'Inspection recipes screen for missing or skewed components, polarity and pin-1 orientation errors, lifted leads, solder bridging, marking checks, and connector seating.',
+                    },
+                    {
+                      q: 'How is illumination calibrated against factory ambient light?',
+                      a: 'An enclosed aluminum-and-acrylic inspection hood with programmable ring lighting blocks overhead factory glare so inference scoring stays repeatable across shifts.',
+                    },
+                  ]
+                : productId === 'ecu-functional-tester'
+                ? [
+                    {
+                      q: 'Which sealed control modules can the ECU Functional Tester validate?',
+                      a: 'The platform scales across EV Battery Management Systems (BMS), Vehicle Control Units (VCU), Motor Control Units (MCU), DC-DC converters, and engine ECUs.',
+                    },
+                    {
+                      q: 'Does the station verify diagnostic bus traffic and hardware fault limits?',
+                      a: 'Yes. Programmable NI DAQ and PXI channels stimulate analog, PWM, and sensor lines while NI-XNET verifies CAN, CAN-FD, LIN, and fault protection cut-offs.',
+                    },
+                  ]
+                : productId === 'end-of-line-tester'
+                ? [
+                    {
+                      q: 'Can electrical probing and bootloader firmware flashing run in one clamping cycle?',
+                      a: 'Yes. After unpowered short screening, the EOL station flashes production firmware over JTAG, SWD, or CAN and executes functional verification before releasing the fixture.',
+                    },
+                    {
+                      q: 'How are operator safety and First Pass Yield traceability enforced?',
+                      a: 'Dual-hand push buttons or light curtains guard pneumatic bed-of-nails probing, while SQL/CSV/REST MES hooks allow pass barcode printing only after full test completion.',
+                    },
+                  ]
+                : productId === 'radio-frequency-tester'
+                ? [
+                    {
+                      q: 'Why use an RF-shielded test box for wireless factory testing?',
+                      a: 'Machined enclosures with conductive gaskets, RF absorber lining, and filtered DC/data feedthroughs block ambient plant wireless noise for consistent measurements.',
+                    },
+                    {
+                      q: 'Which connected devices can be validated inside the RF chamber?',
+                      a: 'Custom nests support automotive Telematics Control Units (TCUs), BLE/Wi-Fi IoT modules, RF key fobs, and multi-antenna gateways via coaxial or near-field coupling.',
+                    },
+                  ]
+                : productId === 'vehicle-test-bench'
+                ? [
+                    {
+                      q: 'How does a Vehicle Test Bench differ from a factory End-of-Line station?',
+                      a: 'Instead of sealed single-unit production screening, a Vehicle Test Bench mounts multiple interconnected ECUs, OEM harnesses, DIN breakouts, and loads openly for R&D debugging and regression.',
+                    },
+                    {
+                      q: 'Can engineers inject harness faults and probe signals without cutting wires?',
+                      a: 'Yes. Front-mounted DIN breakout blocks and fault-insertion switches let teams probe lines with oscilloscopes or introduce open/short faults non-destructively.',
                     },
                   ]
                 : [

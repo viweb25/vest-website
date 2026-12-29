@@ -382,13 +382,9 @@
   "OUR TEAM": "ONS TEAM",
   "Built by People Who Care.": "Gebouwd door mensen die erom geven.",
   "We are a diverse group of passionate thinkers and makers. Our strength lies in our collaboration and our shared commitment to pushing the boundaries of what's possible.": "Wij zijn een diverse groep gepassioneerde denkers en makers. Onze kracht ligt in onze samenwerking en onze gedeelde toewijding om de grenzen te verleggen van wat mogelijk is.",
-  "Alex Rivera": "Alex Rivera",
   "Founder & CEO": "Oprichter & CEO",
-  "Sarah Chen": "Sarah Chen",
   "Head of Design": "Hoofd Ontwerp",
-  "Marcus Johnson": "Marcus Johnson",
   "Lead Engineer": "Hoofdingenieur",
-  "Elena Rodriguez": "Elena Rodriguez",
   "Product Manager": "Productmanager",
   "The Future Is": "De toekomst is",
   "Yours To Shape.": "Aan jou om vorm te geven.",
@@ -8786,5 +8782,9 @@
   "Which battery cell form factors does CellPulse EOL validate?": "Welke batterijcel-vormfactoren valideert CellPulse EOL?",
   "CellPulse EOL supports quick-change pneumatic and servo fixtures for cylindrical (18650, 21700, 4680), prismatic, and pouch cells.": "CellPulse EOL ondersteunt snelwisselende pneumatische en servo-opspanningen voor cilindrische (18650, 21700, 4680), prismatische en pouch-cellen.",
   "How does CellPulse EOL synchronize test results with factory MES?": "Hoe synchroniseert CellPulse EOL testresultaten met het fabrieks-MES?",
-  "Integrated barcode/2D QR scanning pairs each cell serial ID with OCV, AC-IR/DC-IR, insulation resistance, and Pass/Bin grade records for direct SQL, CSV, or REST MES traceability.": "Geïntegreerde barcode/2D QR-scanning koppelt elk cel-ID aan OCV, AC-IR/DC-IR, isolatieweerstand en Pass/Bin-klasse voor directe SQL-, CSV- of REST MES-traceerbaarheid."
+  "Integrated barcode/2D QR scanning pairs each cell serial ID with OCV, AC-IR/DC-IR, insulation resistance, and Pass/Bin grade records for direct SQL, CSV, or REST MES traceability.": "Geïntegreerde barcode/2D QR-scanning koppelt elk cel-ID aan OCV, AC-IR/DC-IR, isolatieweerstand en Pass/Bin-klasse voor directe SQL-, CSV- of REST MES-traceerbaarheid.",
+  "Nivas SR": "Nivas SR",
+  "Sadhana shree S": "Sadhana shree S",
+  "Rahul .R": "Rahul .R",
+  "Silambarasan S": "Silambarasan S"
 }

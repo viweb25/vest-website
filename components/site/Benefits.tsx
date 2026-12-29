@@ -8,13 +8,16 @@ import { useTranslation } from "react-i18next";
 const settings = { word: "BENEFITS", scrollLength: 2.4, interactive: true, annotations: false };
 
 export default function Benefits(props: Partial<typeof settings>) {
-  const { t } = useTranslation();
+  const { i18n } = useTranslation();
+  // This section intentionally stays in English for every selected language.
+  const t = i18n.getFixedT('en');
   const s = { ...settings, ...props };
   const face = "var(--font-sans, Inter, Arial, sans-serif)";
   const featureIcons = [Compass, Settings, Activity, Network, Globe, Headset, Layers, Target];
   
   return (
-    <div data-demo-scroll data-slipstream-demo tabIndex={0} role="region" aria-label="Benefits. Scroll to step inside." id="benefits"
+    <div lang="en" dir="ltr" translate="no" data-no-translate="true"
+      data-demo-scroll data-slipstream-demo tabIndex={0} role="region" aria-label="Benefits. Scroll to step inside." id="benefits"
       style={{ width: "100%", background: "#0a0b0d", containerType: "inline-size", fontFamily: face }}>
       <style>{`
         [data-slipstream-demo]{--gp-field:#E7651A !important;}

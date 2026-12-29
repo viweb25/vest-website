@@ -263,6 +263,7 @@ export default function Navbar() {
                 variant="navy"
                 className="h-[22px] min-[375px]:h-[24px] sm:h-[26px] lg:h-[28px] w-auto"
               />
+              {/* Hidden for now
               <Image
                 src="/images/new-year/party-hat.png"
                 alt=""
@@ -272,6 +273,7 @@ export default function Navbar() {
                 className="pointer-events-none select-none absolute -top-[13px] -right-[13px] min-[375px]:-top-[14px] min-[375px]:-right-[14px] sm:-top-[15px] sm:-right-[15px] lg:-top-[16px] lg:-right-[16px] w-[26px] min-[375px]:w-[28px] sm:w-[30px] lg:w-[32px] h-auto rotate-[4deg] drop-shadow-[0_2px_4px_rgba(11,35,64,0.2)]"
                 priority
               />
+              */}
             </span>
           </Link>
 
@@ -401,6 +403,7 @@ export default function Navbar() {
                           variant="navy"
                           className="h-[20px] w-auto"
                         />
+                        {/* Hidden for now
                         <Image
                           src="/images/new-year/party-hat.png"
                           alt=""
@@ -409,6 +412,7 @@ export default function Navbar() {
                           aria-hidden="true"
                           className="pointer-events-none select-none absolute -top-[12px] -right-[12px] w-[24px] h-auto rotate-[4deg] drop-shadow-[0_2px_4px_rgba(11,35,64,0.2)]"
                         />
+                        */}
                       </span>
                     </Link>
                     <button

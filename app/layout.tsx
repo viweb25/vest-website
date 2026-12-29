@@ -31,8 +31,6 @@ const spaceMono = localFont({
 });
 import { I18nProvider } from '@/providers/I18nProvider';
 import LogoSplash from '@/components/site/LogoSplash';
-import NewYearDecor from '@/components/site/NewYearDecor';
-import NewYearGarland from '@/components/site/NewYearGarland';
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
 import { JsonLd, buildLocalBusinessSchemas, buildProfessionalServiceSchema } from '@/components/seo/JsonLd';
 import { SITE_URL } from '@/data/sitemapData';
@@ -77,7 +75,7 @@ export const metadata: Metadata = {
     siteName: 'VEST Innovations',
     images: [
       {
-        url: `${SITE_URL}/images/logo.png`,
+        url: `${SITE_URL}/images/og-default.jpg`,
         width: 1200,
         height: 630,
         alt: 'VEST Innovations — Global LabVIEW, PLC Automation & Cloud Engineering',
@@ -89,7 +87,7 @@ export const metadata: Metadata = {
     title: 'VEST Innovations | Global LabVIEW, PLC Automation & Cloud Engineering',
     description:
       'VEST Innovations delivers global LabVIEW development, PLC programming, industrial automation, custom React/Next.js websites, and AWS/GCP cloud solutions.',
-    images: [`${SITE_URL}/images/logo.png`],
+    images: [`${SITE_URL}/images/og-default.jpg`],
   },
   icons: {
     icon: [
@@ -134,68 +132,66 @@ export default function RootLayout({
         {/* <InteractiveDotGrid /> */}
 
         <I18nProvider>
-        <AuthProvider>
-          <JsonLd
-            data={[
-              {
-                '@context': 'https://schema.org',
-                '@type': 'Organization',
-                '@id': `${SITE_URL}/#organization`,
-                name: BRAND_NAME,
-                legalName: LEGAL_ENTITY_NAME,
-                url: SITE_URL,
-                logo: `${SITE_URL}/images/logo.png`,
-                email: CONFIRMED_CONTACT_EMAIL,
-                telephone: '+91-88867-11810',
-                description:
-                  'Global engineering, LabVIEW automated test systems, PLC programming, industrial automation, custom web software, AWS/GCP cloud, and AI vision provider headquartered in Chennai, India with an office in Ciudad Juárez, Mexico.',
-                address: {
-                  '@type': 'PostalAddress',
-                  streetAddress: 'G1, No. 10 Bharathi Street, Srinivasa Nagar, New Perungalathur',
-                  addressLocality: 'Chennai',
-                  addressRegion: 'Tamil Nadu',
-                  postalCode: '600063',
-                  addressCountry: 'IN',
-                },
-                contactPoint: {
-                  '@type': 'ContactPoint',
-                  contactType: 'technical support and global engineering enquiries',
+          <AuthProvider>
+            <JsonLd
+              data={[
+                {
+                  '@context': 'https://schema.org',
+                  '@type': 'Organization',
+                  '@id': `${SITE_URL}/#organization`,
+                  name: BRAND_NAME,
+                  legalName: LEGAL_ENTITY_NAME,
+                  url: SITE_URL,
+                  logo: `${SITE_URL}/images/logo.png`,
                   email: CONFIRMED_CONTACT_EMAIL,
                   telephone: '+91-88867-11810',
-                  availableLanguage: [
-                    'English',
-                    'Tamil',
-                    'German',
-                    'Spanish',
-                    'Arabic',
-                    'French',
-                    'Chinese',
-                    'Japanese',
-                    'Korean',
-                    'Dutch',
-                    'Portuguese',
-                    'Italian',
-                  ],
-                  url: `${SITE_URL}/contact`,
+                  description:
+                    'Global engineering, LabVIEW automated test systems, PLC programming, industrial automation, custom web software, AWS/GCP cloud, and AI vision provider headquartered in Chennai, India with an office in Ciudad Juárez, Mexico.',
+                  address: {
+                    '@type': 'PostalAddress',
+                    streetAddress: 'G1, No. 10 Bharathi Street, Srinivasa Nagar, New Perungalathur',
+                    addressLocality: 'Chennai',
+                    addressRegion: 'Tamil Nadu',
+                    postalCode: '600063',
+                    addressCountry: 'IN',
+                  },
+                  contactPoint: {
+                    '@type': 'ContactPoint',
+                    contactType: 'technical support and global engineering enquiries',
+                    email: CONFIRMED_CONTACT_EMAIL,
+                    telephone: '+91-88867-11810',
+                    availableLanguage: [
+                      'English',
+                      'Tamil',
+                      'German',
+                      'Spanish',
+                      'Arabic',
+                      'French',
+                      'Chinese',
+                      'Japanese',
+                      'Korean',
+                      'Dutch',
+                      'Portuguese',
+                      'Italian',
+                    ],
+                    url: `${SITE_URL}/contact`,
+                  },
                 },
-              },
-              buildProfessionalServiceSchema(),
-              ...buildLocalBusinessSchemas(),
-              {
-                '@context': 'https://schema.org',
-                '@type': 'WebSite',
-                name: BRAND_NAME,
-                alternateName: 'VEST',
-                url: SITE_URL,
-                inLanguage: ['en', 'ta', 'de', 'es', 'ar', 'fr', 'zh', 'ja', 'ko', 'nl', 'pt', 'it'],
-              },
-            ]}
-          />
-          <LogoSplash />
-          <NewYearDecor />
-          <NewYearGarland />
-          {children}
-        </AuthProvider>
+                buildProfessionalServiceSchema(),
+                ...buildLocalBusinessSchemas(),
+                {
+                  '@context': 'https://schema.org',
+                  '@type': 'WebSite',
+                  name: BRAND_NAME,
+                  alternateName: 'VEST',
+                  url: SITE_URL,
+                  inLanguage: ['en', 'ta', 'de', 'es', 'ar', 'fr', 'zh', 'ja', 'ko', 'nl', 'pt', 'it'],
+                },
+              ]}
+            />
+            <LogoSplash />
+            {children}
+          </AuthProvider>
         </I18nProvider>
       </body>
     </html>

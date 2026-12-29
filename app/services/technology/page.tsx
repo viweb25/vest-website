@@ -9,7 +9,6 @@ import { JsonLd, buildBreadcrumbSchema, buildServiceSchema } from '@/components/
 import TechnologyHero from '@/components/technology/TechnologyHero';
 import TechnologySuitesSection from '@/components/technology/TechnologySuitesSection';
 import { FlowArtDemo } from '@/components/technology/FlowArtDemo';
-import TechnologyCTA from '@/components/technology/TechnologyCTA';
 
 export default function TechnologyPage() {
   useLenis();
@@ -38,7 +37,6 @@ export default function TechnologyPage() {
         <TechnologyHero />
         <TechnologySuitesSection />
         <FlowArtDemo />
-        <TechnologyCTA />
       </main>
 
       <Footer />

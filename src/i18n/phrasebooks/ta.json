@@ -380,13 +380,9 @@
   "OUR TEAM": "எங்கள் குழு",
   "Built by People Who Care.": "அக்கறை கொண்டவர்களால் கட்டப்பட்டது.",
   "We are a diverse group of passionate thinkers and makers. Our strength lies in our collaboration and our shared commitment to pushing the boundaries of what's possible.": "நாங்கள் ஆர்வமுள்ள சிந்தனையாளர்கள் மற்றும் தயாரிப்பாளர்களின் பல்வேறு குழுவாக இருக்கிறோம். எங்கள் பலம் எங்கள் ஒத்துழைப்பிலும், சாத்தியமானவற்றின் எல்லைகளைத் தள்ளுவதற்கான எங்கள் பகிரப்பட்ட அர்ப்பணிப்பிலும் உள்ளது.",
-  "Alex Rivera": "அலெக்ஸ் ரிவேரா",
   "Founder & CEO": "நிறுவுநர் & CEO",
-  "Sarah Chen": "சாரா சென்",
   "Head of Design": "வடிவமைப்புத் தலைவர்",
-  "Marcus Johnson": "மார்க்கஸ் ஜான்சன்",
   "Lead Engineer": "முக்கிய பொறியாளர்",
-  "Elena Rodriguez": "எலினா ரோட்ரிக்ஸ்",
   "Product Manager": "தயாரிப்பு மேலாளர்",
   "The Future Is": "எதிர்காலம் என்பது",
   "Yours To Shape.": "நீங்கள் வடிவமைக்க வேண்டியது.",
@@ -8785,5 +8781,9 @@
   "Which battery cell form factors does CellPulse EOL validate?": "CellPulse EOL எந்தெந்த பேட்டரி செல் வடிவங்களைச் சரிபார்க்கிறது?",
   "CellPulse EOL supports quick-change pneumatic and servo fixtures for cylindrical (18650, 21700, 4680), prismatic, and pouch cells.": "சிலிண்டர் (18650, 21700, 4680), பிரிஸ்மாடிக் மற்றும் பவுச் செல்களுக்கான விரைவு-மாற்ற நியூமேடிக் மற்றும் சர்வோ ஃபிக்சர்களை CellPulse EOL ஆதரிக்கிறது.",
   "How does CellPulse EOL synchronize test results with factory MES?": "CellPulse EOL சோதனை முடிவுகளைத் தொழிற்சாலை MES உடன் எவ்வாறு ஒத்திசைக்கிறது?",
-  "Integrated barcode/2D QR scanning pairs each cell serial ID with OCV, AC-IR/DC-IR, insulation resistance, and Pass/Bin grade records for direct SQL, CSV, or REST MES traceability.": "ஒருங்கிணைந்த பார்கோடு/2D QR ஸ்கேனிங் ஒவ்வொரு செல்லின் வரிசை எண்ணையும் OCV, AC-IR/DC-IR, மின்காப்பு மின்தடை மற்றும் Pass/Bin தரம் ஆகியவற்றுடன் இணைத்து நேரடியாக SQL, CSV அல்லது REST MES-க்கு அனுப்புகிறது."
+  "Integrated barcode/2D QR scanning pairs each cell serial ID with OCV, AC-IR/DC-IR, insulation resistance, and Pass/Bin grade records for direct SQL, CSV, or REST MES traceability.": "ஒருங்கிணைந்த பார்கோடு/2D QR ஸ்கேனிங் ஒவ்வொரு செல்லின் வரிசை எண்ணையும் OCV, AC-IR/DC-IR, மின்காப்பு மின்தடை மற்றும் Pass/Bin தரம் ஆகியவற்றுடன் இணைத்து நேரடியாக SQL, CSV அல்லது REST MES-க்கு அனுப்புகிறது.",
+  "Nivas SR": "Nivas SR",
+  "Sadhana shree S": "Sadhana shree S",
+  "Rahul .R": "Rahul .R",
+  "Silambarasan S": "Silambarasan S"
 }

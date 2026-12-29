@@ -6977,13 +6977,9 @@
   "LabVIEW, CompactDAQ, CompactRIO & PXIe": "LabVIEW, CompactDAQ, CompactRIO & PXIe",
   "SOFTWARE & SAAS": "SOFTWARE & SAAS",
   "Chennai HQ & Mexico": "Chennai HQ & Mexiko",
-  "Alex Rivera": "Alex Rivera",
   "Founder & CEO": "Gründer & CEO",
-  "Sarah Chen": "Sarah Chen",
   "Head of Design": "Leiterin Design",
-  "Marcus Johnson": "Marcus Johnson",
   "Lead Engineer": "Leitender Ingenieur",
-  "Elena Rodriguez": "Elena Rodriguez",
   "Product Manager": "Produktmanagerin",
   "FAQ": "Häufig gestellte Fragen (FAQ)",
   "Global Locations": "Globale Standorte",
@@ -8881,5 +8877,9 @@
   "Which battery cell form factors does CellPulse EOL validate?": "Welche Batteriezellbauformen prüft CellPulse EOL?",
   "CellPulse EOL supports quick-change pneumatic and servo fixtures for cylindrical (18650, 21700, 4680), prismatic, and pouch cells.": "CellPulse EOL unterstützt Schnellwechsel-Pneumatik- und Servoadapter für Rundzellen (18650, 21700, 4680), prismatische und Pouch-Zellen.",
   "How does CellPulse EOL synchronize test results with factory MES?": "Wie synchronisiert CellPulse EOL Prüfergebnisse mit dem Werks-MES?",
-  "Integrated barcode/2D QR scanning pairs each cell serial ID with OCV, AC-IR/DC-IR, insulation resistance, and Pass/Bin grade records for direct SQL, CSV, or REST MES traceability.": "Integriertes Barcode-/2D-QR-Scanning verknüpft jede Zell-ID mit OCV, AC-IR/DC-IR, Isolationswiderstand und Pass/Bin-Klasse für direkte SQL-, CSV- oder REST-MES-Protokollierung."
+  "Integrated barcode/2D QR scanning pairs each cell serial ID with OCV, AC-IR/DC-IR, insulation resistance, and Pass/Bin grade records for direct SQL, CSV, or REST MES traceability.": "Integriertes Barcode-/2D-QR-Scanning verknüpft jede Zell-ID mit OCV, AC-IR/DC-IR, Isolationswiderstand und Pass/Bin-Klasse für direkte SQL-, CSV- oder REST-MES-Protokollierung.",
+  "Nivas SR": "Nivas SR",
+  "Sadhana shree S": "Sadhana shree S",
+  "Rahul .R": "Rahul .R",
+  "Silambarasan S": "Silambarasan S"
 }

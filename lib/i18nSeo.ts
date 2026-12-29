@@ -726,6 +726,11 @@ const PRODUCT_TITLE_MAP: Record<string, string> = {
   'auto-posting': 'n8n Automated Social & Content Workflows',
   puro: 'Puro Ceramic & Industrial Firing Telemetry',
   'cellpulse-eol': 'CellPulse EOL — Automated Battery Cell Validation Bench',
+  'ai-vision-tester': 'AI Vision PCB Inspection Tester',
+  'ecu-functional-tester': 'ECU Functional Tester for Automotive & EV',
+  'end-of-line-tester': 'End-of-Line (EOL) PCBA Test System',
+  'radio-frequency-tester': 'Radio Frequency (RF) Test Chamber ATE',
+  'vehicle-test-bench': 'Vehicle Subsystem & HIL Test Bench',
 };
 
 const PROJECT_TITLE_MAP: Record<string, string> = {
@@ -830,6 +835,11 @@ export const PRODUCT_IDS = [
   'auto-posting',
   'puro',
   'cellpulse-eol',
+  'ai-vision-tester',
+  'ecu-functional-tester',
+  'end-of-line-tester',
+  'radio-frequency-tester',
+  'vehicle-test-bench',
 ] as const;
 
 export const PROJECT_IDS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'] as const;
