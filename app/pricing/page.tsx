@@ -275,9 +275,9 @@ export default function PricingPage() {
                   <span>BOOK A DEMO SESSION</span>
                 </button>
               </Link>
-              <Link href="/products" className="w-full sm:w-auto">
+              <Link href="/contact" className="w-full sm:w-auto">
                 <button className="w-full sm:w-auto btn-box !rounded-none">
-                  <span>EXPLORE PRODUCTS</span>
+                  <span>CONTACT US</span>
                 </button>
               </Link>
             </div>

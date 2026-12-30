@@ -6,7 +6,6 @@ import Image from 'next/image';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Maximize2, Play, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import NewYearGarland from '@/components/site/NewYearGarland';
 import NewYearDecor from '@/components/site/NewYearDecor';
 
 const HERO_VIDEOS = [
@@ -177,7 +176,6 @@ export default function Hero() {
     <section id="home" className="relative w-full bg-white text-slate-900 overflow-hidden">
       {/* ================= HERO BANNER (Pure White Background + Full-Size Editorial Layout + NY Decor) ================= */}
       <div className="relative w-full bg-white overflow-hidden pt-24 sm:pt-28 lg:pt-[132px]">
-        <NewYearGarland />
         <NewYearDecor contained />
         {/* Interactive Foreground Stage */}
         <div className="relative z-10 max-w-[1620px] mx-auto px-5 sm:px-8 lg:px-10 pt-3 pb-0 sm:pt-4 sm:pb-0 lg:pt-4 lg:pb-0">
@@ -215,8 +213,8 @@ export default function Hero() {
                   From NI CompactDAQ, CompactRIO, and PXI automated test benches to PLC control panels, AI defect screening, and custom cloud software, our engineers build turnkey hardware and software built for continuous global manufacturing.
                 </p>
 
-                {/* Square Arrow-Only Video Switcher Control */}
-                <div className="mt-7 inline-flex items-center gap-2.5">
+                {/* Square Arrow-Only Video Switcher Control (hidden on mobile view) */}
+                <div className="mt-7 hidden md:inline-flex items-center gap-2.5">
                   <button
                     type="button"
                     onClick={() =>
@@ -307,8 +305,8 @@ export default function Hero() {
                           }}
                           aria-label={isFront ? `Play ${vid.title}` : `Focus ${vid.tag}`}
                           className={`absolute inset-0 rounded-[22px] sm:rounded-[26px] overflow-hidden cursor-pointer select-none bg-white transition-shadow duration-300 ${isFront
-                              ? 'group shadow-[0_24px_60px_-12px_rgba(0,0,0,0.18)]'
-                              : 'shadow-[0_14px_36px_-10px_rgba(0,0,0,0.12)] hover:brightness-105'
+                            ? 'group shadow-[0_24px_60px_-12px_rgba(0,0,0,0.18)]'
+                            : 'shadow-[0_14px_36px_-10px_rgba(0,0,0,0.12)] hover:brightness-105'
                             }`}
                         >
                           <video
@@ -328,8 +326,8 @@ export default function Hero() {
 
                           <div
                             className={`absolute inset-0 pointer-events-none transition-colors ${isFront
-                                ? 'bg-gradient-to-t from-[#060918]/20 via-transparent to-black/5 group-hover:bg-transparent'
-                                : 'bg-[#060918]/15'
+                              ? 'bg-gradient-to-t from-[#060918]/20 via-transparent to-black/5 group-hover:bg-transparent'
+                              : 'bg-[#060918]/15'
                               }`}
                           />
 

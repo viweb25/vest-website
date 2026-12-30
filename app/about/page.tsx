@@ -11,7 +11,6 @@ import Philosophy from '@/components/about/Philosophy';
 import Expertise from '@/components/about/Expertise';
 import Process from '@/components/about/Process';
 import Team from '@/components/about/Team';
-import Future from '@/components/about/Future';
 
 export default function AboutPage() {
   useLenis(); // Ensure smooth scrolling is enabled
@@ -27,7 +26,6 @@ export default function AboutPage() {
         <Expertise />
         <Process />
         <Team />
-        <Future />
       </main>
 
       <Footer />

@@ -7,6 +7,7 @@ import Navbar from '@/components/site/Navbar';
 import Hero from '@/components/site/Hero';
 import LogoTicker from '@/components/site/LogoTicker';
 import About from '@/components/site/About';
+import LabviewTestingSection from '@/components/site/LabviewTestingSection';
 import Footer from '@/components/site/Footer';
 
 // Heavy animation/3D components — deferred until after first render
@@ -62,6 +63,7 @@ export default function Home() {
         <LogoTicker />
         {/* <About /> */}
         <ScrollStorySection />
+        <LabviewTestingSection />
         <Pipeline />
         <ObservabilityDashboard />
         <Benefits />

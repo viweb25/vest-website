@@ -1807,6 +1807,21 @@ function ProductInDepthSpecs({ productId, isMobile = false }: { productId: strin
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
               Engineered by VEST Innovations, the CellPulse EOL contact block isolates force current probes from sense voltage pins to remove cable and contact-resistance error during milliohm AC-IR sweeps. Quick-change insulated cartridges accommodate cylindrical, prismatic, and pouch tabs behind polycarbonate light-curtain guards.
             </p>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Spring-loaded compliance guarantees uniform force across anode and cathode terminals regardless of minor height tolerances, preventing tab arcing while holding sub-0.1 mΩ measurement repeatability across high-volume shifts.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              {[
+                { label: 'Probe Topology', value: 'Isolated 4-Wire Gold Kelvin' },
+                { label: 'Safety Guard', value: 'Optical Curtain & Dual-Hand' },
+                { label: 'Changeover', value: '< 5 Min Keyed Cartridges' },
+              ].map((spec) => (
+                <div key={spec.label} className="bg-white border border-slate-200 px-4 py-3 shadow-sm">
+                  <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#E7651A]">{spec.label}</p>
+                  <p className="text-xs sm:text-sm font-bold text-[#0B2340] mt-0.5">{spec.value}</p>
+                </div>
+              ))}
+            </div>
             <div className="flex flex-wrap gap-2">
               {['4-Wire Kelvin Probes', 'Dual-Hand Interlock', 'Quick-Change Cartridges', 'Milliohm Repeatability'].map((tag) => (
                 <span key={tag} className="px-3 py-1 bg-white text-slate-800 text-xs font-semibold border border-slate-300 shadow-sm">
@@ -1825,14 +1840,29 @@ function ProductInDepthSpecs({ productId, isMobile = false }: { productId: strin
             </div>
             <div className="w-full py-3 px-4 overflow-hidden border border-slate-300 bg-[#f2f2f2] flex items-center justify-center">
               <img
-                src="/EV Battery and Powertrain Test Bench.png"
-                alt="VEST Innovations CellPulse EOL high-current EV battery validation and cycler bench"
+                src="/Multi-Rack ATE Validation Cabinets.png"
+                alt="Multi-rack high-power ATE test and battery validation cabinets"
                 className="w-full max-h-[380px] object-contain object-center mix-blend-multiply"
               />
             </div>
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
               Powered by VEST Innovations LabVIEW sequencing and NI measurement instrumentation, every passing cell is graded by OCV, impedance, and insulation resistance before downstream EV module assembly. Full unit telemetry and barcode IDs write automatically to factory SQL and MES databases.
             </p>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Real-time ambient temperature compensation normalizes OCV and DC-IR readings for matched pack grouping, while automated reject gates isolate out-of-spec cells so only matched-grade units enter module welding lines.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              {[
+                { label: 'Cell Metrics', value: 'µV OCV, AC-IR & HiPot IR' },
+                { label: 'Pack Matching', value: 'Automated Grade Binning' },
+                { label: 'Traceability', value: 'Barcode-Linked SQL & TDMS' },
+              ].map((spec) => (
+                <div key={spec.label} className="bg-white border border-slate-200 px-4 py-3 shadow-sm">
+                  <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#E7651A]">{spec.label}</p>
+                  <p className="text-xs sm:text-sm font-bold text-[#0B2340] mt-0.5">{spec.value}</p>
+                </div>
+              ))}
+            </div>
             <div className="flex flex-wrap gap-2">
               {['VEST Innovations LabVIEW', 'NI PXI & CompactDAQ', 'Auto Grade Binning', 'SQL / MES Traceability'].map((tag) => (
                 <span key={tag} className="px-3 py-1 bg-white text-slate-800 text-xs font-semibold border border-slate-300 shadow-sm">
@@ -1975,16 +2005,31 @@ function ProductInDepthSpecs({ productId, isMobile = false }: { productId: strin
               </span>
               <h3 className={sectionHeadingClass}>Real-Time ONNX Defect Scoring &amp; Heatmap Verification</h3>
             </div>
-            <div className="w-full py-3 px-4 overflow-hidden border border-slate-300 bg-[#f2f2f2] flex items-center justify-center">
+            <div className="w-full overflow-hidden border border-slate-300 bg-white">
               <img
                 src="/AI Machine Vision Inspection Station - clean.png"
-                alt="VEST Innovations AI Machine Vision Inspection Station executing ONNX defect detection and anomaly heatmaps"
-                className="w-full max-h-[380px] object-contain object-center mix-blend-multiply"
+                alt="VEST Innovations AI Machine Vision Inspection Station executing inline optical and PCB defect screening"
+                className="w-full h-[300px] sm:h-[360px] md:h-[400px] object-cover object-center"
               />
             </div>
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
               VEST Innovations deploys calibrated industrial optics paired with local ONNX neural models and deterministic pass/fail thresholds. Operators see instant OK/NG counts, anomaly localization heatmaps, and component bounding boxes right on the station display without waiting on cloud round-trips.
             </p>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Multi-angle dome and coaxial lighting eliminates glossy solder reflections to score tombstones, solder bridges, lifted leads, and OCR date codes in milliseconds per PCB zone—supporting rapid Golden Sample updates as board revisions evolve.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              {[
+                { label: 'Edge Inference', value: '< 35 ms ONNX / TensorRT' },
+                { label: 'Defect Scope', value: 'Polarity, Solder, OCR & Pins' },
+                { label: 'Line Trigger', value: 'SMEMA & Hardware Strobe' },
+              ].map((spec) => (
+                <div key={spec.label} className="bg-white border border-slate-200 px-4 py-3 shadow-sm">
+                  <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#E7651A]">{spec.label}</p>
+                  <p className="text-xs sm:text-sm font-bold text-[#0B2340] mt-0.5">{spec.value}</p>
+                </div>
+              ))}
+            </div>
             <div className="flex flex-wrap gap-2">
               {['ONNX Edge Runtime', 'VEST Innovations Optics', 'Anomaly Heatmaps', 'Inline SMEMA Triggering'].map((tag) => (
                 <span key={tag} className="px-3 py-1 bg-white text-slate-800 text-xs font-semibold border border-slate-300 shadow-sm">
@@ -2000,16 +2045,31 @@ function ProductInDepthSpecs({ productId, isMobile = false }: { productId: strin
               </span>
               <h3 className={sectionHeadingClass}>LabVIEW Vision, PXI &amp; SQL MES Traceability</h3>
             </div>
-            <div className="w-full py-3 px-4 overflow-hidden border border-slate-300 bg-[#f2f2f2] flex items-center justify-center">
+            <div className="w-full overflow-hidden border border-slate-300 bg-white">
               <img
                 src="/LabVIEW Vision Inspection Workstation.png"
-                alt="VEST Innovations LabVIEW Vision Inspection Workstation with NI PXI chassis and SQL MES database logging"
-                className="w-full max-h-[380px] object-contain object-center mix-blend-multiply"
+                alt="VEST Innovations NI PXI chassis and LabVIEW automated measurement workstation"
+                className="w-full h-[300px] sm:h-[360px] md:h-[400px] object-cover object-center"
               />
             </div>
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
               Combined with NI PXI instrumentation inside VEST Innovations software suites, the station fuses optical assembly inspection with live electrical signature checks in a single workcell—committing every board recipe, verdict, and cropped image directly into SQL and plant MES records.
             </p>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Scanning a serial QR automatically loads the matching camera exposure, LED intensity, and NI TestStand ROI recipe—eliminating manual operator changeovers across mixed-model SMT production runs.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              {[
+                { label: 'Dual Check', value: 'Optical + PXI Electrical Fusion' },
+                { label: 'Auto Recipe', value: 'QR-Driven Part Changeover' },
+                { label: 'Audit Trail', value: 'Defect Crops & SQL Verdicts' },
+              ].map((spec) => (
+                <div key={spec.label} className="bg-white border border-slate-200 px-4 py-3 shadow-sm">
+                  <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#E7651A]">{spec.label}</p>
+                  <p className="text-xs sm:text-sm font-bold text-[#0B2340] mt-0.5">{spec.value}</p>
+                </div>
+              ))}
+            </div>
             <div className="flex flex-wrap gap-2">
               {['LabVIEW Vision', 'NI PXI Synchronization', 'Auto Recipe Switching', 'SQL / MES Audit Log'].map((tag) => (
                 <span key={tag} className="px-3 py-1 bg-white text-slate-800 text-xs font-semibold border border-slate-300 shadow-sm">
@@ -2080,14 +2140,29 @@ function ProductInDepthSpecs({ productId, isMobile = false }: { productId: strin
             </div>
             <div className="w-full py-3 px-4 overflow-hidden border border-slate-300 bg-[#f2f2f2] flex items-center justify-center">
               <img
-                src="/Automotive Ethernet and CAN Diagnostic Workstation.png"
-                alt="VEST Innovations ECU Functional Tester Automotive Ethernet CAN and LIN diagnostic hardware setup"
+                src="/ValueCAN 4-2EL Diagnostic Interfaces.png"
+                alt="Intrepid ValueCAN 4-2EL DB26, MULTI, and OBD2 DoIP/CAN/LIN diagnostic interfaces"
                 className="w-full max-h-[380px] object-contain object-center mix-blend-multiply"
               />
             </div>
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
               VEST Innovations equips the ECU Functional Tester with industrial NI Automotive Ethernet, CAN/CAN-FD, LIN, and FlexRay transceivers to exercise production controller firmware end-to-end—reading DTC fault memory, verifying frame timing, and confirming wake/sleep current budgets.
             </p>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Native DBC and LDF database parsing runs automated ISO 14229 UDS security seed-key unlocks, DID verification, and DoIP over 100BASE-T1 Ethernet—keeping gateway, ADAS, and BMS controllers deterministic at full bus utilization.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              {[
+                { label: 'Bus Interfaces', value: 'CAN-FD, LIN & 100BASE-T1' },
+                { label: 'Diagnostics', value: 'UDS ISO 14229 & DoIP / DTC' },
+                { label: 'Frame Sync', value: 'DBC / LDF Real-Time Decode' },
+              ].map((spec) => (
+                <div key={spec.label} className="bg-white border border-slate-200 px-4 py-3 shadow-sm">
+                  <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#E7651A]">{spec.label}</p>
+                  <p className="text-xs sm:text-sm font-bold text-[#0B2340] mt-0.5">{spec.value}</p>
+                </div>
+              ))}
+            </div>
             <div className="flex flex-wrap gap-2">
               {['CAN / CAN-FD & LIN', 'Automotive Ethernet', 'UDS Diagnostics', 'VEST Innovations ATE'].map((tag) => (
                 <span key={tag} className="px-3 py-1 bg-white text-slate-800 text-xs font-semibold border border-slate-300 shadow-sm">
@@ -2113,6 +2188,21 @@ function ProductInDepthSpecs({ productId, isMobile = false }: { productId: strin
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
               Custom multilayer switching matrices built by VEST Innovations route programmable analog sensors, PWM signals, short-to-battery/ground faults, and open-circuit injections safely under NI TestStand control—validating ECU hardware protection without manual probe rewiring.
             </p>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Integrated resistor-decade banks emulate NTC temperature curves and Hall/wheel-speed waveforms while high-current relays test inductive relay drivers and verify thermal shutdown thresholds repeatably.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              {[
+                { label: 'Fault Modes', value: 'Short-to-Bat / GND & Open' },
+                { label: 'Sensor Emulation', value: 'NTC Decade, PWM & Analog' },
+                { label: 'Load Banks', value: 'Programmable Solenoid & LED' },
+              ].map((spec) => (
+                <div key={spec.label} className="bg-white border border-slate-200 px-4 py-3 shadow-sm">
+                  <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#E7651A]">{spec.label}</p>
+                  <p className="text-xs sm:text-sm font-bold text-[#0B2340] mt-0.5">{spec.value}</p>
+                </div>
+              ))}
+            </div>
             <div className="flex flex-wrap gap-2">
               {['Automated Fault Matrix', 'Short / Open Injection', 'Custom PCB Routing', 'NI TestStand Control'].map((tag) => (
                 <span key={tag} className="px-3 py-1 bg-white text-slate-800 text-xs font-semibold border border-slate-300 shadow-sm">
@@ -2191,6 +2281,21 @@ function ProductInDepthSpecs({ productId, isMobile = false }: { productId: strin
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
               Each End-of-Line nest engineered by VEST Innovations aligns spring-loaded gold pogo probes over PCBA test pads while fixed optical scanners bind every unit serial number prior to firmware flashing and rail power-up. Keyed cassette tooling swaps rapidly across PCB variants.
             </p>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Guided linear shafts and ESD-safe Delrin pressure fingers prevent board flex over sensitive BGA/MLCC packages, while automated barcode interlocks block skipped upstream SMT or AOI units before probing begins.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              {[
+                { label: 'Probe Contact', value: 'Gold Spring-Pin Bed-of-Nails' },
+                { label: 'Board Handling', value: 'ESD Delrin No-Flex Clamping' },
+                { label: 'Tooling Swap', value: 'Keyed ID Plug Cassettes' },
+              ].map((spec) => (
+                <div key={spec.label} className="bg-white border border-slate-200 px-4 py-3 shadow-sm">
+                  <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#E7651A]">{spec.label}</p>
+                  <p className="text-xs sm:text-sm font-bold text-[#0B2340] mt-0.5">{spec.value}</p>
+                </div>
+              ))}
+            </div>
             <div className="flex flex-wrap gap-2">
               {['Spring-Pin Bed-of-Nails', 'Overhead 2D Scanner', 'Quick-Change Cassettes', 'VEST Innovations Tooling'].map((tag) => (
                 <span key={tag} className="px-3 py-1 bg-white text-slate-800 text-xs font-semibold border border-slate-300 shadow-sm">
@@ -2206,16 +2311,31 @@ function ProductInDepthSpecs({ productId, isMobile = false }: { productId: strin
               </span>
               <h3 className={sectionHeadingClass}>Interlocked Shop-Floor Bay &amp; LabVIEW Pass/Fail Station</h3>
             </div>
-            <div className="w-full overflow-hidden border border-slate-300 bg-[#f2f2f2]">
+            <div className="w-full py-3 px-4 overflow-hidden border border-slate-300 bg-white flex items-center justify-center">
               <img
                 src="/Automated Test System and LabVIEW Workstation.png"
-                alt="VEST Innovations enclosed End-of-Line automated test enclosure with safety light curtains and LabVIEW PASS station"
-                className="w-full max-h-[380px] object-cover object-center"
+                alt="VEST Innovations multi-bay End-of-Line automated test station with programmable instruments and LabVIEW test screen"
+                className="w-full max-h-[520px] object-contain object-center"
               />
             </div>
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
               Built for continuous manufacturing lines by VEST Innovations, the enclosed production station pairs safety light curtains, pneumatic hold-down interlocks, and multi-color status towers with deterministic LabVIEW PASS/FAIL gating so only fully verified boards proceed to label printing.
             </p>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Integrated JTAG/SWD gang programmers load signed bootloader firmware and unique MAC/UID keys in-line before functional sweep steps run—quarantining failed units automatically and printing tamper-proof QR labels strictly on PASS.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              {[
+                { label: 'Safety Interlock', value: 'Light Curtain & Dual E-Stop' },
+                { label: 'Inline Flash', value: 'JTAG / SWD & Key Provision' },
+                { label: 'Yield Gate', value: 'Pass-Only Zebra Label Print' },
+              ].map((spec) => (
+                <div key={spec.label} className="bg-white border border-slate-200 px-4 py-3 shadow-sm">
+                  <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#E7651A]">{spec.label}</p>
+                  <p className="text-xs sm:text-sm font-bold text-[#0B2340] mt-0.5">{spec.value}</p>
+                </div>
+              ))}
+            </div>
             <div className="flex flex-wrap gap-2">
               {['Safety Light Curtains', 'JTAG / SWD Flashing', 'Pass-Only Labeling', 'First Pass Yield MES'].map((tag) => (
                 <span key={tag} className="px-3 py-1 bg-white text-slate-800 text-xs font-semibold border border-slate-300 shadow-sm">
@@ -2292,10 +2412,25 @@ function ProductInDepthSpecs({ productId, isMobile = false }: { productId: strin
               />
             </div>
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
-              VEST Innovations unifies RF spectrum analyzers, vector transceivers, digital multimeters, and programmable DC supplies into a single station. Filtered chamber bulkheads allow clean transmit-power, frequency-accuracy, and current-draw validation without external shop-floor EMI leakage.
+              VEST Innovations unifies RF spectrum analyzers, vector signal transceivers (VST), high-resolution digital multimeters, and programmable DC supplies into a single station. Filtered chamber bulkheads allow clean transmit-power, frequency-accuracy, and current-draw validation without external shop-floor EMI leakage.
             </p>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Sub-nanosecond PXIe backplane triggering synchronizes DC rail brownout ramps and sleep/active current profiling directly with TX bursts—capturing Error Vector Magnitude (EVM), Adjacent Channel Power (ACP), spurious emissions, and Rx sensitivity curves across BLE, Wi-Fi 6/6E, UWB, Sub-GHz, and 5G/LTE telematics modules in one automated pass.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              {[
+                { label: 'RF & Modulation', value: 'EVM, ACP, Spurious & RX PER' },
+                { label: 'DC Profiling', value: 'µA Sleep to Peak TX Current' },
+                { label: 'Clock & Sync', value: '10 MHz PXIe Backplane Reference' },
+              ].map((spec) => (
+                <div key={spec.label} className="bg-white border border-slate-200 px-4 py-3 shadow-sm">
+                  <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#E7651A]">{spec.label}</p>
+                  <p className="text-xs sm:text-sm font-bold text-[#0B2340] mt-0.5">{spec.value}</p>
+                </div>
+              ))}
+            </div>
             <div className="flex flex-wrap gap-2">
-              {['NI PXIe Signal Analyzer', 'Filtered DC & EMI Ports', 'Coaxial SMA Paths', 'VEST Innovations RF ATE'].map((tag) => (
+              {['NI PXIe Signal Analyzer', 'Filtered DC & EMI Ports', 'Coaxial SMA Paths', 'EVM & ACP Sweeps', 'VEST Innovations RF ATE'].map((tag) => (
                 <span key={tag} className="px-3 py-1 bg-white text-slate-800 text-xs font-semibold border border-slate-300 shadow-sm">
                   {tag}
                 </span>
@@ -2311,21 +2446,63 @@ function ProductInDepthSpecs({ productId, isMobile = false }: { productId: strin
             </div>
             <div className="w-full py-3 px-4 overflow-hidden border border-slate-300 bg-[#f2f2f2] flex items-center justify-center">
               <img
-                src="/LabVIEW PXI Test and Measurement Setup.png"
-                alt="VEST Innovations LabVIEW PXI RF automated test rack with coaxial cabling and live PASS dashboard"
+                src="/NI PXIe-1092 SystemLink Timing Analysis.png"
+                alt="VEST Innovations NI PXIe-1092 modular chassis with NI SystemLink timing analysis monitor"
                 className="w-full max-h-[380px] object-contain object-center mix-blend-multiply"
               />
             </div>
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
               Automated LabVIEW test executive routines store coaxial fixture path-loss tables per antenna port and band—giving engineering and production teams fast, shift-to-shift repeatability across BLE, Wi-Fi, GNSS, and cellular modules.
             </p>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              During fixture commissioning, golden-reference or VNA insertion-loss sweeps generate versioned S21/path-loss lookup profiles across 400 MHz to 7.125 GHz. At runtime, NI TestStand dynamically de-embeds coax switch-matrix, coupler, and splitter attenuation per channel while streaming timing traces, RF verdicts, and serial barcodes to TDMS and factory MES databases.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              {[
+                { label: 'Frequency Span', value: '400 MHz – 7.125 GHz Loss Tables' },
+                { label: 'Switch Routing', value: 'Automated Coaxial SPDT / Matrix' },
+                { label: 'Traceability', value: 'NI SystemLink, TDMS & SQL Logs' },
+              ].map((spec) => (
+                <div key={spec.label} className="bg-white border border-slate-200 px-4 py-3 shadow-sm">
+                  <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#E7651A]">{spec.label}</p>
+                  <p className="text-xs sm:text-sm font-bold text-[#0B2340] mt-0.5">{spec.value}</p>
+                </div>
+              ))}
+            </div>
             <div className="flex flex-wrap gap-2">
-              {['Path-Loss Calibration', 'BLE / Wi-Fi / GNSS', 'LabVIEW PXIe Executive', 'Serial Trace Archiving'].map((tag) => (
+              {['Path-Loss Calibration', 'BLE / Wi-Fi / GNSS', 'LabVIEW PXIe Executive', 'Coaxial Switch Matrix', 'Serial Trace Archiving'].map((tag) => (
                 <span key={tag} className="px-3 py-1 bg-white text-slate-800 text-xs font-semibold border border-slate-300 shadow-sm">
                   {tag}
                 </span>
               ))}
             </div>
+          </div>
+
+          <div className="space-y-4 border-t border-slate-300 pt-10">
+            <div>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E7651A] block mb-1.5">
+                Digital Twin &amp; Station Walkthrough
+              </span>
+              <h3 className={sectionHeadingClass}>RF &amp; Coaxial Cable Test Bench in Action</h3>
+            </div>
+            <div className="relative w-full aspect-video min-h-[280px] sm:min-h-[400px] overflow-hidden border border-slate-300 bg-black shadow-sm">
+              <video
+                src="https://res.cloudinary.com/ymk97lcd/video/upload/v1798526112/VEST_RF_cable_test_bench_film.mp4"
+                poster="/shielded-rf-test-chamber-ate.jpg"
+                autoPlay
+                muted
+                loop
+                controls
+                playsInline
+                preload="metadata"
+                className="w-full h-full object-cover"
+              >
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+              Full digital-twin preview of the VEST Innovations enclosed RF and cable test bench—combining pneumatic probe actuation, shielded PXIe RF instrumentation, operator safety interlocks, and live LabVIEW pass/fail dashboards on the production floor.
+            </p>
           </div>
           <div className="space-y-5 border-t border-slate-300 pt-10">
             <div>
@@ -2387,16 +2564,31 @@ function ProductInDepthSpecs({ productId, isMobile = false }: { productId: strin
               </span>
               <h3 className={sectionHeadingClass}>Full-Loom Powertrain &amp; Subsystem Integration Bay</h3>
             </div>
-            <div className="w-full py-3 px-4 overflow-hidden border border-slate-300 bg-[#f2f2f2] flex items-center justify-center">
+            <div className="w-full overflow-hidden border border-slate-300 bg-white">
               <img
-                src="/Automotive Powertrain Test Facility.png"
-                alt="VEST Innovations Automotive Vehicle Test Bench and powertrain subsystem integration facility"
-                className="w-full max-h-[380px] object-contain object-center mix-blend-multiply"
+                src="/SEL-451 Protection Control Rack.png"
+                alt="VEST Innovations Automotive Vehicle Test Bench protection relay and control panel integration"
+                className="w-full h-[300px] sm:h-[360px] md:h-[400px] object-cover object-center"
               />
             </div>
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
               Designed by VEST Innovations to bridge component rigs and road vehicles, the Vehicle Test Bench links ECUs, instrument clusters, actuators, and authentic OEM harnesses together—enabling controlled brownout, load-step, and interoperability testing indoors.
             </p>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Industrial SEL/breaker protection panels supervise high-current distribution buses alongside programmable battery emulators capable of ISO 16750-2 cold-crank dips and alternator load-dump transients across complete vehicle wiring looms.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              {[
+                { label: 'Loom Layout', value: 'Authentic OEM Connectors' },
+                { label: 'Power Transients', value: 'ISO 16750 Crank & Brownout' },
+                { label: 'Protection Bay', value: 'Breaker & Relay Supervision' },
+              ].map((spec) => (
+                <div key={spec.label} className="bg-white border border-slate-200 px-4 py-3 shadow-sm">
+                  <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#E7651A]">{spec.label}</p>
+                  <p className="text-xs sm:text-sm font-bold text-[#0B2340] mt-0.5">{spec.value}</p>
+                </div>
+              ))}
+            </div>
             <div className="flex flex-wrap gap-2">
               {['OEM Harness Integration', 'Multi-ECU Soak Testing', 'DIN Breakout Jacks', 'VEST Innovations Rig'].map((tag) => (
                 <span key={tag} className="px-3 py-1 bg-white text-slate-800 text-xs font-semibold border border-slate-300 shadow-sm">
@@ -2412,16 +2604,31 @@ function ProductInDepthSpecs({ productId, isMobile = false }: { productId: strin
               </span>
               <h3 className={sectionHeadingClass}>VEST LabVIEW Regression &amp; Waveform Telemetry</h3>
             </div>
-            <div className="w-full overflow-hidden border border-slate-300 bg-[#f2f2f2]">
+            <div className="w-full overflow-hidden border border-slate-300 bg-[#f2f2f2] py-3 px-4 flex items-center justify-center">
               <img
-                src="/VEST Test Automation Workstation.png"
-                alt="VEST Innovations LabVIEW automation software workstation with CompactDAQ waveform logging chassis"
-                className="w-full max-h-[380px] object-cover object-center"
+                src="/Tektronix WFM 7200 Waveform Monitor.png"
+                alt="Tektronix WFM 7200 waveform and vector telemetry monitor"
+                className="w-full max-h-[380px] object-contain object-center mix-blend-multiply"
               />
             </div>
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
               Every bench deploys with VEST Innovations LabVIEW test automation software and CompactDAQ/PXI hardware to capture synchronized voltage rails, analog sensor profiles, and CAN/LIN bus frames continuously—accelerating root-cause debugging across platform releases.
             </p>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Continuous ring-buffer pre-trigger logging correlates glitch events on power rails directly with dropped CAN arbitration frames or cluster freeze states—generating timestamped TDMS waveform archives and regression comparison reports overnight.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              {[
+                { label: 'Time Alignment', value: 'CAN / LIN + Analog Sync' },
+                { label: 'Fault Capture', value: 'Pre-Trigger Ring Buffering' },
+                { label: 'Soak Automation', value: '24/7 Nightly Regression Reports' },
+              ].map((spec) => (
+                <div key={spec.label} className="bg-white border border-slate-200 px-4 py-3 shadow-sm">
+                  <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#E7651A]">{spec.label}</p>
+                  <p className="text-xs sm:text-sm font-bold text-[#0B2340] mt-0.5">{spec.value}</p>
+                </div>
+              ))}
+            </div>
             <div className="flex flex-wrap gap-2">
               {['VEST Automation Suite', 'Synchronized Waveforms', 'CAN / LIN Capture', 'Automated Regression'].map((tag) => (
                 <span key={tag} className="px-3 py-1 bg-white text-slate-800 text-xs font-semibold border border-slate-300 shadow-sm">
