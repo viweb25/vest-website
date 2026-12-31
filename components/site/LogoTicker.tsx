@@ -57,11 +57,7 @@ export default function LogoTicker() {
       </div>
 
       {/* Marquee Wrapper Framed by Unique Laurel Branches */}
-      <div className="relative flex flex-col gap-5 sm:gap-8 overflow-hidden w-full group py-2">
-        {/* Left/Right Smooth Fades Behind Laurel */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-36 md:w-60 lg:w-72 bg-gradient-to-r from-white via-white/80 to-transparent z-10" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-36 md:w-60 lg:w-72 bg-gradient-to-l from-white via-white/80 to-transparent z-10" />
-
+      <div className="relative w-full group py-2 overflow-hidden">
         {/* Left Laurel Branch Emblem (Hidden on mobile, visible on tablet & desktop) */}
         <div className="hidden sm:block absolute sm:left-4 md:left-10 lg:left-16 top-1/2 -translate-y-1/2 z-20 pointer-events-none">
           <UniqueLaurelBranch side="left" height={200} className="sm:scale-80 md:scale-100 lg:scale-105 origin-left sm:opacity-100" />
@@ -77,14 +73,19 @@ export default function LogoTicker() {
             {logos.map((logo) => (
               <div
                 key={logo.name}
-                className="flex items-center justify-center opacity-85 hover:opacity-100 transition-opacity duration-300"
+                className="flex items-center justify-center opacity-95 hover:opacity-100 transition-opacity duration-300"
               >
                 {logo.icon}
               </div>
             ))}
           </div>
         ) : (
-          <>
+          /* Clipped inner track so no logos or faded edges ever show outside the laurel leaves */
+          <div className="relative flex flex-col gap-5 sm:gap-8 overflow-hidden mx-3 sm:mx-16 md:mx-28 lg:mx-36">
+            {/* Soft white fades inside the laurel edges */}
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-6 sm:w-12 md:w-16 bg-gradient-to-r from-white to-transparent z-10" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-6 sm:w-12 md:w-16 bg-gradient-to-l from-white to-transparent z-10" />
+
             {/* First Row (Left to Right) */}
             <motion.div
               className="flex flex-nowrap items-center gap-10 sm:gap-16 md:gap-24 pl-8 sm:pl-16 md:pl-24 w-max"
@@ -98,7 +99,7 @@ export default function LogoTicker() {
               {[...firstRowLogos, ...firstRowLogos].map((logo, idx) => (
                 <div
                   key={`row1-${idx}`}
-                  className="flex flex-col md:flex-row items-center gap-3 text-slate-400 opacity-60 hover:opacity-100 hover:text-black transition-all duration-300 shrink-0 grayscale hover:grayscale-0"
+                  className="flex flex-col md:flex-row items-center gap-3 opacity-95 hover:opacity-100 hover:scale-105 transition-all duration-300 shrink-0"
                 >
                   {logo.icon}
                 </div>
@@ -118,13 +119,13 @@ export default function LogoTicker() {
               {[...secondRowLogos, ...secondRowLogos].map((logo, idx) => (
                 <div
                   key={`row2-${idx}`}
-                  className="flex flex-col md:flex-row items-center gap-3 text-slate-400 opacity-60 hover:opacity-100 hover:text-black transition-all duration-300 shrink-0 grayscale hover:grayscale-0"
+                  className="flex flex-col md:flex-row items-center gap-3 opacity-95 hover:opacity-100 hover:scale-105 transition-all duration-300 shrink-0"
                 >
                   {logo.icon}
                 </div>
               ))}
             </motion.div>
-          </>
+          </div>
         )}
       </div>
     </section>

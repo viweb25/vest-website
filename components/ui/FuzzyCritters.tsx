@@ -109,6 +109,15 @@ const CSS = `
 .fcf-wrap.fcf-grab, .fcf-wrap.fcf-grab * {
   cursor: grabbing !important;
 }
+@media (max-width: 767px) {
+  .fcf-wrap {
+    min-height: 112px;
+    padding-top: 8px;
+  }
+  .fcf-word {
+    margin: 12px 0 8px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .fcf-stage { transition: none; }
 }

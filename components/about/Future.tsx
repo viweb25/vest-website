@@ -6,7 +6,7 @@ import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { ArrowRight } from 'lucide-react';
 
-const FutureScene = dynamic(() => import('@/components/about/FutureScene'), { 
+const FutureScene = dynamic(() => import('@/components/about/FutureScene'), {
   ssr: false,
   loading: () => <div className="absolute inset-0 bg-[#0A0A0A] z-0 animate-pulse"></div>
 });
@@ -32,7 +32,7 @@ function MagneticButton({ children, href }: { children: React.ReactNode, href: s
       animate={{ x: position.x, y: position.y }}
       transition={{ type: "spring", stiffness: 150, damping: 15, mass: 0.1 }}
     >
-      <Link 
+      <Link
         href={href}
         ref={ref}
         onMouseMove={handleMouse}
@@ -62,12 +62,12 @@ export default function Future() {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <h2 
+            <h2
               className="text-5xl md:text-8xl font-sans font-black tracking-tighter uppercase mb-8 leading-none !text-white text-white drop-shadow-md"
             >
-              The Future Is <br/> Yours To Shape.
+              The Future Is <br /> Yours To Shape.
             </h2>
-            
+
             <p className="text-xl md:text-2xl !text-white text-white/95 font-medium mb-12 max-w-2xl mx-auto leading-relaxed drop-shadow-sm">
               Let&apos;s combine our expertise with your vision to create something extraordinary. The next big thing starts with a conversation.
             </p>
