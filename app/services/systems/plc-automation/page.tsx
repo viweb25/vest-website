@@ -15,7 +15,7 @@ import { translatePhrase } from '@/src/i18n/domTranslator';
 import Navbar from '@/components/site/Navbar';
 import Footer from '@/components/site/Footer';
 import { PlcHeroConsole } from '@/components/systems/PlcHeroVisual';
-import PlcPlatformsSection from '@/components/systems/PlcPlatformsSection';
+import { ScrollStepPlatformsSection } from '@/components/systems/ScrollStepPlatformsSection';
 import PlcArchitectureSection from '@/components/systems/PlcArchitectureSection';
 import PlcCapabilitiesBento from '@/components/systems/PlcCapabilitiesBento';
 import PlcSatProcessSection from '@/components/systems/PlcSatProcessSection';
@@ -270,9 +270,9 @@ export default function PlcAutomationPage() {
         </section>
 
         {/* ═════════════════════════════════════════════════════════════════
-            2. SUPPORTED PLC & SCADA PLATFORMS (ALTERNATING 01–05 SHOWCASE)
+            2. SUPPORTED PLC & SCADA PLATFORMS (SCROLL-STEPPED 01–05 SHOWCASE)
         ═════════════════════════════════════════════════════════════════ */}
-        <PlcPlatformsSection />
+        <ScrollStepPlatformsSection />
 
         {/* ═════════════════════════════════════════════════════════════════
             3. INTERACTIVE ARCHITECTURE PILLARS
